@@ -93,7 +93,9 @@ class CharacterEditorPage {
 		if (isEditMode) {
 			// Load character data if in edit mode
 			await this.loadCharacterForEdit();
-			if (urlParams.get("levelup") === "1") this._pOpenLevelUp();
+			// Editing opens the guided editor directly (no sheet preview); JSON is available as "Advanced"
+			const mode = urlParams.get("levelup") === "1" ? "levelup" : (urlParams.get("mode") || "home");
+			this._pOpenCharacterEditor(mode);
 		} else {
 			// Check for wizard mode (level=0&source=<source>)
 			const level = urlParams.get("level");
@@ -1749,34 +1751,43 @@ class CharacterEditorPage {
 	 * Open the guided level-up flow (js/character-builder/cb-levelup.js) for the character in the editor.
 	 * @returns {Promise<boolean>} false if unavailable (caller falls back to the legacy level-up)
 	 */
-	async _pOpenLevelUp () {
+	async _pOpenLevelUp () { return this._pOpenCharacterEditor("levelup"); }
+
+	/**
+	 * Guided character editor (js/character-builder/cb-levelup.js): Level up / Spells / Details, with the raw
+	 * JSON editor available as "Advanced". Saving goes to the updated character sheet.
+	 * @param mode "home" | "levelup" | "spells" | "details" | "json"
+	 * @returns {Promise<boolean>} false if unavailable (caller falls back to the legacy tools)
+	 */
+	async _pOpenCharacterEditor (mode = "home") {
 		for (let i = 0; i < 100 && !globalThis.CharacterLevelUpApp; i++) await new Promise(r => setTimeout(r, 50));
 		if (!globalThis.CharacterLevelUpApp) return false;
 		let character;
 		try {
 			character = JSON.parse(this.ace.getValue());
 		} catch (e) {
-			JqueryUtil.doToast({type: "danger", content: "The character data isn't valid JSON, so it can't be levelled up."});
+			JqueryUtil.doToast({type: "danger", content: "The character data isn't valid JSON. Fix it in the Advanced editor first."});
+			this._showAdvancedJson();
 			return true;
 		}
-		if (!character?.class?.length) return false;
+		if (!character?.name) return false;
 
 		const root = document.getElementById("cb-root");
-		const hideBuilder = () => {
-			root.classList.add("ve-hidden");
-			root.innerHTML = "";
-			document.getElementById("ce-columns")?.classList.remove("ve-hidden");
-			document.getElementById("ce-toolbar")?.classList.remove("ve-hidden");
-		};
+		const sheetUrl = () => `characters.html${this.generateCharacterAnchor(character.name, character.source, character.id)}`;
 		document.getElementById("ce-columns")?.classList.add("ve-hidden");
 		document.getElementById("ce-toolbar")?.classList.add("ve-hidden");
 		root.classList.remove("ve-hidden");
 		window.scrollTo(0, 0);
 
+		if (mode === "json") return this._showAdvancedJson(), true;
+		if (mode === "home" || (mode === "levelup" && !character.class?.length)) return this._renderEditorHome(root, character, sheetUrl), true;
+
 		const app = new globalThis.CharacterLevelUpApp({
 			root,
 			character,
-			onCancel: hideBuilder,
+			mode,
+			onSwitchMode: (m) => this._pOpenCharacterEditor(m),
+			onCancel: () => { window.location.href = sheetUrl(); },
 			onSave: async (updated) => {
 				if (!CharacterManager.canEditCharacter(updated)) {
 					JqueryUtil.doToast({type: "danger", content: "Sign in as this character's owner to save."});
@@ -1784,21 +1795,80 @@ class CharacterEditorPage {
 				}
 				const res = await CharacterManager.pSaveCharacterWithStatus(updated, true);
 				if (res.status !== "saved" && res.status !== "queued") {
-					JqueryUtil.doToast({type: "danger", content: res.message || "Couldn't save the level-up."});
+					JqueryUtil.doToast({type: "danger", content: res.message || "Couldn't save your changes."});
 					return {ok: false};
 				}
 				updateCurrentCharacterData(updated);
 				localStorage.setItem("editingCharacter", JSON.stringify(updated));
 				this._safeSetAceValue(JSON.stringify(updated, null, 2));
-				hideBuilder();
-				this.renderCharacter();
 				const lvl = (updated.class || []).reduce((s, c) => s + (c.level || 0), 0);
-				JqueryUtil.doToast({type: res.status === "saved" ? "success" : "warning", content: res.status === "saved" ? `${updated.name} is now level ${lvl}!` : res.message});
+				const msg = mode === "levelup" ? `${updated.name} is now level ${lvl}!` : "Changes saved.";
+				JqueryUtil.doToast({type: res.status === "saved" ? "success" : "warning", content: res.status === "saved" ? msg : res.message});
+				setTimeout(() => { window.location.href = sheetUrl(); }, 700);
 				return {ok: true};
 			},
 		});
+		globalThis.__cbEditorApp = app; // debugging handle
 		await app.pMount();
 		return true;
+	}
+
+	/** "What would you like to do?" landing for editing an existing character. */
+	_renderEditorHome (root, character, sheetUrl) {
+		const lvl = (character.class || []).reduce((s, c) => s + (c.level || 0), 0);
+		const isCaster = !!character.spells;
+		const card = (icon, title, sub, onClick, disabled = false) => {
+			const b = document.createElement("button");
+			b.className = `cb__card cb__home-card${disabled ? " cb__card--disabled" : ""}`;
+			b.disabled = disabled;
+			b.innerHTML = `<div class="cb__home-icon">${icon}</div><div class="cb__card-title">${title}</div><div class="cb__card-sub">${sub}</div>`;
+			b.addEventListener("click", onClick);
+			return b;
+		};
+		root.classList.add("cb");
+		root.innerHTML = "";
+		const header = document.createElement("div");
+		header.className = "cb__header";
+		header.innerHTML = `<div class="cb__title">Edit ${character.name.qq()}</div><span class="cb__ruleset" style="margin-left:auto">Level ${lvl}</span>`;
+		const btnBack = document.createElement("button");
+		btnBack.className = "ve-btn ve-btn-default ve-btn-sm";
+		btnBack.textContent = "Back to sheet";
+		btnBack.addEventListener("click", () => { window.location.href = sheetUrl(); });
+		header.appendChild(btnBack);
+		const main = document.createElement("main");
+		main.className = "cb__main cb__home";
+		main.innerHTML = `<h2 class="cb__step-title">What would you like to do?</h2><p class="cb__lead">Changes are saved to your character and you'll be taken back to the sheet.</p>`;
+		const grid = document.createElement("div");
+		grid.className = "cb__home-grid";
+		grid.append(
+			card("⬆", lvl >= 20 ? "Max level" : `Level up to ${lvl + 1}`, "Hit points, new features, choices and spells — step by step.", () => this._pOpenCharacterEditor("levelup"), lvl >= 20 || !character.class?.length),
+			card("🔮", "Spells", isCaster ? "Change your cantrips and known or prepared spells." : "This character doesn't cast spells.", () => this._pOpenCharacterEditor("spells"), !isCaster),
+			card("🖋", "Details", "Alignment, personality, appearance and backstory.", () => this._pOpenCharacterEditor("details")),
+			card("{ }", "Advanced: JSON", "Edit the raw character data. For power users.", () => this._pOpenCharacterEditor("json")),
+		);
+		main.appendChild(grid);
+		root.append(header, main);
+	}
+
+	/** Raw JSON editor (advanced), with a way back to the guided editor. */
+	_showAdvancedJson () {
+		const root = document.getElementById("cb-root");
+		root.classList.add("ve-hidden");
+		root.innerHTML = "";
+		document.getElementById("ce-columns")?.classList.remove("ve-hidden", "ce--simple");
+		document.getElementById("ce-toolbar")?.classList.remove("ve-hidden");
+		document.getElementById("saveCharacter")?.classList.remove("ve-hidden");
+		const cb = document.getElementById("ce-toggle-json");
+		if (cb) cb.checked = true;
+		if (!document.getElementById("ce-back-guided")) {
+			const btn = document.createElement("button");
+			btn.id = "ce-back-guided";
+			btn.className = "ve-btn ve-btn-default ve-btn-sm";
+			btn.textContent = "← Guided editor";
+			btn.addEventListener("click", () => this._pOpenCharacterEditor("home"));
+			document.querySelector("#ce-toolbar .ve-flex-v-center")?.prepend(btn);
+		}
+		setTimeout(() => { this.ace?.resize?.(); this.renderCharacter(); }, 0);
 	}
 
 	/**
@@ -8180,9 +8250,8 @@ class CharacterEditorPage {
 		const editSpellsBtn = document.getElementById("editSpellsCharacter");
 		if (editSpellsBtn) {
 			console.log("🎯 Setting up Edit Spells button listener");
-			editSpellsBtn.addEventListener("click", () => {
-				console.log("🔮 Edit Spells button clicked");
-				this.openSpellEditor();
+			editSpellsBtn.addEventListener("click", async () => {
+				if (!(await this._pOpenCharacterEditor("spells"))) this.openSpellEditor();
 			});
 		} else {
 			console.log("❌ Edit Spells button not found in DOM");

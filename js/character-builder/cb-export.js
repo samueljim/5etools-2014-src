@@ -102,7 +102,7 @@ export class CbExport {
 			hitDie: `d${R().getHitDieFaces(b.cls)}`,
 			currentHitDice: level,
 		};
-		if (b.subclass) out.subclass = {name: b.subclass.name, shortName: b.subclass.shortName || b.subclass.name, source: b.subclass.source};
+		if (b.subclass) out.subclass = {name: b.subclass.name, shortName: b.subclass.shortName || b.subclass.name, source: b.subclass.source, ...(b.subSubclass ? {subSubclass: b.subSubclass} : {})};
 		return out;
 	}
 

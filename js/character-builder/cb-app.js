@@ -543,6 +543,64 @@ export class CharacterBuilderApp {
 		return out;
 	}
 
+	/* -------------------------------------------- spell lists: class + subclass/background/feat expansions */
+
+	/** The chosen subclass spell option (Genie kind, Land terrain, Divine Soul affinity), if any. */
+	_getSubclassOption () { return this._state.subSubclass || null; }
+
+	/** Entities whose "expanded" spells join your class list, with a label for the spell cards. */
+	_getExpandedSources (ctx) {
+		const sub = ctx?.subclass || this.subclass;
+		const opt = this._getSubclassOption();
+		return [
+			sub ? {ent: sub, label: `${sub.shortName || sub.name}${opt ? ` (${opt})` : ""}`, option: opt} : null,
+			this.background ? {ent: this.background, label: this.background.name} : null,
+			this.race ? {ent: this.race, label: this.race.name} : null,
+			...this._getChosenFeats().map(f => ({ent: f, label: f.name})),
+		].filter(Boolean);
+	}
+
+	/**
+	 * Every spell the character may pick for a class at a level: the class list plus expanded lists from the
+	 * subclass (and its chosen option), background, species and feats. Also records each extra spell's origin.
+	 */
+	async _pGetSpellPool ({cls, subclass = null, classLevel = 1, maxLvl}) {
+		const list = await this._data.pGetClassSpells(cls, maxLvl);
+		const all = await this._data.pGetSpells();
+		this._spellOrigins = new Map();
+		const byUid = new Map(list.map(sp => [uidOf(sp), sp]));
+		for (const src of this._getExpandedSources({subclass})) {
+			for (const ref of R().getExpandedSpells(src.ent, {classLevel, maxSpellLevel: maxLvl, optionName: src.option})) {
+				const [name, source] = ref.split("|");
+				const sp = all.find(s => s.name.toLowerCase() === name && (!source || s.source.toLowerCase() === source)) || all.find(s => s.name.toLowerCase() === name);
+				if (!sp || sp.level > maxLvl) continue;
+				const uid = uidOf(sp);
+				if (!byUid.has(uid)) byUid.set(uid, sp);
+				if (!this._spellOrigins.has(uid)) this._spellOrigins.set(uid, src.label);
+			}
+		}
+		this._alwaysShownSpells = new Set(this._spellOrigins.keys());
+		return [...byUid.values()].sort((a, b) => a.level - b.level || SortUtil.ascSortLower(a.name, b.name));
+	}
+
+	/** Pick a subclass spell option (e.g. Genie kind). Shows what each option adds. */
+	_renderSubclassOptionPicker (parent, subclass, {onChange} = {}) {
+		const names = R().getSpellOptionNames(subclass);
+		if (!names.length) return;
+		const cur = this._getSubclassOption();
+		const featureName = (subclass.subclassFeatures || []).flat().find(f => f?.level && names.some(n => JSON.stringify(f.entries || "").includes(n)))?.name;
+		parent.appendChild(h("div", {class: "cb__ms-label"}, `${subclass.shortName || subclass.name}: choose your ${featureName ? featureName.toLowerCase() : "option"}`));
+		parent.appendChild(h("div", {class: "cb__segmented cb__segmented--sm"}, names.map(n => h("button", {
+			class: `cb__seg ${cur === n ? "cb__seg--active" : ""}`,
+			onClick: () => onChange ? onChange(n) : this._set({subSubclass: n}),
+		}, n))));
+		if (cur) {
+			const blk = R().getAdditionalSpellBlock(subclass, cur);
+			const spells = [...new Set([...Object.values(blk?.expanded || {}), ...Object.values(blk?.prepared || {}), ...Object.values(blk?.known || {})].flat().filter(x => typeof x === "string").map(x => x.split("#")[0]))];
+			if (spells.length) parent.appendChild(h("div", {class: "cb__chips"}, spells.map(s => h("span", {class: "cb__chip cb__chip--fixed", html: renderTags(`{@spell ${s}}`)}))));
+		}
+	}
+
 	/* -------------------------------------------- feature choices */
 
 	/** All choices the Features step needs, derived from class/subclass/race/background data. */
@@ -651,7 +709,11 @@ export class CharacterBuilderApp {
 		const st = this._state;
 		switch (stepId) {
 			case "species": return this.race ? null : `Choose a ${this._isModern ? "species" : "race"}`;
-			case "class": return !this.cls ? "Choose a class" : (this._needsSubclassNow && !this.subclass ? `Choose your ${this.cls.subclassTitle || "subclass"}` : null);
+			case "class":
+				if (!this.cls) return "Choose a class";
+				if (this._needsSubclassNow && !this.subclass) return `Choose your ${this.cls.subclassTitle || "subclass"}`;
+				if (this.subclass && R().getSpellOptionNames(this.subclass).length && !this._getSubclassOption()) return `Choose your ${this.subclass.shortName || this.subclass.name} option`;
+				return null;
 			case "background": return this.background ? null : "Choose a background";
 			case "abilities": {
 				const base = this._getBaseScores();
@@ -732,6 +794,7 @@ export class CharacterBuilderApp {
 				"aria-label": "Character name",
 				onInput: (e) => this._set({name: e.target.value}, {rerender: false}),
 			}),
+			this._headerExtras?.() || null,
 			h("span", {class: `cb__ruleset cb__ruleset--${this._ruleset}`, title: "Change in Preferences → Ruleset"}, this._isModern ? "2024 rules" : "2014 rules"),
 			h("button", {class: "ve-btn ve-btn-default ve-btn-sm cb__btn-cancel", onClick: () => this._cancel()}, "Cancel"),
 		);
@@ -763,6 +826,7 @@ export class CharacterBuilderApp {
 				: h("button", {class: "ve-btn ve-btn-primary", disabled: !!err && !cur.optional, onClick: () => this._goto(steps[ixStep + 1].id)}, "Next →"),
 		);
 
+		this._root.classList.toggle("cb--single", steps.length === 1);
 		this._root.appendChild(header);
 		this._root.appendChild(h("div", {class: "cb__body"}, rail, this._elMain, this._elSummary));
 		this._root.appendChild(footer);
@@ -906,9 +970,11 @@ export class CharacterBuilderApp {
 	_renderPicker (parent, opts) {
 		const {max = 1, card, detail, onChange, searchPlaceholder = "Search…", emptyText = "Nothing matches.", scopeKey = null} = opts;
 		// "Player's Handbook" vs "All official books" — keeps the first view focused; selected items always shown
-		const isScoped = scopeKey && (this._state.bookScope?.[scopeKey] ?? "core") === "core";
+		const scopeDefault = scopeKey === "spells" ? "all" : "core"; // class spell lists span many books
+		const isScoped = scopeKey && (this._state.bookScope?.[scopeKey] ?? scopeDefault) === "core";
+		const alwaysShown = opts.alwaysShown || new Set();
 		const items = (isScoped
-			? opts.items.filter(it => this._data.isCoreSource(it.source) || (opts.selected || []).includes(uidOf(it)))
+			? opts.items.filter(it => this._data.isCoreSource(it.source) || alwaysShown.has(uidOf(it)) || (opts.selected || []).includes(uidOf(it)))
 			: [...opts.items].sort((a, b) => Number(this._data.isCoreSource(b.source)) - Number(this._data.isCoreSource(a.source))));
 		const excluded = opts.excluded || new Set();
 		const selected = [...(opts.selected || [])];
@@ -922,12 +988,13 @@ export class CharacterBuilderApp {
 		const counter = max > 1 ? h("div", {class: "cb__picker-count"}) : null;
 		const scope = scopeKey ? h("div", {class: "cb__scope", role: "group", "aria-label": "Books"},
 			[["core", this._isModern ? "2024 Player's Handbook" : "Player's Handbook"], ["all", "All official books"]].map(([id, label]) => h("button", {
-				class: `cb__scope-btn ${(this._state.bookScope?.[scopeKey] ?? "core") === id ? "cb__scope-btn--on" : ""}`,
+				class: `cb__scope-btn ${(this._state.bookScope?.[scopeKey] ?? scopeDefault) === id ? "cb__scope-btn--on" : ""}`,
 				onClick: () => this._set({bookScope: {...(this._state.bookScope || {}), [scopeKey]: id}}),
 			}, label))) : null;
 		const grid = h("div", {class: "cb__cards", role: "listbox", "aria-multiselectable": max > 1 ? "true" : null});
 		const chosen = max > 1 ? h("div", {class: "cb__chosen", "aria-label": "Chosen"}) : null;
-		left.append(h("div", {class: "cb__picker-tools"}, search, counter), scope, chosen, grid);
+		// (Element.append turns null into the text "null", so drop absent parts)
+		left.append(...[h("div", {class: "cb__picker-tools"}, search, counter), scope, chosen, grid].filter(Boolean));
 		const byUid = new Map(opts.items.map(it => [uidOf(it), it]));
 
 		const showDetail = (ent) => {
@@ -1149,6 +1216,10 @@ export class CharacterBuilderApp {
 			}
 		}
 		this._autoFillAsi?.(patch);
+		// Subclass spell option (e.g. Genie kind) still unchosen: take the first
+		const optSub = this._getSpellCtx?.()?.subclass || this.subclass;
+		const optNames = optSub ? R().getSpellOptionNames(optSub) : [];
+		if (optNames.length && !this._getSubclassOption()) patch.subSubclass = optNames[0];
 		const pickedSubclassNow = !!patch.subclass && !st.subclass;
 		this._set(patch, {rerender: false});
 		// A subclass picked just now can unlock more choices (e.g. Battle Master maneuvers): fill those too
@@ -1201,7 +1272,7 @@ export class CharacterBuilderApp {
 		const lvl = this.target?.newLevel || 1;
 		const maxLvl = Math.max(1, R().getMaxSpellLevel(c, lvl, this.subclass));
 		const known = this._existingSpellUids?.() || new Set();
-		const list = (await this._data.pGetClassSpells(c, maxLvl)).filter(sp => !known.has(uidOf(sp)));
+		const list = (await this._pGetSpellPool({cls: c, subclass: this.subclass, classLevel: lvl, maxLvl})).filter(sp => !known.has(uidOf(sp)));
 		const used = new Set(Object.values(st.spellPicks).flat());
 		const take = (pool, count, cur = []) => {
 			const out = [...cur];
@@ -1293,8 +1364,9 @@ export class CharacterBuilderApp {
 				selected: this._state.subclass ? [this._state.subclass] : [],
 				card: (sc) => ({subtitle: R().getSubclassFeaturesAtLevel(sc, 1).map(f => f.name).filter(n => n !== sc.name).slice(0, 3).join(", ")}),
 				detail: (sc) => this._renderSubclassDetail(sc),
-				onChange: ([uid]) => this._set({subclass: uid, skillPicks: {}, languages: {}, tools: {}, expertise: [], spellPicks: {cantrips: [], spells: [], spellbook: []}}),
+				onChange: ([uid]) => this._set({subclass: uid, subSubclass: null, skillPicks: {}, languages: {}, tools: {}, expertise: [], spellPicks: {cantrips: [], spells: [], spellbook: []}}),
 			});
+			if (this.subclass) this._renderSubclassOptionPicker(sec, this.subclass);
 		}
 	}
 
@@ -1727,7 +1799,7 @@ export class CharacterBuilderApp {
 
 		const holder = h("div", {class: "cb__muted"}, "Loading spells…");
 		main.appendChild(holder);
-		this._data.pGetClassSpells(c, maxLvl).then(async list => {
+		this._pGetSpellPool({cls: c, subclass: this.subclass, classLevel: 1, maxLvl}).then(async list => {
 			holder.remove();
 			const cantrips = list.filter(sp => sp.level === 0);
 			const leveled = list.filter(sp => sp.level > 0);
@@ -1785,9 +1857,11 @@ export class CharacterBuilderApp {
 			searchPlaceholder: "Search spells…",
 			excluded,
 			scopeKey: "spells",
+			alwaysShown: this._alwaysShownSpells,
 			card: (sp) => ({
 				subtitle: `${sp.level === 0 ? "Cantrip" : `Level ${sp.level}`} • ${Parser.spSchoolAbvToFull(sp.school)}`,
 				tags: [
+					this._spellOrigins?.get(uidOf(sp)) ? `✦ ${this._spellOrigins.get(uidOf(sp))}` : null,
 					sp.time?.[0] ? `${sp.time[0].number} ${sp.time[0].unit}` : null,
 					sp.duration?.[0]?.concentration ? "Concentration" : null,
 					sp.meta?.ritual ? "Ritual" : null,
@@ -2046,7 +2120,7 @@ export class CharacterBuilderApp {
 		const extra = [
 			...this._getExtraSpellGroups().flatMap(g => byUid(this._state.spellPicks[g.id])),
 			// Always-prepared/known spells from subclass (domain spells) and race (e.g. Thaumaturgy)
-			...await this._pResolveSpellRefs([...R().getFixedAdditionalSpells(this.subclass, 1), ...R().getFixedAdditionalSpells(this.race, 1)]),
+			...await this._pResolveSpellRefs([...R().getFixedAdditionalSpells(this.subclass, 1, this._getSubclassOption()), ...R().getFixedAdditionalSpells(this.race, 1)]),
 		];
 
 		const optPicks = Object.entries(this._state.featureOptionPicks).flatMap(([id, uids]) => {
@@ -2068,6 +2142,7 @@ export class CharacterBuilderApp {
 			race: this.race,
 			cls: c,
 			subclass: this.subclass,
+			subSubclass: this._getSubclassOption(),
 			background: this.background,
 			scores: sc,
 			saves: [...new Set([...(c?.proficiency || []), ...grants.saves])],

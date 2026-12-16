@@ -615,14 +615,51 @@
 	 * spells you may choose from, so they're not included.
 	 * @returns {string[]} spell names, possibly "name|source"
 	 */
-	function getFixedAdditionalSpells (ent, level) {
+	/** Named spell blocks a subclass lets you choose between (Genie kind, Land terrain, Divine Soul affinity, ...). */
+	function getSpellOptionNames (ent) {
+		const blocks = ent?.additionalSpells || [];
+		return blocks.length > 1 && blocks.every(b => b?.name) ? blocks.map(b => b.name) : [];
+	}
+
+	/** The additionalSpells block for the chosen option (or the only/first block). */
+	function getAdditionalSpellBlock (ent, optionName = null) {
+		const blocks = ent?.additionalSpells || [];
+		if (!blocks.length) return null;
+		if (optionName) {
+			const found = blocks.find(b => String(b.name || "").toLowerCase() === String(optionName).toLowerCase());
+			if (found) return found;
+		}
+		return getSpellOptionNames(ent).length && !optionName ? null : blocks[0];
+	}
+
+	/**
+	 * Spells an entity adds to your class list ("expanded": Warlock patrons, Genie kinds, backgrounds, Dragonmark
+	 * feats). Keys "s<N>" are spell levels (available once you can cast that level); numeric keys are class levels.
+	 * @returns {string[]} spell names (lower-cased, without "#c" markers), possibly "name|source"
+	 */
+	function getExpandedSpells (ent, {classLevel = 20, maxSpellLevel = 9, optionName = null} = {}) {
+		const blk = getAdditionalSpellBlock(ent, optionName);
+		const out = [];
+		const collect = (v) => {
+			if (typeof v === "string") out.push(v.split("#")[0].toLowerCase());
+			else if (Array.isArray(v)) v.forEach(collect);
+			else if (v && typeof v === "object" && !v.choose) Object.values(v).forEach(collect);
+		};
+		for (const [k, v] of Object.entries(blk?.expanded || {})) {
+			const m = /^s(\d)$/.exec(k);
+			if (m ? Number(m[1]) <= maxSpellLevel : Number(k) <= classLevel) collect(v);
+		}
+		return [...new Set(out)];
+	}
+
+	function getFixedAdditionalSpells (ent, level, optionName = null) {
 		const out = [];
 		const collect = (v) => {
 			if (typeof v === "string") out.push(v.split("#")[0]);
 			else if (Array.isArray(v)) v.forEach(collect);
 			else if (v && typeof v === "object" && !v.choose) Object.values(v).forEach(collect);
 		};
-		for (const blk of (ent?.additionalSpells || []).slice(0, 1)) {
+		for (const blk of [getAdditionalSpellBlock(ent, optionName)].filter(Boolean)) {
 			for (const key of ["prepared", "known", "innate"]) {
 				const byLevel = blk[key];
 				if (!byLevel) continue;
@@ -755,6 +792,9 @@
 		isAsiFeature,
 		getMulticlassProficiencies,
 		getFixedAdditionalSpells,
+		getSpellOptionNames,
+		getAdditionalSpellBlock,
+		getExpandedSpells,
 		getAbilityPriority,
 		recommendStandardAssign,
 		recommendPointBuy,

@@ -1290,3 +1290,63 @@
 		width: 100% !important;
 	}
 }
+
+// Single-step editor modes (Spells / Details): no step rail
+.cb--single .cb__body {
+	grid-template-columns: minmax(0, 1fr) 280px;
+}
+
+.cb--single .cb__rail {
+	display: none;
+}
+
+.cb__modes {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-left: 12px;
+	padding: 3px;
+	border-radius: 999px;
+	background: var(--cb-panel-2);
+	border: 1px solid var(--cb-border);
+}
+
+.cb__mode {
+	padding: 4px 12px;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--cb-muted);
+	font-size: 0.82rem;
+	font-weight: 600;
+	cursor: pointer;
+
+	&--on {
+		background: var(--cb-accent);
+		color: #fff;
+	}
+}
+
+.cb__home {
+	max-height: none;
+	padding: 28px;
+}
+
+.cb__home-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+	gap: 14px;
+	max-width: 1100px;
+}
+
+.cb__home-card {
+	align-items: flex-start;
+	padding: 18px;
+	min-height: 150px;
+}
+
+.cb__home-icon {
+	font-size: 1.8rem;
+	margin-bottom: 6px;
+	color: var(--cb-accent);
+}
