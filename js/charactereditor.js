@@ -10232,31 +10232,41 @@ class CharacterEditorPage {
 	}
 
 	async loadAllClasses () {
-		// Load class data from JSON files (primary PHB+Artificer set; optional classes excluded by default)
+		// Load class data from JSON files (primary PHB+Artificer set; optional classes excluded by default).
+		// Fetched in parallel and memoised per edition: sequential fetches of the (now two-edition) class files
+		// took ~8s before the class picker appeared.
 		const LevelUp = globalThis.CharacterBuilderLevelUp;
 		const classNames = LevelUp?.PRIMARY_CLASS_FILES
 			|| ["artificer", "barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard"];
-		const allClasses = [];
+		const ruleset = this._getActiveRuleset();
 
-		for (const className of classNames) {
-			try {
-				const response = await fetch(`data/class/class-${className}.json`);
-				if (response.ok) {
-					const classData = CharacterRuleset.filterClassFile(await response.json(), this._getActiveRuleset());
-					if (classData.class && classData.class[0]) {
-						// Include subclass data from the same file
-						const classInfo = classData.class[0];
-						classInfo.availableSubclasses = classData.subclass || [];
-						this._cacheClassProgression(classInfo);
-						allClasses.push(classInfo);
-					}
+		this._allClassesByRuleset ||= new Map();
+		if (!this._allClassesByRuleset.has(ruleset)) {
+			const pAll = Promise.all(classNames.map(async className => {
+				try {
+					const response = await fetch(`data/class/class-${className}.json`);
+					if (!response.ok) return null;
+					const classData = CharacterRuleset.filterClassFile(await response.json(), ruleset);
+					const classInfo = classData.class?.[0];
+					if (!classInfo) return null;
+					// Include subclass data from the same file
+					classInfo.availableSubclasses = classData.subclass || [];
+					this._cacheClassProgression(classInfo);
+					// Prime the per-class cache used by level-up/feature lookups
+					this._classDataCache?.set?.(`${ruleset}:${classInfo.name}`, classData);
+					return classInfo;
+				} catch (e) {
+					console.warn(`Could not load class data for ${className}:`, e);
+					return null;
 				}
-			} catch (e) {
-				console.warn(`Could not load class data for ${className}:`, e);
-			}
+			})).then(list => list.filter(Boolean));
+			this._allClassesByRuleset.set(ruleset, pAll);
+			// Don't memoise a failed/empty load (e.g. offline): allow a retry next time
+			pAll.then(list => { if (!list.length) this._allClassesByRuleset.delete(ruleset); });
 		}
 
-		return allClasses;
+		// Return copies so callers can't mutate the memoised entries
+		return (await this._allClassesByRuleset.get(ruleset)).map(c => ({...c}));
 	}
 
 	// Multiclassing ability score requirements from PHB
