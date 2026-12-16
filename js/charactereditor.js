@@ -97,8 +97,8 @@ class CharacterEditorPage {
 			const source = urlParams.get("source");
 
 			if (level === "0" && source) {
-				// Start the character creation wizard
-				await this.createLevel0Character(source);
+				// New guided character builder; fall back to the legacy wizard if it can't load
+				if (!(await this._pMountCharacterBuilder(source))) await this.createLevel0Character(source);
 			} else {
 				// No valid parameters - show empty editor or error message
 				document.getElementById("message").textContent = "Invalid parameters. Use ?level=0&source=<source> for wizard or ?edit=true for editing.";
@@ -1721,6 +1721,48 @@ class CharacterEditorPage {
 	}
 
 	// Class data loading methods for high-level character enhancement
+	/**
+	 * Mount the guided character builder (js/character-builder/cb-app.js) in place of the JSON editor.
+	 * @returns {Promise<boolean>} false if the builder isn't available (caller falls back to the legacy wizard)
+	 */
+	async _pMountCharacterBuilder (source) {
+		const root = document.getElementById("cb-root");
+		if (!root) return false;
+		// The builder is an ES module; give it a moment to finish loading
+		for (let i = 0; i < 100 && !globalThis.CharacterBuilderApp; i++) await new Promise(r => setTimeout(r, 50));
+		if (!globalThis.CharacterBuilderApp) return false;
+
+		const user = UserAuthManager.getCurrentUser();
+		const owner = user?.username || source;
+		document.querySelector(".view-col-wrapper")?.classList.add("ve-hidden");
+		root.classList.remove("ve-hidden");
+
+		const app = new globalThis.CharacterBuilderApp({
+			root,
+			ruleset: CharacterRuleset.getSiteRuleset(),
+			owner,
+			onCancel: () => { window.location.href = "characters.html"; },
+			onSave: async (character) => {
+				if (!UserAuthManager.isLoggedIn()) {
+					JqueryUtil.doToast({type: "danger", content: "Sign in to save your character. Your progress is kept as a draft."});
+					return {ok: false};
+				}
+				const res = await CharacterManager.pSaveCharacterWithStatus(character, false);
+				if (res.status === "saved" || res.status === "queued") {
+					JqueryUtil.doToast({type: res.status === "saved" ? "success" : "warning", content: res.status === "saved" ? `${character.name} created!` : res.message});
+					const anchor = this.generateCharacterAnchor(character.name, character.source, character.id);
+					setTimeout(() => { window.location.href = `characters.html${anchor}`; }, 600);
+					return {ok: true};
+				}
+				JqueryUtil.doToast({type: "danger", content: res.message || "Couldn't save the character."});
+				return {ok: false};
+			},
+		});
+		this._characterBuilder = app;
+		await app.pMount();
+		return true;
+	}
+
 	/** Edition the current character uses (its own for existing characters, the site setting for new ones). */
 	_getActiveRuleset () {
 		let character = this.levelUpState?.characterData;
@@ -8130,6 +8172,7 @@ class CharacterEditorPage {
 	}
 
 	renderCharacter () {
+		if (!this.ace?.getValue?.()?.trim()) return; // nothing to render (e.g. the character builder is open)
 		try {
 			const jsonText = this.ace.getValue();
 			let characterData;

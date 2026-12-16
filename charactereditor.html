@@ -16,6 +16,7 @@
 	<link rel="stylesheet" href="css/bootstrap.css">
 	<link rel="stylesheet" href="css/main.css">
 	<link rel="stylesheet" href="css/renderdemo.css">
+	<link rel="stylesheet" href="css/charbuilder.css">
 
 	<!-- Favicons -->
 	<link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -78,6 +79,7 @@
 		<ul class="nav nav-pills page__nav-inner" id="navbar"></ul>
 	</nav>
 
+	<div id="cb-root" class="ve-hidden"></div>
 	<div class="view-col-wrapper">
 		<div class="view-col no-print" id="wrp-jsoninput">
 			<div id="char-sync-status" class="alert ve-hidden mb-2 py-2" role="status" aria-live="polite"></div>
@@ -152,7 +154,9 @@
 <script type="text/javascript" defer src="js/character-builder/starting-equipment.js"></script>
 <script type="text/javascript" defer src="js/character-builder/level-up.js"></script>
 <script type="text/javascript" defer src="js/character-spell-manager.js"></script>
+<script type="text/javascript" defer src="js/character-builder/cb-rules.js"></script>
 <script type="text/javascript" defer src="js/charactereditor.js"></script>
+<script type="module" src="js/character-builder/cb-app.js"></script>
 <script type="module" defer src="js/list2.js"></script>
 <script type="text/javascript" defer src="lib/elasticlunr.js"></script>
 

@@ -1,0 +1,1580 @@
+/**
+ * Character builder UI — guided, card-based character creation for 2014 and 2024 rules.
+ *
+ * Every option is a card showing what it grants, with the full rules text in a detail panel and a live
+ * character summary that updates as choices are made. Output is the standard character JSON (see cb-export.js).
+ */
+import {CbData} from "./cb-data.js";
+import {CbExport} from "./cb-export.js";
+import {RenderRaces} from "../render-races.js";
+import {RenderBackgrounds} from "../render-backgrounds.js";
+import {RenderFeats} from "../render-feats.js";
+import {RenderSpells} from "../render-spells.js";
+import {RenderOptionalFeatures} from "../render-optionalfeatures.js";
+
+const R = () => globalThis.CbRules;
+
+/* ------------------------------------------------------------------ tiny DOM helper */
+
+function h (tag, attrs = {}, ...children) {
+	const el = document.createElement(tag);
+	for (const [k, v] of Object.entries(attrs || {})) {
+		if (v == null || v === false) continue;
+		if (k === "class") el.className = v;
+		else if (k === "html") el.innerHTML = v;
+		else if (k === "text") el.textContent = v;
+		else if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2).toLowerCase(), v);
+		else if (k === "dataset") Object.assign(el.dataset, v);
+		else el.setAttribute(k, v === true ? "" : v);
+	}
+	for (const c of children.flat()) {
+		if (c == null || c === false) continue;
+		el.appendChild(c instanceof Node ? c : document.createTextNode(String(c)));
+	}
+	return el;
+}
+
+const renderTags = (str) => Renderer.get().render(String(str ?? ""));
+const htmlTags = (str) => h("span", {html: renderTags(str)});
+const uidOf = (ent) => ent ? `${ent.name}|${ent.source}`.toLowerCase() : null;
+const srcAbv = (src) => Parser.sourceJsonToAbv(src);
+
+function renderStatsBlock (content) {
+	const tbl = h("table", {class: "ve-w-100 stats cb-stats"});
+	const tbody = h("tbody");
+	tbl.appendChild(tbody);
+	if (content instanceof Node) tbody.appendChild(content);
+	else tbody.innerHTML = String(content ?? "");
+	return tbl;
+}
+
+function renderEntriesBlock (name, entries) {
+	return renderStatsBlock(`<tr><td colspan="6">${Renderer.get().setFirstSection(true).render({type: "entries", name, entries: entries || []})}</td></tr>`);
+}
+
+/* ------------------------------------------------------------------ steps */
+
+const STEP_DEFS = [
+	{id: "species", label: "Species", labelClassic: "Race", icon: "🧬"},
+	{id: "class", label: "Class", icon: "⚔️"},
+	{id: "background", label: "Background", icon: "📜"},
+	{id: "abilities", label: "Abilities", icon: "💪"},
+	{id: "proficiencies", label: "Skills & Proficiencies", icon: "🎯"},
+	{id: "features", label: "Features", icon: "✨", optional: true},
+	{id: "spells", label: "Spells", icon: "🔮", optional: true},
+	{id: "equipment", label: "Equipment", icon: "🎒"},
+	{id: "details", label: "Details", icon: "🖋️"},
+	{id: "review", label: "Review", icon: "✅"},
+];
+
+const DRAFT_KEY = "VeTool_CharacterBuilder_Draft_v1";
+
+const ALIGNMENTS = [
+	["L", "G"], ["N", "G"], ["C", "G"],
+	["L", "N"], ["N"], ["C", "N"],
+	["L", "E"], ["N", "E"], ["C", "E"],
+];
+const ALIGNMENT_NAMES = {LG: "Lawful Good", NG: "Neutral Good", CG: "Chaotic Good", LN: "Lawful Neutral", N: "True Neutral", CN: "Chaotic Neutral", LE: "Lawful Evil", NE: "Neutral Evil", CE: "Chaotic Evil"};
+
+export class CharacterBuilderApp {
+	/**
+	 * @param opts.root Element to mount into
+	 * @param opts.ruleset "classic" | "one"
+	 * @param opts.owner Username (character source)
+	 * @param opts.onSave async (characterJson) => result
+	 * @param opts.onCancel () => void
+	 */
+	constructor (opts) {
+		this._root = opts.root;
+		this._ruleset = opts.ruleset;
+		this._owner = opts.owner;
+		this._onSave = opts.onSave;
+		this._onCancel = opts.onCancel;
+		this._data = null;
+		this._detailEnt = null;
+		this._state = this._loadDraft() || this._getInitialState();
+		this._spellCache = new Map();
+	}
+
+	_getInitialState () {
+		return {
+			v: 1,
+			ruleset: this._ruleset,
+			step: "species",
+			name: "",
+			race: null,
+			raceAbilitySet: 0,
+			raceAbilityPicks: [],
+			customOrigin: false,
+			customOriginMode: "21",
+			customOriginPicks: [],
+			cls: null,
+			subclass: null,
+			background: null,
+			bgAbilitySet: 0,
+			bgAbilityPicks: [],
+			abilityMethod: "standard",
+			base: {str: 15, dex: 14, con: 13, int: 12, wis: 10, cha: 8},
+			standardAssign: {},
+			rolled: [],
+			skillPicks: {},
+			expertise: [],
+			languages: {},
+			tools: {},
+			featPicks: {},
+			optFeaturePicks: {},
+			featureOptionPicks: {},
+			masteries: [],
+			spellPicks: {cantrips: [], spells: [], spellbook: []},
+			equipment: {classOption: "A", bgOption: "A", groupPicks: {}, placeholderPicks: {}, takeGold: false},
+			alignment: null,
+			details: {personality: "", ideals: "", bonds: "", flaws: "", appearance: "", backstory: ""},
+		};
+	}
+
+	_loadDraft () {
+		try {
+			const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+			if (d?.v === 1 && d.ruleset === this._ruleset) return {...this._getInitialState(), ...d};
+		} catch (e) { /* ignore */ }
+		return null;
+	}
+
+	_saveDraft () {
+		try { localStorage.setItem(DRAFT_KEY, JSON.stringify(this._state)); } catch (e) { /* storage full */ }
+	}
+
+	clearDraft () {
+		try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ }
+	}
+
+	_set (patch, {rerender = true} = {}) {
+		Object.assign(this._state, patch);
+		this._saveDraft();
+		if (rerender) this._render();
+		else this._renderSummary();
+	}
+
+	get _isModern () { return this._ruleset === "one"; }
+
+	/* -------------------------------------------- mounting */
+
+	async pMount () {
+		// Entity renderers build "excluded"/link rows for the current page; give the editor page a hash builder
+		const pg = UrlUtil.getCurrentPage?.();
+		if (pg && UrlUtil.URL_TO_HASH_BUILDER && !UrlUtil.URL_TO_HASH_BUILDER[pg]) {
+			UrlUtil.URL_TO_HASH_BUILDER[pg] = (ent) => UrlUtil.encodeForHash([ent.name, ent.source]);
+		}
+		this._root.classList.add("cb");
+		this._root.innerHTML = "";
+		this._root.appendChild(h("div", {class: "cb__loading"}, h("div", {class: "cb__spinner"}), h("div", {text: "Loading the rules…"})));
+		try {
+			this._data = await CbData.pGet(this._ruleset);
+		} catch (e) {
+			console.error(e);
+			this._root.innerHTML = "";
+			this._root.appendChild(h("div", {class: "cb__error"}, "Couldn't load the rules data. ", navigator.onLine === false ? "You're offline and the data isn't cached yet." : "Please refresh the page."));
+			return;
+		}
+		// Warm caches used by later steps
+		this._data.pGetSpells();
+		this._data.pGetItems();
+		this._render();
+	}
+
+	/* -------------------------------------------- resolved entities */
+
+	get race () { return this._data.find("races", this._state.race); }
+	get cls () { return this._data.find("classes", this._state.cls); }
+	get subclass () {
+		const c = this.cls;
+		if (!c || !this._state.subclass) return null;
+		return this._data.getSubclassesFor(c).find(sc => uidOf(sc) === this._state.subclass) || null;
+	}
+
+	get background () { return this._data.find("backgrounds", this._state.background); }
+
+	get _needsSubclassNow () {
+		const c = this.cls;
+		return !!c && R().getSubclassLevel(c) <= 1 && this._data.getSubclassesFor(c).length > 0;
+	}
+
+	/* -------------------------------------------- ability math */
+
+	_getBaseScores () {
+		const st = this._state;
+		if (st.abilityMethod === "standard" || st.abilityMethod === "roll") {
+			const pool = st.abilityMethod === "standard" ? R().STANDARD_ARRAY : st.rolled.map(r => r.total);
+			const out = {};
+			for (const ab of R().ABILITIES) {
+				const ix = st.standardAssign[ab];
+				out[ab] = ix != null && pool[ix] != null ? pool[ix] : 8;
+			}
+			return out;
+		}
+		return {...st.base};
+	}
+
+	_getRaceBonusSet () {
+		const st = this._state;
+		if (this._isModern) return null;
+		if (st.customOrigin) {
+			return st.customOriginMode === "111"
+				? {fixed: {}, choices: [{from: R().ABILITIES, count: 3, amount: 1}]}
+				: {fixed: {}, choices: [{from: R().ABILITIES, weights: [2, 1]}]};
+		}
+		const sets = R().getAbilityOptionSets(this.race?.ability);
+		return sets[st.raceAbilitySet] || sets[0] || null;
+	}
+
+	_getRaceBonusPicks () { return this._state.customOrigin ? this._state.customOriginPicks : this._state.raceAbilityPicks; }
+
+	_getBgBonusSet () {
+		if (!this._isModern) return null;
+		const sets = R().getAbilityOptionSets(this.background?.ability);
+		return sets[this._state.bgAbilitySet] || sets[0] || null;
+	}
+
+	_getBonusMaps () {
+		return [
+			R().resolveAbilityBonuses(this._getRaceBonusSet(), this._getRaceBonusPicks()),
+			R().resolveAbilityBonuses(this._getBgBonusSet(), this._state.bgAbilityPicks),
+		];
+	}
+
+	get scores () { return R().finalScores(this._getBaseScores(), ...this._getBonusMaps()); }
+
+	/* -------------------------------------------- proficiency math */
+
+	_getSkillSources () {
+		const fixed = new Map(); // skill -> [source labels]
+		const add = (sk, src) => { if (!R().SKILLS[sk]) return; if (!fixed.has(sk)) fixed.set(sk, []); fixed.get(sk).push(src); };
+		const raceSk = R().parseProficiencyBlock(this.race?.skillProficiencies, {kind: "skill"});
+		const bgSk = R().parseProficiencyBlock(this.background?.skillProficiencies, {kind: "skill"});
+		raceSk.fixed.forEach(sk => add(sk, this._isModern ? "Species" : "Race"));
+		bgSk.fixed.forEach(sk => add(sk, "Background"));
+		const groups = [];
+		R().getClassSkillChoices(this.cls).forEach((g, i) => groups.push({...g, id: `class${i}`, label: `${this.cls.name} skills`}));
+		raceSk.choices.forEach((g, i) => groups.push({...g, id: `race${i}`, label: `${this._isModern ? "Species" : "Race"} skills`}));
+		bgSk.choices.forEach((g, i) => groups.push({...g, id: `bg${i}`, label: "Background skills"}));
+		// 2014: a skill granted twice lets you pick any other skill instead
+		if (!this._isModern) {
+			const dupes = [...fixed.values()].filter(v => v.length > 1).length;
+			if (dupes) groups.push({id: "dupe", from: Object.keys(R().SKILLS), count: dupes, kind: "skill", label: "Replacement skills (duplicate proficiency)", isAny: true});
+		}
+		// Feats that grant skill choices (e.g. Skilled)
+		for (const feat of this._getChosenFeats()) {
+			const blk = feat.skillProficiencies ? R().parseProficiencyBlock(feat.skillProficiencies, {kind: "skill"}) : null;
+			blk?.fixed.forEach(sk => add(sk, feat.name));
+			blk?.choices.forEach((g, i) => groups.push({...g, id: `feat:${uidOf(feat)}:${i}`, label: `${feat.name} (feat)`}));
+			const stl = feat.skillToolLanguageProficiencies?.[0]?.choose?.[0];
+			if (stl) groups.push({id: `featstl:${uidOf(feat)}`, from: Object.keys(R().SKILLS), count: stl.count || 1, kind: "skill", label: `${feat.name} (feat) — skills`, isAny: true});
+		}
+		return {fixed, groups};
+	}
+
+	get skills () {
+		const {fixed, groups} = this._getSkillSources();
+		const out = new Set(fixed.keys());
+		for (const g of groups) (this._state.skillPicks[g.id] || []).slice(0, g.count).forEach(sk => out.add(sk));
+		return [...out];
+	}
+
+	_getLanguageSources () {
+		const fixed = [];
+		const groups = [];
+		if (this._isModern) {
+			fixed.push("Common");
+			groups.push({id: "std", from: R().STANDARD_LANGUAGES_2024.filter(l => l !== "Common"), count: 2, label: "Standard languages"});
+		} else {
+			const raceL = R().parseProficiencyBlock(this.race?.languageProficiencies, {kind: "language"});
+			raceL.fixed.forEach(l => fixed.push(R().titleCase(l)));
+			raceL.choices.forEach((g, i) => groups.push({id: `race${i}`, from: g.from?.length ? g.from.map(R().titleCase) : [...R().STANDARD_LANGUAGES_2014, ...R().EXOTIC_LANGUAGES], count: g.count, label: "Race languages"}));
+		}
+		const bgL = R().parseProficiencyBlock(this.background?.languageProficiencies, {kind: "language"});
+		bgL.fixed.forEach(l => fixed.push(R().titleCase(l)));
+		bgL.choices.forEach((g, i) => groups.push({id: `bg${i}`, from: g.from?.length ? g.from.map(R().titleCase) : (g.languageSet === "standard" ? R().getStandardLanguages(this._ruleset) : [...R().getStandardLanguages(this._ruleset), ...R().EXOTIC_LANGUAGES]), count: g.count, label: "Background languages"}));
+		return {fixed: [...new Set(fixed.filter(l => !/^Other$/i.test(l)))], groups};
+	}
+
+	get languages () {
+		const {fixed, groups} = this._getLanguageSources();
+		const out = new Set(fixed);
+		for (const g of groups) (this._state.languages[g.id] || []).slice(0, g.count).forEach(l => out.add(l));
+		return [...out];
+	}
+
+	_getToolSources () {
+		const fixed = [];
+		const groups = [];
+		const addBlock = (arr, prefix, label) => {
+			const blk = R().parseProficiencyBlock(arr, {kind: "tool"});
+			blk.fixed.forEach(t => fixed.push(R().titleCase(t)));
+			blk.choices.forEach((g, i) => groups.push({id: `${prefix}${i}`, from: g.from, count: g.count, label}));
+		};
+		addBlock(this.cls?.startingProficiencies?.toolProficiencies, "class", `${this.cls?.name || "Class"} tools`);
+		(this.cls?.startingProficiencies?.tools || []).forEach(t => { if (typeof t === "string" && !/choose|any/i.test(t)) fixed.push(R().titleCase(t.replace(/\{@\w+ ([^|}]+)[^}]*\}/g, "$1"))); });
+		addBlock(this.background?.toolProficiencies, "bg", "Background tools");
+		addBlock(this.race?.toolProficiencies, "race", `${this._isModern ? "Species" : "Race"} tools`);
+		return {fixed: [...new Set(fixed)], groups};
+	}
+
+	get tools () {
+		const {fixed, groups} = this._getToolSources();
+		const out = new Set(fixed);
+		for (const g of groups) (this._state.tools[g.id] || []).slice(0, g.count).forEach(t => out.add(t));
+		return [...out];
+	}
+
+	_getExpertiseCount () {
+		const feats = [...R().getClassFeaturesAtLevel(this.cls, 1), ...R().getSubclassFeaturesAtLevel(this.subclass, 1)];
+		return feats.some(R().isExpertiseFeature) ? 2 : 0;
+	}
+
+	/* -------------------------------------------- feature choices */
+
+	/** All choices the Features step needs, derived from class/subclass/race/background data. */
+	_getFeatureChoices () {
+		const out = [];
+		const c = this.cls;
+		if (!c) return out;
+		if (this._needsSubclassNow) out.push({id: "subclass", kind: "subclass", label: c.subclassTitle || "Subclass", count: 1});
+
+		for (const src of [c, this.subclass].filter(Boolean)) {
+			R().getOptionalFeatureGrants(src, 1).forEach((g, i) => out.push({id: `optf:${src.name}:${i}`, kind: "optionalfeature", label: g.name, count: g.count, featureType: g.featureType}));
+			R().getFeatGrants(src, 1).forEach((g, i) => out.push({id: `featp:${src.name}:${i}`, kind: "feat", label: g.name, count: g.count, category: g.category}));
+		}
+		// Feature options blocks (e.g. 2024 Divine Order / Primal Order)
+		[...R().getClassFeaturesAtLevel(c, 1), ...R().getSubclassFeaturesAtLevel(this.subclass, 1)].forEach(f => {
+			R().findFeatureOptionBlocks(f).forEach((blk, i) => out.push({id: `fopt:${f.name}:${i}`, kind: "featureOption", label: f.name, count: blk.count, options: blk.options}));
+		});
+		// Weapon mastery (2024)
+		const nMastery = R().getWeaponMasteryCount(c, 1);
+		if (nMastery) out.push({id: "mastery", kind: "mastery", label: "Weapon Mastery", count: nMastery});
+		// Race feats (Variant Human / Custom Lineage / 2024 Human "Versatile")
+		(this.race?.feats || []).forEach((fb, i) => {
+			if (fb.any) out.push({id: `racefeat${i}`, kind: "feat", label: `${this._isModern ? "Species" : "Race"} feat`, count: fb.any, category: null});
+			else if (fb.anyFromCategory) out.push({id: `racefeat${i}`, kind: "feat", label: `${this._isModern ? "Species" : "Race"} feat`, count: fb.anyFromCategory.count || 1, category: fb.anyFromCategory.category});
+		});
+		// Background feats (2024 origin feat; fixed, may itself need choices)
+		(this.background?.feats || []).forEach((fb, i) => {
+			const fixed = Object.keys(fb).filter(k => fb[k] === true);
+			if (fixed.length) out.push({id: `bgfeat${i}`, kind: "fixedFeat", label: "Origin feat", feats: fixed});
+			else if (fb.anyFromCategory) out.push({id: `bgfeat${i}`, kind: "feat", label: "Origin feat", count: fb.anyFromCategory.count || 1, category: fb.anyFromCategory.category});
+		});
+		return out;
+	}
+
+	_getChosenFeats () {
+		const feats = [];
+		for (const ch of this._getFeatureChoicesSafe()) {
+			if (ch.kind === "feat") (this._state.featPicks[ch.id] || []).forEach(uid => { const f = this._data.findFeat(uid); if (f) feats.push(f); });
+			if (ch.kind === "fixedFeat") ch.feats.forEach(uid => { const f = this._data.findFeat(uid); if (f) feats.push(f); });
+		}
+		return feats;
+	}
+
+	_getFeatureChoicesSafe () {
+		if (this._inFeatureChoices) return [];
+		this._inFeatureChoices = true;
+		try { return this._getFeatureChoices(); } finally { this._inFeatureChoices = false; }
+	}
+
+	_getChosenOptionalFeatures () {
+		const out = [];
+		for (const [id, uids] of Object.entries(this._state.optFeaturePicks)) {
+			if (!this._getFeatureChoicesSafe().some(c => c.id === id)) continue;
+			uids.forEach(uid => { const of = this._data.find("optionalFeatures", uid); if (of) out.push(of); });
+		}
+		return out;
+	}
+
+	/* -------------------------------------------- spells */
+
+	get spellCounts () {
+		const c = this.cls;
+		if (!c) return {cantrips: 0, spells: 0, spellbook: 0};
+		return R().getSpellCounts(c, 1, this.scores, this.subclass);
+	}
+
+	get _isSpellStepNeeded () {
+		const n = this.spellCounts;
+		return !!(n.cantrips || n.spells || n.spellbook || this._getExtraSpellGroups().length);
+	}
+
+	/** Spell choices granted by feats/race (e.g. Magic Initiate, High Elf cantrip). */
+	_getExtraSpellGroups () {
+		const groups = [];
+		const fromAdditional = (ent, label) => {
+			const blk = ent?.additionalSpells?.[0];
+			if (!blk) return;
+			const walk = (obj, prefix) => {
+				for (const [k, v] of Object.entries(obj || {})) {
+					if (Array.isArray(v)) {
+						v.forEach((it, i) => {
+							if (it && typeof it === "object" && it.choose) groups.push({id: `${label}:${prefix}${k}:${i}`, label, filter: it.choose, count: it.count || 1});
+						});
+					} else if (v && typeof v === "object") walk(v, `${prefix}${k}.`);
+				}
+			};
+			walk(blk, "");
+		};
+		this._getChosenFeats().forEach(f => fromAdditional(f, f.name));
+		fromAdditional(this.race, this.race?.name);
+		fromAdditional(this.subclass, this.subclass?.name);
+		return groups;
+	}
+
+	/* -------------------------------------------- step status */
+
+	_steps () {
+		return STEP_DEFS.filter(s => {
+			if (s.id === "features") return this._getFeatureChoicesSafe().length > 0 || !this.cls;
+			if (s.id === "spells") return !this.cls || this._isSpellStepNeeded;
+			return true;
+		});
+	}
+
+	_validate (stepId) {
+		const st = this._state;
+		switch (stepId) {
+			case "species": return this.race ? null : `Choose a ${this._isModern ? "species" : "race"}`;
+			case "class": return this.cls ? null : "Choose a class";
+			case "background": return this.background ? null : "Choose a background";
+			case "abilities": {
+				const base = this._getBaseScores();
+				if (st.abilityMethod === "pointbuy") {
+					const spent = R().pointBuySpent(base);
+					if (spent > R().POINT_BUY_BUDGET) return `Point buy over budget (${spent}/${R().POINT_BUY_BUDGET})`;
+				}
+				if (st.abilityMethod === "standard" || st.abilityMethod === "roll") {
+					if (st.abilityMethod === "roll" && st.rolled.length !== 6) return "Roll your ability scores";
+					const assigned = R().ABILITIES.map(ab => st.standardAssign[ab]).filter(v => v != null);
+					if (assigned.length < 6) return "Assign a score to every ability";
+				}
+				const rErr = R().validateAbilityPicks(this._getRaceBonusSet(), this._getRaceBonusPicks());
+				if (rErr) return rErr;
+				const bErr = R().validateAbilityPicks(this._getBgBonusSet(), st.bgAbilityPicks);
+				if (bErr) return bErr;
+				return null;
+			}
+			case "proficiencies": {
+				const {groups} = this._getSkillSources();
+				for (const g of groups) if ((st.skillPicks[g.id] || []).length < g.count) return `${g.label}: choose ${g.count}`;
+				for (const g of this._getLanguageSources().groups) if ((st.languages[g.id] || []).length < g.count) return `${g.label}: choose ${g.count}`;
+				for (const g of this._getToolSources().groups) if ((st.tools[g.id] || []).length < g.count) return `${g.label}: choose ${g.count}`;
+				const nExp = this._getExpertiseCount();
+				if (nExp && st.expertise.length < nExp) return `Expertise: choose ${nExp}`;
+				return null;
+			}
+			case "features": {
+				for (const ch of this._getFeatureChoicesSafe()) {
+					if (ch.kind === "subclass" && !this.subclass) return `Choose your ${ch.label}`;
+					if (ch.kind === "optionalfeature" && (st.optFeaturePicks[ch.id] || []).length < ch.count) return `${ch.label}: choose ${ch.count}`;
+					if (ch.kind === "feat" && (st.featPicks[ch.id] || []).length < ch.count) return `${ch.label}: choose ${ch.count}`;
+					if (ch.kind === "featureOption" && (st.featureOptionPicks[ch.id] || []).length < ch.count) return `${ch.label}: choose ${ch.count}`;
+					if (ch.kind === "mastery" && st.masteries.length < ch.count) return `Weapon Mastery: choose ${ch.count}`;
+				}
+				return null;
+			}
+			case "spells": {
+				const n = this.spellCounts;
+				const sp = st.spellPicks;
+				if ((sp.cantrips || []).length < n.cantrips) return `Choose ${n.cantrips} cantrips`;
+				if (n.spellbook && (sp.spellbook || []).length < n.spellbook) return `Choose ${n.spellbook} spells for your spellbook`;
+				if ((sp.spells || []).length < n.spells) return `Choose ${n.spells} ${n.mode === "known" ? "known" : "prepared"} spells`;
+				for (const g of this._getExtraSpellGroups()) if ((sp[g.id] || []).length < g.count) return `${g.label}: choose ${g.count} spell${g.count === 1 ? "" : "s"}`;
+				return null;
+			}
+			case "equipment": return null;
+			case "details": return st.name?.trim() ? (st.alignment ? null : "Choose an alignment") : "Give your character a name";
+			case "review": {
+				for (const s of this._steps()) if (s.id !== "review" && this._validate(s.id)) return `${this._stepLabel(s)}: ${this._validate(s.id)}`;
+				return null;
+			}
+		}
+		return null;
+	}
+
+	_stepLabel (s) { return !this._isModern && s.labelClassic ? s.labelClassic : s.label; }
+
+	/* -------------------------------------------- render: shell */
+
+	_render () {
+		if (!this._data) return;
+		const steps = this._steps();
+		if (!steps.some(s => s.id === this._state.step)) this._state.step = steps[0].id;
+		const ixStep = steps.findIndex(s => s.id === this._state.step);
+		const cur = steps[ixStep];
+
+		const scrollY = this._elMain?.scrollTop || 0;
+		this._root.innerHTML = "";
+
+		const header = h("div", {class: "cb__header"},
+			h("div", {class: "cb__title"}, "Create a character"),
+			h("input", {
+				class: "form-control cb__name-input",
+				placeholder: "Character name",
+				value: this._state.name || "",
+				maxlength: 60,
+				"aria-label": "Character name",
+				onInput: (e) => this._set({name: e.target.value}, {rerender: false}),
+			}),
+			h("span", {class: `cb__ruleset cb__ruleset--${this._ruleset}`, title: "Change in Preferences → Ruleset"}, this._isModern ? "2024 rules" : "2014 rules"),
+			h("button", {class: "ve-btn ve-btn-default ve-btn-sm cb__btn-cancel", onClick: () => this._cancel()}, "Cancel"),
+		);
+
+		const rail = h("nav", {class: "cb__rail", "aria-label": "Steps"},
+			steps.map((s, i) => {
+				const err = s.id === "review" ? null : this._validate(s.id);
+				const isDone = !err && i < ixStep;
+				return h("button", {
+					class: `cb__rail-step ${s.id === cur.id ? "cb__rail-step--active" : ""} ${isDone ? "cb__rail-step--done" : ""} ${err && i < ixStep ? "cb__rail-step--warn" : ""}`,
+					onClick: () => this._goto(s.id),
+					"aria-current": s.id === cur.id ? "step" : null,
+				},
+				h("span", {class: "cb__rail-num"}, isDone ? "✓" : String(i + 1)),
+				h("span", {class: "cb__rail-label"}, this._stepLabel(s)),
+				);
+			}),
+		);
+
+		this._elMain = h("main", {class: "cb__main"});
+		this._elSummary = h("aside", {class: "cb__summary", "aria-label": "Character summary"});
+
+		const err = this._validate(cur.id);
+		const footer = h("div", {class: "cb__footer"},
+			h("button", {class: "ve-btn ve-btn-default", disabled: ixStep === 0, onClick: () => this._goto(steps[ixStep - 1].id)}, "← Back"),
+			h("div", {class: "cb__footer-msg", role: "status"}, err && cur.id !== "review" ? err : ""),
+			cur.id === "review"
+				? h("button", {class: "ve-btn ve-btn-success cb__btn-finish", disabled: !!err, onClick: () => this._pFinish()}, "Create character")
+				: h("button", {class: "ve-btn ve-btn-primary", disabled: !!err && !cur.optional, onClick: () => this._goto(steps[ixStep + 1].id)}, "Next →"),
+		);
+
+		this._root.appendChild(header);
+		this._root.appendChild(h("div", {class: "cb__body"}, rail, this._elMain, this._elSummary));
+		this._root.appendChild(footer);
+
+		this._elMain.appendChild(h("h2", {class: "cb__step-title"}, this._stepLabel(cur)));
+		try {
+			this[`_renderStep_${cur.id}`](this._elMain);
+		} catch (e) {
+			console.error(`Builder step ${cur.id} failed:`, e);
+			this._elMain.appendChild(h("div", {class: "cb__error"}, `Something went wrong rendering this step: ${e.message}`));
+		}
+		this._renderSummary();
+		this._elMain.scrollTop = scrollY;
+	}
+
+	_goto (stepId) {
+		this._detailEnt = null;
+		this._set({step: stepId});
+		this._elMain?.scrollTo?.(0, 0);
+	}
+
+	_cancel () {
+		if (!confirm("Leave the character builder? Your progress is kept as a draft on this device.")) return;
+		this._onCancel?.();
+	}
+
+	/* -------------------------------------------- render: summary */
+
+	_renderSummary () {
+		const el = this._elSummary;
+		if (!el) return;
+		el.innerHTML = "";
+		const sc = this.scores;
+		const c = this.cls;
+		const prof = R().profBonus(1);
+		const skills = new Set(this.skills);
+		const saves = c?.proficiency || [];
+		const hp = c ? R().averageHpAtLevel1(c, sc, this._getHpCtx()) : null;
+		const speed = this.race ? R().getSpeed(this.race).walk : null;
+		const title = [this.race?.name, c?.name].filter(Boolean).join(" ");
+
+		el.appendChild(h("div", {class: "cb__sum-head"},
+			h("div", {class: "cb__sum-avatar"}, (this._state.name || "?").trim().charAt(0).toUpperCase() || "?"),
+			h("div", {},
+				h("div", {class: "cb__sum-name"}, this._state.name || "Unnamed hero"),
+				h("div", {class: "cb__sum-sub"}, title ? `Level 1 ${title}` : "Level 1", this.subclass ? ` — ${this.subclass.name}` : ""),
+				this.background ? h("div", {class: "cb__sum-sub"}, `${this.background.name} background`) : null,
+			),
+		));
+
+		el.appendChild(h("div", {class: "cb__sum-vitals"},
+			this._vital("HP", hp ?? "—", c ? `d${R().getHitDieFaces(c)} + Con` : "Pick a class"),
+			this._vital("AC", R().computeAc({scores: sc, classNames: c ? [c.name] : []}).ac, "Before armor"),
+			this._vital("Speed", speed ? `${speed} ft.` : "—"),
+			this._vital("Prof.", `+${prof}`),
+		));
+
+		el.appendChild(h("div", {class: "cb__sum-abilities"},
+			R().ABILITIES.map(ab => h("div", {class: `cb__sum-ab ${saves.includes(ab) ? "cb__sum-ab--save" : ""}`, title: `${R().ABILITY_NAMES[ab]}${saves.includes(ab) ? " (saving throw proficiency)" : ""}`},
+				h("div", {class: "cb__sum-ab-label"}, ab.toUpperCase()),
+				h("div", {class: "cb__sum-ab-mod"}, R().fmtMod(R().mod(sc[ab]))),
+				h("div", {class: "cb__sum-ab-score"}, sc[ab]),
+			)),
+		));
+
+		if (skills.size) {
+			el.appendChild(h("div", {class: "cb__sum-section"}, "Skills"));
+			el.appendChild(h("div", {class: "cb__chips"}, [...skills].sort().map(sk => h("span", {class: `cb__chip ${this._state.expertise.includes(sk) ? "cb__chip--exp" : ""}`},
+				`${R().titleCase(sk)} ${R().fmtMod(R().mod(sc[R().SKILLS[sk]]) + prof * (this._state.expertise.includes(sk) ? 2 : 1))}`))));
+		}
+		const langs = this.race || this._isModern ? this.languages : [];
+		if (langs.length) {
+			el.appendChild(h("div", {class: "cb__sum-section"}, "Languages"));
+			el.appendChild(h("div", {class: "cb__sum-text"}, langs.join(", ")));
+		}
+		const feats = this._getChosenFeats();
+		if (feats.length || this._getChosenOptionalFeatures().length) {
+			el.appendChild(h("div", {class: "cb__sum-section"}, "Feats & options"));
+			el.appendChild(h("div", {class: "cb__chips"}, [...feats, ...this._getChosenOptionalFeatures()].map(f => h("span", {class: "cb__chip"}, f.name))));
+		}
+		const caster = c && R().getCasterInfo(c, this.subclass);
+		if (caster) {
+			const abMod = R().mod(sc[caster.ability]);
+			el.appendChild(h("div", {class: "cb__sum-section"}, "Spellcasting"));
+			el.appendChild(h("div", {class: "cb__sum-text"}, `${R().ABILITY_NAMES[caster.ability]} • Save DC ${8 + prof + abMod} • Attack ${R().fmtMod(prof + abMod)}`));
+		}
+	}
+
+	_getHpCtx () {
+		return {race: this.race, feats: this._getChosenFeats(), features: [...R().getClassFeaturesAtLevel(this.cls, 1), ...R().getSubclassFeaturesAtLevel(this.subclass, 1)]};
+	}
+
+	_vital (label, value, sub) {
+		return h("div", {class: "cb__vital"}, h("div", {class: "cb__vital-label"}, label), h("div", {class: "cb__vital-value"}, String(value)), sub ? h("div", {class: "cb__vital-sub"}, sub) : null);
+	}
+
+	/* -------------------------------------------- render: generic card picker */
+
+	/**
+	 * Card grid with search + detail panel.
+	 * @param opts.items entities
+	 * @param opts.selected array of selected uids
+	 * @param opts.max number selectable (1 = single choice)
+	 * @param opts.card (ent) => {title, subtitle, tags: [], disabledReason?}
+	 * @param opts.detail (ent) => Node
+	 * @param opts.onChange (uids) => void
+	 */
+	_renderPicker (parent, opts) {
+		const {max = 1, card, detail, onChange, searchPlaceholder = "Search…", emptyText = "Nothing matches.", scopeKey = null} = opts;
+		// "Player's Handbook" vs "All official books" — keeps the first view focused; selected items always shown
+		const isScoped = scopeKey && (this._state.bookScope?.[scopeKey] ?? "core") === "core";
+		const items = (isScoped
+			? opts.items.filter(it => this._data.isCoreSource(it.source) || (opts.selected || []).includes(uidOf(it)))
+			: [...opts.items].sort((a, b) => Number(this._data.isCoreSource(b.source)) - Number(this._data.isCoreSource(a.source))));
+		const excluded = opts.excluded || new Set();
+		const selected = [...(opts.selected || [])];
+		const wrap = h("div", {class: "cb__picker"});
+		const left = h("div", {class: "cb__picker-list"});
+		const right = h("div", {class: "cb__picker-detail"});
+		wrap.append(left, right);
+		parent.appendChild(wrap);
+
+		const search = h("input", {class: "form-control cb__search", type: "search", placeholder: searchPlaceholder, "aria-label": "Search"});
+		const counter = max > 1 ? h("div", {class: "cb__picker-count"}) : null;
+		const scope = scopeKey ? h("div", {class: "cb__scope", role: "group", "aria-label": "Books"},
+			[["core", this._isModern ? "2024 Player's Handbook" : "Player's Handbook"], ["all", "All official books"]].map(([id, label]) => h("button", {
+				class: `cb__scope-btn ${(this._state.bookScope?.[scopeKey] ?? "core") === id ? "cb__scope-btn--on" : ""}`,
+				onClick: () => this._set({bookScope: {...(this._state.bookScope || {}), [scopeKey]: id}}),
+			}, label))) : null;
+		const grid = h("div", {class: "cb__cards", role: "listbox", "aria-multiselectable": max > 1 ? "true" : null});
+		left.append(h("div", {class: "cb__picker-tools"}, search, counter), scope, grid);
+
+		const showDetail = (ent) => {
+			this._detailEnt = ent;
+			right.innerHTML = "";
+			if (!ent) {
+				right.appendChild(h("div", {class: "cb__detail-empty"}, "Select a card to see the full rules."));
+				return;
+			}
+			try {
+				right.appendChild(detail(ent));
+			} catch (e) {
+				console.warn("Detail render failed", e);
+				right.appendChild(renderEntriesBlock(ent.name, ent.entries));
+			}
+		};
+
+		const draw = () => {
+			const q = search.value.trim().toLowerCase();
+			grid.innerHTML = "";
+			const vis = items.filter(it => !q || it.name.toLowerCase().includes(q) || srcAbv(it.source).toLowerCase().includes(q));
+			if (counter) counter.textContent = `${selected.length} / ${max} chosen`;
+			if (!vis.length) grid.appendChild(h("div", {class: "cb__empty"}, emptyText));
+			for (const ent of vis.slice(0, 300)) {
+				const uid = uidOf(ent);
+				const meta = excluded.has(uid) && !selected.includes(uid) ? {...card(ent), disabledReason: "Already chosen elsewhere"} : card(ent);
+				const isSel = selected.includes(uid);
+				const isDisabled = !!meta.disabledReason && !isSel;
+				const el = h("button", {
+					class: `cb__card ${isSel ? "cb__card--selected" : ""} ${isDisabled ? "cb__card--disabled" : ""}`,
+					role: "option",
+					"aria-selected": isSel ? "true" : "false",
+					title: meta.disabledReason || "",
+					onClick: () => {
+						showDetail(ent);
+						if (isDisabled) return;
+						if (max === 1) {
+							selected.splice(0, selected.length, uid);
+						} else if (isSel) {
+							selected.splice(selected.indexOf(uid), 1);
+						} else if (selected.length < max) {
+							selected.push(uid);
+						} else {
+							JqueryUtil.doToast({type: "warning", content: `You can choose ${max}. Deselect one first.`});
+							return;
+						}
+						onChange([...selected]);
+					},
+				},
+				h("div", {class: "cb__card-top"},
+					h("span", {class: "cb__card-title"}, meta.title || ent.name),
+					h("span", {class: "cb__card-src", title: Parser.sourceJsonToFull(ent.source)}, srcAbv(ent.source)),
+				),
+				meta.subtitle ? h("div", {class: "cb__card-sub"}, meta.subtitle) : null,
+				meta.tags?.length ? h("div", {class: "cb__card-tags"}, meta.tags.filter(Boolean).map(t => h("span", {class: "cb__tag"}, t))) : null,
+				meta.disabledReason ? h("div", {class: "cb__card-warn"}, meta.disabledReason) : null,
+				isSel ? h("span", {class: "cb__card-check", "aria-hidden": "true"}, "✓") : null,
+				);
+				grid.appendChild(el);
+			}
+		};
+		search.addEventListener("input", draw);
+		draw();
+		// Bring the current selection into view
+		requestAnimationFrame(() => grid.querySelector(".cb__card--selected")?.scrollIntoView({block: "nearest"}));
+		const initial = items.find(it => selected.includes(uidOf(it))) || (this._detailEnt && items.includes(this._detailEnt) ? this._detailEnt : null);
+		showDetail(initial);
+		return wrap;
+	}
+
+	/* -------------------------------------------- step: species */
+
+	_renderStep_species (main) {
+		main.appendChild(h("p", {class: "cb__lead"}, this._isModern
+			? "Your species gives you traits like darkvision, special senses and innate abilities. In the 2024 rules your ability score increases come from your background instead."
+			: "Your race sets your size and speed and grants traits and ability score increases."));
+		this._renderPicker(main, {
+			items: this._data.races,
+			scopeKey: "species",
+			selected: this._state.race ? [this._state.race] : [],
+			searchPlaceholder: `Search ${this._isModern ? "species" : "races"}…`,
+			card: (r) => {
+				const sets = R().getAbilityOptionSets(r.ability);
+				const speed = R().getSpeed(r);
+				return {
+					subtitle: [Parser.sizeAbvToFull?.(R().getSize(r)) || R().getSize(r), `${speed.walk || 30} ft.`, ...Object.entries(speed).filter(([k]) => k !== "walk").map(([k, v]) => `${k} ${v} ft.`)].join(" • "),
+					tags: [
+						!this._isModern && sets.length ? R().describeAbilityOptionSet(sets[0]) : null,
+						r.darkvision ? `Darkvision ${r.darkvision} ft.` : null,
+						...(r.entries || []).filter(e => e?.name && !/^(age|alignment|size|speed|languages|creature type|darkvision)$/i.test(e.name)).slice(0, 3).map(e => e.name),
+					],
+				};
+			},
+			detail: (r) => renderStatsBlock(RenderRaces.getRenderedRace(r)),
+			onChange: ([uid]) => this._set({race: uid, raceAbilitySet: 0, raceAbilityPicks: [], skillPicks: {}, languages: {}, featPicks: {}}),
+		});
+	}
+
+	/* -------------------------------------------- step: class */
+
+	_renderStep_class (main) {
+		main.appendChild(h("p", {class: "cb__lead"}, "Your class is your character's calling: how you fight, cast spells and grow as you level up. The panel shows what you get at every level."));
+		this._renderPicker(main, {
+			items: this._data.classes,
+			scopeKey: "class",
+			selected: this._state.cls ? [this._state.cls] : [],
+			searchPlaceholder: "Search classes…",
+			card: (c) => {
+				const primary = (c.primaryAbility || []).map(o => Object.keys(o).map(k => k.toUpperCase()).join("/")).join(" or ")
+					|| (c.spellcastingAbility ? c.spellcastingAbility.toUpperCase() : "");
+				return {
+					subtitle: `Hit die d${R().getHitDieFaces(c)}${primary ? ` • Primary ${primary}` : ""}`,
+					tags: [
+						`Saves: ${(c.proficiency || []).map(a => a.toUpperCase()).join(", ")}`,
+						(c.startingProficiencies?.armor || []).length ? `Armor: ${(c.startingProficiencies.armor || []).map(a => typeof a === "object" ? (a.proficiency || "") : R().proficiencyText(a)).join(", ")}` : "No armor",
+						c.casterProgression ? `Spellcaster (${c.spellcastingAbility?.toUpperCase()})` : null,
+						R().getSubclassLevel(c) <= 1 ? `${c.subclassTitle || "Subclass"} at level 1` : null,
+					],
+				};
+			},
+			detail: (c) => this._renderClassDetail(c),
+			onChange: ([uid]) => this._set({cls: uid, subclass: null, skillPicks: {}, expertise: [], optFeaturePicks: {}, featPicks: {}, featureOptionPicks: {}, masteries: [], spellPicks: {cantrips: [], spells: [], spellbook: []}, equipment: {...this._getInitialState().equipment}}),
+		});
+	}
+
+	_renderClassDetail (c) {
+		const wrap = h("div", {class: "cb__class-detail"});
+		wrap.appendChild(h("h3", {class: "cb__detail-title"}, c.name, h("span", {class: "cb__card-src"}, ` ${srcAbv(c.source)}`)));
+		const sp = c.startingProficiencies || {};
+		const skillCh = R().getClassSkillChoices(c)[0];
+		wrap.appendChild(h("div", {class: "cb__facts"},
+			this._fact("Hit points", `d${R().getHitDieFaces(c)} per level (level 1: ${R().getHitDieFaces(c)} + Con)`),
+			this._fact("Saving throws", (c.proficiency || []).map(a => R().ABILITY_NAMES[a]).join(", ")),
+			this._fact("Armor", (sp.armor || []).map(R().proficiencyText).join(", ") || "None"),
+			this._fact("Weapons", (sp.weapons || []).map(R().proficiencyText).join(", ") || "None"),
+			skillCh ? this._fact("Skills", `Choose ${skillCh.count}${skillCh.isAny ? " (any)" : ` from ${skillCh.from.map(R().titleCase).join(", ")}`}`) : null,
+			c.casterProgression ? this._fact("Spellcasting", `${R().ABILITY_NAMES[c.spellcastingAbility] || ""} • ${c.casterProgression === "full" ? "Full caster" : c.casterProgression === "pact" ? "Pact magic" : `${c.casterProgression} caster`}`) : null,
+		));
+
+		// Level progression: features per level, so players can see where the class goes
+		const table = h("table", {class: "cb__progression"});
+		table.appendChild(h("thead", {}, h("tr", {}, h("th", {}, "Lvl"), h("th", {}, "Features"))));
+		const tb = h("tbody");
+		for (let lvl = 1; lvl <= 20; lvl++) {
+			const names = R().getClassFeaturesAtLevel(c, lvl).map(f => f.name);
+			if (!names.length) continue;
+			tb.appendChild(h("tr", {class: lvl === 1 ? "cb__progression-row--now" : ""}, h("td", {}, String(lvl)), h("td", {}, names.join(", "))));
+		}
+		table.appendChild(tb);
+		wrap.appendChild(h("div", {class: "cb__subhead"}, "Progression"));
+		wrap.appendChild(table);
+
+		wrap.appendChild(h("div", {class: "cb__subhead"}, "Level 1 features"));
+		for (const f of R().getClassFeaturesAtLevel(c, 1)) wrap.appendChild(renderEntriesBlock(f.name, f.entries));
+		return wrap;
+	}
+
+	_fact (label, value) {
+		return h("div", {class: "cb__fact"}, h("div", {class: "cb__fact-label"}, label), h("div", {class: "cb__fact-value"}, value));
+	}
+
+	/* -------------------------------------------- step: background */
+
+	_renderStep_background (main) {
+		main.appendChild(h("p", {class: "cb__lead"}, this._isModern
+			? "Your background is what you did before adventuring. In the 2024 rules it grants your ability score increases, two skills, a tool and an Origin feat."
+			: "Your background is what you did before adventuring. It grants skills, tools or languages, and a background feature."));
+		this._renderPicker(main, {
+			items: this._data.backgrounds,
+			scopeKey: "background",
+			selected: this._state.background ? [this._state.background] : [],
+			searchPlaceholder: "Search backgrounds…",
+			card: (b) => {
+				const sk = R().parseProficiencyBlock(b.skillProficiencies, {kind: "skill"});
+				const sets = R().getAbilityOptionSets(b.ability);
+				const featUid = (b.feats || []).map(fb => Object.keys(fb).find(k => fb[k] === true)).find(Boolean);
+				return {
+					subtitle: sk.fixed.length ? `Skills: ${sk.fixed.map(R().titleCase).join(", ")}` : (sk.choices.length ? `Skills: choose ${sk.choices[0].count}` : ""),
+					tags: [
+						this._isModern && sets.length ? `${sets[0].choices[0]?.from.map(a => a.toUpperCase()).join("/")}` : null,
+						featUid ? `Feat: ${R().titleCase(R().stripUid(featUid))}` : null,
+					],
+				};
+			},
+			detail: (b) => renderStatsBlock(RenderBackgrounds.getRenderedBackground(b)),
+			onChange: ([uid]) => this._set({background: uid, bgAbilitySet: 0, bgAbilityPicks: [], skillPicks: {}, languages: {}, tools: {}, featPicks: {}}),
+		});
+	}
+
+	/* -------------------------------------------- step: abilities */
+
+	_renderStep_abilities (main) {
+		const st = this._state;
+		main.appendChild(h("p", {class: "cb__lead"}, "Ability scores shape everything your character does. Highlighted abilities matter most for your class."));
+
+		const methods = [
+			["standard", "Standard array", "15, 14, 13, 12, 10, 8 — balanced and quick"],
+			["pointbuy", "Point buy", `Spend ${R().POINT_BUY_BUDGET} points (8–15)`],
+			["roll", "Roll", "4d6, drop the lowest — swingy!"],
+			["manual", "Manual", "Enter scores you've rolled at the table"],
+		];
+		main.appendChild(h("div", {class: "cb__segmented", role: "tablist"},
+			methods.map(([id, label, sub]) => h("button", {
+				class: `cb__seg ${st.abilityMethod === id ? "cb__seg--active" : ""}`,
+				role: "tab",
+				"aria-selected": st.abilityMethod === id ? "true" : "false",
+				onClick: () => this._set({abilityMethod: id, standardAssign: {}}),
+			}, h("div", {class: "cb__seg-label"}, label), h("div", {class: "cb__seg-sub"}, sub))),
+		));
+
+		if (st.abilityMethod === "roll") {
+			main.appendChild(h("div", {class: "cb__roll-row"},
+				h("button", {class: "ve-btn ve-btn-primary", onClick: () => this._set({rolled: Array.from({length: 6}, () => R().roll4d6DropLowest()), standardAssign: {}})}, st.rolled.length ? "Reroll" : "Roll 4d6 × 6"),
+				st.rolled.map(r => h("span", {class: "cb__die", title: `Rolled ${r.dice.join(", ")} (dropped ${r.dice[3]})`}, r.total)),
+			));
+		}
+		if (st.abilityMethod === "pointbuy") {
+			const spent = R().pointBuySpent(st.base);
+			main.appendChild(h("div", {class: `cb__budget ${spent > R().POINT_BUY_BUDGET ? "cb__budget--over" : ""}`}, `Points spent: ${spent} / ${R().POINT_BUY_BUDGET}`, h("span", {class: "cb__budget-left"}, ` (${R().POINT_BUY_BUDGET - spent} left)`)));
+		}
+
+		const primary = new Set([
+			...(this.cls?.primaryAbility || []).flatMap(o => Object.keys(o)),
+			this.cls?.spellcastingAbility,
+			...(this.cls?.proficiency || []).slice(0, 1),
+		].filter(Boolean));
+
+		const base = this._getBaseScores();
+		const [raceB, bgB] = this._getBonusMaps();
+		const final = this.scores;
+		const pool = st.abilityMethod === "standard" ? R().STANDARD_ARRAY : st.rolled.map(r => r.total);
+
+		const tbl = h("div", {class: "cb__ab-table", role: "table"});
+		tbl.appendChild(h("div", {class: "cb__ab-row cb__ab-row--head", role: "row"}, ["Ability", "Base", "Bonus", "Score", "Mod", "Affects"].map(t => h("div", {role: "columnheader"}, t))));
+		for (const ab of R().ABILITIES) {
+			let baseCell;
+			if (st.abilityMethod === "standard" || st.abilityMethod === "roll") {
+				const used = new Set(Object.entries(st.standardAssign).filter(([k]) => k !== ab).map(([, v]) => v));
+				baseCell = h("select", {class: "form-control cb__ab-select",
+					"aria-label": `${R().ABILITY_NAMES[ab]} base score`,
+					disabled: !pool.length,
+					onChange: (e) => this._set({standardAssign: {...st.standardAssign, [ab]: e.target.value === "" ? undefined : Number(e.target.value)}})},
+				h("option", {value: ""}, "—"),
+				pool.map((v, ix) => h("option", {value: ix, selected: st.standardAssign[ab] === ix, disabled: used.has(ix)}, String(v))));
+			} else if (st.abilityMethod === "pointbuy") {
+				baseCell = h("div", {class: "cb__stepper"},
+					h("button", {class: "ve-btn ve-btn-default ve-btn-xs", "aria-label": `Decrease ${ab}`, disabled: st.base[ab] <= 8, onClick: () => this._set({base: {...st.base, [ab]: st.base[ab] - 1}})}, "−"),
+					h("span", {class: "cb__stepper-val"}, st.base[ab]),
+					h("button", {class: "ve-btn ve-btn-default ve-btn-xs", "aria-label": `Increase ${ab}`, disabled: st.base[ab] >= 15 || R().pointBuySpent({...st.base, [ab]: st.base[ab] + 1}) > R().POINT_BUY_BUDGET, onClick: () => this._set({base: {...st.base, [ab]: st.base[ab] + 1}})}, "+"),
+					h("span", {class: "cb__stepper-cost"}, `${R().POINT_BUY_COST[st.base[ab]]} pt`),
+				);
+			} else {
+				baseCell = h("input", {class: "form-control cb__ab-input",
+					type: "number",
+					min: 3,
+					max: 20,
+					value: st.base[ab],
+					"aria-label": `${R().ABILITY_NAMES[ab]} base score`,
+					onChange: (e) => this._set({base: {...st.base, [ab]: Math.max(1, Math.min(20, Number(e.target.value) || 10))}})});
+			}
+			const bonus = (raceB[ab] || 0) + (bgB[ab] || 0);
+			tbl.appendChild(h("div", {class: `cb__ab-row ${primary.has(ab) ? "cb__ab-row--primary" : ""}`, role: "row"},
+				h("div", {class: "cb__ab-name"}, R().ABILITY_NAMES[ab], primary.has(ab) ? h("span", {class: "cb__ab-star", title: `Important for ${this.cls?.name}`}, "★") : null),
+				h("div", {}, baseCell),
+				h("div", {class: bonus ? "cb__ab-bonus" : "cb__muted"}, bonus ? R().fmtMod(bonus) : "—"),
+				h("div", {class: "cb__ab-final"}, final[ab]),
+				h("div", {class: "cb__ab-mod"}, R().fmtMod(R().mod(final[ab]))),
+				h("div", {class: "cb__ab-impact"}, R().ABILITY_IMPACT[ab]),
+			));
+		}
+		main.appendChild(tbl);
+
+		// Bonuses
+		if (!this._isModern && this.race) {
+			main.appendChild(h("h3", {class: "cb__subhead"}, `${this.race.name} ability bonuses`));
+			main.appendChild(h("label", {class: "cb__toggle"},
+				h("input", {type: "checkbox", checked: st.customOrigin, onChange: (e) => this._set({customOrigin: e.target.checked, customOriginPicks: []})}),
+				" Customize my origin ", h("span", {class: "cb__muted"}, "(Tasha's: move your racial bonuses to any abilities)"),
+			));
+			if (st.customOrigin) {
+				main.appendChild(h("div", {class: "cb__segmented cb__segmented--sm"},
+					[["21", "+2 and +1"], ["111", "+1, +1 and +1"]].map(([id, label]) => h("button", {class: `cb__seg ${st.customOriginMode === id ? "cb__seg--active" : ""}`, onClick: () => this._set({customOriginMode: id, customOriginPicks: []})}, label))));
+				this._renderBonusPicker(main, this._getRaceBonusSet(), st.customOriginPicks, (picks) => this._set({customOriginPicks: picks}));
+			} else {
+				const sets = R().getAbilityOptionSets(this.race.ability);
+				if (!sets.length) main.appendChild(h("p", {class: "cb__muted"}, "This race has no ability score increases (check its subrace or traits)."));
+				if (sets.length > 1) this._renderSetChooser(main, sets, st.raceAbilitySet, (ix) => this._set({raceAbilitySet: ix, raceAbilityPicks: []}));
+				this._renderBonusPicker(main, sets[st.raceAbilitySet] || sets[0], st.raceAbilityPicks, (picks) => this._set({raceAbilityPicks: picks}));
+			}
+		}
+		if (this._isModern && this.background) {
+			main.appendChild(h("h3", {class: "cb__subhead"}, `${this.background.name} ability increases`));
+			const sets = R().getAbilityOptionSets(this.background.ability);
+			if (sets.length > 1) this._renderSetChooser(main, sets, st.bgAbilitySet, (ix) => this._set({bgAbilitySet: ix, bgAbilityPicks: []}));
+			this._renderBonusPicker(main, sets[st.bgAbilitySet] || sets[0], st.bgAbilityPicks, (picks) => this._set({bgAbilityPicks: picks}));
+		}
+	}
+
+	_renderSetChooser (main, sets, ix, onPick) {
+		main.appendChild(h("div", {class: "cb__segmented cb__segmented--sm"},
+			sets.map((s, i) => h("button", {class: `cb__seg ${ix === i ? "cb__seg--active" : ""}`, onClick: () => onPick(i)}, R().describeAbilityOptionSet(s)))));
+	}
+
+	_renderBonusPicker (main, set, picks, onChange) {
+		if (!set) return;
+		const fixed = Object.entries(set.fixed);
+		if (fixed.length) main.appendChild(h("div", {class: "cb__chips"}, fixed.map(([ab, n]) => h("span", {class: "cb__chip cb__chip--fixed"}, `${R().fmtMod(n)} ${R().ABILITY_NAMES[ab]}`))));
+		set.choices.forEach((ch, i) => {
+			const cur = picks[i] || [];
+			const slots = ch.weights ? ch.weights.map(w => `+${w}`) : Array.from({length: ch.count}, () => `+${ch.amount}`);
+			main.appendChild(h("div", {class: "cb__bonus-row"},
+				slots.map((label, j) => h("label", {class: "cb__bonus-slot"}, h("span", {class: "cb__bonus-amt"}, label),
+					h("select", {class: "form-control",
+						"aria-label": `Ability for ${label}`,
+						onChange: (e) => {
+							const next = picks.map(p => [...(p || [])]);
+							next[i] = [...(next[i] || [])];
+							next[i][j] = e.target.value || null;
+							onChange(next);
+						}},
+					h("option", {value: ""}, "Choose…"),
+					ch.from.map(ab => h("option", {value: ab, selected: cur[j] === ab, disabled: cur.includes(ab) && cur[j] !== ab}, R().ABILITY_NAMES[ab]))),
+				)),
+			));
+		});
+	}
+
+	/* -------------------------------------------- step: proficiencies */
+
+	_renderStep_proficiencies (main) {
+		const st = this._state;
+		const sc = this.scores;
+		const prof = R().profBonus(1);
+		const {fixed, groups} = this._getSkillSources();
+		main.appendChild(h("p", {class: "cb__lead"}, "Choose the skills your character is trained in. Each shows the bonus you'd roll with."));
+
+		const saves = this.cls?.proficiency || [];
+		main.appendChild(h("div", {class: "cb__facts cb__facts--inline"}, this._fact("Saving throws", saves.map(a => R().ABILITY_NAMES[a]).join(", ") || "—")));
+
+		const taken = new Set(this.skills);
+		for (const g of groups) {
+			const cur = st.skillPicks[g.id] || [];
+			main.appendChild(h("h3", {class: "cb__subhead"}, g.label, h("span", {class: "cb__count"}, ` ${cur.length}/${g.count}`)));
+			main.appendChild(h("div", {class: "cb__skill-grid"}, g.from.map(sk => {
+				const isFixed = fixed.has(sk);
+				const isMine = cur.includes(sk);
+				const isElsewhere = taken.has(sk) && !isMine;
+				const bonus = R().mod(sc[R().SKILLS[sk]]) + prof;
+				return h("button", {
+					class: `cb__skill ${isMine ? "cb__skill--on" : ""} ${isFixed || isElsewhere ? "cb__skill--locked" : ""}`,
+					disabled: isFixed || isElsewhere || (!isMine && cur.length >= g.count),
+					title: isFixed ? `Already granted by ${fixed.get(sk).join(", ")}` : isElsewhere ? "Already chosen" : "",
+					onClick: () => this._set({skillPicks: {...st.skillPicks, [g.id]: isMine ? cur.filter(s => s !== sk) : [...cur, sk]}}),
+				}, h("span", {class: "cb__skill-name"}, R().titleCase(sk)), h("span", {class: "cb__skill-ab"}, R().SKILLS[sk].toUpperCase()), h("span", {class: "cb__skill-bonus"}, R().fmtMod(bonus)));
+			})));
+		}
+		if (fixed.size) {
+			main.appendChild(h("h3", {class: "cb__subhead"}, "Granted skills"));
+			main.appendChild(h("div", {class: "cb__chips"}, [...fixed.entries()].map(([sk, src]) => h("span", {class: "cb__chip cb__chip--fixed"}, `${R().titleCase(sk)} (${src.join(", ")})`))));
+		}
+
+		const nExp = this._getExpertiseCount();
+		if (nExp) {
+			const options = [...this.skills, ...(this.tools.some(t => /thieves/i.test(t)) ? ["thieves' tools"] : [])];
+			main.appendChild(h("h3", {class: "cb__subhead"}, "Expertise", h("span", {class: "cb__count"}, ` ${st.expertise.length}/${nExp}`)));
+			main.appendChild(h("p", {class: "cb__muted"}, "Double your proficiency bonus for these."));
+			main.appendChild(h("div", {class: "cb__skill-grid"}, options.map(sk => {
+				const on = st.expertise.includes(sk);
+				return h("button", {class: `cb__skill ${on ? "cb__skill--on" : ""}`,
+					disabled: !on && st.expertise.length >= nExp,
+					onClick: () => this._set({expertise: on ? st.expertise.filter(s => s !== sk) : [...st.expertise, sk]})}, h("span", {class: "cb__skill-name"}, R().titleCase(sk)));
+			})));
+		}
+
+		const langs = this._getLanguageSources();
+		main.appendChild(h("h3", {class: "cb__subhead"}, "Languages"));
+		if (langs.fixed.length) main.appendChild(h("div", {class: "cb__chips"}, langs.fixed.map(l => h("span", {class: "cb__chip cb__chip--fixed"}, l))));
+		this._renderMultiSelectGroups(main, langs.groups, st.languages, (id, vals) => this._set({languages: {...st.languages, [id]: vals}}), new Set(langs.fixed));
+
+		const tools = this._getToolSources();
+		if (tools.fixed.length || tools.groups.length) {
+			main.appendChild(h("h3", {class: "cb__subhead"}, "Tools"));
+			if (tools.fixed.length) main.appendChild(h("div", {class: "cb__chips"}, tools.fixed.map(t => h("span", {class: "cb__chip cb__chip--fixed"}, t))));
+			this._renderMultiSelectGroups(main, tools.groups, st.tools, (id, vals) => this._set({tools: {...st.tools, [id]: vals}}), new Set(tools.fixed));
+		}
+	}
+
+	_renderMultiSelectGroups (main, groups, picksMap, onChange, exclude = new Set()) {
+		for (const g of groups) {
+			const cur = picksMap[g.id] || [];
+			main.appendChild(h("div", {class: "cb__ms-label"}, `${g.label}: choose ${g.count}`, h("span", {class: "cb__count"}, ` ${cur.length}/${g.count}`)));
+			main.appendChild(h("div", {class: "cb__chips cb__chips--pick"}, (g.from || []).filter(v => !exclude.has(v)).map(v => {
+				const on = cur.includes(v);
+				return h("button", {class: `cb__chip cb__chip--btn ${on ? "cb__chip--on" : ""}`,
+					disabled: !on && cur.length >= g.count,
+					onClick: () => onChange(g.id, on ? cur.filter(x => x !== v) : [...cur, v])}, v);
+			})));
+		}
+	}
+
+	/* -------------------------------------------- step: features */
+
+	_renderStep_features (main) {
+		const st = this._state;
+		const choices = this._getFeatureChoicesSafe();
+		if (!this.cls) { main.appendChild(h("p", {}, "Choose a class first.")); return; }
+		main.appendChild(h("p", {class: "cb__lead"}, `Choices your ${[this.race?.name, this.cls.name].filter(Boolean).join(" ")} makes at level 1. Click a card to read exactly what it does.`));
+		if (!choices.length) main.appendChild(h("p", {class: "cb__muted"}, "No choices needed at level 1."));
+
+		const ctx = {level: 1, scores: this.scores, isSpellcaster: !!R().getCasterInfo(this.cls, this.subclass), armorProfs: this.cls.startingProficiencies?.armor || []};
+		for (const ch of choices) {
+			const sec = h("section", {class: "cb__feature-choice"});
+			main.appendChild(sec);
+			const curCount = ch.kind === "subclass" ? (this.subclass ? 1 : 0)
+				: ch.kind === "optionalfeature" ? (st.optFeaturePicks[ch.id] || []).length
+					: ch.kind === "feat" ? (st.featPicks[ch.id] || []).length
+						: ch.kind === "featureOption" ? (st.featureOptionPicks[ch.id] || []).length
+							: ch.kind === "mastery" ? st.masteries.length : null;
+			sec.appendChild(h("h3", {class: "cb__subhead"}, ch.label, ch.count ? h("span", {class: "cb__count"}, ` ${curCount}/${ch.count}`) : null));
+
+			if (ch.kind === "subclass") {
+				this._renderPicker(sec, {
+					items: this._data.getSubclassesFor(this.cls),
+					scopeKey: "subclass",
+					selected: st.subclass ? [st.subclass] : [],
+					card: (sc) => ({subtitle: R().getSubclassFeaturesAtLevel(sc, 1).map(f => f.name).filter(n => n !== sc.name).slice(0, 3).join(", ")}),
+					detail: (sc) => this._renderSubclassDetail(sc),
+					onChange: ([uid]) => this._set({subclass: uid, spellPicks: {cantrips: [], spells: [], spellbook: []}}),
+				});
+			} else if (ch.kind === "optionalfeature") {
+				this._renderPicker(sec, {
+					items: this._data.getOptionalFeaturesByType(ch.featureType),
+					scopeKey: "optfeature",
+					max: ch.count,
+					selected: st.optFeaturePicks[ch.id] || [],
+					card: (of) => ({subtitle: (of.featureType || []).map(t => Parser.optFeatureTypeToFull?.(t) || t).join(", "), disabledReason: this._optFeaturePrereqFail(of)}),
+					detail: (of) => renderStatsBlock(RenderOptionalFeatures.getRenderedOptionalFeature(of)),
+					onChange: (uids) => this._set({optFeaturePicks: {...st.optFeaturePicks, [ch.id]: uids}}),
+				});
+			} else if (ch.kind === "feat") {
+				const items = ch.category ? this._data.getFeatsByCategory(ch.category) : this._data.feats.filter(f => !["EB", "FS"].includes(String(f.category).toUpperCase()));
+				this._renderPicker(sec, {
+					items,
+					scopeKey: "feat",
+					max: ch.count,
+					selected: st.featPicks[ch.id] || [],
+					searchPlaceholder: "Search feats…",
+					excluded: new Set(Object.entries(st.featPicks).filter(([k]) => k !== ch.id).flatMap(([, v]) => v).filter(uid => !this._data.findFeat(uid)?.repeatable)),
+					card: (f) => {
+						const pre = R().checkFeatPrerequisites(f, ctx);
+						return {subtitle: f.ability ? `Ability increase` : "", tags: [f.category ? Parser.featCategoryToFull?.(f.category) || f.category : null, f.repeatable ? "Repeatable" : null], disabledReason: pre.ok ? null : `Requires ${pre.text}`};
+					},
+					detail: (f) => renderStatsBlock(RenderFeats.getRenderedFeat(f)),
+					onChange: (uids) => this._set({featPicks: {...st.featPicks, [ch.id]: uids}}),
+				});
+			} else if (ch.kind === "fixedFeat") {
+				for (const uid of ch.feats) {
+					const f = this._data.findFeat(uid);
+					sec.appendChild(f ? renderStatsBlock(RenderFeats.getRenderedFeat(f)) : h("p", {}, R().titleCase(R().stripUid(uid))));
+				}
+			} else if (ch.kind === "featureOption") {
+				const opts = ch.options.map(o => {
+					const ref = o.classFeature || o.subclassFeature || o.optionalfeature || "";
+					const [name] = String(ref).split("|");
+					const ent = [...R().getClassFeaturesAtLevel(this.cls, 1), ...(this.cls.classFeatures || []).flat()].find(f => f?.name === name)
+						|| this._findClassFeatureByName(name) || {name, source: this.cls.source, entries: [`See the ${this.cls.name} class description.`]};
+					return ent;
+				}).filter((e, i, a) => a.findIndex(o => o.name === e.name) === i);
+				this._renderPicker(sec, {
+					items: opts,
+					max: ch.count,
+					selected: st.featureOptionPicks[ch.id] || [],
+					card: (f) => ({subtitle: String(Renderer.stripTags(JSON.stringify(f.entries?.[0] || ""))).replace(/^"|"$/g, "").slice(0, 90)}),
+					detail: (f) => renderEntriesBlock(f.name, f.entries),
+					onChange: (uids) => this._set({featureOptionPicks: {...st.featureOptionPicks, [ch.id]: uids}}),
+				});
+			} else if (ch.kind === "mastery") {
+				this._renderMasteryPicker(sec, ch.count);
+			}
+		}
+	}
+
+	_findClassFeatureByName (name) {
+		for (const lvl of (this.cls?.classFeatures || [])) for (const f of (Array.isArray(lvl) ? lvl : [lvl])) if (f?.name === name) return f;
+		return null;
+	}
+
+	_optFeaturePrereqFail (of) {
+		const pre = of.prerequisite?.[0];
+		if (!pre) return null;
+		if (pre.level && (pre.level.level || pre.level) > 1) return `Requires level ${pre.level.level || pre.level}`;
+		if (pre.pact && !this._state.featureOptionPicks) return `Requires ${pre.pact}`;
+		return null;
+	}
+
+	_renderSubclassDetail (sc) {
+		const wrap = h("div");
+		wrap.appendChild(h("h3", {class: "cb__detail-title"}, sc.name, h("span", {class: "cb__card-src"}, ` ${srcAbv(sc.source)}`)));
+		const levels = [...new Set((sc.subclassFeatures || []).flat().map(f => f?.level).filter(Boolean))].sort((a, b) => a - b);
+		wrap.appendChild(h("div", {class: "cb__muted"}, `Features at levels ${levels.join(", ")}`));
+		for (const f of R().getSubclassFeaturesAtLevel(sc, 1)) wrap.appendChild(renderEntriesBlock(f.name, f.entries));
+		return wrap;
+	}
+
+	_renderMasteryPicker (sec, count) {
+		const st = this._state;
+		const holder = h("div", {class: "cb__muted"}, "Loading weapons…");
+		sec.appendChild(holder);
+		this._data.pGetItems().then(items => {
+			const profs = (this.cls.startingProficiencies?.weapons || []).map(w => String(w).toLowerCase());
+			// Base weapons only (no magic/silvered variants), this edition's versions, ones the class can use
+			const weapons = items.filter(it => it._isBaseItem && it.mastery?.length && it.weaponCategory
+				&& !it.firearm && !/firearm/i.test(String(it.weaponCategory)) && !(it.property || []).some(p => /^(BF|AF)\|/.test(String(p?.uid || p)))
+				&& RulesetUtilOk(it) && profs.some(p => p.startsWith(it.weaponCategory)))
+				.filter((it, i, a) => a.findIndex(o => o.name === it.name) === i)
+				.sort((a, b) => SortUtil.ascSortLower(a.name, b.name));
+			holder.remove();
+			sec.appendChild(h("p", {class: "cb__muted"}, "Mastery properties add a special effect when you attack with that weapon (e.g. Topple, Vex, Cleave)."));
+			sec.appendChild(h("div", {class: "cb__chips cb__chips--pick"}, weapons.map(it => {
+				const on = st.masteries.includes(it.name);
+				const mastery = (it.mastery || []).map(m => String(m).split("|")[0]).join(", ");
+				return h("button", {class: `cb__chip cb__chip--btn ${on ? "cb__chip--on" : ""}`,
+					disabled: !on && st.masteries.length >= count,
+					title: mastery,
+					onClick: () => this._set({masteries: on ? st.masteries.filter(m => m !== it.name) : [...st.masteries, it.name]})}, `${it.name} — ${mastery}`);
+			})));
+		});
+		const RulesetUtilOk = (it) => globalThis.CharacterRuleset.isModernSource(it.source) === this._isModern;
+	}
+
+	/* -------------------------------------------- step: spells */
+
+	_renderStep_spells (main) {
+		const st = this._state;
+		const c = this.cls;
+		if (!c) { main.appendChild(h("p", {}, "Choose a class first.")); return; }
+		const n = this.spellCounts;
+		const maxLvl = Math.max(1, R().getMaxSpellLevel(c, 1, this.subclass));
+		main.appendChild(h("p", {class: "cb__lead"},
+			n.mode === "known" ? "Choose the spells you know. You can swap one when you level up."
+				: n.spellbook ? "Choose the spells for your spellbook, then which of them you have prepared today. You can change prepared spells after a long rest."
+					: "Choose the spells you have prepared. You can change them after a long rest."));
+
+		const holder = h("div", {class: "cb__muted"}, "Loading spells…");
+		main.appendChild(holder);
+		this._data.pGetClassSpells(c, maxLvl).then(async list => {
+			holder.remove();
+			const cantrips = list.filter(sp => sp.level === 0);
+			const leveled = list.filter(sp => sp.level > 0);
+			const upd = (key, uids) => this._set({spellPicks: {...this._state.spellPicks, [key]: uids}});
+
+			if (n.cantrips) this._renderSpellGroup(main, "Cantrips", cantrips, n.cantrips, st.spellPicks.cantrips, (u) => upd("cantrips", u), "cantrips");
+			if (n.spellbook) {
+				this._renderSpellGroup(main, "Spellbook", leveled, n.spellbook, st.spellPicks.spellbook, (u) => upd("spellbook", u.length ? u : []), "spellbook");
+				const inBook = leveled.filter(sp => (st.spellPicks.spellbook || []).includes(uidOf(sp)));
+				this._renderSpellGroup(main, "Prepared (from your spellbook)", inBook, n.spells, (st.spellPicks.spells || []).filter(u => inBook.some(sp => uidOf(sp) === u)), (u) => upd("spells", u), "spells");
+			} else if (n.spells) {
+				this._renderSpellGroup(main, n.mode === "known" ? "Spells known" : "Prepared spells", leveled, n.spells, st.spellPicks.spells, (u) => upd("spells", u), "spells");
+			}
+			// Always-prepared subclass spells (domain/oath spells)
+			const sub = this.subclass?.additionalSpells?.[0]?.prepared?.["1"] || this.subclass?.additionalSpells?.[0]?.prepared?.[1];
+			if (sub?.length) {
+				main.appendChild(h("h3", {class: "cb__subhead"}, `${this.subclass.name} spells (always prepared)`));
+				main.appendChild(h("div", {class: "cb__chips"}, sub.map(s => h("span", {class: "cb__chip cb__chip--fixed", html: renderTags(`{@spell ${s}}`)}))));
+			}
+			// Feat / species spell choices
+			for (const g of this._getExtraSpellGroups()) {
+				const all = await this._data.pGetSpells();
+				const items = this._filterSpellsByChoose(all, g.filter);
+				this._renderSpellGroup(main, `${g.label}`, items, g.count, st.spellPicks[g.id] || [], (u) => upd(g.id, u), g.id);
+			}
+		});
+	}
+
+	/** Parse a 5etools additionalSpells "choose" filter like "level=0|class=Wizard" or {fromFilter: "..."} */
+	_filterSpellsByChoose (spells, choose) {
+		const filterStr = typeof choose === "string" ? choose : (choose?.fromFilter || "");
+		const parts = Object.fromEntries(String(filterStr).split("|").map(p => p.split("=")).filter(p => p.length === 2).map(([k, v]) => [k.trim().toLowerCase(), v.trim().toLowerCase().split(";")]));
+		return spells.filter(sp => {
+			if (parts.level && !parts.level.includes(String(sp.level))) return false;
+			if (parts.class) {
+				const classes = (Renderer.spell.getCombinedClasses(sp, "fromClassList") || []).map(c => c.name.toLowerCase());
+				if (!parts.class.some(c => classes.includes(c))) return false;
+			}
+			if (parts.school && !parts.school.includes(String(sp.school).toLowerCase())) return false;
+			return true;
+		}).sort((a, b) => a.level - b.level || SortUtil.ascSortLower(a.name, b.name));
+	}
+
+	_renderSpellGroup (main, label, spells, count, selected, onChange, groupKey = null) {
+		// A spell can only be chosen once across all groups (e.g. class cantrips vs a racial cantrip)
+		const sp = this._state.spellPicks;
+		const excluded = new Set(Object.entries(sp).filter(([k]) => k !== groupKey && !(groupKey === "spells" && k === "spellbook") && !(groupKey === "spellbook" && k === "spells")).flatMap(([, v]) => v || []));
+		const sec = h("section", {class: "cb__feature-choice"});
+		main.appendChild(sec);
+		sec.appendChild(h("h3", {class: "cb__subhead"}, label, h("span", {class: "cb__count"}, ` ${(selected || []).length}/${count}`)));
+		this._renderPicker(sec, {
+			items: spells,
+			max: count,
+			selected: selected || [],
+			searchPlaceholder: "Search spells…",
+			excluded,
+			scopeKey: "spells",
+			card: (sp) => ({
+				subtitle: `${sp.level === 0 ? "Cantrip" : `Level ${sp.level}`} • ${Parser.spSchoolAbvToFull(sp.school)}`,
+				tags: [
+					sp.time?.[0] ? `${sp.time[0].number} ${sp.time[0].unit}` : null,
+					sp.duration?.[0]?.concentration ? "Concentration" : null,
+					sp.meta?.ritual ? "Ritual" : null,
+					sp.range?.distance ? (sp.range.distance.type === "self" ? "Self" : sp.range.distance.type === "touch" ? "Touch" : `${sp.range.distance.amount || ""} ${sp.range.distance.type}`) : null,
+				],
+			}),
+			detail: (sp) => renderStatsBlock(RenderSpells.getRenderedSpell(sp, {subclassLookup: {}})),
+			onChange,
+		});
+	}
+
+	/* -------------------------------------------- step: equipment */
+
+	_renderStep_equipment (main) {
+		const st = this._state;
+		main.appendChild(h("p", {class: "cb__lead"}, "Pick your starting gear. Armor you pick is equipped automatically and updates your AC."));
+		const c = this.cls;
+		const b = this.background;
+		const eq = st.equipment;
+		const setEq = (patch) => this._set({equipment: {...this._state.equipment, ...patch}});
+
+		const renderItemList = (arr) => h("ul", {class: "cb__item-list"}, (arr || []).map(it => {
+			if (it.item) return h("li", {html: renderTags(`${it.quantity ? `${it.quantity}× ` : ""}{@item ${it.item}}`)});
+			if (it.value != null) return h("li", {}, `${it.value / 100} gp`);
+			if (it.special) return h("li", {}, it.special);
+			if (it.equipmentType) return h("li", {}, this._equipmentTypeLabel(it.equipmentType));
+			if (typeof it === "string") return h("li", {html: renderTags(`{@item ${it}}`)});
+			return null;
+		}));
+
+		const renderOptionSets = (title, defaultData, keyPrefix, groupPicks) => {
+			main.appendChild(h("h3", {class: "cb__subhead"}, title));
+			(defaultData || []).forEach((grp, gi) => {
+				const keys = Object.keys(grp).filter(k => k !== "_");
+				if (grp._) main.appendChild(h("div", {class: "cb__eq-fixed"}, h("span", {class: "cb__muted"}, "You get: "), renderItemList(grp._)));
+				if (!keys.length) return;
+				const cur = groupPicks[`${keyPrefix}${gi}`] || keys[0];
+				main.appendChild(h("div", {class: "cb__eq-options"}, keys.map(k => h("button", {
+					class: `cb__eq-option ${cur === k ? "cb__eq-option--on" : ""}`,
+					onClick: () => setEq({groupPicks: {...eq.groupPicks, [`${keyPrefix}${gi}`]: k}}),
+				}, h("div", {class: "cb__eq-option-key"}, `Option ${k.toUpperCase()}`), renderItemList(grp[k])))));
+			});
+		};
+
+		if (c?.startingEquipment) {
+			if (c.startingEquipment.goldAlternative && !this._isModern) {
+				main.appendChild(h("label", {class: "cb__toggle"}, h("input", {type: "checkbox", checked: eq.takeGold, onChange: (e) => setEq({takeGold: e.target.checked})}),
+					" Take starting gold instead ", h("span", {class: "cb__muted", html: `(${renderTags(c.startingEquipment.goldAlternative)})`})));
+			}
+			if (!eq.takeGold) renderOptionSets(`${c.name} equipment`, c.startingEquipment.defaultData, "class", eq.groupPicks);
+		}
+		const bgEq = b?.startingEquipment;
+		if (bgEq?.length) renderOptionSets(`${b.name} equipment`, bgEq, "bg", eq.groupPicks);
+
+		// Placeholders that need a specific item (e.g. "any martial weapon")
+		const placeholders = this._getEquipmentPlaceholders();
+		if (placeholders.length) {
+			main.appendChild(h("h3", {class: "cb__subhead"}, "Choose specific items"));
+			const holder = h("div");
+			main.appendChild(holder);
+			Promise.all(placeholders.map(p => this._data.pGetItemsForEquipmentType(p.equipmentType).then(items => ({...p, items})))).then(list => {
+				for (const p of list) {
+					holder.appendChild(h("label", {class: "cb__eq-placeholder"}, h("span", {}, this._equipmentTypeLabel(p.equipmentType)),
+						h("select", {class: "form-control", onChange: (e) => setEq({placeholderPicks: {...this._state.equipment.placeholderPicks, [p.key]: e.target.value}})},
+							h("option", {value: ""}, "Choose…"),
+							p.items.map(it => h("option", {value: `${it.name}|${it.source}`, selected: eq.placeholderPicks[p.key] === `${it.name}|${it.source}`}, `${it.name} (${srcAbv(it.source)})`)))));
+				}
+			});
+		}
+	}
+
+	_equipmentTypeLabel (t) {
+		return ({
+			weaponMartial: "Martial weapon",
+			weaponMartialMelee: "Martial melee weapon",
+			weaponMartialRanged: "Martial ranged weapon",
+			weaponSimple: "Simple weapon",
+			weaponSimpleMelee: "Simple melee weapon",
+			weaponSimpleRanged: "Simple ranged weapon",
+			instrumentMusical: "Musical instrument",
+			setGaming: "Gaming set",
+			toolArtisan: "Artisan's tools",
+			focusSpellcastingArcane: "Arcane focus",
+			focusSpellcastingDruidic: "Druidic focus",
+			focusSpellcastingHoly: "Holy symbol",
+		})[t] || R().titleCase(String(t).replace(/([A-Z])/g, " $1"));
+	}
+
+	/** Chosen equipment entries (raw starting-equipment objects), resolved from option picks. */
+	_getChosenEquipmentEntries () {
+		const st = this._state;
+		const out = [];
+		const take = (defaultData, prefix) => (defaultData || []).forEach((grp, gi) => {
+			if (grp._) grp._.forEach((it, ii) => out.push({it, key: `${prefix}${gi}_${ii}`}));
+			const keys = Object.keys(grp).filter(k => k !== "_");
+			if (!keys.length) return;
+			const k = st.equipment.groupPicks[`${prefix}${gi}`] || keys[0];
+			(grp[k] || []).forEach((it, ii) => out.push({it, key: `${prefix}${gi}${k}_${ii}`}));
+		});
+		if (this.cls?.startingEquipment && !st.equipment.takeGold) take(this.cls.startingEquipment.defaultData, "class");
+		if (this.background?.startingEquipment) take(this.background.startingEquipment, "bg");
+		return out;
+	}
+
+	_getEquipmentPlaceholders () {
+		return this._getChosenEquipmentEntries().filter(({it}) => it && typeof it === "object" && it.equipmentType).map(({it, key}) => ({key, equipmentType: it.equipmentType}));
+	}
+
+	async _pResolveEquipment () {
+		const out = [];
+		let goldCp = 0;
+		for (const {it, key} of this._getChosenEquipmentEntries()) {
+			if (it?.item && it.containsValue != null) goldCp += Number(it.containsValue) || 0;
+			if (typeof it === "string") {
+				const item = await this._data.pFindItem(it);
+				out.push(item ? {item, quantity: 1} : {name: R().titleCase(R().stripUid(it)), quantity: 1});
+			} else if (it.item) {
+				const item = await this._data.pFindItem(it.item);
+				out.push(item ? {item, quantity: it.quantity || 1} : {name: R().titleCase(R().stripUid(it.item)), quantity: it.quantity || 1});
+			} else if (it.value != null) {
+				goldCp += Number(it.value) || 0;
+			} else if (it.containsValue != null) {
+				goldCp += Number(it.containsValue) || 0; // e.g. "a belt pouch containing 15 gp"
+			} else if (it.special) {
+				out.push({name: it.special, quantity: it.quantity || 1});
+			} else if (it.equipmentType) {
+				const pick = this._state.equipment.placeholderPicks[key];
+				const item = pick ? await this._data.pFindItem(pick) : null;
+				out.push(item ? {item, quantity: it.quantity || 1} : {name: this._equipmentTypeLabel(it.equipmentType), quantity: 1});
+			}
+		}
+		if (this._state.equipment.takeGold && this.cls?.startingEquipment?.goldAlternative) {
+			const m = String(this.cls.startingEquipment.goldAlternative).match(/(\d+)d(\d+)\s*[×x*]\s*(\d+)/);
+			if (m) goldCp += Math.round(Number(m[1]) * (Number(m[2]) + 1) / 2 * Number(m[3]) * 100);
+		}
+		return {items: out, goldGp: goldCp / 100};
+	}
+
+	/* -------------------------------------------- step: details */
+
+	_renderStep_details (main) {
+		const st = this._state;
+		main.appendChild(h("p", {class: "cb__lead"}, "Bring your character to life. Only a name and alignment are required."));
+		main.appendChild(h("label", {class: "cb__field"}, h("span", {}, "Name"),
+			h("input", {class: "form-control", value: st.name, maxlength: 60, onInput: (e) => this._set({name: e.target.value}, {rerender: false})})));
+
+		main.appendChild(h("div", {class: "cb__field-label"}, "Alignment"));
+		main.appendChild(h("div", {class: "cb__align-grid"}, ALIGNMENTS.map(al => {
+			const k = al.join("");
+			const on = (st.alignment || []).join("") === k;
+			return h("button", {class: `cb__align ${on ? "cb__align--on" : ""}`, onClick: () => this._set({alignment: al})}, ALIGNMENT_NAMES[k]);
+		})));
+
+		const bgSuggestions = this._getBackgroundCharacteristics();
+		const field = (key, label, placeholder, rows = 2) => {
+			const sugg = bgSuggestions[key];
+			main.appendChild(h("label", {class: "cb__field"},
+				h("span", {}, label, sugg?.length ? h("button", {class: "ve-btn ve-btn-default ve-btn-xs cb__suggest",
+					type: "button",
+					title: `Suggest from your ${this.background?.name} background`,
+					onClick: (e) => { e.preventDefault(); this._set({details: {...this._state.details, [key]: sugg[Math.floor(Math.random() * sugg.length)]}}); }}, "🎲 Suggest") : null),
+				h("textarea", {class: "form-control", rows, placeholder, onInput: (e) => this._set({details: {...this._state.details, [key]: e.target.value}}, {rerender: false})}, st.details[key] || "")));
+		};
+		field("personality", "Personality traits", "How do you act? What do people notice about you?");
+		field("ideals", "Ideals", "What do you believe in?");
+		field("bonds", "Bonds", "Who or what do you care about?");
+		field("flaws", "Flaws", "What gets you into trouble?");
+		field("appearance", "Appearance", "Height, build, distinguishing features…");
+		field("backstory", "Backstory", "Where did you come from? Why are you adventuring?", 5);
+	}
+
+	/** Suggested characteristics from 2014 background tables ("d8 Personality Trait" etc.). */
+	_getBackgroundCharacteristics () {
+		const out = {};
+		const map = [["personality", /personality/i], ["ideals", /ideal/i], ["bonds", /bond/i], ["flaws", /flaw/i]];
+		const walk = (ent) => {
+			if (!ent || typeof ent !== "object") return;
+			if (ent.type === "table" && ent.colLabels) {
+				const label = ent.colLabels.join(" ");
+				for (const [key, re] of map) if (re.test(label) && !out[key]) out[key] = (ent.rows || []).map(r => Renderer.stripTags(String(r[r.length - 1]?.entry ?? r[r.length - 1])));
+			}
+			for (const v of Object.values(ent)) (Array.isArray(v) ? v : v && typeof v === "object" ? [v] : []).forEach(walk);
+		};
+		(this.background?.entries || []).forEach(walk);
+		return out;
+	}
+
+	/* -------------------------------------------- step: review */
+
+	_renderStep_review (main) {
+		const err = this._validate("review");
+		if (err) {
+			main.appendChild(h("div", {class: "cb__notice cb__notice--warn"}, "Almost there: ", err));
+		} else {
+			main.appendChild(h("div", {class: "cb__notice cb__notice--ok"}, "Everything's set. Review your sheet, then create your character."));
+		}
+		const holder = h("div", {class: "cb__review"}, h("div", {class: "cb__muted"}, "Building your sheet…"));
+		main.appendChild(holder);
+		this._pBuildCharacter().then(ch => {
+			holder.innerHTML = "";
+			try {
+				const fn = Renderer.hover.getFnRenderCompact(UrlUtil.PG_CHARACTERS, {isStatic: true});
+				const rendered = fn(ch, {isStatic: true});
+				const tbl = h("table", {class: "ve-w-100 stats cb-stats"});
+				if (rendered instanceof Node) tbl.appendChild(rendered);
+				else tbl.innerHTML = String(rendered);
+				holder.appendChild(tbl);
+			} catch (e) {
+				console.warn("Preview failed", e);
+				holder.appendChild(h("pre", {class: "cb__json"}, JSON.stringify(ch, null, 2)));
+			}
+		}).catch(e => {
+			holder.innerHTML = "";
+			holder.appendChild(h("div", {class: "cb__error"}, `Couldn't build the character: ${e.message}`));
+		});
+	}
+
+	/* -------------------------------------------- build & save */
+
+	async _pBuildCharacter () {
+		const c = this.cls;
+		const sc = this.scores;
+		const {items, goldGp} = await this._pResolveEquipment();
+		const spellsAll = c ? await this._data.pGetSpells() : [];
+		const byUid = (uids) => (uids || []).map(u => spellsAll.find(sp => uidOf(sp) === u)).filter(Boolean);
+		const extra = this._getExtraSpellGroups().flatMap(g => byUid(this._state.spellPicks[g.id]));
+
+		const optPicks = Object.entries(this._state.featureOptionPicks).flatMap(([id, uids]) => {
+			const ch = this._getFeatureChoicesSafe().find(c => c.id === id);
+			if (!ch) return [];
+			return uids.map(u => {
+				const name = String(u).split("|")[0];
+				return this._findClassFeatureByName(name) || null;
+			}).filter(Boolean);
+		});
+
+		const subFeatures = this.subclass ? R().getSubclassFeaturesAtLevel(this.subclass, 1) : [];
+		const build = {
+			ruleset: this._ruleset,
+			name: this._state.name.trim() || "Unnamed hero",
+			owner: this._owner,
+			alignment: this._state.alignment,
+			race: this.race,
+			cls: c,
+			subclass: this.subclass,
+			background: this.background,
+			scores: sc,
+			saves: c?.proficiency || [],
+			skills: this.skills,
+			expertise: this._state.expertise.filter(e => R().SKILLS[e]),
+			languages: this.languages,
+			tools: [...this.tools, ...this._state.expertise.filter(e => !R().SKILLS[e]).map(e => `${R().titleCase(e)} (expertise)`)],
+			armorProfs: (c?.startingProficiencies?.armor || []).map(a => typeof a === "object" ? a.proficiency : R().proficiencyText(a)).filter(Boolean),
+			weaponProfs: (c?.startingProficiencies?.weapons || []).map(R().proficiencyText).filter(Boolean),
+			feats: this._getChosenFeats(),
+			optionalFeatures: this._getChosenOptionalFeatures(),
+			chosenFeatureOptions: optPicks,
+			masteries: this._state.masteries,
+			spells: {cantrips: byUid(this._state.spellPicks.cantrips), spells: byUid(this._state.spellPicks.spells), spellbook: byUid(this._state.spellPicks.spellbook), extra},
+			equipment: items,
+			goldGp,
+			details: this._state.details,
+			level: 1,
+			hpMax: c ? R().averageHpAtLevel1(c, sc, this._getHpCtx()) : 1,
+			classFeatures: c ? R().getClassFeaturesAtLevel(c, 1) : [],
+			subclassFeatures: subFeatures,
+		};
+		return CbExport.toCharacter(build);
+	}
+
+	async _pFinish () {
+		const btn = this._root.querySelector(".cb__btn-finish");
+		if (btn) { btn.disabled = true; btn.textContent = "Creating…"; }
+		try {
+			const ch = await this._pBuildCharacter();
+			const res = await this._onSave(ch);
+			if (res?.ok) {
+				this.clearDraft();
+			} else if (btn) {
+				btn.disabled = false;
+				btn.textContent = "Create character";
+			}
+		} catch (e) {
+			console.error(e);
+			JqueryUtil.doToast({type: "danger", content: `Couldn't create the character: ${e.message}`});
+			if (btn) { btn.disabled = false; btn.textContent = "Create character"; }
+		}
+	}
+}
+
+globalThis.CharacterBuilderApp = CharacterBuilderApp;

@@ -84,8 +84,11 @@ class CharacterRuleset {
 	 * 2014: Cleric/Sorcerer/Warlock 1, Druid/Wizard 2, others 3. 2024: always 3.
 	 */
 	static getSubclassLevel (classEntry) {
-		const ref = (classEntry?.classFeatures || []).find(f => typeof f === "object" && f.gainSubclassFeature)?.classFeature;
-		const lvl = ref ? Number(String(ref).split("|")[3]) : NaN;
+		// Raw data: [{classFeature: "Divine Domain|Cleric||1", gainSubclassFeature: true}, ...]
+		// Dereferenced (DataUtil.class.loadJSON): [[{name, level: 1, gainSubclassFeature: true, ...}], ...]
+		const marker = (classEntry?.classFeatures || []).flat().find(f => f && typeof f === "object" && f.gainSubclassFeature);
+		if (marker?.level) return marker.level;
+		const lvl = marker?.classFeature ? Number(String(marker.classFeature).split("|")[3]) : NaN;
 		return Number.isFinite(lvl) && lvl > 0 ? lvl : 3;
 	}
 

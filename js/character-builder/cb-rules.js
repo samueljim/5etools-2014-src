@@ -1,0 +1,574 @@
+"use strict";
+
+/**
+ * Character builder rules engine (2014 "classic" and 2024 "one").
+ *
+ * Pure functions over 5etools data objects — no DOM. Everything that varies by edition is read from the data
+ * (class `startingProficiencies`, `cantripProgression`, `preparedSpells(Progression)`, `featProgression`,
+ * background `ability`/`feats`, ...) rather than hardcoded tables, so both rulesets and non-core content work.
+ */
+(function (global) {
+	const ABILITIES = ["str", "dex", "con", "int", "wis", "cha"];
+	const ABILITY_NAMES = {str: "Strength", dex: "Dexterity", con: "Constitution", int: "Intelligence", wis: "Wisdom", cha: "Charisma"};
+
+	const SKILLS = {
+		"acrobatics": "dex",
+		"animal handling": "wis",
+		"arcana": "int",
+		"athletics": "str",
+		"deception": "cha",
+		"history": "int",
+		"insight": "wis",
+		"intimidation": "cha",
+		"investigation": "int",
+		"medicine": "wis",
+		"nature": "int",
+		"perception": "wis",
+		"performance": "cha",
+		"persuasion": "cha",
+		"religion": "int",
+		"sleight of hand": "dex",
+		"stealth": "dex",
+		"survival": "wis",
+	};
+
+	/** What each ability score affects — shown so players understand the impact of their choices. */
+	const ABILITY_IMPACT = {
+		str: "Melee attacks and damage, carrying capacity, Athletics",
+		dex: "AC (light/medium armor), initiative, ranged & finesse attacks, Acrobatics, Stealth, Sleight of Hand",
+		con: "Hit points every level, concentration saves",
+		int: "Arcana, History, Investigation, Nature, Religion; Wizard/Artificer spells",
+		wis: "Perception, Insight, Survival, Medicine; Cleric/Druid/Ranger spells",
+		cha: "Persuasion, Deception, Intimidation, Performance; Bard/Sorcerer/Warlock/Paladin spells",
+	};
+
+	const STANDARD_ARRAY = [15, 14, 13, 12, 10, 8];
+	const POINT_BUY_COST = {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9};
+	const POINT_BUY_BUDGET = 27;
+
+	const STANDARD_LANGUAGES_2014 = ["Common", "Dwarvish", "Elvish", "Giant", "Gnomish", "Goblin", "Halfling", "Orc"];
+	const STANDARD_LANGUAGES_2024 = ["Common", "Common Sign Language", "Draconic", "Dwarvish", "Elvish", "Giant", "Gnomish", "Goblin", "Halfling", "Orc"];
+	const EXOTIC_LANGUAGES = ["Abyssal", "Celestial", "Deep Speech", "Draconic", "Druidic", "Infernal", "Primordial", "Sylvan", "Thieves' Cant", "Undercommon"];
+
+	const ARTISAN_TOOLS = ["Alchemist's Supplies", "Brewer's Supplies", "Calligrapher's Supplies", "Carpenter's Tools", "Cartographer's Tools", "Cobbler's Tools", "Cook's Utensils", "Glassblower's Tools", "Jeweler's Tools", "Leatherworker's Tools", "Mason's Tools", "Painter's Supplies", "Potter's Tools", "Smith's Tools", "Tinker's Tools", "Weaver's Tools", "Woodcarver's Tools"];
+	const GAMING_SETS = ["Dice Set", "Dragonchess Set", "Playing Card Set", "Three-Dragon Ante Set"];
+	const MUSICAL_INSTRUMENTS = ["Bagpipes", "Drum", "Dulcimer", "Flute", "Horn", "Lute", "Lyre", "Pan Flute", "Shawm", "Viol"];
+	const OTHER_TOOLS = ["Disguise Kit", "Forgery Kit", "Herbalism Kit", "Navigator's Tools", "Poisoner's Kit", "Thieves' Tools", "Vehicles (Land)", "Vehicles (Water)"];
+
+	const mod = (score) => Math.floor(((Number(score) || 10) - 10) / 2);
+	const fmtMod = (n) => (n >= 0 ? `+${n}` : `−${Math.abs(n)}`);
+	const profBonus = (level) => Math.ceil((Math.max(1, level)) / 4) + 1;
+	const titleCase = (s) => String(s || "").replace(/\b\w/g, c => c.toUpperCase());
+	const stripUid = (uid) => String(uid || "").split("|")[0];
+
+	/* ------------------------------------------------------------------ ability scores */
+
+	function pointBuySpent (base) {
+		return ABILITIES.reduce((sum, ab) => sum + (POINT_BUY_COST[base[ab]] ?? 99), 0);
+	}
+
+	function roll4d6DropLowest (rng = Math.random) {
+		const dice = [0, 0, 0, 0].map(() => 1 + Math.floor(rng() * 6)).sort((a, b) => b - a);
+		return {total: dice[0] + dice[1] + dice[2], dice};
+	}
+
+	/**
+	 * Normalise an entity `ability` array into option sets the UI can present.
+	 * Each option set: {fixed: {str: 2, ...}, choices: [{from: [...], count, amount} | {from, weights: [2, 1]}]}
+	 */
+	function getAbilityOptionSets (abilityArr) {
+		if (!Array.isArray(abilityArr) || !abilityArr.length) return [];
+		return abilityArr.map(set => {
+			const fixed = {};
+			const choices = [];
+			for (const [k, v] of Object.entries(set || {})) {
+				if (ABILITIES.includes(k) && typeof v === "number") fixed[k] = v;
+				if (k === "choose") {
+					const chs = Array.isArray(v) ? v : [v];
+					for (const ch of chs) {
+						if (ch.weighted) choices.push({from: ch.weighted.from || ABILITIES, weights: ch.weighted.weights || [1]});
+						else choices.push({from: ch.from || ABILITIES, count: ch.count || 1, amount: ch.amount || 1});
+					}
+				}
+			}
+			return {fixed, choices};
+		});
+	}
+
+	/** Human-readable summary of an ability option set, e.g. "+2 Con, +1 Wis" or "+2/+1 among Str, Dex, Con". */
+	function describeAbilityOptionSet (set) {
+		const parts = Object.entries(set.fixed).map(([ab, n]) => `${fmtMod(n)} ${titleCase(ab)}`);
+		for (const ch of set.choices) {
+			const from = ch.from.length === 6 ? "any" : ch.from.map(titleCase).join("/");
+			if (ch.weights) parts.push(`${ch.weights.map(w => `+${w}`).join("/")} (${from})`);
+			else parts.push(`+${ch.amount} to ${ch.count} (${from})`);
+		}
+		return parts.join(", ") || "None";
+	}
+
+	/**
+	 * Resolve ability bonuses for one option set and the player's picks.
+	 * @param set from getAbilityOptionSets
+	 * @param picks array aligned with set.choices: for count-choices an array of abilities; for weighted, an array
+	 *   of abilities aligned with weights.
+	 */
+	function resolveAbilityBonuses (set, picks = []) {
+		const out = Object.fromEntries(ABILITIES.map(a => [a, 0]));
+		if (!set) return out;
+		for (const [ab, n] of Object.entries(set.fixed)) out[ab] += n;
+		set.choices.forEach((ch, ix) => {
+			const p = picks[ix] || [];
+			if (ch.weights) ch.weights.forEach((w, i) => { if (p[i]) out[p[i]] += w; });
+			else p.slice(0, ch.count).forEach(ab => { if (ab) out[ab] += ch.amount; });
+		});
+		return out;
+	}
+
+	/** Validate picks for a set: returns null when complete, else a message. */
+	function validateAbilityPicks (set, picks = []) {
+		if (!set) return null;
+		for (let i = 0; i < set.choices.length; i++) {
+			const ch = set.choices[i];
+			const p = (picks[i] || []).filter(Boolean);
+			const need = ch.weights ? ch.weights.length : ch.count;
+			if (p.length < need) return `Choose ${need} abilit${need === 1 ? "y" : "ies"} for your bonuses`;
+			if (new Set(p).size !== p.length) return "Each bonus must go to a different ability";
+			if (p.some(ab => !ch.from.includes(ab))) return "That ability isn't allowed for this bonus";
+		}
+		return null;
+	}
+
+	function finalScores (base, ...bonusMaps) {
+		const out = {};
+		for (const ab of ABILITIES) {
+			const total = (Number(base[ab]) || 8) + bonusMaps.reduce((s, m) => s + (m?.[ab] || 0), 0);
+			out[ab] = Math.min(20, total);
+		}
+		return out;
+	}
+
+	/* ------------------------------------------------------------------ proficiencies */
+
+	/**
+	 * Normalise a 5etools proficiency array (skills/languages/tools) — an array of alternatives; we use the first
+	 * alternative (as the official character sheets do) — into {fixed: [...], choices: [{from, count, kind}]}.
+	 */
+	function parseProficiencyBlock (arr, {kind}) {
+		const res = {fixed: [], choices: []};
+		const block = Array.isArray(arr) ? arr[0] : null;
+		if (!block) return res;
+		for (const [k, v] of Object.entries(block)) {
+			if (k === "choose") {
+				const chs = Array.isArray(v) ? v : [v];
+				for (const ch of chs) res.choices.push({from: (ch.from || []).map(String), count: ch.count || 1, kind});
+			} else if (k === "any" || k === "anySkill") {
+				res.choices.push({from: kind === "skill" ? Object.keys(SKILLS) : [], count: v, kind, isAny: true});
+			} else if (k === "anyStandard") {
+				res.choices.push({from: null, count: v, kind: "language", languageSet: "standard"});
+			} else if (k === "anyExotic") {
+				res.choices.push({from: EXOTIC_LANGUAGES, count: v, kind: "language"});
+			} else if (k === "anyArtisansTool") {
+				res.choices.push({from: ARTISAN_TOOLS, count: v, kind: "tool"});
+			} else if (k === "anyGamingSet") {
+				res.choices.push({from: GAMING_SETS, count: v, kind: "tool"});
+			} else if (k === "anyMusicalInstrument") {
+				res.choices.push({from: MUSICAL_INSTRUMENTS, count: v, kind: "tool"});
+			} else if (k === "anyTool") {
+				res.choices.push({from: [...ARTISAN_TOOLS, ...GAMING_SETS, ...MUSICAL_INSTRUMENTS, ...OTHER_TOOLS], count: v, kind: "tool"});
+			} else if (v === true) {
+				res.fixed.push(k);
+			}
+		}
+		return res;
+	}
+
+	function getClassSkillChoices (cls) {
+		const skills = cls?.startingProficiencies?.skills;
+		if (!Array.isArray(skills)) return [];
+		const out = [];
+		for (const s of skills) {
+			if (s.choose) out.push({from: s.choose.from || Object.keys(SKILLS), count: s.choose.count || 1, kind: "skill", source: "class"});
+			else if (s.any) out.push({from: Object.keys(SKILLS), count: s.any, kind: "skill", source: "class", isAny: true});
+		}
+		return out;
+	}
+
+	function getStandardLanguages (ruleset) {
+		return ruleset === "one" ? STANDARD_LANGUAGES_2024 : STANDARD_LANGUAGES_2014;
+	}
+
+	/* ------------------------------------------------------------------ class progression */
+
+	function getSubclassLevel (cls) {
+		if (global.CharacterRuleset?.getSubclassLevel) return global.CharacterRuleset.getSubclassLevel(cls);
+		const marker = (cls?.classFeatures || []).flat().find(f => f && typeof f === "object" && f.gainSubclassFeature);
+		if (marker?.level) return marker.level;
+		const lvl = Number(String(marker?.classFeature || "").split("|")[3]);
+		return Number.isFinite(lvl) && lvl > 0 ? lvl : 3;
+	}
+
+	/** Dereferenced class features gained at exactly `level` (from DataUtil.class.loadJSON()). */
+	function getClassFeaturesAtLevel (cls, level) {
+		const lvlArr = cls?.classFeatures?.[level - 1];
+		return (Array.isArray(lvlArr) ? lvlArr : []).filter(f => f && typeof f === "object" && f.name);
+	}
+
+	function getSubclassFeaturesAtLevel (subclass, level) {
+		const out = [];
+		for (const lvlArr of (subclass?.subclassFeatures || [])) {
+			for (const f of (Array.isArray(lvlArr) ? lvlArr : [lvlArr])) if (f?.level === level && f.name) out.push(f);
+		}
+		return out;
+	}
+
+	function getHitDieFaces (cls) { return cls?.hd?.faces || 8; }
+
+	function getCasterInfo (cls, subclass = null) {
+		if (cls?.casterProgression) return {ability: cls.spellcastingAbility, progression: cls.casterProgression, source: cls};
+		if (subclass?.casterProgression) return {ability: subclass.spellcastingAbility, progression: subclass.casterProgression, source: subclass};
+		return null;
+	}
+
+	/** Spell slots for a single-class character at `level`, from the class table (rowsSpellProgression). */
+	function getSpellSlots (cls, level, subclass = null) {
+		const tbls = [...(cls?.classTableGroups || []), ...(subclass?.subclassTableGroups || [])];
+		const prog = tbls.find(g => g.rowsSpellProgression)?.rowsSpellProgression;
+		if (prog) return (prog[level - 1] || []).map(n => Number(n) || 0);
+		return [];
+	}
+
+	/** Warlock-style pact slots: {count, level} or null. */
+	function getPactSlots (cls, level) {
+		for (const g of (cls?.classTableGroups || [])) {
+			const labels = (g.colLabels || []).map(l => String(l).toLowerCase());
+			const ixCount = labels.findIndex(l => l.includes("spell slots"));
+			const ixLevel = labels.findIndex(l => l.includes("slot level"));
+			if (ixCount >= 0 && ixLevel >= 0 && g.rows?.[level - 1]) {
+				const row = g.rows[level - 1];
+				// Cells may be tags like "{@filter 1st|spells|level=1|class=Warlock}": read the ordinal, not every digit
+				const cell = String(row[ixLevel]?.value ?? row[ixLevel]);
+				const lvl = Number((cell.match(/(\d+)(?:st|nd|rd|th)/) || cell.match(/level=(\d+)/) || cell.match(/\d+/) || [])[1] ?? (cell.match(/\d+/) || [1])[0]) || 1;
+				return {count: Number(row[ixCount]?.value ?? row[ixCount]) || 0, level: lvl};
+			}
+		}
+		return null;
+	}
+
+	function getMaxSpellLevel (cls, level, subclass = null) {
+		const pact = getPactSlots(cls, level);
+		if (pact) return pact.level;
+		const slots = getSpellSlots(cls, level, subclass);
+		let max = 0;
+		slots.forEach((n, i) => { if (n > 0) max = i + 1; });
+		return max;
+	}
+
+	/** Evaluate "a+b-c/d" style formulas (division rounds down). Returns `fallback` for anything else. */
+	function evalSimpleFormula (expr, fallback, {isRoundUp = false} = {}) {
+		const str = String(expr).replace(/\s+/g, "").replace(/floor\(([^()]*)\)/g, "$1");
+		if (!/^[-+]?\d+(\/\d+)?([-+]\d+(\/\d+)?)*$/.test(str)) return fallback;
+		let total = 0;
+		for (const [, sign, term] of str.matchAll(/([-+]?)(\d+(?:\/\d+)?)/g)) {
+			const [a, b] = term.split("/").map(Number);
+			const v = b ? (isRoundUp ? Math.ceil(a / b) : Math.floor(a / b)) : a;
+			total += sign === "-" ? -v : v;
+		}
+		return total;
+	}
+
+	/**
+	 * How many spells to pick at `level` (single class), from the class data:
+	 *  - cantrips: cantripProgression
+	 *  - known/prepared: 2024 preparedSpellsProgression, 2014 spellsKnownProgression, or the 2014
+	 *    preparedSpells formula ("<$level$> + <$wis_mod$>")
+	 *  - spellbook (wizards): spellsKnownProgressionFixed (cumulative)
+	 */
+	function getSpellCounts (cls, level, scores, subclass = null) {
+		const src = (cls?.casterProgression ? cls : subclass) || {};
+		const out = {cantrips: 0, spells: 0, spellbook: 0, mode: null};
+		if (!src.casterProgression && !src.cantripProgression) return out;
+		out.cantrips = src.cantripProgression?.[level - 1] || 0;
+		if (src.preparedSpellsProgression) {
+			out.spells = src.preparedSpellsProgression[level - 1] || 0;
+			out.mode = "prepared";
+		} else if (src.spellsKnownProgression) {
+			out.spells = src.spellsKnownProgression[level - 1] || 0;
+			out.mode = "known";
+		} else if (src.preparedSpells) {
+			const abMod = mod(scores?.[src.spellcastingAbility] ?? 10);
+			const expr = String(src.preparedSpells)
+				.replace(/<\$level\$>/g, String(level))
+				.replace(/<\$(\w+)_mod\$>/g, (_, ab) => String(mod(scores?.[ab] ?? 10)))
+				.replace(/\s+/g, "");
+			// Formulas are sums of terms, where a term may be "a/b" (rounded down), e.g. "3+2" or "5/2+3"
+			// Artificer prepares "half your level, rounded up"; Paladin rounds down (the data writes both as "/ 2")
+			const n = evalSimpleFormula(expr, level + abMod, {isRoundUp: cls?.name === "Artificer"});
+			out.spells = Math.max(1, Math.floor(n));
+			out.mode = "prepared";
+		}
+		if (src.spellsKnownProgressionFixed) {
+			out.spellbook = src.spellsKnownProgressionFixed.slice(0, level).reduce((a, b) => a + (b || 0), 0);
+		}
+		// Casters with no slots yet at this level (e.g. 2014 Paladin/Ranger at 1) pick no leveled spells
+		if (getMaxSpellLevel(cls, level, subclass) === 0) { out.spells = 0; out.spellbook = 0; }
+		return out;
+	}
+
+	/** Optional-feature picks (2014 Fighting Style, Invocations, Metamagic, ...) gained exactly at `level`. */
+	function getOptionalFeatureGrants (clsOrSub, level) {
+		const out = [];
+		for (const p of (clsOrSub?.optionalfeatureProgression || [])) {
+			const prog = p.progression;
+			let gained = 0;
+			if (Array.isArray(prog)) gained = (prog[level - 1] || 0) - (level > 1 ? (prog[level - 2] || 0) : 0);
+			else if (prog && typeof prog === "object") gained = Number(prog[String(level)] || 0);
+			if (gained > 0) out.push({name: p.name, featureType: p.featureType || [], count: gained});
+		}
+		return out;
+	}
+
+	/** Feat picks from class featProgression (2024: Fighting Style feats, Epic Boons) gained at `level`. */
+	function getFeatGrants (clsOrSub, level) {
+		const out = [];
+		for (const p of (clsOrSub?.featProgression || [])) {
+			const prog = p.progression || {};
+			const gained = Array.isArray(prog)
+				? (prog[level - 1] || 0) - (level > 1 ? (prog[level - 2] || 0) : 0)
+				: Number(prog[String(level)] || 0);
+			if (gained > 0) out.push({name: p.name, category: p.category || [], count: gained});
+		}
+		return out;
+	}
+
+	/** 2024 Weapon Mastery: number of masteries known at `level`. */
+	function getWeaponMasteryCount (cls, level) {
+		const prog = cls?.itemMasteriesProgression || cls?.weaponMasteriesProgression;
+		if (Array.isArray(prog)) return prog[level - 1] || 0;
+		if (prog && typeof prog === "object") {
+			let n = 0;
+			for (const [lvl, v] of Object.entries(prog)) if (Number(lvl) <= level) n = Math.max(n, Number(v) || 0);
+			return n;
+		}
+		return 0;
+	}
+
+	/** Feature entries offering a choice ({type: "options", entries: [refClassFeature...]}). */
+	function findFeatureOptionBlocks (feature) {
+		const out = [];
+		const walk = (ent) => {
+			if (!ent || typeof ent !== "object") return;
+			if (ent.type === "options" && Array.isArray(ent.entries)) {
+				const opts = ent.entries.filter(e => e && (e.type === "refClassFeature" || e.type === "refSubclassFeature" || e.type === "refOptionalfeature"));
+				if (opts.length) out.push({count: ent.count || 1, options: opts});
+			}
+			for (const v of Object.values(ent)) {
+				if (Array.isArray(v)) v.forEach(walk);
+				else if (v && typeof v === "object") walk(v);
+			}
+		};
+		(feature?.entries || []).forEach(walk);
+		return out;
+	}
+
+	function isExpertiseFeature (feature) {
+		return /^expertise$/i.test(String(feature?.name || "").trim());
+	}
+
+	/* ------------------------------------------------------------------ prerequisites & multiclass */
+
+	function meetsMulticlassRequirements (cls, scores) {
+		const req = cls?.multiclassing?.requirements;
+		if (!req) return {ok: true};
+		const check = (obj) => Object.entries(obj).every(([ab, min]) => (scores[ab] || 0) >= min);
+		if (req.or) {
+			// {or: [{str: 13, dex: 13}]} means Str 13 OR Dex 13
+			const ok = req.or.some(o => Object.entries(o).some(([ab, min]) => (scores[ab] || 0) >= min));
+			return {ok, text: req.or.map(o => Object.entries(o).map(([ab, n]) => `${titleCase(ab)} ${n}`).join(" or ")).join(" or ")};
+		}
+		const ok = check(req);
+		return {ok, text: Object.entries(req).map(([ab, n]) => `${titleCase(ab)} ${n}`).join(", ")};
+	}
+
+	/** Very small feat prerequisite check (level, ability, spellcasting, proficiency) — enough to grey out options. */
+	function checkFeatPrerequisites (feat, ctx) {
+		const prereqs = feat?.prerequisite;
+		if (!prereqs?.length) return {ok: true};
+		const failures = [];
+		const anyOk = prereqs.some(p => {
+			const fails = [];
+			if (p.level && (ctx.level || 1) < (typeof p.level === "number" ? p.level : p.level.level || 1)) fails.push(`Level ${typeof p.level === "number" ? p.level : p.level.level}`);
+			if (p.ability) {
+				const okAb = p.ability.some(o => Object.entries(o).every(([ab, n]) => (ctx.scores?.[ab] || 0) >= n));
+				if (!okAb) fails.push(p.ability.map(o => Object.entries(o).map(([ab, n]) => `${titleCase(ab)} ${n}+`).join(" & ")).join(" or "));
+			}
+			if (p.spellcasting || p.spellcasting2020 || p.spellcastingFeature) if (!ctx.isSpellcaster) fails.push("Spellcasting");
+			if (p.proficiency) {
+				const okProf = p.proficiency.some(o => Object.entries(o).every(([k, v]) => k !== "armor" || (ctx.armorProfs || []).includes(v)));
+				if (!okProf) fails.push(`${Object.values(p.proficiency[0] || {}).join(", ")} proficiency`);
+			}
+			failures.push(fails);
+			return !fails.length;
+		});
+		return anyOk ? {ok: true} : {ok: false, text: failures[0]?.join("; ")};
+	}
+
+	/* ------------------------------------------------------------------ derived stats */
+
+	function getSpeed (race) {
+		const sp = race?.speed;
+		if (typeof sp === "number") return {walk: sp};
+		if (sp && typeof sp === "object") {
+			const out = {};
+			for (const [k, v] of Object.entries(sp)) out[k] = typeof v === "object" ? (v.number ?? 30) : (v === true ? (sp.walk || 30) : v);
+			return out;
+		}
+		return {walk: 30};
+	}
+
+	function getSize (race) {
+		const s = race?.size;
+		return Array.isArray(s) ? s[0] : (s || "M");
+	}
+
+	/**
+	 * Armor class from equipped armor/shield items (5etools item objects) and class unarmored defense.
+	 * Returns {ac, from: [...]}.
+	 */
+	function computeAc ({scores, armor = null, shield = null, classNames = []}) {
+		const dex = mod(scores.dex);
+		let ac;
+		const from = [];
+		if (armor) {
+			const base = Number(armor.ac) || 10;
+			const type = String(armor.type || "").split("|")[0];
+			if (type === "HA") ac = base;
+			else if (type === "MA") ac = base + Math.min(2, dex);
+			else ac = base + dex;
+			from.push(`{@item ${armor.name}|${armor.source}}`);
+		} else if (classNames.includes("Barbarian")) {
+			ac = 10 + dex + mod(scores.con);
+			from.push("Unarmored Defense");
+		} else if (classNames.includes("Monk") && !shield) {
+			ac = 10 + dex + mod(scores.wis);
+			from.push("Unarmored Defense");
+		} else {
+			ac = 10 + dex;
+			from.push("Unarmored");
+		}
+		if (shield) {
+			ac += Number(shield.ac) || 2;
+			from.push(`{@item ${shield.name}|${shield.source}}`);
+		}
+		return {ac, from};
+	}
+
+	/** Attack action entry for a weapon item, in the format the sheet renders. */
+	function getWeaponAction (item, {scores, prof, isProficient = true}) {
+		if (!item?.dmg1) return null;
+		const props = (item.property || []).map(p => String(typeof p === "object" ? p.uid || p.name : p).split("|")[0]);
+		const isRanged = String(item.type || "").startsWith("R") || props.includes("A");
+		const isFinesse = props.includes("F");
+		const ab = isRanged ? "dex" : (isFinesse && mod(scores.dex) > mod(scores.str) ? "dex" : "str");
+		const abMod = mod(scores[ab]);
+		const toHit = abMod + (isProficient ? prof : 0);
+		const dmgType = Parser?.dmgTypeToFull ? Parser.dmgTypeToFull(item.dmgType) : item.dmgType;
+		const range = isRanged || props.includes("T") ? `range ${item.range || "20/60"} ft.` : `reach ${props.includes("R") ? 10 : 5} ft.`;
+		const atk = isRanged ? "rw" : (props.includes("T") ? "mw,rw" : "mw");
+		const dmgMod = abMod ? ` ${abMod >= 0 ? "+" : "−"} ${Math.abs(abMod)}` : "";
+		return {
+			name: `{@item ${item.name}|${item.source}}`,
+			entries: [`{@atk ${atk}} {@hit ${toHit}} to hit, ${range}, one target. {@h}{@damage ${item.dmg1}${dmgMod.replace("−", "-")}} ${String(dmgType || "").toLowerCase()} damage.`],
+		};
+	}
+
+	/**
+	 * Extra hit points per level from traits/feats that aren't structured in the data:
+	 * Dwarven Toughness (+1), Tough (+2), Draconic Resilience (+1).
+	 */
+	function getHpBonusPerLevel ({race, feats = [], features = []}) {
+		let n = 0;
+		const raceTraits = (race?.entries || []).map(e => e?.name).filter(Boolean);
+		if (raceTraits.some(t => /^dwarven toughness$/i.test(t))) n += 1;
+		if (feats.some(f => /^tough$/i.test(f?.name || ""))) n += 2;
+		if (features.some(f => /^draconic resilience$/i.test(f?.name || ""))) n += 1;
+		return n;
+	}
+
+	function averageHpAtLevel1 (cls, scores, ctx = null) {
+		return getHitDieFaces(cls) + mod(scores.con) + (ctx ? getHpBonusPerLevel(ctx) : 0);
+	}
+
+	/** Proficiency entries can be strings with tags or objects ({proficiency, full}). */
+	function proficiencyText (p) {
+		if (p == null) return "";
+		if (typeof p === "object") return String(p.full || p.proficiency || "");
+		return String(p).replace(/\{@\w+ ([^|}]+)[^}]*\}/g, "$1");
+	}
+
+	/** Race traits that are just descriptive (shown in the race panel, not as features on the sheet). */
+	const GENERIC_RACE_ENTRIES = /^(age|alignment|size|speed|languages?|creature type|type)$/i;
+
+	/** Hit points gained on a level-up: average (rounded up) or a roll, plus CON (minimum 1). */
+	function hpGainForLevel (cls, scores, {roll = null} = {}) {
+		const faces = getHitDieFaces(cls);
+		const base = roll != null ? roll : Math.floor(faces / 2) + 1;
+		return Math.max(1, base + mod(scores.con));
+	}
+
+	global.CbRules = {
+		ABILITIES,
+		ABILITY_NAMES,
+		ABILITY_IMPACT,
+		SKILLS,
+		STANDARD_ARRAY,
+		POINT_BUY_COST,
+		POINT_BUY_BUDGET,
+		STANDARD_LANGUAGES_2014,
+		STANDARD_LANGUAGES_2024,
+		EXOTIC_LANGUAGES,
+		ARTISAN_TOOLS,
+		GAMING_SETS,
+		MUSICAL_INSTRUMENTS,
+		OTHER_TOOLS,
+		mod,
+		fmtMod,
+		profBonus,
+		titleCase,
+		stripUid,
+		pointBuySpent,
+		roll4d6DropLowest,
+		getAbilityOptionSets,
+		describeAbilityOptionSet,
+		resolveAbilityBonuses,
+		validateAbilityPicks,
+		finalScores,
+		parseProficiencyBlock,
+		getClassSkillChoices,
+		getStandardLanguages,
+		getSubclassLevel,
+		getClassFeaturesAtLevel,
+		getSubclassFeaturesAtLevel,
+		getHitDieFaces,
+		getCasterInfo,
+		getSpellSlots,
+		getPactSlots,
+		getMaxSpellLevel,
+		getSpellCounts,
+		getOptionalFeatureGrants,
+		getFeatGrants,
+		getWeaponMasteryCount,
+		findFeatureOptionBlocks,
+		isExpertiseFeature,
+		meetsMulticlassRequirements,
+		checkFeatPrerequisites,
+		getSpeed,
+		getSize,
+		computeAc,
+		getWeaponAction,
+		averageHpAtLevel1,
+		hpGainForLevel,
+		getHpBonusPerLevel,
+		proficiencyText,
+		GENERIC_RACE_ENTRIES,
+	};
+})(globalThis);
