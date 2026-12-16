@@ -1298,10 +1298,10 @@ class AddMenuVideoTab extends AddMenuTab {
 				const pcm = new PanelContentManager_YouTube({board: this._board, panel: this.menu.pnl});
 				if (url.searchParams.get("list")) {
 					// FIXME embedding playlists *should* be possible; what gives?
-					// await pcm.pDoPopulate({state: {u: `https://www.youtube.com/embed/${url.searchParams.get("v")}?list=${url.searchParams.get("list")}`}});
-					await pcm.pDoPopulate({state: {u: `https://www.youtube.com/embed/${url.searchParams.get("v")}`}});
+					// await pcm.pDoPopulate({state: {u: `https://www.youtube-nocookie.com/embed/${url.searchParams.get("v")}?list=${url.searchParams.get("list")}`}});
+					await pcm.pDoPopulate({state: {u: `https://www.youtube-nocookie.com/embed/${url.searchParams.get("v")}`}});
 				} else {
-					await pcm.pDoPopulate({state: {u: `https://www.youtube.com/embed/${url.searchParams.get("v")}`}});
+					await pcm.pDoPopulate({state: {u: `https://www.youtube-nocookie.com/embed/${url.searchParams.get("v")}`}});
 				}
 
 				iptUrlYT.vee.val("");
