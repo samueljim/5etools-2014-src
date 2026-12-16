@@ -81,8 +81,10 @@ export class CbExport {
 			entries: this._entries(b, level),
 			fluff: {entries: b.details?.appearance ? [b.details.appearance] : []},
 		};
+		(b.extraSenses || []).forEach(s => { if (!senses.some(x => x.split(" ")[0] === s.split(" ")[0])) senses.push(s); });
 		if (senses.length) ch.senses = senses;
-		if (b.race?.resist?.length) ch.resist = MiscUtil.copyFast(b.race.resist).filter(r => typeof r === "string");
+		const resist = [...new Set([...(b.race?.resist || []).filter(r => typeof r === "string"), ...(b.extraResist || [])])];
+		if (resist.length) ch.resist = resist;
 		if (b.masteries?.length) ch.weaponMasteries = [...b.masteries];
 		if (b.feats?.length) ch.feats = b.feats.map(f => ({name: f.name, source: f.source}));
 

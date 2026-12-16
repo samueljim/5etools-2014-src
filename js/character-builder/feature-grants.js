@@ -105,6 +105,11 @@
 			extractTags(text, "skill").forEach(s => grants.skills.push(normSkillKey(s)));
 		}
 
+		// Expertise in the skills just chosen (e.g. Knowledge Domain: "proficiency bonus is doubled ... either of those skills")
+		if (grants.skillChoices.length && /proficiency bonus is doubled[^.]*(?:either of those|those|the chosen) skills?/i.test(lower)) {
+			grants.skillChoices[grants.skillChoices.length - 1].expertiseOnChosen = true;
+		}
+
 		// ----- Languages -----
 		if ((m = lower.match(/learn(?:[^.]*?)\b(a|an|one|two|three|\d+) (?:other )?languages? of your choice/))) {
 			grants.languageChoices.push({count: wordToNum(m[1])});

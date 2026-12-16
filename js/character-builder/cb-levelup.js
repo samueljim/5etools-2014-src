@@ -167,8 +167,9 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			const fb = R().resolveAbilityBonuses(set, this._state.asiFeatPicks);
 			for (const ab of R().ABILITIES) bonus[ab] += fb[ab];
 		}
+		const featBonus = this._getFeatAbilityBonusMap();
 		const out = {};
-		for (const ab of R().ABILITIES) out[ab] = Math.min(20, base[ab] + bonus[ab]);
+		for (const ab of R().ABILITIES) out[ab] = Math.min(20, base[ab] + bonus[ab] + featBonus[ab]);
 		return out;
 	}
 
@@ -236,7 +237,29 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 
 	get _isSpellStepNeeded () {
 		const n = this.spellCounts;
-		return !!(n.cantrips || n.spells || n.spellbook || this._getExtraSpellGroups().length);
+		return !!(n.cantrips || n.spells || n.spellbook || this._getExtraSpellGroups().length || this._canSwapSpell || this._canSwapCantrip);
+	}
+
+	/** 2014 known casters and 2024 "change on level" casters may replace one spell when they level up. */
+	get _canSwapSpell () {
+		const c = this.cls;
+		if (!c || this.target?.isNew) return false;
+		return (!!c.spellsKnownProgression || c.preparedSpellsChange === "level") && this._existingSpellRefs(sp => sp.level > 0).length > 0;
+	}
+
+	/** 2024: any caster may replace one cantrip when gaining a level. */
+	get _canSwapCantrip () {
+		const c = this.cls;
+		return !!c && !this.target?.isNew && this._isModern && !!c.cantripProgression && this._existingSpellRefs(sp => sp.level === 0).length > 0;
+	}
+
+	/** Existing spell refs on the sheet, filtered by spell level (from the levels key). */
+	_existingSpellRefs (fn) {
+		const out = [];
+		for (const [lvl, v] of Object.entries(this._character.spells?.levels || {})) {
+			for (const ref of (v.spells || [])) if (fn({level: Number(lvl), ref})) out.push(ref);
+		}
+		return out;
 	}
 
 	_getExtraSpellGroups () {
@@ -271,7 +294,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 
 	_steps () {
 		return LU_STEPS.filter(s => {
-			if (s.id === "lu_choices") return !this.cls || this._hasAsi || this._getFeatureChoicesSafe().length > 0;
+			if (s.id === "lu_choices") return !this.cls || this._hasAsi || this._getFeatureChoicesSafe().length > 0 || this._getBenefitGroups().length > 0;
 			if (s.id === "lu_spells") return !this.cls || this._isSpellStepNeeded;
 			return true;
 		});
@@ -315,7 +338,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 					if (ch.kind === "expertise" && st.expertise.length < ch.count) return `Expertise: choose ${ch.count}`;
 					if (ch.kind === "mcskills" && st.mcSkillPicks.length < ch.count) return `Choose ${ch.count} skill`;
 				}
-				return null;
+				return this._validateFeatBenefits();
 			}
 			case "lu_spells": {
 				const n = this.spellCounts;
@@ -324,6 +347,8 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				if (n.spellbook && (sp.spellbook || []).length < n.spellbook) return `Add ${n.spellbook} spells to your spellbook`;
 				if (!n.spellbook && (sp.spells || []).length < n.spells) return `Choose ${n.spells} new spell${n.spells === 1 ? "" : "s"}`;
 				for (const g of this._getExtraSpellGroups()) if ((sp[g.id] || []).length < g.count) return `${g.label}: choose ${g.count}`;
+				if (st.swapOut && !(sp.swapIn || []).length) return "Choose the spell that replaces the one you're swapping out";
+				if (st.cantripOut && !(sp.cantripIn || []).length) return "Choose the cantrip that replaces the one you're swapping out";
 				return null;
 			}
 			case "lu_review": {
@@ -604,6 +629,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				})));
 			}
 		}
+		this._renderFeatBenefits(main);
 	}
 
 	_renderSubclassDetailAt (sc, level) {
@@ -641,7 +667,42 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				const items = this._filterSpellsByChoose(await this._data.pGetSpells(), g.filter).filter(sp => !known.has(uidOf(sp)));
 				this._renderSpellGroup(main, g.label, items, g.count, st.spellPicks[g.id] || [], (u) => upd(g.id, u), g.id);
 			}
+			if (this._canSwapSpell) {
+				this._renderSwap(main, {
+					title: "Swap a spell (optional)",
+					hint: "When you gain a level you may replace one spell you know with another from your class list.",
+					outKey: "swapOut",
+					inKey: "swapIn",
+					existing: this._existingSpellRefs(sp => sp.level > 0),
+					pool: fresh.filter(sp => sp.level > 0),
+				});
+			}
+			if (this._canSwapCantrip) {
+				this._renderSwap(main, {
+					title: "Swap a cantrip (optional)",
+					hint: "When you gain a level you may replace one cantrip with another from your class list.",
+					outKey: "cantripOut",
+					inKey: "cantripIn",
+					existing: this._existingSpellRefs(sp => sp.level === 0),
+					pool: fresh.filter(sp => sp.level === 0),
+				});
+			}
 		});
+	}
+
+	_renderSwap (main, {title, hint, outKey, inKey, existing, pool}) {
+		const st = this._state;
+		const sec = h("section", {class: "cb__feature-choice"});
+		main.appendChild(sec);
+		sec.appendChild(h("h3", {class: "cb__subhead"}, title));
+		sec.appendChild(h("p", {class: "cb__muted"}, hint));
+		sec.appendChild(h("label", {class: "cb__eq-placeholder"}, h("span", {}, "Replace"),
+			h("select", {class: "form-control", onChange: (e) => this._set({[outKey]: e.target.value || null, spellPicks: {...st.spellPicks, [inKey]: []}})},
+				h("option", {value: ""}, "Keep all my spells"),
+				existing.map(ref => h("option", {value: ref, selected: st[outKey] === ref}, String(ref).split("|")[0])))));
+		if (st[outKey]) {
+			this._renderSpellGroup(sec, `Replacement for ${String(st[outKey]).split("|")[0]}`, pool, 1, st.spellPicks[inKey] || [], (u) => this._set({spellPicks: {...this._state.spellPicks, [inKey]: u}}), inKey);
+		}
 	}
 
 	/* -------------------------------------------- step: review */
@@ -709,9 +770,16 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		ch.proficiencyBonus = `+${prof}`;
 		ch.ruleset ||= this._ruleset;
 
-		// Skills / expertise
-		ch.skillProficiencies = [...new Set([...(ch.skillProficiencies || []), ...this._state.mcSkillPicks])];
-		ch.expertise = [...new Set([...(ch.expertise || []), ...this._state.expertise])];
+		// Skills / expertise / other proficiencies (incl. grants from features and feats gained this level)
+		const grants = this._getResolvedGrants();
+		ch.skillProficiencies = [...new Set([...(ch.skillProficiencies || []), ...this._state.mcSkillPicks, ...grants.skills])];
+		ch.expertise = [...new Set([...(ch.expertise || []), ...this._state.expertise, ...grants.expertise])];
+		if (grants.saves.length) ch.saveProficiencies = [...new Set([...(ch.saveProficiencies || []), ...grants.saves])];
+		if (grants.languages.length) ch.languages = [...new Set([...(ch.languages || []), ...grants.languages])];
+		if (grants.tools.length) ch.toolProficiencies = [...new Set([...(ch.toolProficiencies || []), ...grants.tools])];
+		if (grants.armor.length || grants.weapons.length) ch.bonusProficiencies = [...new Set([...(ch.bonusProficiencies || []), ...grants.armor, ...grants.weapons])];
+		if (grants.resist.length) ch.resist = [...new Set([...(ch.resist || []), ...grants.resist])];
+		if (grants.senses.length) ch.senses = [...new Set([...(ch.senses || []), ...grants.senses])];
 		const isProf = (sk) => ch.skillProficiencies.includes(sk);
 		ch.passive = 10 + R().mod(sc.wis) + (isProf("perception") ? prof : 0) + (ch.expertise.includes("perception") ? prof : 0);
 
@@ -768,6 +836,11 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				ch.spells.dc = 8 + prof + R().mod(sc[ab]);
 				ch.spells.attackBonus = prof + R().mod(sc[ab]);
 			}
+			// Swaps: drop the replaced spell/cantrip (the replacement is added with the new spells below)
+			for (const outRef of [this._state.swapOut, this._state.cantripOut].filter(Boolean)) {
+				for (const lvl of Object.values(ch.spells.levels)) lvl.spells = (lvl.spells || []).filter(r => r !== outRef);
+			}
+			newSpells.push(...byUid(this._state.spellPicks.swapIn), ...byUid(this._state.spellPicks.cantripIn));
 			for (const sp of newSpells) {
 				const k = String(sp.level);
 				const lvl = (ch.spells.levels[k] ||= {spells: []});
@@ -822,6 +895,36 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 	}
 
 	_getSubclassOptionsForAuto () { return this._getSubclassOptions(this.target.cls); }
+
+	/* -------------------------------------------- grants (features + feats) at this level */
+
+	_getGrantFeatures () {
+		const {cls, sub} = this._gainedFeatures();
+		const t = this.target;
+		// A subclass chosen now (late) also brings the features it had at earlier levels? No — only this level's.
+		return [...cls, ...sub, ...this._getChosenFeatureOptionEnts()].filter(f => !(t?.hadSubclass === false && f.gainSubclassFeature));
+	}
+
+	get _benefitsTitle () { return "New proficiencies & feat benefits"; }
+
+	_getBenefitGroups () {
+		const groups = [...this._getFeatGrantInfo().groups];
+		const bag = this._getFeatureGrantBag();
+		const allLangs = [...R().getStandardLanguages(this._ruleset), ...R().EXOTIC_LANGUAGES];
+		const allTools = [...R().ARTISAN_TOOLS, ...R().GAMING_SETS, ...R().MUSICAL_INSTRUMENTS, ...R().OTHER_TOOLS];
+		bag.skillChoices.forEach(g => groups.push({...g, label: `${g.label}: skill proficiency${g.expertiseOnChosen ? " (with expertise)" : ""}`}));
+		bag.languageChoices.forEach(g => groups.push({...g, kind: "language", label: `${g.label}: language`, from: allLangs.filter(l => !(this._character.languages || []).includes(l))}));
+		bag.toolChoices.forEach(g => groups.push({...g, kind: "tool", label: `${g.label}: tool proficiency`, from: allTools}));
+		return groups;
+	}
+
+	_getProficientSkillsForExpertise () {
+		return [...new Set([...(this._character.skillProficiencies || []), ...this._state.mcSkillPicks])].filter(s => !(this._character.expertise || []).includes(s));
+	}
+
+	_getCurrentSaves () { return this._character.saveProficiencies || []; }
+
+	_isFeatAbilityHandledElsewhere (f) { return this._state.asiMode === "feat" && uidOf(f) === this._state.asiFeat; }
 
 	/** Recommended ASI: +2 to the top-priority ability with an even score ≤ 18, else +1 to two odd scores. */
 	_autoFillAsi (patch) {

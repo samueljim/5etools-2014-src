@@ -320,6 +320,10 @@
 		align-items: baseline;
 	}
 
+	&__card--selected &__card-top {
+		padding-right: 26px;
+	}
+
 	&__card-title {
 		font-weight: 700;
 		font-size: 1rem;
@@ -350,8 +354,8 @@
 
 	&__card-check {
 		position: absolute;
-		top: -8px;
-		right: -8px;
+		top: 8px;
+		right: 8px;
 		width: 22px;
 		height: 22px;
 		border-radius: 50%;
@@ -726,8 +730,63 @@
 	}
 
 	&__ms-label {
-		margin-top: 10px;
+		margin-top: 12px;
+		font-size: 0.85rem;
+		font-weight: 700;
+		color: var(--cb-muted);
+	}
+
+	&__chosen {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin: 0 0 10px;
+
+		&:empty {
+			display: none;
+		}
+	}
+
+	&__chosen-chip {
+		display: inline-flex;
+		align-items: center;
+		border: 1px solid var(--cb-accent);
+		background: var(--cb-accent-soft);
+		border-radius: 999px;
+		overflow: hidden;
+		font-size: 0.82rem;
+
+		button {
+			border: 0;
+			background: transparent;
+			color: var(--cb-text);
+			padding: 2px 8px;
+			cursor: pointer;
+		}
+	}
+
+	&__chosen-name {
 		font-weight: 600;
+	}
+
+	&__chosen-x {
+		border-left: 1px solid var(--cb-accent) !important;
+		font-weight: 800;
+
+		&:hover {
+			background: var(--cb-accent) !important;
+			color: #fff !important;
+		}
+	}
+
+	&__eq-ac {
+		margin-left: 8px;
+		padding: 1px 8px;
+		border-radius: 999px;
+		background: var(--cb-accent);
+		color: #fff;
+		font-size: 0.75rem;
+		font-weight: 700;
 	}
 
 	&__feature-choice {
@@ -976,6 +1035,20 @@
 		font-weight: 700;
 	}
 
+	&__footer .ve-btn-primary,
+	&__footer .ve-btn-success {
+		background: var(--cb-accent) !important;
+		border-color: var(--cb-accent) !important;
+		color: #fff !important;
+		font-weight: 700;
+		padding-left: 18px;
+		padding-right: 18px;
+
+		&:disabled {
+			opacity: 0.45;
+		}
+	}
+
 	&__notice {
 		padding: 10px 14px;
 		border-radius: var(--cb-radius);
@@ -1064,6 +1137,24 @@
 	}
 
 	@media (max-width: 860px) {
+		&__header {
+			flex-wrap: wrap;
+		}
+
+		&__name-input {
+			order: 5;
+			flex: 1 1 100%;
+			max-width: none;
+		}
+
+		&__cards {
+			max-height: 50vh;
+		}
+
+		&__ab-row--head > :nth-child(6) {
+			display: none;
+		}
+
 		&__body {
 			grid-template-columns: 1fr;
 		}

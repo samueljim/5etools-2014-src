@@ -59,7 +59,7 @@ const STEP_DEFS = [
 	{id: "class", label: "Class", icon: "⚔️"},
 	{id: "background", label: "Background", icon: "📜"},
 	{id: "abilities", label: "Abilities", icon: "💪"},
-	{id: "proficiencies", label: "Skills & Proficiencies", icon: "🎯"},
+	{id: "proficiencies", label: "Proficiencies", icon: "🎯"},
 	{id: "features", label: "Features", icon: "✨", optional: true},
 	{id: "spells", label: "Spells", icon: "🔮", optional: true},
 	{id: "equipment", label: "Equipment", icon: "🎒"},
@@ -182,7 +182,7 @@ export class CharacterBuilderApp {
 		}
 		// Warm caches used by later steps
 		this._data.pGetSpells();
-		this._data.pGetItems();
+		this._data.pGetItems().then(items => { this._itemsCache = items; this._renderSummary(); });
 		this._render();
 	}
 
@@ -243,6 +243,7 @@ export class CharacterBuilderApp {
 		return [
 			R().resolveAbilityBonuses(this._getRaceBonusSet(), this._getRaceBonusPicks()),
 			R().resolveAbilityBonuses(this._getBgBonusSet(), this._state.bgAbilityPicks),
+			this._getFeatAbilityBonusMap(),
 		];
 	}
 
@@ -266,14 +267,10 @@ export class CharacterBuilderApp {
 			const dupes = [...fixed.values()].filter(v => v.length > 1).length;
 			if (dupes) groups.push({id: "dupe", from: Object.keys(R().SKILLS), count: dupes, kind: "skill", label: "Replacement skills (duplicate proficiency)", isAny: true});
 		}
-		// Feats that grant skill choices (e.g. Skilled)
-		for (const feat of this._getChosenFeats()) {
-			const blk = feat.skillProficiencies ? R().parseProficiencyBlock(feat.skillProficiencies, {kind: "skill"}) : null;
-			blk?.fixed.forEach(sk => add(sk, feat.name));
-			blk?.choices.forEach((g, i) => groups.push({...g, id: `feat:${uidOf(feat)}:${i}`, label: `${feat.name} (feat)`}));
-			const stl = feat.skillToolLanguageProficiencies?.[0]?.choose?.[0];
-			if (stl) groups.push({id: `featstl:${uidOf(feat)}`, from: Object.keys(R().SKILLS), count: stl.count || 1, kind: "skill", label: `${feat.name} (feat) — skills`, isAny: true});
-		}
+		// Class/subclass features that grant skills (e.g. Knowledge Domain, Lore Bard)
+		const bag = this._getFeatureGrantBag();
+		bag.skills.forEach(sk => add(sk, "Feature"));
+		bag.skillChoices.forEach(g => groups.push({...g, label: `${g.label}${g.expertiseOnChosen ? " (with expertise)" : ""}`}));
 		return {fixed, groups};
 	}
 
@@ -281,6 +278,17 @@ export class CharacterBuilderApp {
 		const {fixed, groups} = this._getSkillSources();
 		const out = new Set(fixed.keys());
 		for (const g of groups) (this._state.skillPicks[g.id] || []).slice(0, g.count).forEach(sk => out.add(sk));
+		// Feat-granted skills (chosen in the Features step)
+		if (!this._inSkillsFromFeats) {
+			this._inSkillsFromFeats = true;
+			try {
+				const {fixed: ff, groups: fg} = this._getFeatGrantInfo();
+				ff.skills.forEach(sk => out.add(sk));
+				fg.filter(g => g.kind === "skill" || g.kind === "skilltool").forEach(g => (this._state.featGrantPicks?.[g.id] || []).filter(v => R().SKILLS[v]).forEach(sk => out.add(sk)));
+			} finally {
+				this._inSkillsFromFeats = false;
+			}
+		}
 		return [...out];
 	}
 
@@ -298,6 +306,9 @@ export class CharacterBuilderApp {
 		const bgL = R().parseProficiencyBlock(this.background?.languageProficiencies, {kind: "language"});
 		bgL.fixed.forEach(l => fixed.push(R().titleCase(l)));
 		bgL.choices.forEach((g, i) => groups.push({id: `bg${i}`, from: g.from?.length ? g.from.map(R().titleCase) : (g.languageSet === "standard" ? R().getStandardLanguages(this._ruleset) : [...R().getStandardLanguages(this._ruleset), ...R().EXOTIC_LANGUAGES]), count: g.count, label: "Background languages"}));
+		const bag = this._getFeatureGrantBag();
+		fixed.push(...bag.languages);
+		bag.languageChoices.forEach(g => groups.push({...g, from: [...R().getStandardLanguages(this._ruleset), ...R().EXOTIC_LANGUAGES], label: `${g.label} languages`}));
 		return {fixed: [...new Set(fixed.filter(l => !/^Other$/i.test(l)))], groups};
 	}
 
@@ -320,6 +331,9 @@ export class CharacterBuilderApp {
 		(this.cls?.startingProficiencies?.tools || []).forEach(t => { if (typeof t === "string" && !/choose|any/i.test(t)) fixed.push(R().titleCase(t.replace(/\{@\w+ ([^|}]+)[^}]*\}/g, "$1"))); });
 		addBlock(this.background?.toolProficiencies, "bg", "Background tools");
 		addBlock(this.race?.toolProficiencies, "race", `${this._isModern ? "Species" : "Race"} tools`);
+		const bag = this._getFeatureGrantBag();
+		fixed.push(...bag.tools);
+		bag.toolChoices.forEach(g => groups.push({...g, from: [...R().ARTISAN_TOOLS, ...R().GAMING_SETS, ...R().MUSICAL_INSTRUMENTS, ...R().OTHER_TOOLS], label: `${g.label} tools`}));
 		return {fixed: [...new Set(fixed)], groups};
 	}
 
@@ -335,6 +349,200 @@ export class CharacterBuilderApp {
 		return feats.some(R().isExpertiseFeature) ? 2 : 0;
 	}
 
+	/* -------------------------------------------- grants from features & feats */
+
+	/** Features whose prose grants proficiencies at this point (level-1 class/subclass features + chosen options). */
+	_getGrantFeatures () {
+		return [...R().getClassFeaturesAtLevel(this.cls, 1), ...R().getSubclassFeaturesAtLevel(this.subclass, 1), ...this._getChosenFeatureOptionEnts()];
+	}
+
+	_getChosenFeatureOptionEnts () {
+		const out = [];
+		for (const [id, uids] of Object.entries(this._state.featureOptionPicks || {})) {
+			if (!this._getFeatureChoicesSafe().some(c => c.id === id)) continue;
+			for (const u of uids) {
+				const f = this._findClassFeatureByName(String(u).split("|")[0]);
+				if (f) out.push(f);
+			}
+		}
+		return out;
+	}
+
+	/**
+	 * Proficiencies granted by class/subclass feature text (Bonus Proficiency, Blessings of Knowledge, ...),
+	 * via the conservative text scanner: fixed grants apply automatically, "of your choice" grants become choices.
+	 */
+	_getFeatureGrantBag () {
+		const out = {skills: [], languages: [], tools: [], armor: [], weapons: [], skillChoices: [], languageChoices: [], toolChoices: []};
+		const G = globalThis.CharacterBuilderFeatureGrants;
+		if (!G || !this.cls) return out;
+		for (const f of this._getGrantFeatures()) {
+			if (R().isExpertiseFeature(f)) continue; // handled by the expertise picker
+			const g = G.scanFeatureGrants(f);
+			out.skills.push(...g.skills.map(s => s.replace(/_/g, " ")));
+			out.languages.push(...g.languages.map(R().titleCase));
+			out.tools.push(...g.tools.map(R().titleCase));
+			out.armor.push(...g.armor);
+			out.weapons.push(...g.weapons);
+			g.skillChoices.forEach((c, i) => out.skillChoices.push({id: `fg:${f.name}:s${i}`, kind: "skill", label: f.name, from: c.from, count: c.count, expertiseOnChosen: !!c.expertiseOnChosen}));
+			g.languageChoices.forEach((c, i) => out.languageChoices.push({id: `fg:${f.name}:l${i}`, label: f.name, count: c.count}));
+			g.toolChoices.forEach((c, i) => out.toolChoices.push({id: `fg:${f.name}:t${i}`, label: f.name, count: c.count}));
+		}
+		return out;
+	}
+
+	/** Structured feat benefits: fixed proficiencies plus the choices they need. */
+	_getFeatGrantInfo () {
+		const fixed = {skills: [], tools: [], languages: [], armor: [], weapons: [], saves: [], resist: [], senses: []};
+		const groups = [];
+		const allTools = [...R().ARTISAN_TOOLS, ...R().GAMING_SETS, ...R().MUSICAL_INSTRUMENTS, ...R().OTHER_TOOLS];
+		const allLangs = [...R().getStandardLanguages(this._ruleset), ...R().EXOTIC_LANGUAGES];
+		for (const f of this._getChosenFeats()) {
+			const uid = uidOf(f);
+			const sk = R().parseProficiencyBlock(f.skillProficiencies, {kind: "skill"});
+			fixed.skills.push(...sk.fixed.filter(s => R().SKILLS[s]));
+			sk.choices.forEach((c, i) => groups.push({id: `fe:${uid}:sk${i}`, kind: "skill", label: `${f.name}: skill proficiency`, from: c.from?.length ? c.from : Object.keys(R().SKILLS), count: c.count}));
+			const tl = R().parseProficiencyBlock(f.toolProficiencies, {kind: "tool"});
+			fixed.tools.push(...tl.fixed.map(R().titleCase));
+			tl.choices.forEach((c, i) => groups.push({id: `fe:${uid}:tl${i}`, kind: "tool", label: `${f.name}: tool proficiency`, from: c.from?.length ? c.from : allTools, count: c.count}));
+			const lg = R().parseProficiencyBlock(f.languageProficiencies, {kind: "language"});
+			fixed.languages.push(...lg.fixed.map(R().titleCase));
+			lg.choices.forEach((c, i) => groups.push({id: `fe:${uid}:lg${i}`, kind: "language", label: `${f.name}: language`, from: c.from?.length ? c.from.map(R().titleCase) : allLangs, count: c.count}));
+			(f.skillToolLanguageProficiencies?.[0]?.choose || []).forEach((c, i) => {
+				const from = [];
+				if ((c.from || []).includes("anySkill")) from.push(...Object.keys(R().SKILLS));
+				if ((c.from || []).includes("anyTool") || (c.from || []).includes("anyArtisansTool")) from.push(...allTools);
+				if ((c.from || []).includes("anyLanguage")) from.push(...allLangs);
+				groups.push({id: `fe:${uid}:stl${i}`, kind: "skilltool", label: `${f.name}: skills or tools`, from, count: c.count || 1});
+			});
+			const sv = f.savingThrowProficiencies?.[0];
+			if (sv) {
+				Object.keys(sv).filter(k => sv[k] === true && R().ABILITIES.includes(k)).forEach(ab => fixed.saves.push(ab));
+				if (sv.choose) {
+					// Resilient-style feats: the saving throw is the ability you increased, not a separate pick
+					if (f.ability?.[0]?.choose) fixed.saves.push(...(this._state.featAbilityPicks?.[uid]?.[0] || []).filter(Boolean));
+					else groups.push({id: `fe:${uid}:sv`, kind: "save", label: `${f.name}: saving throw`, from: sv.choose.from || R().ABILITIES, count: sv.choose.count || 1});
+				}
+			}
+			const ex = f.expertise?.[0];
+			if (ex?.anyProficientSkill) groups.push({id: `fe:${uid}:ex`, kind: "expertise", label: `${f.name}: expertise`, from: null, count: ex.anyProficientSkill});
+			const ar = f.armorProficiencies?.[0];
+			if (ar) Object.keys(ar).filter(k => ar[k] === true).forEach(k => fixed.armor.push(k === "shield" ? "shields" : `${k} armor`));
+			const wp = f.weaponProficiencies?.[0];
+			if (wp) Object.keys(wp).filter(k => wp[k] === true).forEach(k => fixed.weapons.push(/^(simple|martial)$/.test(k) ? `${k} weapons` : R().titleCase(R().stripUid(k))));
+			(f.resist || []).filter(r => typeof r === "string").forEach(r => fixed.resist.push(r));
+			const sen = f.senses?.[0];
+			if (sen) Object.entries(sen).forEach(([k, v]) => { if (typeof v === "number") fixed.senses.push(`${R().titleCase(k)} ${v} ft.`); });
+		}
+		return {fixed, groups};
+	}
+
+	_getFeatAbilitySets () {
+		return this._getChosenFeats()
+			.filter(f => !this._isFeatAbilityHandledElsewhere(f))
+			.map(f => ({feat: f, set: R().getAbilityOptionSets(f.ability)[0]}))
+			.filter(x => x.set && (x.set.choices.length || Object.keys(x.set.fixed).length));
+	}
+
+	_isFeatAbilityHandledElsewhere () { return false; }
+
+	_getFeatAbilityBonusMap () {
+		const out = Object.fromEntries(R().ABILITIES.map(a => [a, 0]));
+		for (const {feat, set} of this._getFeatAbilitySets()) {
+			const b = R().resolveAbilityBonuses(set, this._state.featAbilityPicks?.[uidOf(feat)] || []);
+			for (const ab of R().ABILITIES) out[ab] += b[ab];
+		}
+		return out;
+	}
+
+	/** Choice groups shown in the "benefits" section (feats; level-up adds feature-granted choices). */
+	_getBenefitGroups () { return this._getFeatGrantInfo().groups; }
+
+	get _benefitsTitle () { return "Feat benefits"; }
+
+	_validateFeatBenefits () {
+		for (const g of this._getBenefitGroups()) if ((this._state.featGrantPicks?.[g.id] || []).length < g.count) return `${g.label}: choose ${g.count}`;
+		for (const {feat, set} of this._getFeatAbilitySets()) {
+			const err = R().validateAbilityPicks(set, this._state.featAbilityPicks?.[uidOf(feat)] || []);
+			if (err) return `${feat.name}: ${err}`;
+		}
+		return null;
+	}
+
+	/** Proficient skills for expertise pickers. */
+	_getProficientSkillsForExpertise () { return this.skills; }
+
+	_renderFeatBenefits (main) {
+		const groups = this._getBenefitGroups();
+		const abilitySets = this._getFeatAbilitySets();
+		if (!groups.length && !abilitySets.length) return;
+		const st = this._state;
+		const sec = h("section", {class: "cb__feature-choice"});
+		main.appendChild(sec);
+		sec.appendChild(h("h3", {class: "cb__subhead"}, this._benefitsTitle));
+		for (const {feat, set} of abilitySets) {
+			sec.appendChild(h("div", {class: "cb__ms-label"}, feat.savingThrowProficiencies?.[0]?.choose ? `${feat.name}: ability increase (you also gain proficiency in its saving throw)` : `${feat.name}: ability increase`));
+			this._renderBonusPicker(sec, set, st.featAbilityPicks?.[uidOf(feat)] || [], (picks) => this._set({featAbilityPicks: {...(st.featAbilityPicks || {}), [uidOf(feat)]: picks}}));
+		}
+		const have = {
+			skill: new Set(this._getProficientSkillsForExpertise()),
+			save: new Set(this._getCurrentSaves()),
+		};
+		const rendered = groups.map(g => {
+			let from = g.from;
+			if (g.kind === "expertise") from = [...have.skill];
+			if (g.kind === "save") from = (g.from || []).filter(ab => !have.save.has(ab));
+			if (g.kind === "skill") from = (g.from || []).filter(sk => !have.skill.has(sk));
+			const label = g.kind === "save" ? (v) => R().ABILITY_NAMES[v] : null;
+			return {...g, from, labelFn: label};
+		});
+		for (const g of rendered) {
+			const cur = st.featGrantPicks?.[g.id] || [];
+			sec.appendChild(h("div", {class: "cb__ms-label"}, `${g.label} — choose ${g.count}`, h("span", {class: "cb__count"}, ` ${cur.length}/${g.count}`)));
+			sec.appendChild(h("div", {class: "cb__chips cb__chips--pick"}, (g.from || []).map(v => {
+				const on = cur.includes(v);
+				return h("button", {
+					class: `cb__chip cb__chip--btn ${on ? "cb__chip--on" : ""}`,
+					disabled: !on && cur.length >= g.count,
+					onClick: () => this._set({featGrantPicks: {...(st.featGrantPicks || {}), [g.id]: on ? cur.filter(x => x !== v) : [...cur, v]}}),
+				}, g.labelFn ? g.labelFn(v) : R().titleCase(v));
+			})));
+		}
+	}
+
+	_getCurrentSaves () { return this.cls?.proficiency || []; }
+
+	/** Everything granted by features + feats, resolved with the player's picks (used when exporting). */
+	_getResolvedGrants () {
+		const bag = this._getFeatureGrantBag();
+		const {fixed} = this._getFeatGrantInfo();
+		const groups = this._getBenefitGroups();
+		const picks = (id) => this._state.featGrantPicks?.[id] || [];
+		const out = {
+			skills: [...bag.skills, ...fixed.skills],
+			tools: [...bag.tools, ...fixed.tools],
+			languages: [...bag.languages, ...fixed.languages],
+			armor: [...bag.armor, ...fixed.armor],
+			weapons: [...bag.weapons, ...fixed.weapons],
+			saves: [...fixed.saves],
+			expertise: [],
+			resist: fixed.resist,
+			senses: fixed.senses,
+		};
+		for (const g of groups) {
+			const p = picks(g.id);
+			if (g.kind === "skill") out.skills.push(...p);
+			if (g.kind === "tool") out.tools.push(...p);
+			if (g.kind === "language") out.languages.push(...p);
+			if (g.kind === "save") out.saves.push(...p);
+			if (g.kind === "expertise") out.expertise.push(...p);
+			if (g.kind === "skilltool") p.forEach(v => (R().SKILLS[v] ? out.skills : out.tools).push(R().SKILLS[v] ? v : R().titleCase(v)));
+		}
+		// Expertise in skills chosen through a feature that grants it (Knowledge Domain)
+		for (const g of bag.skillChoices) if (g.expertiseOnChosen) out.expertise.push(...(this._state.skillPicks?.[g.id] || this._state.featGrantPicks?.[g.id] || []));
+		return out;
+	}
+
 	/* -------------------------------------------- feature choices */
 
 	/** All choices the Features step needs, derived from class/subclass/race/background data. */
@@ -342,7 +550,7 @@ export class CharacterBuilderApp {
 		const out = [];
 		const c = this.cls;
 		if (!c) return out;
-		if (this._needsSubclassNow) out.push({id: "subclass", kind: "subclass", label: c.subclassTitle || "Subclass", count: 1});
+		// (Subclasses gained at level 1 are chosen in the Class step, so their grants are known before Proficiencies)
 
 		for (const src of [c, this.subclass].filter(Boolean)) {
 			R().getOptionalFeatureGrants(src, 1).forEach((g, i) => out.push({id: `optf:${src.name}:${i}`, kind: "optionalfeature", label: g.name, count: g.count, featureType: g.featureType}));
@@ -443,7 +651,7 @@ export class CharacterBuilderApp {
 		const st = this._state;
 		switch (stepId) {
 			case "species": return this.race ? null : `Choose a ${this._isModern ? "species" : "race"}`;
-			case "class": return this.cls ? null : "Choose a class";
+			case "class": return !this.cls ? "Choose a class" : (this._needsSubclassNow && !this.subclass ? `Choose your ${this.cls.subclassTitle || "subclass"}` : null);
 			case "background": return this.background ? null : "Choose a background";
 			case "abilities": {
 				const base = this._getBaseScores();
@@ -479,7 +687,7 @@ export class CharacterBuilderApp {
 					if (ch.kind === "featureOption" && (st.featureOptionPicks[ch.id] || []).length < ch.count) return `${ch.label}: choose ${ch.count}`;
 					if (ch.kind === "mastery" && st.masteries.length < ch.count) return `Weapon Mastery: choose ${ch.count}`;
 				}
-				return null;
+				return this._validateFeatBenefits();
 			}
 			case "spells": {
 				const n = this.spellCounts;
@@ -621,7 +829,11 @@ export class CharacterBuilderApp {
 
 		el.appendChild(h("div", {class: "cb__sum-vitals"},
 			this._vital("HP", hp ?? "—", c ? `d${R().getHitDieFaces(c)} + Con` : "Pick a class"),
-			this._vital("AC", R().computeAc({scores: sc, classNames: c ? [c.name] : []}).ac, "Before armor"),
+			(() => {
+				const {armor, shield} = this._getEquippedArmorSync();
+				const ac = R().computeAc({scores: sc, armor, shield, classNames: c ? [c.name] : []});
+				return this._vital("AC", ac.ac, armor ? armor.name : (shield ? "Shield" : "Unarmored"));
+			})(),
 			this._vital("Speed", speed ? `${speed} ft.` : "—"),
 			this._vital("Prof.", `+${prof}`),
 		));
@@ -655,6 +867,21 @@ export class CharacterBuilderApp {
 			el.appendChild(h("div", {class: "cb__sum-section"}, "Spellcasting"));
 			el.appendChild(h("div", {class: "cb__sum-text"}, `${R().ABILITY_NAMES[caster.ability]} • Save DC ${8 + prof + abMod} • Attack ${R().fmtMod(prof + abMod)}`));
 		}
+	}
+
+	/** Armor/shield from the current equipment picks, using the cached item list (null until loaded). */
+	_getEquippedArmorSync () {
+		const items = this._itemsCache;
+		if (!items || !this.cls) return {armor: null, shield: null};
+		const find = (uid) => {
+			const [name, src] = String(uid).toLowerCase().split("|");
+			return items.find(it => it.name.toLowerCase() === name && (!src || it.source.toLowerCase() === src)) || items.find(it => it.name.toLowerCase() === name);
+		};
+		const resolved = this._getChosenEquipmentEntries().map(({it}) => typeof it === "string" ? find(it) : it?.item ? find(it.item) : null).filter(Boolean);
+		const type = (it) => String(it.type || "").split("|")[0];
+		const armor = resolved.filter(it => ["LA", "MA", "HA"].includes(type(it))).sort((a, b) => (b.ac || 0) - (a.ac || 0))[0] || null;
+		const shield = resolved.find(it => type(it) === "S") || null;
+		return {armor, shield};
 	}
 
 	_getHpCtx () {
@@ -699,7 +926,9 @@ export class CharacterBuilderApp {
 				onClick: () => this._set({bookScope: {...(this._state.bookScope || {}), [scopeKey]: id}}),
 			}, label))) : null;
 		const grid = h("div", {class: "cb__cards", role: "listbox", "aria-multiselectable": max > 1 ? "true" : null});
-		left.append(h("div", {class: "cb__picker-tools"}, search, counter), scope, grid);
+		const chosen = max > 1 ? h("div", {class: "cb__chosen", "aria-label": "Chosen"}) : null;
+		left.append(h("div", {class: "cb__picker-tools"}, search, counter), scope, chosen, grid);
+		const byUid = new Map(opts.items.map(it => [uidOf(it), it]));
 
 		const showDetail = (ent) => {
 			this._detailEnt = ent;
@@ -721,6 +950,17 @@ export class CharacterBuilderApp {
 			grid.innerHTML = "";
 			const vis = items.filter(it => !q || it.name.toLowerCase().includes(q) || srcAbv(it.source).toLowerCase().includes(q));
 			if (counter) counter.textContent = `${selected.length} / ${max} chosen`;
+			if (chosen) {
+				chosen.innerHTML = "";
+				selected.forEach(uid => {
+					const ent = byUid.get(uid);
+					if (!ent) return;
+					chosen.appendChild(h("span", {class: "cb__chosen-chip"},
+						h("button", {class: "cb__chosen-name", title: "Show details", onClick: () => showDetail(ent)}, ent.name),
+						h("button", {class: "cb__chosen-x", "aria-label": `Remove ${ent.name}`, title: "Remove", onClick: () => { selected.splice(selected.indexOf(uid), 1); onChange([...selected]); }}, "×"),
+					));
+				});
+			}
 			if (!vis.length) grid.appendChild(h("div", {class: "cb__empty"}, emptyText));
 			for (const ent of vis.slice(0, 300)) {
 				const uid = uidOf(ent);
@@ -909,7 +1149,44 @@ export class CharacterBuilderApp {
 			}
 		}
 		this._autoFillAsi?.(patch);
+		const pickedSubclassNow = !!patch.subclass && !st.subclass;
 		this._set(patch, {rerender: false});
+		// A subclass picked just now can unlock more choices (e.g. Battle Master maneuvers): fill those too
+		if (pickedSubclassNow) return this._pAutoFillFeatureChoices();
+		this._autoFillBenefits();
+	}
+
+	/** Second pass: fill feat/feature benefit choices (they depend on the feats just picked). */
+	_autoFillBenefits () {
+		const st = this._state;
+		const prio = R().getAbilityPriority(this.cls);
+		const langPref = ["Elvish", "Dwarvish", "Draconic", "Giant", "Halfling", "Gnomish", "Goblin", "Orc", "Celestial", "Sylvan", "Infernal", "Abyssal"];
+		const grantPicks = {...(st.featGrantPicks || {})};
+		const haveSkills = new Set(this._getProficientSkillsForExpertise());
+		const haveSaves = new Set(this._getCurrentSaves());
+		for (const g of this._getBenefitGroups()) {
+			const cur = [...(grantPicks[g.id] || [])];
+			let pool;
+			if (g.kind === "skill") pool = R().rankSkills((g.from || []).filter(sk => !haveSkills.has(sk)), this.scores, this.cls);
+			else if (g.kind === "expertise") pool = R().rankSkills([...haveSkills], this.scores, this.cls);
+			else if (g.kind === "save") pool = prio.filter(ab => (g.from || R().ABILITIES).includes(ab) && !haveSaves.has(ab));
+			else if (g.kind === "language") pool = [...langPref.filter(l => (g.from || []).includes(l)), ...(g.from || [])];
+			else if (g.kind === "skilltool") pool = [...R().rankSkills((g.from || []).filter(v => R().SKILLS[v] && !haveSkills.has(v)), this.scores, this.cls), ...(g.from || []).filter(v => !R().SKILLS[v])];
+			else pool = g.from || [];
+			for (const v of pool) { if (cur.length >= g.count) break; if (!cur.includes(v)) cur.push(v); }
+			grantPicks[g.id] = cur;
+		}
+		const featAbilityPicks = {...(st.featAbilityPicks || {})};
+		for (const {feat, set} of this._getFeatAbilitySets()) {
+			const k = uidOf(feat);
+			if (!R().validateAbilityPicks(set, featAbilityPicks[k] || [])) continue;
+			if (feat.savingThrowProficiencies?.[0]?.choose) {
+				// Resilient: pick the most important ability whose save you don't already have
+				const ab = prio.find(a => set.choices[0]?.from.includes(a) && !haveSaves.has(a) && this.scores[a] < 20);
+				featAbilityPicks[k] = [[ab]];
+			} else featAbilityPicks[k] = R().recommendBonusPicks(set, this.cls, this.scores);
+		}
+		this._set({featGrantPicks: grantPicks, featAbilityPicks}, {rerender: false});
 	}
 
 	_getSubclassOptionsForAuto () {
@@ -1001,8 +1278,24 @@ export class CharacterBuilderApp {
 				};
 			},
 			detail: (c) => this._renderClassDetail(c),
-			onChange: ([uid]) => this._set({cls: uid, subclass: null, skillPicks: {}, expertise: [], optFeaturePicks: {}, featPicks: {}, featureOptionPicks: {}, masteries: [], spellPicks: {cantrips: [], spells: [], spellbook: []}, equipment: {...this._getInitialState().equipment}}),
+			onChange: ([uid]) => this._set({cls: uid, subclass: null, skillPicks: {}, expertise: [], optFeaturePicks: {}, featPicks: {}, featureOptionPicks: {}, featGrantPicks: {}, featAbilityPicks: {}, masteries: [], spellPicks: {cantrips: [], spells: [], spellbook: []}, equipment: {...this._getInitialState().equipment}}),
 		});
+
+		// Classes that choose their subclass at level 1 (2014 Cleric, Sorcerer, Warlock) pick it here
+		if (this._needsSubclassNow) {
+			const sec = h("section", {class: "cb__feature-choice cb__subclass-now"});
+			main.appendChild(sec);
+			sec.appendChild(h("h3", {class: "cb__subhead"}, `Choose your ${this.cls.subclassTitle || "subclass"}`));
+			sec.appendChild(h("p", {class: "cb__muted"}, `${this.cls.name}s choose their ${String(this.cls.subclassTitle || "subclass").toLowerCase()} at level 1. It grants extra features, and sometimes spells or proficiencies.`));
+			this._renderPicker(sec, {
+				items: this._data.getSubclassesFor(this.cls),
+				scopeKey: "subclass",
+				selected: this._state.subclass ? [this._state.subclass] : [],
+				card: (sc) => ({subtitle: R().getSubclassFeaturesAtLevel(sc, 1).map(f => f.name).filter(n => n !== sc.name).slice(0, 3).join(", ")}),
+				detail: (sc) => this._renderSubclassDetail(sc),
+				onChange: ([uid]) => this._set({subclass: uid, skillPicks: {}, languages: {}, tools: {}, expertise: [], spellPicks: {cantrips: [], spells: [], spellbook: []}}),
+			});
+		}
 	}
 
 	_renderClassDetail (c) {
@@ -1278,12 +1571,12 @@ export class CharacterBuilderApp {
 	_renderMultiSelectGroups (main, groups, picksMap, onChange, exclude = new Set()) {
 		for (const g of groups) {
 			const cur = picksMap[g.id] || [];
-			main.appendChild(h("div", {class: "cb__ms-label"}, `${g.label}: choose ${g.count}`, h("span", {class: "cb__count"}, ` ${cur.length}/${g.count}`)));
+			main.appendChild(h("div", {class: "cb__ms-label"}, `${g.label} — choose ${g.count}`, h("span", {class: "cb__count"}, ` ${cur.length}/${g.count}`)));
 			main.appendChild(h("div", {class: "cb__chips cb__chips--pick"}, (g.from || []).filter(v => !exclude.has(v)).map(v => {
 				const on = cur.includes(v);
 				return h("button", {class: `cb__chip cb__chip--btn ${on ? "cb__chip--on" : ""}`,
 					disabled: !on && cur.length >= g.count,
-					onClick: () => onChange(g.id, on ? cur.filter(x => x !== v) : [...cur, v])}, v);
+					onClick: () => onChange(g.id, on ? cur.filter(x => x !== v) : [...cur, v])}, R().titleCase(v));
 			})));
 		}
 	}
@@ -1368,6 +1661,7 @@ export class CharacterBuilderApp {
 				this._renderMasteryPicker(sec, ch.count);
 			}
 		}
+		this._renderFeatBenefits(main);
 	}
 
 	_findClassFeatureByName (name) {
@@ -1534,7 +1828,7 @@ export class CharacterBuilderApp {
 				main.appendChild(h("div", {class: "cb__eq-options"}, keys.map(k => h("button", {
 					class: `cb__eq-option ${cur === k ? "cb__eq-option--on" : ""}`,
 					onClick: () => setEq({groupPicks: {...eq.groupPicks, [`${keyPrefix}${gi}`]: k}}),
-				}, h("div", {class: "cb__eq-option-key"}, `Option ${k.toUpperCase()}`), renderItemList(grp[k])))));
+				}, h("div", {class: "cb__eq-option-key"}, `Option ${k.toUpperCase()}`, this._getOptionAcLabel(grp[k])), renderItemList(grp[k])))));
 			});
 		};
 
@@ -1563,6 +1857,23 @@ export class CharacterBuilderApp {
 				}
 			});
 		}
+	}
+
+	/** "AC 16" badge for an equipment option containing armor (uses cached items; empty until loaded). */
+	_getOptionAcLabel (arr) {
+		const items = this._itemsCache;
+		if (!items) return null;
+		const find = (uid) => {
+			const [name, src] = String(uid).toLowerCase().split("|");
+			return items.find(it => it.name.toLowerCase() === name && (!src || it.source.toLowerCase() === src)) || items.find(it => it.name.toLowerCase() === name);
+		};
+		const resolved = (arr || []).map(it => typeof it === "string" ? find(it) : it?.item ? find(it.item) : null).filter(Boolean);
+		const type = (it) => String(it.type || "").split("|")[0];
+		const armor = resolved.find(it => ["LA", "MA", "HA"].includes(type(it)));
+		const shield = resolved.find(it => type(it) === "S");
+		if (!armor && !shield) return null;
+		const ac = R().computeAc({scores: this.scores, armor, shield, classNames: [this.cls?.name]}).ac;
+		return h("span", {class: "cb__eq-ac", title: "Armor Class with this option"}, `AC ${ac}`);
 	}
 
 	_equipmentTypeLabel (t) {
@@ -1748,6 +2059,7 @@ export class CharacterBuilderApp {
 		});
 
 		const subFeatures = this.subclass ? R().getSubclassFeaturesAtLevel(this.subclass, 1) : [];
+		const grants = this._getResolvedGrants();
 		const build = {
 			ruleset: this._ruleset,
 			name: this._state.name.trim() || "Unnamed hero",
@@ -1758,13 +2070,15 @@ export class CharacterBuilderApp {
 			subclass: this.subclass,
 			background: this.background,
 			scores: sc,
-			saves: c?.proficiency || [],
-			skills: this.skills,
-			expertise: this._state.expertise.filter(e => R().SKILLS[e]),
-			languages: this.languages,
-			tools: [...this.tools, ...this._state.expertise.filter(e => !R().SKILLS[e]).map(e => `${R().titleCase(e)} (expertise)`)],
-			armorProfs: (c?.startingProficiencies?.armor || []).map(a => typeof a === "object" ? a.proficiency : R().proficiencyText(a)).filter(Boolean),
-			weaponProfs: (c?.startingProficiencies?.weapons || []).map(R().proficiencyText).filter(Boolean),
+			saves: [...new Set([...(c?.proficiency || []), ...grants.saves])],
+			skills: [...new Set([...this.skills, ...grants.skills])],
+			expertise: [...new Set([...this._state.expertise.filter(e => R().SKILLS[e]), ...grants.expertise])],
+			languages: [...new Set([...this.languages, ...grants.languages])],
+			tools: [...new Set([...this.tools, ...grants.tools, ...this._state.expertise.filter(e => !R().SKILLS[e]).map(e => `${R().titleCase(e)} (expertise)`)])],
+			armorProfs: [...new Set([...(c?.startingProficiencies?.armor || []).map(a => typeof a === "object" ? a.proficiency : R().proficiencyText(a)).filter(Boolean), ...grants.armor.map(a => a.replace(/ armor$/, "").replace(/^shields$/, "shield"))])],
+			weaponProfs: [...new Set([...(c?.startingProficiencies?.weapons || []).map(R().proficiencyText).filter(Boolean), ...grants.weapons.map(w => w.replace(/ weapons$/, ""))])],
+			extraResist: grants.resist,
+			extraSenses: grants.senses,
 			feats: this._getChosenFeats(),
 			optionalFeatures: this._getChosenOptionalFeatures(),
 			chosenFeatureOptions: optPicks,
