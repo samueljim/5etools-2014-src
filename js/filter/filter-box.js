@@ -1,5 +1,6 @@
 import {EVNT_VALCHANGE, SOURCE_HEADER, SUB_HASH_PREFIX_LENGTH, TITLE_BTN_RESET} from "./filter-constants.js";
 import {FilterRegistry} from "./filter-registry.js";
+import {RulesetUtil} from "../utils-ruleset.js";
 import {FilterSnapshotManager} from "./snapshot/filter-snapshot-manager.js";
 
 export class FilterBox extends ProxyBase {
@@ -112,7 +113,13 @@ export class FilterBox extends ProxyBase {
 	}
 	// endregion
 
-	_getNamespacedStorageKey () { return `${FilterBox._STORAGE_KEY}${this._namespace ? `.${this._namespace}` : ""}`; }
+	// Fork: saved filter state is kept per ruleset. The ruleset changes the default filters (which edition's
+	// content is shown), and a page's saved state would otherwise override them after switching. Classic keeps
+	// the original key so existing users' saved filters carry over.
+	_getNamespacedStorageKey () {
+		const rulesetSuffix = RulesetUtil.isClassic() ? "" : `.ruleset-${RulesetUtil.getRuleset()}`;
+		return `${FilterBox._STORAGE_KEY}${this._namespace ? `.${this._namespace}` : ""}${rulesetSuffix}`;
+	}
 	getNamespacedHashKey (k) { return `${k || "_".repeat(SUB_HASH_PREFIX_LENGTH)}${this._namespace ? `.${this._namespace}` : ""}`; }
 
 	async pGetStoredActiveSources () {

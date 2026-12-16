@@ -1,6 +1,7 @@
 import {OmnisearchState} from "./omnisearch-state.js";
 import {VetoolsConfig} from "../utils-config/utils-config-config.js";
 import {SITE_STYLE__CLASSIC} from "../consts.js";
+import {RulesetUtil} from "../utils-ruleset.js";
 import {SyntaxMetaCategories, SyntaxMetaGroup, SyntaxMetaPageRange, SyntaxMetaSource} from "./omnisearch-models.js";
 import {PARTNERED_CONTENT_MODE_ALL, PARTNERED_CONTENT_MODE_LOCAL, PARTNERED_CONTENT_MODE_NONE} from "./omnisearch-consts.js";
 
@@ -257,8 +258,12 @@ export class OmnisearchBacking {
 			results = results.filter(res => !res.doc.s || !SourceUtil.isNonstandardSourceWotc(res.doc.s));
 		}
 
+		// Fork: the "Other edition" toggle is relative to the active ruleset. Classic hides 2024-rules content;
+		// Modern hides legacy (2014) content, as upstream.
 		if (!OmnisearchState.isShowLegacy) {
-			results = results.filter(res => !res.doc.s || !SourceUtil.isLegacySourceWotc(res.doc.s));
+			results = RulesetUtil.isClassic()
+				? results.filter(res => !res.doc.s || !RulesetUtil.isModernSource(res.doc.s))
+				: results.filter(res => !res.doc.s || !SourceUtil.isLegacySourceWotc(res.doc.s));
 		}
 
 		if (!OmnisearchState.isShowBlocklisted && ExcludeUtil.getList().length) {
@@ -467,6 +472,7 @@ export class OmnisearchBacking {
 		if ((styleHint !== SITE_STYLE__CLASSIC ? this._SOURCES_CORE_MODERN : this._SOURCES_CORE_LEGACY).has(result.doc.s)) result.score *= 1.1;
 		if (SourceUtil.isNonstandardSource(result.doc.s)) result.score *= 0.66;
 		if (styleHint !== SITE_STYLE__CLASSIC && SourceUtil.isLegacySourceWotc(result.doc.s)) result.score *= 0.75;
+		if (styleHint === SITE_STYLE__CLASSIC && RulesetUtil.isModernSource(result.doc.s)) result.score *= 0.75; // Fork
 
 		if (this._CATEGORIES_DEPRIORITIZED.has(result.doc.c)) result.score *= 0.5;
 		if (this._CATEGORIES_DEPRIORITIZED_MORE.has(result.doc.c)) result.score *= 0.38;

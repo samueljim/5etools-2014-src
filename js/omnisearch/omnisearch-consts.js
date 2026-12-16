@@ -24,8 +24,8 @@ export class OmnisearchConsts {
 		propOmnisearch: "isShowLegacy",
 		fnAddHookOmnisearch: "addHookLegacy",
 		fnDoToggleOmnisearch: "doToggleLegacy",
-		title: "Include legacy content results",
-		text: "Legacy",
+		title: "Include results from the other rules edition (2014 ↔ 2024). Change your edition in Preferences → Ruleset.",
+		text: "Other edition",
 	};
 	static BTN_META_SRD_ONLY = {
 		propOmnisearch: "isSrdOnly",
