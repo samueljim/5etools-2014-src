@@ -39,22 +39,18 @@
 		},
 	];
 
+	/**
+	 * Level the class gains its subclass. Read from the `gainSubclassFeature` reference's level
+	 * ("Martial Archetype|Fighter||3"), which is correct for both 2014 and 2024 data.
+	 * (Previously used the feature's array index as its level, which was wrong for almost every class.)
+	 */
 	function getSubclassLevel (className, classData) {
-		if (classData?.class?.[0]?.classFeatures) {
-			const features = classData.class[0].classFeatures;
-			for (let i = 0; i < features.length; i++) {
-				const lvl = i + 1;
-				const levelFeatures = features[i];
-				const arr = Array.isArray(levelFeatures) ? levelFeatures : [levelFeatures];
-				for (const feat of arr) {
-					const str = typeof feat === "string" ? feat : feat?.classFeature || "";
-					if (/gainSubclassFeature/i.test(JSON.stringify(feat)) || /archetype|path|circle|college|domain|oath|origin|patron|tradition|specialty/i.test(str)) {
-						// Prefer explicit gainSubclassFeature object form
-						if (typeof feat === "object" && feat.gainSubclassFeature) return lvl;
-					}
-					if (typeof feat === "object" && feat.gainSubclassFeature) return lvl;
-				}
-			}
+		const classEntry = classData?.class?.[0] || (classData?.classFeatures ? classData : null);
+		if (classEntry?.classFeatures) {
+			if (global.CharacterRuleset?.getSubclassLevel) return global.CharacterRuleset.getSubclassLevel(classEntry);
+			const ref = classEntry.classFeatures.find(f => typeof f === "object" && f.gainSubclassFeature)?.classFeature;
+			const lvl = ref ? Number(String(ref).split("|")[3]) : NaN;
+			if (Number.isFinite(lvl) && lvl > 0) return lvl;
 		}
 		return SUBCLASS_LEVELS[className] || null;
 	}

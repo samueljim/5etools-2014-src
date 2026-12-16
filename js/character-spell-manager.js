@@ -504,10 +504,12 @@ function createCharacterSpellManager () {
 
 			// Use the page filter provided by the class (constructed in constructor via super)
 			// Initialize filter box using the SAME pattern as ListPage
+			// Upstream's FilterBox/List take plain elements now (the jQuery `$iptSearch`/`$wrpList`/... options were
+			// removed), which left the list container undefined and the spell picker empty.
 			this._filterBox = await this._pageFilter.pInitFilterBox({
-				$iptSearch: $iptSearch,
-				$wrpFormTop: $modal.find(`#filter-search-group`),
-				$btnReset: $btnReset,
+				iptSearch: $iptSearch[0],
+				wrpFormTop: $modal.find(`#filter-search-group`)[0],
+				btnReset: $btnReset[0],
 			});
 
 			// Ensure any persisted state is fully loaded before attempting to reset it.
@@ -530,8 +532,8 @@ function createCharacterSpellManager () {
 			const $listContainer = $modal.find("#list");
 			const pFnGetFluff = Renderer.spell.pGetFluff.bind(Renderer.spell);
 			this._list = new List({
-				$iptSearch: $iptSearch,
-				$wrpList: $listContainer,
+				iptSearch: $iptSearch[0],
+				wrpList: $listContainer[0],
 				fnSort: PageFilterSpells.sortSpells,
 				syntax: new ListSyntaxSpells({fnGetDataList: () => this._dataList, pFnGetFluff}),
 				isBindFindHotkey: true,

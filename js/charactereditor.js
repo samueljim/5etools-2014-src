@@ -250,8 +250,10 @@ class CharacterEditorPage {
 				]);
 				const racesJson = await rRes.json();
 				const bgsJson = await bRes.json();
-				const races = racesJson.race || [];
-				const backgrounds = bgsJson.background || [];
+				// New character: offer only the site ruleset's options (data holds both 2014 and 2024 versions)
+				const ruleset = CharacterRuleset.getSiteRuleset();
+				const races = CharacterRuleset.filterOptions(racesJson.race || [], ruleset);
+				const backgrounds = CharacterRuleset.filterOptions(bgsJson.background || [], ruleset);
 				const $race = $modalInner.find("#lvl0-race");
 				const $bg = $modalInner.find("#lvl0-background");
 				// Add races
@@ -268,11 +270,16 @@ class CharacterEditorPage {
 				}
 				// Add backgrounds
 				backgrounds.forEach(bg => {
-					$bg.append(`<option value="${bg.name}">${bg.name} (${bg.source || ""})</option>`);
+					// "name|source": names repeat across editions (e.g. Acolyte PHB vs XPHB)
+					$bg.append(`<option value="${bg.name}|${bg.source || ""}">${bg.name} (${bg.source || ""})</option>`);
 				});
 				// If URL forced background exists, select it
 				if (this.level0WizardData?.background) {
-					$bg.val(this.level0WizardData.background.name || this.level0WizardData.background);
+					const forced = this.level0WizardData.background;
+					const forcedName = forced.name || forced;
+					const match = backgrounds.find(b => b.name === forcedName && (!forced.source || b.source === forced.source))
+						|| backgrounds.find(b => b.name === forcedName);
+					if (match) $bg.val(`${match.name}|${match.source || ""}`);
 				}
 				hkUpdateStartButton();
 			} catch {
@@ -1137,13 +1144,17 @@ class CharacterEditorPage {
 	}
 
 	// Helper to resolve a background name to a full background object from data/backgrounds.json
-	async _getBackgroundByName (name) {
-		if (!name) return null;
+	async _getBackgroundByName (nameOrNameSource) {
+		if (!nameOrNameSource) return null;
+		const [name, source] = String(nameOrNameSource).split("|");
 		try {
 			const response = await fetch("data/backgrounds.json");
 			const backgroundData = await response.json();
 			const backgrounds = backgroundData.background || [];
-			const found = backgrounds.find(b => b.name.toLowerCase() === String(name).toLowerCase());
+			const nameLc = name.toLowerCase();
+			const found = (source && backgrounds.find(b => b.name.toLowerCase() === nameLc && b.source === source))
+				|| CharacterRuleset.filterOptions(backgrounds, this._getActiveRuleset()).find(b => b.name.toLowerCase() === nameLc)
+				|| backgrounds.find(b => b.name.toLowerCase() === nameLc);
 			if (found) return found;
 			return { name: name, source: "PHB" };
 		} catch (e) {
@@ -1710,10 +1721,52 @@ class CharacterEditorPage {
 	}
 
 	// Class data loading methods for high-level character enhancement
+	/** Edition the current character uses (its own for existing characters, the site setting for new ones). */
+	_getActiveRuleset () {
+		let character = this.levelUpState?.characterData;
+		if (!character) {
+			try {
+				character = JSON.parse(this.ace?.getValue?.() || "null");
+			} catch (e) {
+				character = null;
+			}
+		}
+		return CharacterRuleset.getForCharacter(character);
+	}
+
+	/**
+	 * Whether a class (plus its subclass, if any) can cast spells at a given class level, read from the class
+	 * data: a "Spellcasting"/"Pact Magic" class or subclass feature at or below that level. Correct for both
+	 * editions (e.g. 2014 Paladin/Ranger cast from level 2, 2024 from level 1; Eldritch Knight from 3).
+	 */
+	async _classHasSpellcastingAtLevel (classEntry, level) {
+		const isCastingFeature = (name) => /^(Spellcasting|Pact Magic)$/i.test(String(name || "").trim());
+		try {
+			const file = await this.loadClassData(classEntry.name);
+			const cls = file?.class?.[0];
+			if (!cls) return this.isSpellcastingClass(classEntry.name, classEntry);
+			const classCasts = (cls.classFeatures || []).some(f => {
+				const parts = String(typeof f === "string" ? f : f?.classFeature || "").split("|");
+				return isCastingFeature(parts[0]) && Number(parts[3]) <= level;
+			});
+			if (classCasts) return true;
+			const sub = classEntry.subclass;
+			if (!sub?.name && !sub?.shortName) return false;
+			return (file.subclassFeature || []).some(f => isCastingFeature(f.name)
+				&& f.level <= level
+				&& (f.subclassShortName === (sub.shortName || sub.name)));
+		} catch (e) {
+			console.warn("Could not check spellcasting from class data:", e);
+			return this.isSpellcastingClass(classEntry.name, classEntry);
+		}
+	}
+
 	async loadClassData (className) {
-		// Check cache first
-		if (this._classDataCache.has(className)) {
-			return this._classDataCache.get(className);
+		// Check cache first (per edition: class files contain both 2014 and 2024 versions)
+		const ruleset = this._getActiveRuleset();
+		const cacheKey = `${ruleset}:${className}`;
+		if (this._classDataCache.has(cacheKey)) {
+			return this._classDataCache.get(cacheKey);
 		}
 
 		try {
@@ -1726,10 +1779,10 @@ class CharacterEditorPage {
 				return null;
 			}
 
-			const classData = await response.json();
+			const classData = CharacterRuleset.filterClassFile(await response.json(), ruleset);
 
 			// Cache the loaded data
-			this._classDataCache.set(className, classData);
+			this._classDataCache.set(cacheKey, classData);
 
 			return classData;
 		} catch (error) {
@@ -3695,7 +3748,7 @@ class CharacterEditorPage {
 			try {
 				const response = await fetch(`data/class/class-${cls.name.toLowerCase()}.json`);
 				if (response.ok) {
-					const classData = await response.json();
+					const classData = CharacterRuleset.filterClassFile(await response.json(), this._getActiveRuleset());
 					const classInfo = classData.class?.[0];
 					if (classInfo?.startingProficiencies?.armor?.includes(armorType)) {
 						return true;
@@ -8340,6 +8393,9 @@ class CharacterEditorPage {
 				this._safeSetAceValue(JSON.stringify(characterData, null, 2));
 			}
 
+			// Record which edition the character uses, so level-ups keep using it regardless of the site setting
+			if (!characterData.ruleset) characterData.ruleset = CharacterRuleset.getForCharacter(characterData);
+
 			const validationResults = await this.validateCharacterForSave(characterData);
 			if (!validationResults.valid) {
 				const errorLines = validationResults.errors.map(it => `• ${it}`);
@@ -10091,7 +10147,7 @@ class CharacterEditorPage {
 				: this.checkMulticlassingEligibility(classData.name, abilities));
 
 		const SubOpt = globalThis.CharacterBuilderSubclassOptions;
-		const subclassAt = SubOpt?.getSubclassLevel?.(classData.name) || SubOpt?.SUBCLASS_LEVELS?.[classData.name] || 3;
+		const subclassAt = CharacterRuleset.getSubclassLevel(classData);
 		const requireSubclassNow = subclassAt <= 1;
 
 		// At L1, only force subclass for classes that gain it at 1 (Cleric/Sorcerer/Warlock)
@@ -10186,7 +10242,7 @@ class CharacterEditorPage {
 			try {
 				const response = await fetch(`data/class/class-${className}.json`);
 				if (response.ok) {
-					const classData = await response.json();
+					const classData = CharacterRuleset.filterClassFile(await response.json(), this._getActiveRuleset());
 					if (classData.class && classData.class[0]) {
 						// Include subclass data from the same file
 						const classInfo = classData.class[0];
@@ -10300,10 +10356,12 @@ class CharacterEditorPage {
 			return;
 		}
 
-		// Check if this class has subclasses and requires selection at level 3 or lower
+		// Only ask for a subclass if this class gains it at level 1 (a new class starts at level 1).
+		// Previously every class with subclasses prompted here, forcing e.g. a level-1 Fighter to pick one.
 		const hasSubclasses = classData.availableSubclasses && classData.availableSubclasses.length > 0;
+		const isSubclassAtLevel1 = CharacterRuleset.getSubclassLevel(classData) <= 1;
 
-		if (hasSubclasses) {
+		if (hasSubclasses && isSubclassAtLevel1) {
 			// Show subclass selection modal
 			this.showSubclassSelectionModal(classData);
 		} else {
@@ -10703,6 +10761,19 @@ class CharacterEditorPage {
 				return;
 			}
 
+			// Keep the player's actual class choice: the generator randomises subclass and source, which gave
+			// e.g. a level-1 Fighter a random subclass, and could mix 2014/2024 class versions.
+			if (selectedClass && completeCharacter.class?.[0]) {
+				const c0 = completeCharacter.class[0];
+				c0.name = selectedClass.name;
+				if (selectedClass.source) c0.source = selectedClass.source;
+				c0.level = 1;
+				c0.currentHitDice = 1;
+				if (selectedClass.subclass?.name) c0.subclass = selectedClass.subclass;
+				else delete c0.subclass;
+			}
+			completeCharacter.ruleset = this._getActiveRuleset();
+
 			this.normalizeCharacterForEditor(completeCharacter);
 			const creationValidation = await this.validateCharacterForSave(completeCharacter);
 			if (!creationValidation.valid) {
@@ -10714,7 +10785,7 @@ class CharacterEditorPage {
 
 			// Check if this is a spellcasting class and we need spell selection
 			console.log("=== LEVEL 0→1 CHARACTER CREATION SPELL CHECK ===");
-			if (selectedClass && this.isSpellcastingClass(selectedClass.name)) {
+			if (selectedClass && await this._classHasSpellcastingAtLevel(selectedClass, 1)) {
 				console.log(`${selectedClass.name} is a spellcasting class, checking if spell selection is needed`);
 
 				// Store the completed character first
@@ -15870,14 +15941,21 @@ class CharacterEditorPage {
 		}
 	}
 
-	async loadRaceData (raceName) {
+	// NOTE: this later definition overrides the `loadRaceData (raceName, source)` above, so every caller gets the
+	// `{race: [race]}` shape. Callers written for the raw shape (in generateComprehensiveCharacterFromSelections)
+	// therefore skip their extra racial-bonus step, which would otherwise double-apply bonuses. Keep the shape
+	// until creation is rewritten.
+	async loadRaceData (raceName, source = null) {
 		try {
 			const response = await fetch("data/races.json");
 			if (!response.ok) return null;
 
 			const data = await response.json();
-			// Return the race in the 5etools format with race array
-			const race = data.race?.find(race => race.name === raceName);
+			// Races repeat across editions (e.g. Human PHB / XPHB): prefer the exact source, then the active ruleset
+			const candidates = (data.race || []).filter(race => race.name === raceName);
+			const race = (source && candidates.find(r => r.source === source))
+				|| CharacterRuleset.filterOptions(candidates, this._getActiveRuleset())[0]
+				|| candidates[0];
 			return race ? { race: [race] } : null;
 		} catch (error) {
 			console.error("Error loading race data:", error);
@@ -16972,13 +17050,8 @@ class CharacterEditorPage {
 	}
 
 	// Helper methods for validation
-	isSpellcastingClass (className) {
-		const fullCasters = ["Bard", "Cleric", "Druid", "Sorcerer", "Warlock", "Wizard"];
-		const halfCasters = ["Paladin", "Ranger"];
-		const thirdCasters = ["Fighter", "Rogue"]; // Eldritch Knight, Arcane Trickster
-
-		return fullCasters.includes(className) || halfCasters.includes(className) || thirdCasters.includes(className);
-	}
+	// (A duplicate `isSpellcastingClass` that treated every Fighter/Rogue as a caster used to live here and
+	// silently overrode the definition above. Removed.)
 
 	// Spell selection logic is now handled by CharacterSpellManager UI
 

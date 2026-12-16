@@ -361,49 +361,31 @@ class CharactersPage extends ListPageMultiSource {
 	 * @param {Object} newData - New data to merge into the list
 	 */
 	_updateDataList (newData) {
-		if (!newData.character || !Array.isArray(newData.character)) {
-			console.warn("_updateDataList: Invalid data provided");
-			return;
-		}
+		// List rows reference `_dataList` by index (ListItem id === index). Splicing entries out of `_dataList`
+		// shifted every later index, so after e.g. an inline edit triggered a refresh, clicking one character
+		// could open a different one. Update in place when the set of characters is unchanged; otherwise
+		// rebuild the rows so indices line up again.
+		const newCharacters = (newData?.character || []).filter(c => c && c.id);
+		const oldIds = new Set((this._dataList || []).filter(c => c?.id).map(c => c.id));
+		const newIds = new Set(newCharacters.map(c => c.id));
+		const isSameMembership = oldIds.size === newIds.size && [...newIds].every(id => oldIds.has(id));
 
-		// Create a map of existing characters by ID for fast lookup
-		const existingCharMap = new Map();
-		this._dataList.forEach((char, index) => {
-			if (char && char.id) {
-				existingCharMap.set(char.id, { char, index });
+		if (isSameMembership) {
+			const ixById = new Map(this._dataList.map((c, ix) => [c?.id, ix]));
+			for (const newChar of newCharacters) {
+				const ix = ixById.get(newChar.id);
+				if (ix == null) continue;
+				this._dataList[ix] = newChar;
+				const listItem = this._list?.items?.find(it => (it.getId?.() ?? it.ix) === ix);
+				if (listItem?.data) listItem.data.entity = newChar;
 			}
-		});
-
-		// Process new characters
-		const newCharacters = newData.character;
-		const updatedIds = new Set();
-
-		for (const newChar of newCharacters) {
-			if (!newChar || !newChar.id) continue;
-
-			updatedIds.add(newChar.id);
-
-			if (existingCharMap.has(newChar.id)) {
-				// Update existing character
-				const { index } = existingCharMap.get(newChar.id);
-				this._dataList[index] = newChar;
-			} else {
-				// Add new character
-				this._dataList.push(newChar);
-			}
-		}
-
-		// Remove characters that are no longer in the new data
-		for (let i = this._dataList.length - 1; i >= 0; i--) {
-			const char = this._dataList[i];
-			if (char && char.id && !updatedIds.has(char.id)) {
-				this._dataList.splice(i, 1);
-			}
-		}
-
-		// Update the list display
-		if (this._list) {
-			this._list.update();
+			if (this._list) this._list.update();
+		} else {
+			// Membership changed (character added/removed): rebuild rows from scratch
+			(this.primaryLists?.length ? this.primaryLists : [this._list]).filter(Boolean).forEach(list => list.removeAllItems());
+			this._dataList = [];
+			this._ixData = 0;
+			this._addData({character: newCharacters});
 		}
 
 		// Update DataLoader cache
