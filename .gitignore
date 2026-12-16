@@ -61,3 +61,4 @@ WARP.md
 
 # Wrangler local dev state (local D1/DO databases, caches)
 .wrangler/
+cloudflare-worker/backups/
