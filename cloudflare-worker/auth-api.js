@@ -42,7 +42,7 @@ async function getUserFromSession(sessionToken, db) {
         SELECT u.id, u.username, u.email, u.created_at, u.last_login
         FROM users u
         JOIN user_sessions s ON u.id = s.user_id
-        WHERE s.session_token = ? AND s.expires_at > CURRENT_TIMESTAMP
+        WHERE s.session_token = ? AND datetime(s.expires_at) > datetime('now')
     `).bind(sessionToken).first();
 
     return result;

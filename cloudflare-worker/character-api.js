@@ -122,19 +122,17 @@ export async function handleCharacterSave(request, env) {
     console.log('[CHAR_API] Character save request received');
 
     try {
-        // Authenticate user
+        // Authenticate user — every create/update requires a logged-in user, and updates
+        // are restricted to that user's own characters (checked below)
         const user = await getAuthenticatedUser(request, env.DB);
-        console.log(`[CHAR_API] User authenticated: ${user?.username || 'No user'}`);
-        
-        const { characterData, isEdit, characterId, baseUpdatedAt = null } = await request.json();
-        
-        // For character creation, authentication is required
-        // For character updates, allow anonymous updates (for quick edits)
-        if (!user && (!isEdit && !characterId)) {
+        if (!user) {
             return jsonResponse({
-                error: "Authentication required to create new characters. Please log in."
+                error: "Authentication required. Please log in to save characters."
             }, 401);
         }
+        console.log(`[CHAR_API] User authenticated: ${user.username}`);
+
+        const { characterData, isEdit, characterId, baseUpdatedAt = null } = await request.json();
 
         // Validation
         if (!characterData || !characterData.name) {
@@ -150,11 +148,6 @@ export async function handleCharacterSave(request, env) {
 		// Generate character ID if not provided
 		let finalCharacterId = characterId;
 		if (!finalCharacterId) {
-			if (!user) {
-				return jsonResponse({
-					error: "Character ID required for anonymous updates"
-				}, 400);
-			}
 			// Generate ID from character name and user ID
 			finalCharacterId = normalizedCharacterData.name.toLowerCase()
 				.replace(/[^a-z0-9\s]/g, "") // Remove special characters
@@ -162,44 +155,31 @@ export async function handleCharacterSave(request, env) {
 				.substring(0, 50) + `-${user.id}`; // Add user ID
 		}
 
-		// Load existing row (full metadata for conditional update)
-		let existingCharacter;
-		if (user) {
-			existingCharacter = await env.DB
-				.prepare("SELECT character_id, created_at, updated_at, user_id, source_name, character_data FROM characters WHERE character_id = ? AND user_id = ?")
-				.bind(finalCharacterId, user.id)
-				.first();
-
-			// Also allow update by character_id alone when authenticated owner matches any row
-			if (!existingCharacter && (isEdit || characterId)) {
-				const byId = await env.DB
-					.prepare("SELECT character_id, created_at, updated_at, user_id, source_name, character_data FROM characters WHERE character_id = ?")
-					.bind(finalCharacterId)
-					.first();
-				if (byId && byId.user_id !== user.id) {
-					return jsonResponse({
-						error: "Access denied: You can only edit your own characters."
-					}, 403);
-				}
-				existingCharacter = byId || null;
-			}
-		} else {
-			existingCharacter = await env.DB
-				.prepare("SELECT character_id, created_at, updated_at, user_id, source_name, character_data FROM characters WHERE character_id = ?")
-				.bind(finalCharacterId)
-				.first();
-
-			if (!existingCharacter) {
-				return jsonResponse({
-					error: "Character not found for anonymous update"
-				}, 404);
-			}
+		// Load existing row by ID (IDs are globally unique), then enforce ownership.
+		// Without the ownership check here, a user could INSERT-collide or overwrite another user's row.
+		const existingCharacter = await env.DB
+			.prepare("SELECT character_id, created_at, updated_at, user_id, source_name, character_data FROM characters WHERE character_id = ?")
+			.bind(finalCharacterId)
+			.first();
+		if (existingCharacter && String(existingCharacter.user_id) !== String(user.id)) {
+			return jsonResponse({
+				error: "Access denied: You can only edit your own characters."
+			}, 403);
 		}
 
 		const wasUpdate = !!existingCharacter;
-		const dbUserId = user?.id || (existingCharacter?.user_id) || 'anonymous';
-		const dbUsername = user?.username || (existingCharacter?.source_name) || 'anonymous';
+		const dbUserId = user.id;
+		const dbUsername = user.username;
+
+		// characters.source_name has a FOREIGN KEY to the legacy `sources` table, but registration
+		// never creates that row — so users without one got a 500 on every save. Ensure it exists.
+		// "!disabled" is not a valid hash, so it can never pass legacy source-password validation.
+		await env.DB
+			.prepare("INSERT OR IGNORE INTO sources (name, password_hash, salt) VALUES (?, '!disabled', '')")
+			.bind(dbUsername)
+			.run();
 		const nowIso = new Date().toISOString();
+		let storedUpdatedAt = nowIso;
 
 		if (wasUpdate) {
 			// Optimistic concurrency: only overwrite if client base matches current updated_at
@@ -237,6 +217,7 @@ export async function handleCharacterSave(request, env) {
 						updated_at = ?
 					WHERE character_id = ?
 					  AND updated_at = ?
+					  AND CAST(user_id AS TEXT) = ?
 				`)
 				.bind(
 					dbUserId,
@@ -249,7 +230,8 @@ export async function handleCharacterSave(request, env) {
 					metadata.primaryClass,
 					nowIso,
 					finalCharacterId,
-					expectedUpdatedAt
+					expectedUpdatedAt,
+					String(user.id)
 				)
 				.run();
 
@@ -273,6 +255,14 @@ export async function handleCharacterSave(request, env) {
 					characterData: currentData,
 				}, 409);
 			}
+			// The production schema has an AFTER UPDATE trigger that rewrites updated_at to
+			// CURRENT_TIMESTAMP, so read back what was actually stored. Clients send this back
+			// as baseUpdatedAt; returning nowIso instead made every following save a 409.
+			const stored = await env.DB
+				.prepare("SELECT updated_at FROM characters WHERE character_id = ?")
+				.bind(finalCharacterId)
+				.first();
+			if (stored?.updated_at) storedUpdatedAt = stored.updated_at;
 		} else {
 			await env.DB
 				.prepare(`
@@ -314,7 +304,7 @@ export async function handleCharacterSave(request, env) {
 						characterId: finalCharacterId,
 						characterName: normalizedCharacterData.name,
 						username: dbUsername,
-						updatedAt: nowIso,
+						updatedAt: storedUpdatedAt,
 					}),
 					nowIso
 				)
@@ -334,7 +324,7 @@ export async function handleCharacterSave(request, env) {
 			dbUsername,
 			normalizedCharacterData,
 			"character-sync",
-			nowIso
+			storedUpdatedAt
 		);
 		console.log(`[CHAR_API] Broadcast completed for ${finalCharacterId}`);
 
@@ -343,7 +333,7 @@ export async function handleCharacterSave(request, env) {
             message: wasUpdate ? "Character updated successfully" : "Character created successfully",
             characterId: finalCharacterId,
             wasUpdate: wasUpdate,
-            updatedAt: nowIso,
+            updatedAt: storedUpdatedAt,
         });
 
     } catch (error) {
@@ -740,57 +730,6 @@ function _normalizeCharacterData(characterData) {
 }
 
 /**
- * Test WebSocket broadcast without authentication (temporary)
- * POST /api/characters/test-broadcast
- */
-export async function handleTestBroadcast(request, env) {
-    if (request.method === "OPTIONS") return handleOptions();
-    if (request.method !== "POST") {
-        return jsonResponse({ error: "Method not allowed" }, 405);
-    }
-
-    console.log('[TEST] Test broadcast request received');
-
-    try {
-        const { characterId, characterName, eventType } = await request.json();
-        
-        const testCharacterId = characterId || `test-char-${Date.now()}`;
-        const testCharacterName = characterName || 'Test Character';
-        const testEventType = eventType || 'CHARACTER_UPDATED';
-        
-        console.log(`[TEST] Broadcasting test event: ${testEventType} for ${testCharacterId}`);
-        
-        // Broadcast test event
-        await broadcastCharacterEvent(
-            env,
-            testEventType,
-            testCharacterId,
-            testCharacterName,
-            'test-user'
-        );
-        
-        console.log(`[TEST] Test broadcast completed`);
-        
-        return jsonResponse({
-            success: true,
-            message: 'Test broadcast sent',
-            broadcastData: {
-                characterId: testCharacterId,
-                characterName: testCharacterName,
-                eventType: testEventType
-            }
-        });
-        
-    } catch (error) {
-        console.error('[TEST] Test broadcast error:', error);
-        return jsonResponse({
-            error: 'Test broadcast failed',
-            details: error.message
-        }, 500);
-    }
-}
-
-/**
  * Route character API requests based on path
  */
 export async function handleCharacterAPI(request, env) {
@@ -805,12 +744,10 @@ export async function handleCharacterAPI(request, env) {
 		return handleCharacterList(request, env);
 	} else if (path.endsWith("/delete")) {
 		return handleCharacterDelete(request, env);
-	} else if (path.endsWith("/test-broadcast")) {
-		return handleTestBroadcast(request, env);
 	} else {
 		return jsonResponse({
 			error: "Not found",
-			availableEndpoints: ["/save", "/get", "/list", "/delete", "/test-broadcast"]
+			availableEndpoints: ["/save", "/get", "/list", "/delete"]
 		}, 404);
 	}
 }

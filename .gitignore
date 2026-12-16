@@ -58,3 +58,6 @@ node_modules/
 # tasks.json
 # tasks/ 
 WARP.md
+
+# Wrangler local dev state (local D1/DO databases, caches)
+.wrangler/

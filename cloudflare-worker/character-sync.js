@@ -6,7 +6,6 @@ import { RoomManager } from "./room-manager.js";
 import { handleCharacterAPI } from "./character-api.js";
 import { handleSourceAPI } from "./password-utils.js";
 import { handleAuthAPI } from "./auth-api.js";
-import { handleMigration, handleMigrationStatus } from "./migrate-from-vercel.js";
 
 export { RoomManager };
 
@@ -29,17 +28,15 @@ export default {
 			return handleAuthAPI(request, env);
 		}
 
-		// Handle migration endpoints
-		if (pathname === "/migrate") {
-			return handleMigration(request, env);
-		}
-
-		if (pathname === "/migrate/status") {
-			return handleMigrationStatus(request, env);
-		}
-
 		// Handle WebSocket connections for real-time sync
 		if (upgradeHeader === "websocket") {
+			// The room Durable Object trusts X-Internal-Broadcast for server-originated broadcasts.
+			// Requests from the internet must never carry it, or anyone could push fake
+			// CHARACTER_UPDATED/DELETED events to every client.
+			if (request.method !== "GET" || request.headers.has("X-Internal-Broadcast")) {
+				return new Response("Bad request", { status: 400 });
+			}
+
 			// Get room name from URL (default to 'character-sync')
 			const roomName = url.searchParams.get("room") || "character-sync";
 
@@ -61,8 +58,7 @@ export default {
 				api: {
 					auth: ["/api/auth/register", "/api/auth/login", "/api/auth/logout", "/api/auth/me"],
 					characters: ["/api/characters/save", "/api/characters/get", "/api/characters/list", "/api/characters/delete"],
-					sources: ["/api/sources/create", "/api/sources/list", "/api/sources/validate"],
-					migration: ["/migrate", "/migrate/status"]
+					sources: ["/api/sources/create", "/api/sources/list", "/api/sources/validate"]
 				}
 				},
 				status: "ready"
