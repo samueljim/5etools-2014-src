@@ -1,409 +1,459 @@
-// User Authentication Page - User registration and login system
+// Account page — passkey (WebAuthn) sign-up and sign-in. Passwords are not supported.
 "use strict";
 
-// API configuration - pointing to new Cloudflare backend
 let API_BASE_URL = "https://5etools-character-sync.thesamueljim.workers.dev/api";
+
+/* ------------------------------------------------------------------ WebAuthn JSON helpers */
+
+const b64urlToBuffer = (str) => {
+	const pad = "=".repeat((4 - (str.length % 4)) % 4);
+	const bin = atob((str + pad).replace(/-/g, "+").replace(/_/g, "/"));
+	const out = new Uint8Array(bin.length);
+	for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+	return out.buffer;
+};
+
+const bufferToB64url = (buf) => {
+	const bytes = new Uint8Array(buf);
+	let bin = "";
+	for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+	return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+};
+
+const toCreationOptions = (json) => {
+	if (PublicKeyCredential.parseCreationOptionsFromJSON) return PublicKeyCredential.parseCreationOptionsFromJSON(json);
+	return {
+		...json,
+		challenge: b64urlToBuffer(json.challenge),
+		user: { ...json.user, id: b64urlToBuffer(json.user.id) },
+		excludeCredentials: (json.excludeCredentials || []).map(c => ({ ...c, id: b64urlToBuffer(c.id) })),
+	};
+};
+
+const toRequestOptions = (json) => {
+	if (PublicKeyCredential.parseRequestOptionsFromJSON) return PublicKeyCredential.parseRequestOptionsFromJSON(json);
+	return {
+		...json,
+		challenge: b64urlToBuffer(json.challenge),
+		allowCredentials: (json.allowCredentials || []).map(c => ({ ...c, id: b64urlToBuffer(c.id) })),
+	};
+};
+
+const credentialToJSON = (cred) => {
+	if (typeof cred.toJSON === "function") {
+		try {
+			return cred.toJSON();
+		} catch (e) { /* fall through to manual encoding */ }
+	}
+	const r = cred.response;
+	const response = r.attestationObject
+		? {
+			clientDataJSON: bufferToB64url(r.clientDataJSON),
+			attestationObject: bufferToB64url(r.attestationObject),
+			transports: typeof r.getTransports === "function" ? r.getTransports() : undefined,
+		}
+		: {
+			clientDataJSON: bufferToB64url(r.clientDataJSON),
+			authenticatorData: bufferToB64url(r.authenticatorData),
+			signature: bufferToB64url(r.signature),
+			userHandle: r.userHandle ? bufferToB64url(r.userHandle) : undefined,
+		};
+	return {
+		id: cred.id,
+		rawId: bufferToB64url(cred.rawId),
+		type: cred.type,
+		authenticatorAttachment: cred.authenticatorAttachment || undefined,
+		clientExtensionResults: cred.getClientExtensionResults?.() || {},
+		response,
+	};
+};
+
+/** A friendly default name for a new passkey, e.g. "Chrome on macOS". */
+const guessPasskeyName = () => {
+	const ua = navigator.userAgent;
+	const browser = /Edg\//.test(ua) ? "Edge" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Browser";
+	const os = /iPhone|iPad/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android" : /Mac OS X/.test(ua) ? "macOS" : /Windows/.test(ua) ? "Windows" : /Linux/.test(ua) ? "Linux" : "";
+	return os ? `${browser} on ${os}` : browser;
+};
+
+/** Turn WebAuthn DOMExceptions into something a person can act on. */
+const describeWebAuthnError = (e) => {
+	switch (e?.name) {
+		case "NotAllowedError": return "Cancelled or timed out. Try again when you're ready.";
+		case "InvalidStateError": return "This device already has a passkey for this account.";
+		case "SecurityError": return "Passkeys aren't available on this address.";
+		case "AbortError": return "Cancelled.";
+		default: return e?.message || String(e);
+	}
+};
+
+/* ------------------------------------------------------------------ session + API */
 
 class UserAuthManager {
 	static SESSION_TOKEN_KEY = "sessionToken";
 	static USER_DATA_KEY = "currentUser";
 
-	// Get current session token
 	static getSessionToken () {
 		try {
 			return localStorage.getItem(this.SESSION_TOKEN_KEY);
 		} catch (e) {
-			console.error("Error loading session token:", e);
 			return null;
 		}
 	}
 
-	// Set session token
 	static setSessionToken (token) {
 		try {
-			if (token) {
-				localStorage.setItem(this.SESSION_TOKEN_KEY, token);
-			} else {
-				localStorage.removeItem(this.SESSION_TOKEN_KEY);
-			}
-			return true;
-		} catch (e) {
-			console.error("Error saving session token:", e);
-			return false;
-		}
+			if (token) localStorage.setItem(this.SESSION_TOKEN_KEY, token);
+			else localStorage.removeItem(this.SESSION_TOKEN_KEY);
+		} catch (e) { /* storage unavailable */ }
 	}
 
-	// Get current user data
 	static getCurrentUser () {
 		try {
 			const stored = localStorage.getItem(this.USER_DATA_KEY);
 			return stored ? JSON.parse(stored) : null;
 		} catch (e) {
-			console.error("Error loading user data:", e);
 			return null;
 		}
 	}
 
-	// Set current user data
 	static setCurrentUser (user) {
 		try {
-			if (user) {
-				localStorage.setItem(this.USER_DATA_KEY, JSON.stringify(user));
-			} else {
-				localStorage.removeItem(this.USER_DATA_KEY);
-			}
-			return true;
-		} catch (e) {
-			console.error("Error saving user data:", e);
-			return false;
-		}
+			if (user) localStorage.setItem(this.USER_DATA_KEY, JSON.stringify(user));
+			else localStorage.removeItem(this.USER_DATA_KEY);
+		} catch (e) { /* storage unavailable */ }
 	}
 
-	// Check if user is currently logged in
 	static isLoggedIn () {
 		return !!(this.getSessionToken() && this.getCurrentUser());
 	}
 
-	// Register new user
-	static async register (username, email, password) {
-		try {
-			const response = await fetch(`${API_BASE_URL}/auth/register`, {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ username, email, password }),
-			});
-
-			const result = await response.json();
-			if (result.success) {
-				const sessionToken = response.headers.get("X-Session-Token");
-				if (sessionToken) {
-					this.setSessionToken(sessionToken);
-					this.setCurrentUser(result.user);
-				}
-				return { success: true, user: result.user };
-			} else {
-				return { success: false, error: result.error };
-			}
-		} catch (e) {
-			console.error("Error registering user:", e);
-			return { success: false, error: e.message };
-		}
+	static isPasskeySupported () {
+		return typeof window.PublicKeyCredential === "function" && !!navigator.credentials?.create;
 	}
 
-	// Login user
-	static async login (username, password) {
-		try {
-			const response = await fetch(`${API_BASE_URL}/auth/login`, {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ username, password }),
-			});
-
-			const result = await response.json();
-			if (result.success) {
-				const sessionToken = response.headers.get("X-Session-Token");
-				if (sessionToken) {
-					this.setSessionToken(sessionToken);
-					this.setCurrentUser(result.user);
-				}
-				return { success: true, user: result.user };
-			} else {
-				return { success: false, error: result.error };
-			}
-		} catch (e) {
-			console.error("Error logging in:", e);
-			return { success: false, error: e.message };
+	static async _api (path, { method = "POST", body, auth = false } = {}) {
+		const headers = {};
+		if (body !== undefined) headers["Content-Type"] = "application/json";
+		if (auth) headers["X-Session-Token"] = this.getSessionToken() || "";
+		const response = await fetch(`${API_BASE_URL}${path}`, {
+			method,
+			headers,
+			body: body !== undefined ? JSON.stringify(body) : undefined,
+		});
+		const data = await response.json().catch(() => ({}));
+		if (!response.ok) {
+			const err = new Error(data.error || `Request failed (${response.status})`);
+			err.status = response.status;
+			throw err;
 		}
+		return { data, response };
 	}
 
-	// Logout user
+	static _storeSession ({ data, response }) {
+		const token = response.headers.get("X-Session-Token") || data.sessionToken;
+		if (!token) throw new Error("Server did not return a session.");
+		this.setSessionToken(token);
+		this.setCurrentUser(data.user);
+		return data.user;
+	}
+
+	/** Create an account with a new passkey. */
+	static async signUp (username) {
+		const { data } = await this._api("/auth/passkey/register/options", { body: { username } });
+		const cred = await navigator.credentials.create({ publicKey: toCreationOptions(data.options) });
+		const res = await this._api("/auth/passkey/register/verify", {
+			body: { challengeId: data.challengeId, response: credentialToJSON(cred), name: guessPasskeyName() },
+		});
+		return this._storeSession(res);
+	}
+
+	/** Sign in with any passkey registered on this site (no username needed). */
+	static async signIn () {
+		const { data } = await this._api("/auth/passkey/login/options", { body: {} });
+		const cred = await navigator.credentials.get({ publicKey: toRequestOptions(data.options) });
+		const res = await this._api("/auth/passkey/login/verify", {
+			body: { challengeId: data.challengeId, response: credentialToJSON(cred) },
+		});
+		return this._storeSession(res);
+	}
+
+	/** Look up who a setup link is for (also validates it). */
+	static async getSetupOptions (code) {
+		const { data } = await this._api("/auth/passkey/setup/options", { body: { code } });
+		return data;
+	}
+
+	/** Redeem a single-use setup link by registering a passkey on that account. */
+	static async completeSetup (setupData) {
+		const cred = await navigator.credentials.create({ publicKey: toCreationOptions(setupData.options) });
+		const res = await this._api("/auth/passkey/setup/verify", {
+			body: { challengeId: setupData.challengeId, response: credentialToJSON(cred), name: guessPasskeyName() },
+		});
+		return this._storeSession(res);
+	}
+
+	static async addPasskey () {
+		const { data } = await this._api("/auth/passkey/add/options", { body: {}, auth: true });
+		const cred = await navigator.credentials.create({ publicKey: toCreationOptions(data.options) });
+		await this._api("/auth/passkey/add/verify", {
+			body: { challengeId: data.challengeId, response: credentialToJSON(cred), name: guessPasskeyName() },
+			auth: true,
+		});
+	}
+
+	static async listPasskeys () {
+		const { data } = await this._api("/auth/passkeys", { method: "GET", auth: true });
+		return data.passkeys || [];
+	}
+
+	static async removePasskey (id) {
+		await this._api(`/auth/passkeys?id=${encodeURIComponent(id)}`, { method: "DELETE", auth: true });
+	}
+
 	static async logout () {
 		try {
-			const sessionToken = this.getSessionToken();
-			if (sessionToken) {
-				// Try to logout on server
-				await fetch(`${API_BASE_URL}/auth/logout`, {
-					method: "POST",
-					headers: { "X-Session-Token": sessionToken },
-				});
-			}
+			if (this.getSessionToken()) await this._api("/auth/logout", { auth: true });
 		} catch (e) {
 			console.warn("Server logout failed (proceeding with local logout):", e);
 		}
-
-		// Always clear local session
 		this.setSessionToken(null);
 		this.setCurrentUser(null);
 		return true;
 	}
 
-	// Get user info from server
+	/** Refresh the stored user from the server; clears the session if it's no longer valid. */
 	static async getUserInfo () {
+		if (!this.getSessionToken()) return { success: false, error: "Not logged in" };
 		try {
-			const sessionToken = this.getSessionToken();
-			if (!sessionToken) return { success: false, error: "Not logged in" };
-
-			const response = await fetch(`${API_BASE_URL}/auth/me`, {
-				headers: { "X-Session-Token": sessionToken },
-			});
-
-			const result = await response.json();
-			if (result.success) {
-				this.setCurrentUser(result.user);
-				return { success: true, user: result.user };
-			} else {
-				// Session expired, clear local data
+			const { data } = await this._api("/auth/me", { method: "GET", auth: true });
+			this.setCurrentUser(data.user);
+			return { success: true, user: data.user };
+		} catch (e) {
+			if (e.status === 401) {
 				this.setSessionToken(null);
 				this.setCurrentUser(null);
-				return { success: false, error: result.error };
 			}
-		} catch (e) {
-			console.error("Error getting user info:", e);
-			return { success: false, error: e.message };
+			return { success: false, error: e.message, offline: !e.status };
 		}
 	}
 }
 
-// User Management Page Controller
+/* ------------------------------------------------------------------ page controller */
+
 class UserManager {
 	constructor () {
-		this.init();
+		this._setupCode = new URLSearchParams(window.location.search).get("setup");
+		this._setupData = null;
+		this._bind();
+		this._updateConnectivity();
+		window.addEventListener("online", () => this._updateConnectivity());
+		window.addEventListener("offline", () => this._updateConnectivity());
+
+		if (!UserAuthManager.isPasskeySupported()) {
+			document.getElementById("auth-unsupported").classList.remove("ve-hidden");
+			document.querySelectorAll("#auth-signin-btn, #auth-signup-btn, #auth-setup-btn, #auth-add-passkey-btn").forEach(b => { b.disabled = true; });
+		}
+
+		this.render();
+		if (this._setupCode) this._loadSetup();
+		if (UserAuthManager.isLoggedIn()) UserAuthManager.getUserInfo().then(() => this.render());
 	}
 
-	init () {
-		this.setupEventListeners();
-		// Check if already logged in
-		setTimeout(() => this.checkLoginStatus(), 0);
+	_bind () {
+		document.getElementById("auth-signin-btn").addEventListener("click", () => this.signIn());
+		document.getElementById("auth-signup-form").addEventListener("submit", (evt) => {
+			evt.preventDefault();
+			this.signUp();
+		});
+		document.getElementById("auth-setup-btn").addEventListener("click", () => this.completeSetup());
+		document.getElementById("auth-logout-btn").addEventListener("click", () => this.logout());
+		document.getElementById("auth-add-passkey-btn").addEventListener("click", () => this.addPasskey());
 	}
 
-	setupEventListeners () {
-		// Register button
-		document.getElementById("create-source-btn").addEventListener("click", () => {
-			this.register();
-		});
-
-		// Login button
-		document.getElementById("login-source-btn").addEventListener("click", () => {
-			this.login();
-		});
-
-		// Enter key support for inputs
-		document.getElementById("new-source-name").addEventListener("keypress", (e) => {
-			if (e.key === "Enter") this.register();
-		});
-
-		document.getElementById("confirm-source-password").addEventListener("keypress", (e) => {
-			if (e.key === "Enter") this.register();
-		});
-
-		document.getElementById("login-source-password").addEventListener("keypress", (e) => {
-			if (e.key === "Enter") this.login();
-		});
+	_updateConnectivity () {
+		document.getElementById("auth-offline").classList.toggle("ve-hidden", navigator.onLine !== false);
 	}
 
-	async register () {
-		const usernameInput = document.getElementById("new-source-name");
-		const passwordInput = document.getElementById("new-source-password");
-		const confirmPasswordInput = document.getElementById("confirm-source-password");
-		const messageDiv = document.getElementById("create-message");
+	_msg (id, text, kind = "info") {
+		const el = document.getElementById(id);
+		el.textContent = text || "";
+		el.className = `auth__message auth__message--${kind}`;
+	}
 
-		const username = usernameInput.value.trim();
-		const password = passwordInput.value;
-		const confirmPassword = confirmPasswordInput.value;
-
-		// Clear previous messages
-		messageDiv.textContent = "";
-		messageDiv.style.color = "";
-
-		// Validation
-		if (!username) {
-			this.showMessage("create-message", "Please enter a username", "red");
-			usernameInput.focus();
-			return;
-		}
-
-		if (username.length < 3) {
-			this.showMessage("create-message", "Username must be at least 3 characters long", "red");
-			usernameInput.focus();
-			return;
-		}
-
-		if (!password) {
-			this.showMessage("create-message", "Please enter a password", "red");
-			passwordInput.focus();
-			return;
-		}
-
-		if (password !== confirmPassword) {
-			this.showMessage("create-message", "Passwords do not match", "red");
-			confirmPasswordInput.focus();
-			return;
-		}
-
-		if (password.length < 6) {
-			this.showMessage("create-message", "Password must be at least 6 characters long", "red");
-			passwordInput.focus();
-			return;
-		}
-
+	async _busy (btnId, fn) {
+		const btn = document.getElementById(btnId);
+		if (btn.disabled) return;
+		btn.disabled = true;
 		try {
-			this.showMessage("create-message", "Creating account...", "blue");
-
-			// Use a dummy email since the API requires it
-			const email = `${username}@example.com`;
-			const result = await UserAuthManager.register(username, email, password);
-
-			if (result.success) {
-				// Clear form
-				usernameInput.value = "";
-				passwordInput.value = "";
-				confirmPasswordInput.value = "";
-
-				// Update login status
-				this.updateLoginStatus();
-
-				this.showMessage("create-message", `Account "${username}" created successfully!`, "green");
-			} else {
-				this.showMessage("create-message", result.error || "Failed to create account.", "red");
-			}
-		} catch (e) {
-			console.error("Error creating account:", e);
-			this.showMessage("create-message", `Error creating account: ${e.message}`, "red");
+			await fn();
+		} finally {
+			btn.disabled = !UserAuthManager.isPasskeySupported();
 		}
 	}
 
-	async login () {
-		const usernameInput = document.getElementById("login-source-name");
-		const passwordInput = document.getElementById("login-source-password");
-		const messageDiv = document.getElementById("login-message");
+	render () {
+		const user = UserAuthManager.getCurrentUser();
+		const signedIn = UserAuthManager.isLoggedIn();
+		const showSetup = !!this._setupCode && !signedIn;
 
-		const username = usernameInput.value.trim();
-		const password = passwordInput.value;
+		document.getElementById("auth-setup").classList.toggle("ve-hidden", !showSetup);
+		document.getElementById("auth-signed-out").classList.toggle("ve-hidden", signedIn || showSetup);
+		document.getElementById("auth-signed-in").classList.toggle("ve-hidden", !signedIn);
 
-		// Clear previous messages
-		messageDiv.textContent = "";
-		messageDiv.style.color = "";
-
-		if (!username) {
-			this.showMessage("login-message", "Please enter a username", "red");
-			usernameInput.focus();
-			return;
+		if (signedIn) {
+			document.getElementById("auth-username").textContent = user.username;
+			document.getElementById("auth-create-character").href = `charactereditor.html?level=0&source=${encodeURIComponent(user.username)}`;
+			this._renderPasskeys();
 		}
+	}
 
-		if (!password) {
-			this.showMessage("login-message", "Please enter a password", "red");
-			passwordInput.focus();
-			return;
-		}
-
+	async _renderPasskeys () {
+		const list = document.getElementById("auth-passkey-list");
+		list.textContent = "";
+		let passkeys;
 		try {
-			this.showMessage("login-message", "Logging in...", "blue");
-
-			const result = await UserAuthManager.login(username, password);
-
-			if (result.success) {
-				// Clear form
-				usernameInput.value = "";
-				passwordInput.value = "";
-
-				// Update login status
-				this.updateLoginStatus();
-
-				this.showMessage("login-message", `Welcome back, ${result.user.username}!`, "green");
-			} else {
-				this.showMessage("login-message", result.error || "Login failed.", "red");
-			}
+			passkeys = await UserAuthManager.listPasskeys();
 		} catch (e) {
-			console.error("Error logging in:", e);
-			this.showMessage("login-message", `Login error: ${e.message}`, "red");
+			this._msg("auth-passkeys-message", navigator.onLine === false ? "Connect to the internet to manage passkeys." : e.message, "error");
+			return;
+		}
+		for (const pk of passkeys) {
+			const li = document.createElement("li");
+			li.className = "list-group-item auth__passkey";
+			const info = document.createElement("div");
+			const name = document.createElement("strong");
+			name.textContent = pk.name || "Passkey";
+			const meta = document.createElement("small");
+			meta.className = "text-muted d-block";
+			const added = pk.created_at ? new Date(pk.created_at).toLocaleDateString() : "?";
+			const used = pk.last_used_at ? new Date(pk.last_used_at).toLocaleDateString() : "never";
+			meta.textContent = `Added ${added} · Last used ${used}${pk.backed_up ? " · Synced" : ""}`;
+			info.append(name, meta);
+
+			const btn = document.createElement("button");
+			btn.className = "ve-btn ve-btn-xs ve-btn-danger";
+			btn.textContent = "Remove";
+			btn.disabled = passkeys.length <= 1;
+			btn.title = passkeys.length <= 1 ? "Add another passkey before removing this one" : "";
+			btn.addEventListener("click", () => this.removePasskey(pk));
+			li.append(info, btn);
+			list.append(li);
 		}
 	}
 
-	async checkLoginStatus () {
-		if (UserAuthManager.isLoggedIn()) {
-			// Verify session with server
-			const result = await UserAuthManager.getUserInfo();
-			if (result.success) {
-				this.updateLoginStatus();
-			} else {
-				// Session expired or invalid
-				this.updateLoginStatus();
+	async signIn () {
+		await this._busy("auth-signin-btn", async () => {
+			this._msg("auth-signin-message", "Waiting for your passkey…");
+			try {
+				const user = await UserAuthManager.signIn();
+				this._msg("auth-signin-message", "");
+				this.render();
+				this._msg("auth-passkeys-message", `Welcome back, ${user.username}!`, "ok");
+			} catch (e) {
+				this._msg("auth-signin-message", e instanceof DOMException ? describeWebAuthnError(e) : e.message, "error");
 			}
-		} else {
-			this.updateLoginStatus();
+		});
+	}
+
+	async signUp () {
+		const input = document.getElementById("auth-signup-username");
+		const username = input.value.trim();
+		if (!/^[A-Za-z0-9_-]{3,32}$/.test(username)) {
+			this._msg("auth-signup-message", "Username must be 3–32 characters: letters, numbers, - or _.", "error");
+			input.focus();
+			return;
+		}
+		await this._busy("auth-signup-btn", async () => {
+			this._msg("auth-signup-message", "Create a passkey when your browser asks…");
+			try {
+				await UserAuthManager.signUp(username);
+				input.value = "";
+				this._msg("auth-signup-message", "");
+				this.render();
+				this._msg("auth-passkeys-message", `Account "${username}" created. Add a passkey on your other devices too.`, "ok");
+			} catch (e) {
+				this._msg("auth-signup-message", e instanceof DOMException ? describeWebAuthnError(e) : e.message, "error");
+			}
+		});
+	}
+
+	async _loadSetup () {
+		if (UserAuthManager.isLoggedIn()) return;
+		this._msg("auth-setup-message", "Checking link…");
+		try {
+			this._setupData = await UserAuthManager.getSetupOptions(this._setupCode);
+			document.getElementById("auth-setup-username").textContent = this._setupData.username;
+			this._msg("auth-setup-message", "");
+		} catch (e) {
+			document.getElementById("auth-setup-btn").disabled = true;
+			this._msg("auth-setup-message", e.message, "error");
 		}
 	}
 
-	updateLoginStatus () {
-		const listDiv = document.getElementById("cached-sources-list");
-		const currentUser = UserAuthManager.getCurrentUser();
+	async completeSetup () {
+		await this._busy("auth-setup-btn", async () => {
+			try {
+				// Setup options (and their challenge) are single use and expire; fetch fresh ones on retry
+				if (!this._setupData) this._setupData = await UserAuthManager.getSetupOptions(this._setupCode);
+				this._msg("auth-setup-message", "Create a passkey when your browser asks…");
+				const data = this._setupData;
+				this._setupData = null;
+				const user = await UserAuthManager.completeSetup(data);
+				this._setupCode = null;
+				history.replaceState(null, "", window.location.pathname); // drop the used code from the URL
+				this.render();
+				this._msg("auth-passkeys-message", `Passkey added — you're signed in as ${user.username}.`, "ok");
+			} catch (e) {
+				this._msg("auth-setup-message", e instanceof DOMException ? describeWebAuthnError(e) : e.message, "error");
+			}
+		});
+	}
 
-		if (currentUser) {
-			// User is logged in
-			listDiv.innerHTML = `
-				<div class="list-group">
-					<div class="list-group-item d-flex justify-content-between align-items-center">
-						<div>
-							<strong>${this.escapeHtml(currentUser.username)}</strong>
-							<small class="text-muted d-block">Logged in</small>
-						</div>
-						<div>
-							<button class="ve-btn ve-btn-xs ve-btn-danger" onclick="userManager.logout()">
-								Logout
-							</button>
-							<a class="ve-btn ve-btn-xs ve-btn-primary" href="charactereditor.html?level=0&source=${encodeURIComponent(currentUser.username)}" style="margin-left:8px;">Create Character</a>
-						</div>
-					</div>
-				</div>
-			`;
-		} else {
-			// User is not logged in
-			listDiv.innerHTML = "<p class=\"text-muted\"><em>Please log in or create an account to manage characters</em></p>";
+	async addPasskey () {
+		await this._busy("auth-add-passkey-btn", async () => {
+			this._msg("auth-passkeys-message", "Create a passkey when your browser asks…");
+			try {
+				await UserAuthManager.addPasskey();
+				this._msg("auth-passkeys-message", "Passkey added.", "ok");
+				this._renderPasskeys();
+			} catch (e) {
+				if (e.status === 401) return this._sessionExpired();
+				this._msg("auth-passkeys-message", e instanceof DOMException ? describeWebAuthnError(e) : e.message, "error");
+			}
+		});
+	}
+
+	async removePasskey (pk) {
+		if (!confirm(`Remove the passkey "${pk.name || "Passkey"}"? You won't be able to sign in with it any more.`)) return;
+		try {
+			await UserAuthManager.removePasskey(pk.id);
+			this._msg("auth-passkeys-message", "Passkey removed.", "ok");
+			this._renderPasskeys();
+		} catch (e) {
+			if (e.status === 401) return this._sessionExpired();
+			this._msg("auth-passkeys-message", e.message, "error");
 		}
+	}
+
+	_sessionExpired () {
+		UserAuthManager.setSessionToken(null);
+		UserAuthManager.setCurrentUser(null);
+		this.render();
+		this._msg("auth-signin-message", "Your session expired. Sign in again.", "error");
 	}
 
 	async logout () {
-		const result = await UserAuthManager.logout();
-		this.updateLoginStatus();
-		this.showMessage("login-message", "Logged out successfully", "green");
-	}
-
-	showMessage (elementId, message, color) {
-		const element = document.getElementById(elementId);
-		element.textContent = message;
-		element.style.color = color;
-
-		// Auto-clear success messages after 5 seconds
-		if (color === "green") {
-			setTimeout(() => {
-				if (element.textContent === message) {
-					element.textContent = "";
-					element.style.color = "";
-				}
-			}, 5000);
-		}
-	}
-
-	// Character generation UI removed; per-source Create Character links are used instead.
-
-	escapeHtml (unsafe) {
-		return unsafe
-			.replace(/&/g, "&amp;")
-			.replace(/</g, "&lt;")
-			.replace(/>/g, "&gt;")
-			.replace(/"/g, "&quot;")
-			.replace(/'/g, "&#039;");
+		await UserAuthManager.logout();
+		this.render();
+		this._msg("auth-signin-message", "Signed out.", "ok");
 	}
 }
 
-// Initialize the user manager when the page loads
 let userManager;
-
 window.addEventListener("load", () => {
 	userManager = new UserManager();
-	// Make userManager available globally immediately
 	window.userManager = userManager;
 });
 
-// Export for global access
 window.UserAuthManager = UserAuthManager;
