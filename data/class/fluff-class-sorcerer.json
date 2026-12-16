@@ -394,6 +394,47 @@
 					"height": 1000
 				}
 			]
+		},
+		{
+			"name": "Sorcerer",
+			"source": "XPHB",
+			"entries": [
+				{
+					"type": "section",
+					"name": "Sorcerer",
+					"source": "XPHB",
+					"page": 138,
+					"entries": [
+						"Sorcerers wield innate magic that is stamped into their being. Some Sorcerers can't name the origin of their power, while others trace it to strange events in their personal or family history. The blessing of a dragon or a dryad at a baby's birth or the strike of lightning from a clear sky might spark a Sorcerer's gift. So too might the gift of a deity, exposure to the strange magic of another plane of existence, or a glimpse into the inner workings of reality. Whatever the origin, the result is an indelible mark on the Sorcerer, a churning magic that can be passed down through generations.",
+						"Sorcerers don't learn magic; the raw, roiling power of magic is part of them. The essential art of a Sorcerer is learning to harness and channel that innate magic, allowing the Sorcerer to discover new and staggering ways to unleash their power. As Sorcerers master their innate magic, they grow more attuned to its origin, developing distinct powers that reflect its source.",
+						"Sorcerers are rare. Some family lines produce exactly one Sorcerer in every generation, but most of the time, the talents of sorcery appear as a fluke. People who have this magical power soon discover that it doesn't like to stay quiet. A Sorcerer's magic wants to be wielded."
+					]
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Sorcerer.webp"
+					},
+					"width": 1700,
+					"height": 2076,
+					"title": "A Dazzling Mage Filled with Innate Magic",
+					"credit": "Evyn Fong"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/112-04-027.delina.webp"
+					},
+					"width": 1843,
+					"height": 1440,
+					"title": "The Sorcerer Delina manipulates wild magic to create unpredictable wonders",
+					"credit": "Wisnu Tan"
+				}
+			]
 		}
 	],
 	"subclassFluff": [
@@ -554,6 +595,136 @@
 					},
 					"width": 850,
 					"height": 1313
+				}
+			]
+		},
+		{
+			"name": "Aberrant Sorcery",
+			"shortName": "Aberrant",
+			"source": "XPHB",
+			"className": "Sorcerer",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Aberrant Sorcerer.webp"
+					},
+					"width": 850,
+					"height": 2185,
+					"title": "Aberrant Sorcery Subclass",
+					"credit": "Ignatius Budi"
+				}
+			]
+		},
+		{
+			"name": "Clockwork Sorcery",
+			"shortName": "Clockwork",
+			"source": "XPHB",
+			"className": "Sorcerer",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Clockwork Sorcerer.webp"
+					},
+					"width": 850,
+					"height": 2175,
+					"title": "Clockwork Sorcery Subclass",
+					"credit": "Olivier Bernard"
+				}
+			]
+		},
+		{
+			"name": "Draconic Sorcery",
+			"shortName": "Draconic",
+			"source": "XPHB",
+			"className": "Sorcerer",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Draconic Sorcerer.webp"
+					},
+					"width": 850,
+					"height": 2146,
+					"title": "Draconic Sorcery Subclass",
+					"credit": "Lauren Walsh"
+				}
+			]
+		},
+		{
+			"name": "Wild Magic Sorcery",
+			"shortName": "Wild Magic",
+			"source": "XPHB",
+			"className": "Sorcerer",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Wild Magic Sorcerer.webp"
+					},
+					"width": 850,
+					"height": 1891,
+					"title": "Wild Magic Sorcery Subclass",
+					"credit": "Ekaterina Burmark"
+				}
+			]
+		},
+		{
+			"name": "Spellfire Sorcery",
+			"shortName": "Spellfire",
+			"source": "FRHoF",
+			"className": "Sorcerer",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/FRHoF/Spellfire Sorcerer.webp"
+					},
+					"width": 850,
+					"height": 2561,
+					"credit": "Ioannis Fiore"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/FRHoF/Spellfire Sorcerer 2.webp"
+					},
+					"width": 1700,
+					"height": 1101,
+					"title": "Spellfire takes many forms",
+					"credit": "Taras Susak"
+				}
+			]
+		},
+		{
+			"name": "Shadow Sorcery",
+			"shortName": "Shadow",
+			"source": "RHW",
+			"className": "Sorcerer",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/RHW/Shadow Sorcery Sorcerer.webp"
+					},
+					"width": 850,
+					"height": 1221,
+					"title": "Shadow Sorcerer",
+					"credit": "Ignatius Budi"
 				}
 			]
 		}

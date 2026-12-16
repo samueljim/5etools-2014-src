@@ -8,7 +8,7 @@ export class RaceConverterUi extends ConverterUiBase {
 				ui,
 				converterData,
 
-				name: "Race",
+				name: "Species",
 				converterId: "race",
 				canSaveLocal: true,
 				modes: ["txt", "md"],

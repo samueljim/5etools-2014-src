@@ -79,6 +79,9 @@
 			"source": "DMG",
 			"page": 122,
 			"srd": true,
+			"reprintedAs": [
+				"Collapsing Roof|XDMG"
+			],
 			"trapHazType": "MECH",
 			"entries": [
 				"This trap uses a trip wire to collapse the supports keeping an unstable section of a ceiling in place.",
@@ -86,6 +89,75 @@
 				"Anyone who inspects the beams can easily determine that they are merely wedged in place. As an action, a character can knock over a beam, causing the trap to trigger.",
 				"The ceiling above the trip wire is in bad repair, and anyone who can see it can tell that it's in danger of collapse.",
 				"When the trap is triggered, the unstable ceiling collapses. Any creature in the area beneath the unstable section must succeed on a {@dc 15} Dexterity saving throw, taking 22 ({@damage 4d10}) bludgeoning damage on a failed save, or half as much damage on a successful one. Once the trap is triggered, the floor of the area is filled with rubble and becomes {@quickref difficult terrain||3}."
+			]
+		},
+		{
+			"name": "Collapsing Roof",
+			"source": "XDMG",
+			"page": 100,
+			"srd52": true,
+			"trapHazType": "TRP",
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "deadly"
+				}
+			],
+			"trigger": [
+				"A creature crosses a trip wire"
+			],
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"This trap uses a trip wire to collapse an unstable section of ceiling. The trip wire is 3 inches off the ground and stretches between two weak supports that topple when the trip wire is pulled.",
+				"The first creature that crosses the trip wire causes the supports to topple and the unstable section of ceiling to collapse. Each creature beneath the unstable section of ceiling must succeed on a {@dc 13} Dexterity saving throw, taking 11 ({@damage 2d10}) Bludgeoning damage on a failed save or half as much damage on a successful one. Rubble from the collapse turns the trapped area into {@variantrule Difficult Terrain|XPHB}.",
+				{
+					"type": "entries",
+					"name": "Detect and Disarm",
+					"entries": [
+						"As a {@action Search|XPHB} action, a creature can examine the trapped area and make a {@dc 11} Wisdom ({@skill Perception|XPHB}) check, detecting the trip wire and the unstable section of ceiling on a successful check. Once detected, the trip wire can be easily cut or avoided (no ability check required)."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"You can scale the trap for higher levels by increasing the damage and the save DC, as shown in the following table.",
+						{
+							"type": "table",
+							"colLabels": [
+								"Levels",
+								"Bludgeoning Damage",
+								"Save DC"
+							],
+							"colStyles": [
+								"col-2 text-center",
+								"col-5 text-center",
+								"col-5 text-center"
+							],
+							"rows": [
+								[
+									"5\u201310",
+									"22 ({@damage 4d10})",
+									"15"
+								],
+								[
+									"11\u201316",
+									"55 ({@damage 10d10})",
+									"17"
+								],
+								[
+									"17\u201320",
+									"99 ({@damage 18d10})",
+									"19"
+								]
+							]
+						}
+					]
+				}
 			]
 		},
 		{
@@ -163,6 +235,9 @@
 			"source": "DMG",
 			"page": 122,
 			"srd": true,
+			"reprintedAs": [
+				"Falling Net|XDMG"
+			],
 			"trapHazType": "MECH",
 			"entries": [
 				"This trap uses a trip wire to release a net suspended from the ceiling.",
@@ -170,6 +245,59 @@
 				"When the trap is triggered, the net is released, covering a 10-foot-square area. Those in the area are trapped under the net and {@condition restrained}, and those that fail a {@dc 10} Strength saving throw are also knocked {@condition prone}.",
 				"A creature can use its action to make a {@dc 10} Strength check, freeing itself or another creature within its reach on a success. The net has AC 10 and 20 hit points.",
 				"Dealing 5 slashing damage to the net (AC 10) destroys a 5-foot-square section of it, freeing any creature trapped in that section."
+			]
+		},
+		{
+			"name": "Falling Net",
+			"source": "XDMG",
+			"page": 100,
+			"srd52": true,
+			"trapHazType": "TRP",
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "nuisance"
+				}
+			],
+			"trigger": [
+				"A creature crosses a trip wire"
+			],
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"A falling net trap uses a trip wire to release a weighted, 10-foot-square {@item Net|XPHB} suspended from the ceiling. The trip wire is 3 inches off the ground and stretches between two columns or trees.",
+				"The first creature that crosses the trip wire causes the Net to fall on it. The target must succeed on a {@dc 10} Dexterity saving throw or have the {@condition Restrained|XPHB} condition until it escapes. The target succeeds automatically if it's Huge or larger. A creature can take an action to make a {@dc 10} Strength ({@skill Athletics|XPHB}) check, freeing itself or another creature within its reach from the Net on a successful check.",
+				{
+					"type": "entries",
+					"name": "Detect and Disarm",
+					"entries": [
+						"As a {@action Search|XPHB} action, a creature can examine the trapped area and make a {@dc 11} Wisdom ({@skill Perception|XPHB}) check, detecting the trip wire and the suspended Net on a successful check. Once detected, the trip wire can be easily cut or avoided (no ability check required)."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Destroy the Net",
+					"entries": [
+						"Reducing the Net to 0 Hit Points frees any creature trapped in it (see the {@book Player's Handbook|XPHB} for the {@item Net|XPHB|Net's} statistics)."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Set the Trap",
+					"entries": [
+						"A creature that has {@item Thieves' Tools|XPHB} and all the trap's components (including a Net) can try to set a falling net trap, doing so with a successful {@dc 13} Dexterity ({@skill Sleight of Hand|XPHB}) check. Each attempt to set this trap takes 10 minutes."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"You can scale the trap for higher levels by increasing the weight of the Net, which increases the save DC and the DC of the Strength ({@skill Athletics|XPHB}) check as follows: {@dc 12} at levels 5\u201310, {@dc 14} at levels 11\u201316, or {@dc 16} at levels 17\u201320."
+					]
+				}
 			]
 		},
 		{
@@ -225,12 +353,160 @@
 			"source": "DMG",
 			"page": 122,
 			"srd": true,
+			"reprintedAs": [
+				"Fire-Casting Statue|XDMG"
+			],
 			"trapHazType": "MAG",
 			"entries": [
 				"This trap is activated when an intruder steps on a hidden pressure plate, releasing a magical gout of flame from a nearby statue. The statue can be of anything, including a dragon or a wizard casting a spell.",
 				"The DC is 15 to spot the pressure plate, as well as faint scorch marks on the floor and walls. A spell or other effect that can sense the presence of magic, such as detect magic, reveals an aura of evocation magic around the statue.",
 				"The trap activates when more than 20 pounds of weight is placed on the pressure plate, causing the statue to release a 30-foot cone of fire. Each creature in the fire must make a {@dc 13} Dexterity saving throw, taking 22 ({@damage 4d10}) fire damage on a failed save, or half as much damage on a successful one.",
 				"Wedging an iron spike or other object under the pressure plate prevents the trap from activating. A successful {@spell dispel magic} ({@dc 13}) cast on the statue destroys the trap."
+			]
+		},
+		{
+			"name": "Fire-Casting Statue",
+			"source": "XDMG",
+			"page": 102,
+			"srd52": true,
+			"trapHazType": "TRP",
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "deadly"
+				}
+			],
+			"trigger": [
+				"A creature moves onto a pressure plate"
+			],
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"When a creature moves onto this trap's pressure plate for the first time on a turn or starts its turn there, a nearby statue exhales a 15-foot {@variantrule Cone [Area of Effect]|XPHB|Cone} of magical flame. The statue can look like anything, such as a dragon or a wizard. Each creature in the Cone must succeed on a {@dc 15} Dexterity saving throw, taking 11 ({@damage 2d10}) Fire damage on a failed save or half as much damage on a successful one.",
+				{
+					"type": "entries",
+					"name": "Detect and Disarm",
+					"entries": [
+						"A {@spell Detect Magic|XPHB} spell reveals an aura of Evocation magic around the statue. As a {@action Search|XPHB} action, a creature within 5 feet of the statue can examine it and make a {@dc 10} Wisdom ({@skill Perception|XPHB}) check, detecting a tiny glyph on the statue on a successful check. Once the glyph is found, a character can take a {@action Study|XPHB} action to examine it and make a {@dc 15} Intelligence ({@skill Arcana|XPHB}) check, ascertaining that the glyph means \"fire\" on a successful check. As an action, a character can use a sharp tool to deface the glyph, which disarms the trap.",
+						"As a {@action Search|XPHB} action, a creature can examine the section of floor that forms the pressure plate and make a {@dc 15} Wisdom ({@skill Perception|XPHB}) check, detecting the pressure plate on a successful check. Wedging an {@item Iron Spikes|XPHB|Iron Spike} or similar object under the pressure plate prevents the trap from triggering."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"You can scale the trap for higher levels by increasing the damage and the area of effect, as shown in the following table.",
+						{
+							"type": "table",
+							"colLabels": [
+								"Levels",
+								"Fire Damage",
+								"Area of Effect"
+							],
+							"colStyles": [
+								"col-2 text-center",
+								"col-5 text-center",
+								"col-5 text-center"
+							],
+							"rows": [
+								[
+									"5\u201310",
+									"22 ({@damage 4d10})",
+									"30-foot Cone"
+								],
+								[
+									"11\u201316",
+									"55 ({@damage 10d10})",
+									"60-foot Cone"
+								],
+								[
+									"17\u201320",
+									"99 ({@damage 18d10})",
+									"120-foot Cone"
+								]
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Hidden Pit",
+			"source": "XDMG",
+			"page": 102,
+			"srd52": true,
+			"trapHazType": "TRP",
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "nuisance"
+				}
+			],
+			"trigger": [
+				"A creature moves onto the pit's lid"
+			],
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"This 10-foot-deep pit has a hinged lid constructed from material identical to the surrounding floor. When a creature moves onto the lid, it swings open like a trapdoor, causing the creature to fall into the pit. The lid remains open thereafter.",
+				"A creature that falls into the pit takes 3 ({@damage 1d6}) Bludgeoning damage from the fall.",
+				{
+					"type": "entries",
+					"name": "Detect and Disarm",
+					"entries": [
+						"As a {@action Study|XPHB} action, a creature can examine the section of floor that forms the pit's lid and make a {@dc 15} Intelligence ({@skill Investigation|XPHB}) check, detecting the pit on a successful check. Once the pit is detected, an Iron Spike or a similar object can be wedged between the pit's lid and the surrounding floor to prevent the lid from opening, thereby making it safe to cross. The cover can also be held shut using {@spell Arcane Lock|XPHB} or similar magic."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Escape",
+					"entries": [
+						"A creature needs a Climb Speed, climbing gear, or magic such as {@spell Spider Climb|XPHB} to scale the pit's smooth walls. (You can make the pit easier to escape by adding cracks in the walls big enough to serve as handholds and footholds.)"
+					]
+				},
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"You can scale the trap for higher levels by increasing the pit's depth and damage, as shown in the following table.",
+						{
+							"type": "table",
+							"colLabels": [
+								"Levels",
+								"Pit Depth",
+								"Bludgeoning Damage"
+							],
+							"colStyles": [
+								"col-2 text-center",
+								"col-5 text-center",
+								"col-5 text-center"
+							],
+							"rows": [
+								[
+									"5\u201310",
+									"30 feet",
+									"10 ({@damage 3d6})"
+								],
+								[
+									"11\u201316",
+									"60 feet",
+									"21 ({@damage 6d6})"
+								],
+								[
+									"17\u201320",
+									"120 feet",
+									"42 ({@damage 12d6})"
+								]
+							]
+						}
+					]
+				}
 			]
 		},
 		{
@@ -383,6 +659,9 @@
 			"name": "Net Trap",
 			"source": "XGE",
 			"page": 113,
+			"reprintedAs": [
+				"Falling Net|XDMG"
+			],
 			"trapHazType": "SMPL",
 			"rating": [
 				{
@@ -527,6 +806,9 @@
 			"name": "Pit Trap",
 			"source": "XGE",
 			"page": 114,
+			"reprintedAs": [
+				"Hidden Pit|XDMG"
+			],
 			"trapHazType": "SMPL",
 			"rating": [
 				{
@@ -552,6 +834,10 @@
 			"source": "DMG",
 			"page": 122,
 			"srd": true,
+			"reprintedAs": [
+				"Hidden Pit|XDMG",
+				"Spiked Pit|XDMG"
+			],
 			"trapHazType": "MECH",
 			"entries": [
 				{
@@ -594,6 +880,9 @@
 			"source": "DMG",
 			"page": 123,
 			"srd": true,
+			"reprintedAs": [
+				"Poisoned Darts|XDMG"
+			],
 			"trapHazType": "MECH",
 			"entries": [
 				"When a creature steps on a hidden pressure plate, poison-tipped darts shoot from spring-loaded or pressurized tubes cleverly embedded in the surrounding walls. An area might include multiple pressure plates, each one rigged to its own set of darts.",
@@ -606,6 +895,9 @@
 			"source": "DMG",
 			"page": 123,
 			"srd": true,
+			"reprintedAs": [
+				"Poisoned Needle|XDMG"
+			],
 			"trapHazType": "MECH",
 			"entries": [
 				"A poisoned needle is hidden within a treasure chest's lock, or in something else that a creature might open. Opening the chest without the proper key causes the needle to spring out, delivering a dose of poison.",
@@ -618,6 +910,9 @@
 			"name": "Poison Needle Trap",
 			"source": "XGE",
 			"page": 114,
+			"reprintedAs": [
+				"Poisoned Needle|XDMG"
+			],
 			"trapHazType": "SMPL",
 			"rating": [
 				{
@@ -636,6 +931,122 @@
 			],
 			"entries": [
 				"A tiny, poisoned needle hidden in a lock is a good way to discourage thieves from plundering a hoard. Such a trap is usually put in a chest or in the door to a treasure chamber."
+			]
+		},
+		{
+			"name": "Poisoned Darts",
+			"source": "XDMG",
+			"page": 101,
+			"srd52": true,
+			"trapHazType": "TRP",
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "deadly"
+				}
+			],
+			"trigger": [
+				"A creature moves onto a pressure plate"
+			],
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"When a creature moves onto this trap's pressure plate for the first time on a turn, poisoned darts shoot from tubes embedded in the surrounding walls. The holes that house these tubes are obscured by dust and cobwebs, or skillfully hidden amid bas-reliefs, murals, or frescoes.",
+				"Each creature in the darts' path must succeed on a {@dc 13} Dexterity saving throw or be struck by {@dice 1d3} darts, taking 3 ({@damage 1d6}) Poison damage per dart.",
+				{
+					"type": "entries",
+					"name": "Detect and Disarm",
+					"entries": [
+						"As a {@action Search|XPHB} action, a creature can examine the walls and make a {@dc 15} Wisdom ({@skill Perception|XPHB}) check, detecting the holes on a successful check. Plugging all the holes with wax, cloth, or detritus prevents the darts from firing.",
+						"As a {@action Search|XPHB} action, a creature can examine the section of floor that forms the pressure plate and make a {@dc 15} Wisdom ({@skill Perception|XPHB}) check, detecting the pressure plate on a successful check. Wedging an {@item Iron Spikes|XPHB|Iron Spike} or a similar object under the pressure plate prevents the trap from triggering."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"You can scale the trap for higher levels by increasing each dart's Poison damage as follows: 7 ({@damage 2d6}) at levels 5\u201310, 14 ({@damage 4d6}) at levels 11\u201316, or 24 ({@damage 7d6}) at levels 17\u201320."
+					]
+				}
+			],
+			"hasFluffImages": true
+		},
+		{
+			"name": "Poisoned Needle",
+			"source": "XDMG",
+			"page": 102,
+			"srd52": true,
+			"trapHazType": "TRP",
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "nuisance"
+				}
+			],
+			"trigger": [
+				"A creature opens the trap's lock improperly or fails to disarm the trap"
+			],
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"A poisoned needle is hidden in a lock. When a creature opens the lock with any object other than the proper key, the needle springs out and stabs the creature. The creature makes a {@dc 11} Constitution saving throw. On a failed save, the creature takes 5 ({@damage 1d10}) Poison damage and has the {@condition Poisoned|XPHB} condition for 1 hour. On a successful save, the creature takes half as much damage only.",
+				{
+					"type": "entries",
+					"name": "Avoid",
+					"entries": [
+						"The trap doesn't trigger if the lock is opened using a {@spell Knock|XPHB} spell or similar magic."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Detect and Disarm",
+					"entries": [
+						"As a {@action Search|XPHB} action, a creature can examine the trapped lock and make a {@dc 15} Wisdom ({@skill Perception|XPHB}) check, detecting the needle on a successful check. Once the trap is detected, a character can take an action to try to disarm the trap, doing so with a successful {@dc 15} Dexterity ({@skill Sleight of Hand|XPHB}) check. On a failed check, the creature triggers the trap."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"You can scale the trap for higher levels by increasing the damage and the save DC, as shown in the following table.",
+						{
+							"type": "table",
+							"colLabels": [
+								"Levels",
+								"Poison Damage",
+								"Save DC"
+							],
+							"colStyles": [
+								"col-2 text-center",
+								"col-5 text-center",
+								"col-5 text-center"
+							],
+							"rows": [
+								[
+									"5\u201310",
+									"11 ({@damage 2d10})",
+									"13"
+								],
+								[
+									"11\u201316",
+									"22 ({@damage 4d10})",
+									"15"
+								],
+								[
+									"17\u201320",
+									"55 ({@damage 10d10})",
+									"17"
+								]
+							]
+						}
+					]
+				}
 			]
 		},
 		{
@@ -759,6 +1170,9 @@
 			"source": "DMG",
 			"page": 123,
 			"srd": true,
+			"reprintedAs": [
+				"Rolling Stone|XDMG"
+			],
 			"trapHazType": "MECH",
 			"entries": [
 				"When 20 or more pounds of pressure are placed on this trap's pressure plate, a hidden trapdoor in the ceiling opens, releasing a 10-foot-diameter rolling sphere of solid stone.",
@@ -768,6 +1182,58 @@
 				"The sphere can move through creatures' spaces, and creatures can move through its space, treating it as {@quickref difficult terrain||3}. Whenever the sphere enters a creature's space or a creature enters its space while it's rolling, that creature must succeed on a {@dc 15} Dexterity saving throw or take 55 ({@damage 10d10}) bludgeoning damage and be knocked {@condition prone}.",
 				"The sphere stops when it hits a wall or similar barrier. It can't go around corners, but smart dungeon builders incorporate gentle, curving turns into nearby passages that allow the sphere to keep moving.",
 				"As an action, a creature within 5 feet of the sphere can attempt to slow it down with a {@dc 20} Strength check. On a successful check, the sphere's speed is reduced by 15 feet. If the sphere's speed drops to 0, it stops moving and is no longer a threat."
+			]
+		},
+		{
+			"name": "Rolling Stone",
+			"source": "XDMG",
+			"page": 102,
+			"srd52": true,
+			"trapHazType": "TRP",
+			"rating": [
+				{
+					"tier": 3,
+					"threat": "deadly"
+				},
+				{
+					"tier": 4,
+					"threat": "nuisance"
+				}
+			],
+			"trigger": [
+				"A creature moves onto a pressure plate"
+			],
+			"duration": [
+				{
+					"type": "special",
+					"condition": "Until the stone stops rolling"
+				}
+			],
+			"entries": [
+				"When a creature moves onto a hidden pressure plate, a 5-foot-radius orb of solid stone is released from a secret compartment and begins to roll. The stone and all creatures nearby roll Initiative; the stone gets a +8 bonus on its Initiative roll.",
+				"On its turn, the stone moves 60 feet in one direction, changing course if redirected by an obstacle. The stone can move through creatures' spaces, and creatures can move through the stone's space, treating it as {@variantrule Difficult Terrain|XPHB}. Whenever the stone enters a creature's space for the first time on a turn or a creature enters the stone's space while the stone is rolling, that creature must succeed on a {@dc 15} Dexterity saving throw or take 55 ({@damage 10d10}) Bludgeoning damage and have the {@condition Prone|XPHB} condition.",
+				"The stone stops when it hits a wall or similar barrier. It can't go around corners, but creative dungeon builders incorporate curving turns into nearby passages that allow the stone to keep moving.",
+				{
+					"type": "entries",
+					"name": "Detect and Disarm",
+					"entries": [
+						"As a {@action Study|XPHB} action, a creature can examine the section of floor that forms the pressure plate and make a {@dc 15} Intelligence ({@skill Investigation|XPHB}) check, deducing the pressure plate's function on a successful check. Wedging an Iron Spike or a similar object under the pressure plate prevents the trap from triggering."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Destroy the Stone",
+					"entries": [
+						"The stone is a Large object that has AC 17, HP 100, a {@variantrule Damage Threshold|XPHB} of 10, and {@variantrule Immunity|XPHB} to Poison and Psychic damage."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Slow the Stone",
+					"entries": [
+						"As an action, a creature can try to slow down the stone with a {@dc 20} Strength ({@skill Athletics|XPHB}) check. If the check is successful, the distance the stone moves on its turn is reduced by 15 feet. If that distance drops to 0, it stops moving and is no longer a threat."
+					]
+				}
 			]
 		},
 		{
@@ -902,6 +1368,82 @@
 			]
 		},
 		{
+			"name": "Spiked Pit",
+			"source": "XDMG",
+			"page": 103,
+			"srd52": true,
+			"trapHazType": "TRP",
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "deadly"
+				}
+			],
+			"trigger": [
+				"A creature moves onto the pit's lid"
+			],
+			"duration": [
+				{
+					"type": "instant"
+				}
+			],
+			"entries": [
+				"A 10-foot-deep pit has a hinged lid constructed from material identical to the surrounding floor. When a creature moves onto the lid, it swings open like a trapdoor, causing the creature to fall into the pit, which has sharpened wooden or metal spikes at the bottom. The lid remains open thereafter.",
+				"A creature that falls into the pit lands at the bottom and takes 3 ({@damage 1d6}) Bludgeoning damage from the fall plus 9 ({@damage 2d8}) Piercing damage from the spikes.",
+				{
+					"type": "entries",
+					"name": "Detect and Disarm",
+					"entries": [
+						"As a {@action Study|XPHB} action, a creature can examine the section of floor that forms the pit's lid and make a {@dc 15} Intelligence ({@skill Investigation|XPHB}) check, detecting the pit on a successful check. Once the hidden pit is detected, an Iron Spike or a similar object can be wedged between the pit's lid and the surrounding floor to prevent the lid from opening, thereby making it safe to cross. The cover can also be held shut using an {@spell Arcane Lock|XPHB} spell or similar magic."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Escape",
+					"entries": [
+						"A creature needs a Climb Speed, climbing gear, or magic such as a {@spell Spider Climb|XPHB} spell to scale the pit's smooth walls. You can make the pit easier to escape by adding cracks in the walls big enough to serve as handholds and footholds."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"You can scale the trap for higher levels by increasing the pit's depth and damage, as shown in the following table.",
+						{
+							"type": "table",
+							"colLabels": [
+								"Levels",
+								"Pit Depth",
+								"Damage"
+							],
+							"colStyles": [
+								"col-2 text-center",
+								"col-5 text-center",
+								"col-5 text-center"
+							],
+							"rows": [
+								[
+									"5\u201310",
+									"30 feet",
+									"10 ({@damage 3d6}) Bludgeoning plus 13 ({@damage 3d8}) Piercing"
+								],
+								[
+									"11\u201316",
+									"60 feet",
+									"21 ({@damage 6d6}) Bludgeoning plus 36 ({@damage 8d8}) Piercing"
+								],
+								[
+									"17\u201320",
+									"120 feet",
+									"42 ({@damage 12d6}) Bludgeoning plus 57 ({@damage 13d8}) Piercing"
+								]
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Surface of the Sun",
 			"source": "BMT",
 			"page": 30,
@@ -1024,6 +1566,21 @@
 	],
 	"hazard": [
 		{
+			"name": "Arcane Effluence",
+			"source": "NF",
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "nuisance"
+				}
+			],
+			"entries": [
+				"Spoiled potions, broken magic items, or runoff from magical workshops can pollute waterways, creating a sludge called arcane effluence. While many Low Netherese individuals recognize the effluence's peculiar violet sheen, careless High Netherese mages usually don't even know such pollution exists.",
+				"One patch of arcane effluence covers a 5-foot square, and creatures within 30 feet of it can smell its acrid, unnatural scent. A creature that comes into contact with arcane effluence takes 3 ({@damage 1d6}) Acid damage. The creature takes the damage again at the start of each of its turns until the effluence is scraped off (requiring an action) or destroyed.",
+				"The {@spell Dispel Magic|XPHB} spell or a similar effect destroys arcane effluence."
+			]
+		},
+		{
 			"name": "Avalanche",
 			"source": "IDRotF",
 			"page": 10,
@@ -1046,6 +1603,21 @@
 				"When an avalanche occurs, all nearby creatures must roll initiative. Twice each round, on initiative counts 10 and 0, the avalanche travels 300 feet until it can travel no more. When an avalanche moves, any creature in its space moves along with it and falls {@condition prone}, and the creature must make a {@dc 15} Strength saving throw, taking {@damage 1d10} bludgeoning damage on a failed save, or half as much damage on a successful one.",
 				"When an avalanche stops, the snow and other debris settle and bury creatures. A creature buried in this way is {@condition blinded} and {@condition restrained}, and it has {@quickref Cover||3||total cover}. The creature gains 1 level of {@condition exhaustion} for every 5 minutes it spends buried. It can try to dig itself free as an action, breaking the surface and ending the {@condition blinded} and {@condition restrained} conditions on itself with a successful {@dc 15} Strength ({@skill Athletics}) check. A creature that fails this check three times can't attempt to dig itself out again.",
 				"A creature that is not {@condition restrained} or {@condition incapacitated} can spend 1 minute freeing a buried creature. Once free, that creature is no longer {@condition blinded} or {@condition restrained} by the avalanche."
+			]
+		},
+		{
+			"name": "Bile Lichen",
+			"source": "FRAiF",
+			"page": 96,
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "deadly"
+				}
+			],
+			"entries": [
+				"Bile lichen is a toxic, green-yellow substance resembling vomit. It flourishes where extreme heat and cold mingle, such as at the steam-vent openings to Icewind Dale's Underdark. One patch of bile lichen covers a 5-foot square.",
+				"If a patch of bile lichen is touched, it releases a cloud of spores that fills a 10-foot {@variantrule Cube [Area of Effect]|XPHB|Cube} and dissipates after {@dice 1d4} hours. When a creature enters the cloud for the first time on a turn or starts its turn there, the creature makes a {@dc 14} Constitution saving throw, taking 11 ({@damage 2d10}) Poison damage and contracting {@disease Lichen Plague|FRAiF} on a failed save (see \"{@book Magical Contagions|FRAiF|3|Magical Contagions}\" later in this chapter). On a successful save, the creature takes half as much damage only."
 			]
 		},
 		{
@@ -1072,10 +1644,118 @@
 			"name": "Brown Mold",
 			"source": "DMG",
 			"page": 105,
+			"reprintedAs": [
+				"Brown Mold|XDMG"
+			],
 			"entries": [
 				"Brown mold feeds on warmth, drawing heat from anything around it. A patch of brown mold typically covers a 10-foot square, and the temperature within 30 feet of it is always frigid.",
 				"When a creature moves to within 5 feet of the mold for the first time on a turn or starts its turn there, it must make a {@dc 12} Constitution saving throw, taking 22 ({@damage 4d10}) cold damage on a failed save, or half as much damage on a successful one.",
 				"Brown mold is immune to fire, and any source of fire brought within 5 feet of a patch causes it to instantly expand outward in the direction of the fire, covering a 10-foot-square area (with the source of the fire at the center of that area). A patch of brown mold exposed to an effect that deals cold damage is instantly destroyed."
+			]
+		},
+		{
+			"name": "Brown Mold",
+			"source": "XDMG",
+			"page": 76,
+			"rating": [
+				{
+					"tier": 2,
+					"threat": "deadly"
+				},
+				{
+					"tier": 3,
+					"threat": "nuisance"
+				}
+			],
+			"entries": [
+				"Brown mold resembles a furry, light-brown carpet. This fungus feeds on warmth, drawing heat from anything around itself. One patch of brown mold covers a 10-foot square, and the temperature within 30 feet of it is always frigid.",
+				"When a creature enters a space within 5 feet of the mold for the first time on a turn or starts its turn there, the creature makes a {@dc 12} Constitution saving throw, taking 22 ({@damage 4d10}) Cold damage on a failed save or half as much damage on a successful one.",
+				"Brown mold has {@variantrule Immunity|XPHB} to Fire damage, and any source of fire brought within 5 feet of it causes the mold to instantly expand across a surface and toward the fire, creating a new patch that covers a 10-foot square. A patch of brown mold exposed to an effect that deals any amount of Cold damage is destroyed instantly."
+			]
+		},
+		{
+			"name": "Burning",
+			"source": "XPHB",
+			"page": 362,
+			"srd52": true,
+			"entries": [
+				"A burning creature or object takes {@damage 1d4} Fire damage at the start of each of its turns. As an action, you can extinguish fire on yourself by giving yourself the {@condition Prone|XPHB} condition and rolling on the ground. The fire also goes out if it is doused, submerged, or suffocated."
+			]
+		},
+		{
+			"name": "Calim Sandstorm",
+			"source": "FRAiF",
+			"page": 134,
+			"trapHazType": "ENV",
+			"entries": [
+				"Sandstorms arise quickly in the Calim desert, scouring the flesh of those caught inside. A Calim sandstorm is typically at least 300 feet in diameter and lasts {@b {@dice 1d6}} hours.",
+				"The area of a Calim sandstorm is {@variantrule Heavily Obscured|XPHB}, and open flames in the area are extinguished. A creature makes a {@dc 10} Constitution saving throw after each hour spent in a sandstorm's area. On a failed save, the creature gains 1 {@condition Exhaustion|XPHB} level."
+			]
+		},
+		{
+			"name": "Dead Magic Zone",
+			"source": "XDMG",
+			"page": 68,
+			"trapHazType": "ENV",
+			"entries": [
+				"A dead magic zone is an area where the fabric of magic is torn. The effect is the same as the {@spell Antimagic Field|XPHB} spell, except that it is permanent and typically covers an area no more than 300 feet in diameter."
+			]
+		},
+		{
+			"name": "Deep Water",
+			"source": "XDMG",
+			"page": 68,
+			"srd52": true,
+			"trapHazType": "ENV",
+			"entries": [
+				"Swimming through deep water (more than 100 feet deep) presents additional challenges because of the water's pressure and cold temperature. After each hour of swimming in deep water, a creature that lacks a Swim Speed must succeed on a {@dc 10} Constitution saving throw or gain 1 {@condition Exhaustion|XPHB} level."
+			]
+		},
+		{
+			"name": "Dehydration",
+			"source": "XPHB",
+			"page": 365,
+			"srd52": true,
+			"entries": [
+				"A creature requires an amount of water per day based on its size, as shown in the Water Needs per Day table. A creature that drinks less than half the required water for a day gains 1 {@condition Exhaustion|XPHB} level at the day's end. {@condition Exhaustion|XPHB} caused by dehydration can't be removed until the creature drinks the full amount of water required for a day.",
+				{
+					"type": "table",
+					"caption": "Water Needs per Day",
+					"colLabels": [
+						"Size",
+						"Water"
+					],
+					"colStyles": [
+						"col-6",
+						"col-6"
+					],
+					"rows": [
+						[
+							"Tiny",
+							"1/4 gallon"
+						],
+						[
+							"Small",
+							"1 gallon"
+						],
+						[
+							"Medium",
+							"1 gallon"
+						],
+						[
+							"Large",
+							"4 gallons"
+						],
+						[
+							"Huge",
+							"16 gallons"
+						],
+						[
+							"Gargantuan",
+							"64 gallons"
+						]
+					]
+				}
 			]
 		},
 		{
@@ -1262,15 +1942,31 @@
 			"name": "Extreme Cold",
 			"source": "DMG",
 			"page": 110,
+			"reprintedAs": [
+				"Extreme Cold|XDMG"
+			],
 			"trapHazType": "WTH",
 			"entries": [
 				"Whenever the temperature is at or below 0 degrees Fahrenheit, a creature exposed to the cold must succeed on a {@dc 10} Constitution saving throw at the end of each hour or gain one level of {@condition exhaustion}. Creatures with resistance or immunity to cold damage automatically succeed on the saving throw, as do creatures wearing cold weather gear (thick coats, gloves, and the like) and creatures naturally adapted to cold climates."
 			]
 		},
 		{
+			"name": "Extreme Cold",
+			"source": "XDMG",
+			"page": 68,
+			"srd52": true,
+			"trapHazType": "ENV",
+			"entries": [
+				"When the temperature is 0 degrees Fahrenheit or lower, a creature exposed to the extreme cold must succeed on a {@dc 10} Constitution saving throw at the end of each hour or gain 1 {@condition Exhaustion|XPHB} level. Creatures that have {@variantrule Resistance|XPHB} or {@variantrule Immunity|XPHB} to Cold damage automatically succeed on the save."
+			]
+		},
+		{
 			"name": "Extreme Heat",
 			"source": "DMG",
 			"page": 110,
+			"reprintedAs": [
+				"Extreme Heat|XDMG"
+			],
 			"trapHazType": "WTH",
 			"entries": [
 				"When the temperature is at or above 100 degrees Fahrenheit, a creature exposed to the heat and without access to drinkable water must succeed on a Constitution saving throw at the end of each hour or gain one level of {@condition exhaustion}. The DC is 5 for the first hour and increases by 1 for each additional hour.",
@@ -1278,9 +1974,32 @@
 			]
 		},
 		{
+			"name": "Extreme Heat",
+			"source": "XDMG",
+			"page": 68,
+			"srd52": true,
+			"trapHazType": "ENV",
+			"entries": [
+				"When the temperature is 100 degrees Fahrenheit or higher, a creature exposed to the extreme heat and without access to drinkable water must succeed on a Constitution saving throw at the end of each hour or gain 1 {@condition Exhaustion|XPHB} level. The DC is 5 for the first hour and increases by 1 for each additional hour. Creatures wearing Medium or Heavy armor have {@variantrule Disadvantage|XPHB} on the save. Creatures that have {@variantrule Resistance|XPHB} or {@variantrule Immunity|XPHB} to Fire damage automatically succeed on the save."
+			]
+		},
+		{
+			"name": "Falling",
+			"source": "XPHB",
+			"page": 367,
+			"srd52": true,
+			"entries": [
+				"A creature that falls takes {@damage 1d6} Bludgeoning damage at the end of the fall for every 10 feet it fell, to a maximum of {@damage 20d6}. When the creature lands, it has the {@condition Prone|XPHB} condition unless it avoids taking any damage from the fall.",
+				"A creature that falls into water or another liquid can use its {@variantrule Reaction|XPHB} to make a {@dc 15} Strength ({@skill Athletics|XPHB}) or Dexterity ({@skill Acrobatics|XPHB}) check to hit the surface head or feet first. On a successful check, any damage resulting from the fall is halved."
+			]
+		},
+		{
 			"name": "Falling into Water",
 			"source": "TCE",
 			"page": 170,
+			"reprintedAs": [
+				"Falling|XPHB"
+			],
 			"trapHazType": "WLD",
 			"entries": [
 				"A creature that falls into water or another liquid can use its reaction to make a {@dc 15} Strength ({@skill Athletics}) or Dexterity ({@skill Acrobatics}) check to hit the surface head or feet first. On a successful check, any damage resulting from the fall is halved."
@@ -1293,6 +2012,28 @@
 			"trapHazType": "WLD",
 			"entries": [
 				"If a creature falls into the space of a second creature and neither of them is Tiny, the second creature must succeed on a {@dc 15} Dexterity saving throw or be impacted by the falling creature, and any damage resulting from the fall is divided evenly between them. The impacted creature is also knocked {@condition prone}, unless it is two or more sizes larger than the falling creature."
+			]
+		},
+		{
+			"name": "Fireball Fungus",
+			"source": "XDMG",
+			"page": 76,
+			"rating": [
+				{
+					"tier": 2,
+					"threat": "deadly"
+				}
+			],
+			"entries": [
+				"A fireball fungus is a Small, inanimate mushroom that can grow anywhere fungi are found in abundance. Its luminous, orange cap sheds {@variantrule Bright Light|XPHB} in a 15-foot radius and {@variantrule Dim Light|XPHB} for an additional 15 feet.",
+				"A fireball fungus has AC 10, HP 6, and {@variantrule Immunity|XPHB} to Psychic damage. When it drops to 0 Hit Points, the fungus explodes as if a {@spell Fireball|XPHB} spell (save {@dc 15}) had been centered on it.",
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"The explosion of a fireball fungus causes other fireball fungi in the area of effect to explode as well. You can scale the hazard for higher levels by adding one additional fungus at levels 11\u201316 or three additional fungi at levels 17\u201320."
+					]
+				}
 			]
 		},
 		{
@@ -1319,9 +2060,42 @@
 			"name": "Frigid Water",
 			"source": "DMG",
 			"page": 110,
+			"reprintedAs": [
+				"Frigid Water|XDMG"
+			],
 			"trapHazType": "WLD",
 			"entries": [
 				"A creature can be immersed in frigid water for a number of minutes equal to its Constitution score before suffering any ill effects. Each additional minute spent in frigid water requires the creature to succeed on a {@dc 10} Constitution saving throw or gain one level of {@condition exhaustion}. Creatures with resistance or immunity to cold damage automatically succeed on the saving throw, as do creatures that are naturally adapted to living in ice-cold water."
+			]
+		},
+		{
+			"name": "Frigid Water",
+			"source": "XDMG",
+			"page": 68,
+			"srd52": true,
+			"trapHazType": "ENV",
+			"entries": [
+				"A creature can be immersed in frigid water for a number of minutes equal to its Constitution score before suffering any ill effects. Each additional minute spent in frigid water requires the creature to succeed on a {@dc 10} Constitution saving throw or gain 1 {@condition Exhaustion|XPHB} level. Creatures with {@variantrule Resistance|XPHB} or {@variantrule Immunity|XPHB} to Cold damage automatically succeed on the save, as do creatures that are naturally adapted to living in ice-cold water."
+			]
+		},
+		{
+			"name": "Glittermoss",
+			"source": "NF",
+			"rating": [
+				{
+					"tier": 2,
+					"threat": "deadly"
+				},
+				{
+					"tier": 3,
+					"threat": "nuisance"
+				}
+			],
+			"entries": [
+				"Intense fields of unstable magic can produce a sparkling, multicolored moss called glittermoss. A patch of glittermoss covers a 5-foot square. Glittermoss is often found near {@book communal telepathy zones|NF|2|Communal Telepathy Zone} (see earlier in this chapter), though it doesn't grow in direct sunlight.",
+				"A creature that comes into contact with glittermoss makes a {@dc 12} Constitution saving throw. On a failed save, the creature takes 11 ({@damage 2d10}) Radiant damage and has the {@condition Blinded|XPHB} condition. While Blinded in this way, the creature is illuminated by glittering spores and sheds {@variantrule Bright Light|XPHB} in a 10-foot radius and {@variantrule Dim Light|XPHB} for an additional 10 feet. The creature repeats the save at the end of each of its turns, ending the effect on itself on a success.",
+				"Glittermoss spores can leap to nearby creatures. While an affected creature is Blinded due to glittermoss, any creature that starts its turn within the Bright Light the affected creature sheds makes a {@dc 12} Constitution saving throw, taking 11 ({@damage 2d10}) Radiant damage on a failed save or half as much damage on a successful one.",
+				"Any amount of Fire or Necrotic damage destroys a patch of glittermoss instantly."
 			]
 		},
 		{
@@ -1346,6 +2120,9 @@
 			"name": "Green Slime",
 			"source": "DMG",
 			"page": 105,
+			"reprintedAs": [
+				"Green Slime|XDMG"
+			],
 			"entries": [
 				"This acidic slime devours flesh, organic material, and metal on contact. Bright green, wet, and sticky, it clings to walls, floors, and ceilings in patches.",
 				"A patch of green slime covers a 5-foot square, has {@sense blindsight} out to a range of 30 feet, and drops from walls and ceilings when it detects movement below it. Beyond that, it has no ability to move. A creature aware of the slime's presence can avoid being struck by it with a successful {@dc 10} Dexterity saving throw. Otherwise, the slime can't be avoided as it drops.",
@@ -1354,18 +2131,61 @@
 			]
 		},
 		{
+			"name": "Green Slime",
+			"source": "XDMG",
+			"page": 76,
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "nuisance"
+				}
+			],
+			"entries": [
+				"Acidic green slime devours flesh, organic material, and metal on contact. Bright green, wet, and sticky, it clings to walls, floors, and ceilings in patches.",
+				"One patch of green slime covers a 5-foot square. Green slime has {@sense Blindsight|XPHB} with a range of 30 feet, and it drops from walls and ceilings when it detects movement below itself. Beyond that, it can't move. A creature aware of the slime's presence can avoid being struck by it with a successful {@dc 10} Dexterity saving throw.",
+				"A creature that comes in contact with green slime takes 5 ({@damage 1d10}) Acid damage. The creature takes the damage again at the start of each of its turns until the slime is scraped off (requiring an action) or destroyed. Against wood or metal, green slime deals 11 ({@damage 2d10}) Acid damage each round, and any nonmagical wood or metal item used to scrape off the green slime is destroyed.",
+				"Direct sunlight or any amount of Cold, Fire, or Radiant damage destroys a patch of green slime."
+			],
+			"hasFluffImages": true
+		},
+		{
+			"name": "Hailstorm",
+			"source": "FRAiF",
+			"page": 96,
+			"trapHazType": "ENV",
+			"entries": [
+				"Hailstorms bombard travelers with falling ice. Creatures exposed to such conditions must succeed on a Constitution saving throw at the end of each hour or gain 1 Exhaustion level. The DC is 5 for the first hour and increases by 1 for each additional hour. Creatures wearing Medium or Heavy armor have Advantage on the save."
+			]
+		},
+		{
 			"name": "Heavy Precipitation",
 			"source": "DMG",
 			"page": 110,
+			"reprintedAs": [
+				"Heavy Precipitation|XDMG"
+			],
 			"trapHazType": "WTH",
 			"entries": [
 				"Everything within an area of heavy rain or heavy snowfall is lightly obscured, and creatures in the area have disadvantage on Wisdom ({@skill Perception}) checks that rely on sight. Heavy rain also extinguishes open flames and imposes disadvantage on Wisdom ({@skill Perception}) checks that rely on hearing."
 			]
 		},
 		{
+			"name": "Heavy Precipitation",
+			"source": "XDMG",
+			"page": 69,
+			"srd52": true,
+			"trapHazType": "ENV",
+			"entries": [
+				"Everything within an area of heavy rain or heavy snowfall is {@variantrule Lightly Obscured|XPHB}, and creatures in the area have {@variantrule Disadvantage|XPHB} on all Wisdom ({@skill Perception|XPHB}) checks. Heavy rain also extinguishes open flames."
+			]
+		},
+		{
 			"name": "High Altitude",
 			"source": "DMG",
 			"page": 110,
+			"reprintedAs": [
+				"High Altitude|XDMG"
+			],
 			"trapHazType": "ENV",
 			"entries": [
 				"Traveling at altitudes of 10,000 feet or higher above sea level is taxing for a creature that needs to breathe, because of the reduced amount of oxygen in the air. Each hour such a creature spends traveling at high altitude counts as 2 hours for the purpose of determining how long that creature can travel.",
@@ -1373,9 +2193,32 @@
 			]
 		},
 		{
+			"name": "High Altitude",
+			"source": "XDMG",
+			"page": 69,
+			"srd52": true,
+			"trapHazType": "ENV",
+			"entries": [
+				"Traveling at altitudes of 10,000 feet or higher above sea level is taxing for most creatures because of the reduced amount of oxygen in the air. Each hour such a creature spends traveling at high altitude counts as 2 hours for the purpose of determining how long that creature can travel (see \"{@book Travel Pace|XDMG|1|Travel Pace}\" in {@book chapter 2|XDMG|1}).",
+				"Creatures can become acclimated to a high altitude by spending 30 days or more at this elevation. Creatures can't become acclimated to elevations above 20,000 feet unless they are native to such environments."
+			]
+		},
+		{
+			"name": "Howling Wind",
+			"source": "FRAiF",
+			"page": 96,
+			"trapHazType": "ENV",
+			"entries": [
+				"Icewind Dale's winds can reach incredible pitch and volume, making it impossible to hear. Creatures outdoors in howling winds have the {@condition Deafened|XPHB} condition."
+			]
+		},
+		{
 			"name": "Improvised Damage",
 			"source": "DMG",
 			"page": 249,
+			"reprintedAs": [
+				"Improvised Damage|XDMG"
+			],
 			"trapHazType": "GEN",
 			"entries": [
 				"In some cases you need to determine damage on the fly. The Improvising Damage table gives you suggestions for when you do so.",
@@ -1466,6 +2309,200 @@
 			]
 		},
 		{
+			"name": "Improvised Damage",
+			"source": "XDMG",
+			"page": 30,
+			"trapHazType": "GEN",
+			"entries": [
+				"The Improvising Damage table gives guidelines for determining damage on the fly.",
+				{
+					"type": "table",
+					"caption": "Improvising Damage",
+					"colLabels": [
+						"Damage",
+						"Examples"
+					],
+					"colStyles": [
+						"col-2 text-center",
+						"col-10"
+					],
+					"rows": [
+						[
+							"{@damage 1d10}",
+							"Burned by coals, hit by a falling bookcase, pricked by a poison needle"
+						],
+						[
+							"{@damage 2d10}",
+							"Struck by lightning, stumbling into a firepit"
+						],
+						[
+							"{@damage 4d10}",
+							"Hit by falling rubble in a collapsing tunnel, tumbling into a vat of acid"
+						],
+						[
+							"{@damage 10d10}",
+							"Crushed by compacting walls, hit by whirling steel blades, wading through lava"
+						],
+						[
+							"{@damage 18d10}",
+							"Submerged in lava, hit by a crashing flying fortress"
+						],
+						[
+							"{@damage 24d10}",
+							"Tumbling into a vortex of fire on the {@book Elemental Plane of Fire|XDMG|5|Elemental Plane of Fire}, crushed in the jaws of a godlike creature or a moon-size monster"
+						]
+					]
+				},
+				"The Damage Severity and Level table is a guide to how deadly these damage amounts are for characters of different levels. Cross-reference a character's level with the damage being dealt to gauge the severity of the damage.",
+				{
+					"type": "table",
+					"caption": "Damage Severity and Level",
+					"colLabels": [
+						"Character Levels",
+						"Nuisance",
+						"Deadly"
+					],
+					"colStyles": [
+						"col-4 text-center",
+						"col-4 text-right",
+						"col-4 text-right"
+					],
+					"rows": [
+						[
+							"1\u20134",
+							"5 ({@damage 1d10})",
+							"11 ({@damage 2d10})"
+						],
+						[
+							"5\u201310",
+							"11 ({@damage 2d10})",
+							"22 ({@damage 4d10})"
+						],
+						[
+							"11\u201316",
+							"22 ({@damage 4d10})",
+							"55 ({@damage 10d10})"
+						],
+						[
+							"17\u201320",
+							"55 ({@damage 10d10})",
+							"99 ({@damage 18d10})"
+						]
+					]
+				},
+				"Nuisance damage rarely poses a risk of death to characters of the levels shown, but a severely weakened character might be laid low by this damage.",
+				"Deadly damage poses a significant threat to characters of the levels shown and could potentially kill such a character that's missing many {@variantrule Hit Points|XPHB}."
+			]
+		},
+		{
+			"name": "Inferno",
+			"source": "XDMG",
+			"page": 76,
+			"rating": [
+				{
+					"tier": 2,
+					"threat": "deadly"
+				},
+				{
+					"tier": 3,
+					"threat": "nuisance"
+				}
+			],
+			"entries": [
+				"Whenever an uncontrolled fire spreads, it can create an inferno that quickly engulfs creatures, objects, and vegetation.",
+				"An inferno consists of at least four contiguous 10-foot {@variantrule Cube [Area of Effect]|XPHB|Cubes} of fire. Each of the inferno's 10-foot Cubes can be doused with 10 gallons of water. Exposure to a strong wind for 1 minute causes the inferno to grow, adding {@dice 1d4} new 10-foot Cubes to its volume. An inferno deprived of fuel burns itself out after {@dice 1d10} minutes.",
+				"An inferno damages any vegetation or object that isn't being worn or carried that it touches, dealing 22 ({@damage 4d10}) Fire damage immediately and again at the end of each minute. Any creature that enters the inferno for the first time on a turn or starts its turn there takes 22 ({@damage 4d10}) Fire damage and is burning."
+			]
+		},
+		{
+			"name": "Lightning Strikes",
+			"source": "FRAiF",
+			"page": 135,
+			"rating": [
+				{
+					"tier": 2,
+					"threat": "deadly"
+				}
+			],
+			"entries": [
+				"Whenever an area of the Calim Desert is subjected to both strong wind and heavy precipitation (see the {@book Calim Desert Weather table|FRAiF|4|Calim Desert Weather}), there is a 25 percent chance a lightning storm forms. Creatures within the area of such a storm are at risk of lightning strikes.",
+				"A lightning storm lasts for 1 hour. After each minute spent in the area of a lightning storm, a creature rolls {@b {@dice 1d6}}; on a 1, lightning streaks down to strike the creature. The creature makes a {@dc 15} Dexterity saving throw, taking {@b {@damage 3d10}} Lightning damage on a failed save or half as much damage on a successful one.",
+				{
+					"type": "entries",
+					"name": "Detecting Lightning Storms",
+					"entries": [
+						"A creature that succeeds on a {@dc 10} Intelligence ({@skill Nature|XPHB}) or Wisdom ({@skill Survival|XPHB}) check predicts a lightning storm {@b {@dice 1d4}} hours before it forms in the vicinity."
+					]
+				}
+			]
+		},
+		{
+			"name": "Magical Mirage",
+			"source": "FRAiF",
+			"page": 134,
+			"trapHazType": "ENV",
+			"entries": [
+				"Magical mirages are created by ambient magic. Such a mirage seems real, including sounds and smells appropriate to the thing depicted, but it can't deal damage or cause conditions. Physical inspection of the mirage reveals it to be an illusion, for things can pass through it.",
+				"For example, a magical mirage might depict an oasis complete with local flora and fauna, but a creature wading into the oasis's pond would find only a sandy pit.",
+				"Examples of magical mirages include lively oases, and pristine ancient temples.",
+				{
+					"type": "entries",
+					"name": "Seeing through a Mirage",
+					"entries": [
+						"As a {@action Study|XPHB} action, a creature can inspect the image and make a {@dc 15} Intelligence ({@skill Investigation|XPHB}). If a creature discerns the mirage's nature, the mirage becomes faint to the creature."
+					]
+				}
+			]
+		},
+		{
+			"name": "Malnutrition",
+			"source": "XPHB",
+			"page": 371,
+			"srd52": true,
+			"entries": [
+				"A creature needs an amount of food per day based on its size, as shown in the Food Needs per Day table. A creature that eats but consumes less than half the required food for a day must succeed on a {@dc 10} Constitution {@variantrule Saving Throw|XPHB|saving throw} or gain 1 {@condition Exhaustion|XPHB} level at the day's end. A creature that eats nothing for 5 days automatically gains 1 {@condition Exhaustion|XPHB} level at the end of the fifth day as well as an additional level at the end of each subsequent day without food.",
+				"{@condition Exhaustion|XPHB} caused by malnutrition can't be removed until the creature eats the full amount of food required for a day.",
+				{
+					"type": "table",
+					"caption": "Food Needs per Day",
+					"colLabels": [
+						"Size",
+						"Food"
+					],
+					"colStyles": [
+						"col-6",
+						"col-6"
+					],
+					"rows": [
+						[
+							"Tiny",
+							"1/4 pound"
+						],
+						[
+							"Small",
+							"1 pound"
+						],
+						[
+							"Medium",
+							"1 pound"
+						],
+						[
+							"Large",
+							"4 pounds"
+						],
+						[
+							"Huge",
+							"16 pounds"
+						],
+						[
+							"Gargantuan",
+							"64 pounds"
+						]
+					]
+				}
+			]
+		},
+		{
 			"name": "Necrotic Tempest",
 			"source": "TCE",
 			"page": 163,
@@ -1474,6 +2511,122 @@
 				"Storms infused with the essence of death roil with dark clouds that manifest leering skulls and bone-white lightning. Any creature exposed to the storm that isn't a construct or an undead must succeed on a {@dc 13} Constitution saving throw at the end of each minute or take {@damage 3d6} necrotic damage.",
 				"A creature that dies in a necrotic tempest rises as a {@creature skeleton} or {@creature zombie} (your choice) {@dice 1d10} minutes later.",
 				"A necrotic tempest lasts for {@dice 1d4} hours and leaves crops withered and wells undrinkable for {@dice 1d4} days after its passing."
+			]
+		},
+		{
+			"name": "Nonmagical Mirage",
+			"source": "FRAiF",
+			"page": 134,
+			"trapHazType": "ENV",
+			"entries": [
+				"Nonmagical mirages range from simple illusions\u2014such creating the appearance of shimmering water a few miles away\u2014to complex illusions that mimic towering monsters lumbering across the horizon. Nonmagical mirages make no sound and move out of reach if approached.",
+				"Examples of nonmagical mirages include distant shimmering water, far-off dragons, or floating lights."
+			]
+		},
+		{
+			"name": "Planar Effects",
+			"source": "XDMG",
+			"page": 69,
+			"trapHazType": "ENV",
+			"entries": [
+				"Certain planes of existence\u2014and areas on the Material Plane affected by them\u2014have supernatural effects on creatures within them. Several examples are presented below. See {@book chapter 6|XDMG|5} for more information about the planes of existence.",
+				{
+					"type": "entries",
+					"name": "Acheronian Bloodlust",
+					"entries": [
+						"The plane of {@book Acheron|XDMG|5|Acheron} rewards a creature for harming other creatures by imbuing it with the strength to keep fighting. While in Acheron or a region under its influence, a creature gains {@variantrule Temporary Hit Points|XPHB} equal to half its Hit Point maximum whenever it reduces another creature to 0 Hit Points."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Arcadian Vitality",
+					"entries": [
+						"On the plane of {@book Arcadia|XDMG|5|Arcadia} and in regions where its influence is felt, creatures benefit from supernatural vitality, which grants them {@variantrule Immunity|XPHB} the {@condition Frightened|XPHB} and {@condition Poisoned|XPHB} conditions."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Blessed Beneficence",
+					"entries": [
+						"On the plane of {@book Mount Celestia|XDMG|5|Mount Celestia} and in regions where its influence is felt, creatures are blessed by the pervasive beneficence of the plane. Creatures other than Fiends and Undead gain the benefit of the {@spell Bless|XPHB} spell as long as they remain in an area of blessed beneficence. In addition, such a creature that finishes a Long Rest in the area gains the benefit of a {@spell Lesser Restoration|XPHB} spell."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Gehennan Cruelty",
+					"entries": [
+						"On the plane of {@book Gehenna|XDMG|5|Gehenna} and in regions where its influence is felt, creatures are driven to loathe helping one another. Whenever a creature subject to Gehennan cruelty casts a spell, including a spell that restores Hit Points or removes a condition other than {@condition Invisible|XPHB}, the caster must succeed on a {@dc 10} Charisma saving throw, or the spell fails and is wasted."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Winds of Pandemonium",
+					"entries": [
+						"The winds of {@book Pandemonium|XDMG|5|Pandemonium} are common in Pandemonium and regions where its influence is felt, including parts of the Underdark. A creature makes a {@dc 10} Wisdom saving throw after each hour spent among the howling winds. On a failed save, the creature gains 1 {@condition Exhaustion|XPHB} level. The winds can't increase a creature's {@condition Exhaustion|XPHB} level above 3. Finishing a Long Rest doesn't reduce a creature's Exhaustion level unless the creature can somehow escape the winds."
+					]
+				}
+			]
+		},
+		{
+			"name": "Poisonous Gas",
+			"source": "XDMG",
+			"page": 77,
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "nuisance"
+				}
+			],
+			"entries": [
+				"Poisonous gas is usually encountered in an enclosed space, such as a sewer or sealed tomb. The gas fills as much space as it can, up to a maximum of ten 10-foot {@variantrule Cube [Area of Effect]|XPHB|Cubes}. The transparent gas carries a foul odor. The gas is continuously or periodically replenished by some natural or magical source, though a strong wind disperses the gas for 1 minute.",
+				"Any creature that enters poisonous gas for the first time on a turn or starts its turn there makes a {@dc 12} Constitution saving throw, taking 5 ({@damage 1d10}) Poison damage on a failed save or half as much damage on a successful one. Creatures in the gas also have {@variantrule Disadvantage|XPHB} on {@variantrule Death Saving Throw|XPHB|Death Saving Throws}.",
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"You can scale the hazard for higher levels by increasing the Poison damage and the save DC, as shown in the following table.",
+						{
+							"type": "table",
+							"colLabels": [
+								"Levels",
+								"Poison Damage",
+								"Save DC"
+							],
+							"colStyles": [
+								"col-2 text-center",
+								"col-5 text-center",
+								"col-5 text-center"
+							],
+							"rows": [
+								[
+									"5\u201310",
+									"11 ({@damage 2d10})",
+									"14"
+								],
+								[
+									"11\u201316",
+									"22 ({@damage 4d10})",
+									"16"
+								],
+								[
+									"17\u201320",
+									"55 ({@damage 10d10})",
+									"18"
+								]
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Psionic Field",
+			"source": "FRAiF",
+			"page": 96,
+			"trapHazType": "ENV",
+			"entries": [
+				"Resonances from the Underdark touch those who venture too deep underground. Each creature in a psionic field must succeed on an Intelligence saving throw at the end of each hour or gain 1 Exhaustion level. The DC is 5 for the first hour and increases by 1 for each additional hour.",
+				"A creature that starts and finishes a Long Rest in a psionic field experiences disturbing dreams and vivid hallucinations. The creature has the {@condition Frightened|XPHB} condition for {@dice 1d10} minutes after the Long Rest, with the source of its fear being the first creature it saw on finishing the Long Rest."
 			]
 		},
 		{
@@ -1497,6 +2650,9 @@
 			"name": "Quicksand",
 			"source": "DMG",
 			"page": 110,
+			"reprintedAs": [
+				"Quicksand Pit|XDMG"
+			],
 			"trapHazType": "WLD",
 			"entries": [
 				"A quicksand pit covers the ground in roughly a 10-foot square area and is usually 10 feet deep. When a creature enters the area, it sinks {@dice 1d4+1} feet into the quicksand and becomes {@condition restrained}. At the start of each of the creature's turns, it sinks another {@dice 1d4} feet. As long as the creature isn't completely submerged in quicksand, it can escape by using its action and succeeding on a Strength check. The DC is 10 plus the number of feet the creature has sunk into the quicksand. A creature that is completely submerged in quicksand can't breathe (see the {@book suffocation|phb|8|suffocating} rules in the {@i Player's Handbook}).",
@@ -1504,13 +2660,123 @@
 			]
 		},
 		{
+			"name": "Quicksand Pit",
+			"source": "XDMG",
+			"page": 77,
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "nuisance"
+				}
+			],
+			"entries": [
+				"A quicksand pit is 10 feet deep and covers the ground in a 10-foot square. A creature that enters the area sinks {@dice 1d4 + 1} feet into the quicksand and has the {@condition Restrained|XPHB} condition. At the start of each of the creature's turns, it sinks another {@dice 1d4} feet. As long as the creature isn't completely submerged in quicksand, it can take an action to try to escape, doing so with a successful Strength ({@skill Athletics|XPHB}) check ({@dc 10} plus the number of feet the creature has sunk into the quicksand). A creature that is completely submerged in quicksand has {@table Cover|XPHB|Total Cover} and the {@condition Blinded|XPHB} condition and risks suffocation.",
+				"A creature can pull another creature within its reach out of a quicksand pit by taking an action and succeeding on a Strength ({@skill Athletics|XPHB}) check ({@dc 5} plus the number of feet the creature has sunk into the quicksand).",
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"You can scale this hazard for higher levels by making the pit deeper and increasing the number of feet a creature sinks at the start of each of its turns, as shown in the following table.",
+						{
+							"type": "table",
+							"colLabels": [
+								"Levels",
+								"Pit Depth",
+								"Sinking Rate"
+							],
+							"colStyles": [
+								"col-2 text-center",
+								"col-5 text-center",
+								"col-5 text-center"
+							],
+							"rows": [
+								[
+									"5\u201310",
+									"15 feet",
+									"{@dice 1d6} feet"
+								],
+								[
+									"11\u201316",
+									"20 feet",
+									"{@dice 1d8} feet"
+								],
+								[
+									"17\u201320",
+									"30 feet",
+									"{@dice 1d10} feet"
+								]
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Razorvine",
 			"source": "DMG",
 			"page": 110,
+			"reprintedAs": [
+				"Razorvine|XDMG"
+			],
 			"trapHazType": "WLD",
 			"entries": [
 				"Razorvine is a plant that grows in wild tangles and hedges. It also clings to the sides of buildings and other surfaces as ivy does. A 10-foot-high, 10-foot-wide, 5-foot-thick wall or hedge of razorvine has AC 11, 25 hit points, and immunity to bludgeoning, piercing, and psychic damage.",
 				"When a creature comes into direct contact with razorvine for the first time on a turn, the creature must succeed on a {@dc 10} Dexterity saving throw or take 5 ({@damage 1d10}) slashing damage from the razorvine's bladelike thorns."
+			]
+		},
+		{
+			"name": "Razorvine",
+			"source": "XDMG",
+			"page": 78,
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "nuisance"
+				}
+			],
+			"entries": [
+				"Razorvine is a plant that grows in wild tangles and hedges. It also clings to the sides of buildings and other surfaces as ivy does. A 10-foot-high, 10-foot-wide, 5-foot-thick wall or hedge of razorvine has AC 11; HP 25; and {@variantrule Immunity|XPHB} to Bludgeoning, Piercing, and Psychic damage.",
+				"When a creature comes into contact with razorvine for the first time on a turn, the creature must succeed on a {@dc 10} Dexterity saving throw or take 5 ({@damage 1d10}) Slashing damage from the bladelike thorns."
+			]
+		},
+		{
+			"name": "River Styx",
+			"source": "XDMG",
+			"page": 78,
+			"rating": [
+				{
+					"tier": 3,
+					"threat": "nuisance"
+				}
+			],
+			"entries": [
+				"The {@book River Styx|XDMG|5|River Styx} courses through the Lower Planes. Tasting or touching its waters can shatter a creature's intellect and personality, as well as strip away its memories. Certain Fiends are immune to the river's effects.",
+				"Unless immune to the river's effects, a creature that drinks from the Styx, enters the river, or starts its turn in the river makes a {@dc 20} Intelligence saving throw. On a failed save, the creature takes 19 ({@damage 3d12}) Psychic damage and can't cast spells or take the {@action Magic|XPHB} action for 30 days. An affected creature can drink from the Styx and swim in its waters without suffering any additional effects.",
+				"The effect can be ended only by the {@spell Greater Restoration|XPHB}, {@spell Heal|XPHB}, or {@spell Wish|XPHB} spell. If the effect isn't ended after 30 days, the effect becomes permanent and the creature loses all its memories. At that point, nothing short of a {@spell Wish|XPHB} spell or divine intervention can undo the effect.",
+				"Water taken from the River Styx loses its potency after 24 hours, becoming a harmless, foul-tasting liquid. Arcanaloths, night hags, and other fell creatures might know rituals that can prolong the water's potency, at your discretion."
+			]
+		},
+		{
+			"name": "Rockslide",
+			"source": "XDMG",
+			"page": 78,
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "deadly"
+				}
+			],
+			"entries": [
+				"When a rockslide occurs, every creature in its path makes a {@dc 15} Dexterity saving throw. On a failed save, a creature takes 11 ({@damage 2d10}) Bludgeoning damage, has the {@condition Prone|XPHB} condition, and moves with the rockslide. On a successful save, a creature takes half as much damage only.",
+				"When the rockslide stops, its space becomes {@variantrule Difficult Terrain|XPHB}, and all Prone creatures in its space are buried under rocks and debris. A creature buried in this way has the {@condition Restrained|XPHB} condition and has {@table Cover|XPHB|Total Cover}. As an action, a creature can try to crawl out from under the rock pile. If the creature succeeds on a {@dc 15} Strength ({@skill Athletics|XPHB}) check, it is no longer Restrained; instead, it has the {@condition Prone|XPHB} condition and is atop the rock pile. If the check fails, the creature remains buried and gains 1 {@condition Exhaustion|XPHB} level.",
+				"A creature that has neither the Incapacitated nor the Restrained condition can spend 1 minute freeing another creature buried by the rockslide.",
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"You can scale this hazard for higher levels by increasing the Bludgeoning damage as follows: 22 ({@damage 4d10}) at levels 5\u201310, 55 ({@damage 10d10}) at levels 11\u201316, and 99 ({@damage 18d10}) at levels 17\u201320."
+					]
+				}
 			]
 		},
 		{
@@ -1583,18 +2849,134 @@
 			]
 		},
 		{
+			"name": "Shadowbark",
+			"source": "NF",
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "nuisance"
+				}
+			],
+			"entries": [
+				"Netheril's flying cities cast huge shadows over the ground below, sometimes cutting off trees from the sunlight for weeks or months. Due to the magic emanating from these flying cities, the trees below sometimes generate shadowbark: a purple-and-black, moss-like coating that looks like a splotchy bruise.",
+				"Any creature that enters a space within 5 feet of shadowbark for the first time on a turn or starts its turn there makes a {@dc 12} Constitution saving throw. On a failed save, the creature takes 5 ({@damage 1d10}) Necrotic damage and can't regain Hit Points until the start of its next turn. On a successful save, the creature takes half as much damage only.",
+				"Any amount of Radiant damage destroys shadowbark instantly.",
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"Shadowbark can spread quickly in a forest, growing in strength. You can scale the hazard for higher levels by increasing the Necrotic damage and save DC, as shown in the following table.",
+						{
+							"type": "table",
+							"colLabels": [
+								"Levels",
+								"Necrotic Damage",
+								"Save DC"
+							],
+							"colStyles": [
+								"col-2 text-center",
+								"col-8",
+								"col-2 text-center"
+							],
+							"rows": [
+								[
+									"5\u201310",
+									"11 ({@damage 2d10})",
+									"14"
+								],
+								[
+									"11\u201316",
+									"22 ({@damage 4d10})",
+									"16"
+								],
+								[
+									"17\u201320",
+									"55 ({@damage 10d10})",
+									"18"
+								]
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Sinkhole",
+			"source": "FRAiF",
+			"page": 135,
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "nuisance"
+				}
+			],
+			"entries": [
+				"Sinkholes occur when sand fills the top half of a large cavity in rock or other hard earth. When a creature steps onto the sand, the ground collapses down into the bottom half of the cavity, injuring those caught in the sinkhole and leaving them stranded below the surface.",
+				"As a {@action Search|XPHB} action, a creature can detect a sinkhole with a successful {@dc 15} Wisdom ({@skill Perception|XPHB}) check. Once a sinkhole is spotted, it can usually be avoided by moving around it.",
+				"A creature that walks onto a sinkhole must succeed on a {@dc 10} Dexterity check or fall 10 feet to the bottom of the sinkhole. A creature without a Climb Speed can climb out of the sinkhole with a successful {@dc 15} Strength ({@skill Athletics|XPHB}) check.",
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"You can scale the hazard for higher levels by increasing the sinkhole's depth, as shown in the following table.",
+						{
+							"type": "table",
+							"colLabels": [
+								"Levels",
+								"Sinkhole Depth"
+							],
+							"colStyles": [
+								"col-2 text-center",
+								"col-10"
+							],
+							"rows": [
+								[
+									"5\u201310",
+									"30 feet"
+								],
+								[
+									"11\u201316",
+									"60 feet"
+								],
+								[
+									"17\u201320",
+									"120 feet"
+								]
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Slippery Ice",
 			"source": "DMG",
 			"page": 110,
+			"reprintedAs": [
+				"Slippery Ice|XDMG"
+			],
 			"trapHazType": "WLD",
 			"entries": [
 				"Slippery ice is {@quickref difficult terrain||3}. When a creature moves onto slippery ice for the first time on a turn, it must succeed on a {@dc 10} Dexterity ({@skill Acrobatics}) check or fall {@condition prone}."
 			]
 		},
 		{
+			"name": "Slippery Ice",
+			"source": "XDMG",
+			"page": 69,
+			"srd52": true,
+			"trapHazType": "ENV",
+			"entries": [
+				"Slippery ice is {@variantrule Difficult Terrain|XPHB}. A creature that moves onto slippery ice for the first time on a turn or starts its turn there must succeed on a {@dc 10} Dexterity saving throw or have the {@condition Prone|XPHB} condition."
+			]
+		},
+		{
 			"name": "Strong Wind",
 			"source": "DMG",
 			"page": 110,
+			"reprintedAs": [
+				"Strong Wind|XDMG"
+			],
 			"trapHazType": "WTH",
 			"entries": [
 				"A strong wind imposes disadvantage on ranged weapon attack rolls and Wisdom ({@skill Perception}) checks that rely on hearing. A strong wind also extinguishes open flames, disperses fog, and makes flying by nonmagical means nearly impossible. A flying creature in a strong wind must land at the end of its turn or fall.",
@@ -1602,12 +2984,45 @@
 			]
 		},
 		{
+			"name": "Strong Wind",
+			"source": "XDMG",
+			"page": 69,
+			"srd52": true,
+			"trapHazType": "ENV",
+			"entries": [
+				"Strong wind imposes {@variantrule Disadvantage|XPHB} on ranged attack rolls with weapons. It also extinguishes open flames and disperses fog. A flying creature in a strong wind must land at the end of its turn or fall.",
+				"A strong wind in a desert can create a sandstorm that imposes Disadvantage on Wisdom ({@skill Perception|XPHB}) checks."
+			]
+		},
+		{
+			"name": "Suffocation",
+			"source": "XPHB",
+			"page": 376,
+			"srd52": true,
+			"entries": [
+				"A creature can hold its breath for a number of minutes equal to 1 plus its Constitution modifier (minimum of 30 seconds) before suffocation begins. When a creature runs out of breath or is choking, it gains 1 {@condition Exhaustion|XPHB} level at the end of each of its turns. When a creature can breathe again, it removes all levels of {@condition Exhaustion|XPHB} it gained from suffocating."
+			]
+		},
+		{
 			"name": "Thin Ice",
 			"source": "DMG",
 			"page": 111,
+			"reprintedAs": [
+				"Thin Ice|XDMG"
+			],
 			"trapHazType": "WLD",
 			"entries": [
 				"Thin ice has a weight tolerance of 3d10 × 10 pounds per 10-foot-square area. Whenever the total weight on an area of thin ice exceeds its tolerance, the ice in that area breaks. All creatures on broken ice fall through."
+			]
+		},
+		{
+			"name": "Thin Ice",
+			"source": "XDMG",
+			"page": 69,
+			"srd52": true,
+			"trapHazType": "ENV",
+			"entries": [
+				"Thin ice has a weight tolerance of {@dice 3d10 × 10} pounds per 10-foot-square area. Whenever the total weight on an area of thin ice exceeds its tolerance, the ice in that area breaks. All creatures on broken ice fall through. Below the ice is {@hazard frigid water|XDMG}."
 			]
 		},
 		{
@@ -1638,21 +3053,224 @@
 			]
 		},
 		{
+			"name": "Vicious Vine",
+			"source": "XDMG",
+			"page": 78,
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "nuisance"
+				}
+			],
+			"entries": [
+				"Vicious vines are animated by magic. They often cling to doorways, archways, walls, and statuary. Until a vicious vine moves, there's nothing to distinguish it from an inanimate vine.",
+				"Each vicious vine has AC 11; HP 16; and Immunity to Bludgeoning, Piercing, and Psychic damage. When a creature enters a space within 5 feet of the vine for the first time on a turn or starts its turn there, the vine tries to coil around that creature. The target must succeed on a {@dc 12} Dexterity saving throw or have the {@condition Grappled|XPHB} condition (escape {@dc 12}). While Grappled in this way, the target takes 5 ({@damage 1d10}) Necrotic damage from the vine's life-draining thorns at the start of each of the target's turns. The vine can grapple only one creature at a time.",
+				"As an {@action Influence|XPHB} action, a character under the effect of a {@spell Speak with Plants|XPHB} spell or similar magic can try to persuade the vine to release its victim, doing so with a successful {@dc 10} Charisma ({@skill Persuasion|XPHB}) check. A creature released by the vine in this way won't be attacked by that vine again for the next 24 hours.",
+				{
+					"type": "entries",
+					"name": "At Higher Levels",
+					"entries": [
+						"You can scale the hazard for higher levels by increasing the Necrotic damage, the save DC, and the escape DC, as shown in the following table.",
+						{
+							"type": "table",
+							"colLabels": [
+								"Levels",
+								"Necrotic Damage",
+								"Save/Escape DC"
+							],
+							"colStyles": [
+								"col-2 text-center",
+								"col-5 text-center",
+								"col-5 text-center"
+							],
+							"rows": [
+								[
+									"5\u201310",
+									"11 ({@damage 2d10})",
+									"14"
+								],
+								[
+									"11\u201316",
+									"22 ({@damage 4d10})",
+									"16"
+								],
+								[
+									"17\u201320",
+									"55 ({@damage 10d10})",
+									"18"
+								]
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Webs",
 			"source": "DMG",
 			"page": 105,
+			"reprintedAs": [
+				"Webs|XDMG"
+			],
 			"entries": [
 				"Giant spiders weave thick, sticky webs across passages and at the bottom of pits to snare prey. These web-filled areas are {@quickref difficult terrain||3}. Moreover, a creature entering a webbed area for the first time on a turn or starting its turn there must succeed on a {@dc 12} Dexterity saving throw or become {@condition restrained} by the webs. A {@condition restrained} creature can use its action to try to escape, doing so with a successful {@dc 12} Strength ({@skill Athletics}) or Dexterity ({@skill Acrobatics}) check.",
 				"Each 10-foot cube of giant webs has AC 10, 15 hit points, vulnerability to fire, and immunity to bludgeoning, piercing, and psychic damage."
 			]
 		},
 		{
+			"name": "Webs",
+			"source": "XDMG",
+			"page": 79,
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "nuisance"
+				}
+			],
+			"entries": [
+				"Giant spiders weave thick, sticky webs across passages and at the bottom of pits to snare prey. These web-filled areas are {@variantrule Difficult Terrain|XPHB}.",
+				"A creature that enters a web-filled area for the first time on a turn or starts its turn there must succeed on a {@dc 12} Dexterity saving throw or have the {@condition Restrained|XPHB} condition. As an action, a creature Restrained by the webs can try to escape from them, doing so with a successful {@dc 12} Strength ({@skill Athletics|XPHB}) or Dexterity ({@skill Acrobatics|XPHB}) check.",
+				"Each 10-foot {@variantrule Cube [Area of Effect]|XPHB|Cube} of webs has AC 10; HP 15; Vulnerability to Fire damage; and Immunity to Piercing, Poison, and Psychic damage."
+			],
+			"hasFluffImages": true
+		},
+		{
+			"name": "Wild Magic Zone",
+			"source": "XDMG",
+			"page": 69,
+			"trapHazType": "ENV",
+			"entries": [
+				"A past magical disaster or uncontrolled surge of power in a particular place can cause the fabric of magic to unravel, creating a wild magic zone. In such an area, which is typically no more than 300 feet in diameter, magic behaves unpredictably.",
+				"Whenever a creature expends a spell slot to cast a spell in a wild magic zone, roll {@dice 1d20}. If you roll a 20 on the die, roll on the {@table Wild Magic Surge|XPHB} table in the {@book Player's Handbook|XPHB} to create a magical effect."
+			]
+		},
+		{
+			"name": "Wildstorm",
+			"source": "NF",
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "nuisance"
+				}
+			],
+			"entries": [
+				"Areas of unstable magic can spin into small, translucent tornadoes called wildstorms. A wildstorm fills a 10-foot {@variantrule Cube [Area of Effect]|XPHB|Cube}. It has a Speed of 50 feet. Each round on Initiative count 0 (losing ties), a wildstorm moves toward the nearest creature and stops in its space. A wildstorm dissipates after {@dice 1d4} minutes.",
+				"A creature that enters a wildstorm for the first time on a turn or starts its turn there is subjected to a random effect on the Wildstorm Effects table.",
+				{
+					"type": "table",
+					"caption": "Wildstorm Effects",
+					"colLabels": [
+						"1d20",
+						"Effect"
+					],
+					"colStyles": [
+						"col-2 text-center",
+						"col-10"
+					],
+					"rows": [
+						[
+							"1\u20132",
+							"The wildstorm becomes momentarily incendiary around the creature. The creature takes 2 ({@damage 1d4}) Fire damage and is burning."
+						],
+						[
+							"3\u20136",
+							"Shards of magical force whirl past the creature. The creature makes a {@dc 12} Dexterity saving throw, taking 5 ({@damage 1d10}) Force damage on a failed save or half as much damage on a successful one."
+						],
+						[
+							"7\u201310",
+							"The wildstorm momentarily manifests toxic vapors around the creature. The creature must succeed on a {@dc 12} Constitution saving throw or have the {@condition Poisoned|XPHB} condition for 1 minute. If the creature already has the Poisoned condition, it instead takes 5 ({@damage 2d4}) Poison damage."
+						],
+						[
+							"11\u201313",
+							"The creature hears mental cacophony and makes a {@dc 12} Wisdom saving throw, taking 5 ({@damage 1d10}) Psychic damage on a failed save or half as much damage on a successful one. Whether the saving throw succeeds or fails, the creature gains telepathy with a range of 10 feet for 1 minute."
+						],
+						[
+							"14\u201317",
+							"The storm renders the creature more susceptible to its other erratic effects. The creature has Vulnerability to Fire, Force, Poison, and Psychic damage for 1 minute."
+						],
+						[
+							"18\u201319",
+							"The creature's skin hardens. The creature gains a +2 bonus to AC for 1 minute."
+						],
+						[
+							"20",
+							"The creature has the {@condition Invisible|XPHB} condition for 1 minute."
+						]
+					]
+				}
+			]
+		},
+		{
+			"name": "Witchbriars",
+			"source": "NF",
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "deadly"
+				},
+				{
+					"tier": 2,
+					"threat": "nuisance"
+				}
+			],
+			"entries": [
+				"Some Low Netherese witches can enchant a patch of thorns to lash out at passersby. These enchanted thorn patches, called witchbriars, are often meant to ensnare Netherese mages who mistreat their workers, though witchbriars don't discriminate once they're animated. Witchbriars resemble an ordinary patch or hedge of thorny vines.",
+				"A patch of witchbriars occupies a 10-foot {@variantrule Cube [Area of Effect]|XPHB|Cube} and has AC 11; HP 30; and Immunity to Bludgeoning, Piercing, and Psychic damage. When a creature casts a spell using a spell slot within 10 feet of witchbriars, thorny vines reach out to entwine the creature. The creature must succeed on a {@dc 14} Strength saving throw or have the {@condition Grappled|XPHB} condition (escape {@dc 14}). Druids automatically succeed on this saving throw. While the target is Grappled in this way, it has the {@condition Restrained|XPHB} condition and takes 11 ({@damage 2d10}) Piercing damage at the start of each of its turns. One patch of witchbriars can grapple up to four creatures at a time.",
+				"Any amount of Fire damage destroys a patch of witchbriars instantly."
+			],
+			"hasFluffImages": true
+		},
+		{
 			"name": "Yellow Mold",
 			"source": "DMG",
 			"page": 105,
+			"reprintedAs": [
+				"Yellow Mold|XDMG"
+			],
 			"entries": [
 				"Yellow mold grows in dark places, and one patch covers a 5-foot square. If touched, the mold ejects a cloud of spores that fills a 10-foot cube originating from the mold. Any creature in the area must succeed on a {@dc 15} Constitution saving throw or take 11 ({@damage 2d10}) poison damage and become {@condition poisoned} for 1 minute. While {@condition poisoned} in this way, the creature takes 5 ({@damage 1d10}) poison damage at the start of each of its turns. The creature can repeat the saving throw at the end of each of its turns, ending the effect on itself on a successful save.",
 				"Sunlight or any amount of fire damage instantly destroys one patch of yellow mold."
+			]
+		},
+		{
+			"name": "Yellow Mold",
+			"source": "XDMG",
+			"page": 79,
+			"rating": [
+				{
+					"tier": 1,
+					"threat": "deadly"
+				},
+				{
+					"tier": 2,
+					"threat": "nuisance"
+				}
+			],
+			"entries": [
+				"Yellow mold grows in dark places, and one patch covers a 5-foot square. If touched, the mold ejects a cloud of spores that fills a 10-foot {@variantrule Cube [Area of Effect]|XPHB|Cube}. Any creature in that area must succeed on a {@dc 15} Constitution saving throw or take 11 ({@damage 2d10}) Poison damage and have the {@condition Poisoned|XPHB} condition for 1 minute. While Poisoned in this way, the creature takes 5 ({@damage 1d10}) Poison damage at the start of each of its turns. The creature repeats the save at the end of each of its turns, ending the effect on itself on a success.",
+				"Direct sunlight or any amount of Fire damage destroys a patch of yellow mold."
+			]
+		},
+		{
+			"name": "Zlanic Chardalyn",
+			"source": "FRAiF",
+			"page": 96,
+			"rating": [
+				{
+					"tier": 3,
+					"threat": "nuisance"
+				}
+			],
+			"entries": [
+				"When {@creature Zlan|FRAiF} focuses on a piece of chardalyn, the material becomes charged with negative energy and acts as a conduit for Zlan's will. A creature touching chardalyn charged in this way makes a {@dc 12} Charisma saving throw. On a failed save, the creature is subject to one of the following effects (DM's choice), each of which ends 1 minute after the creature ceases to touch the stone:",
+				{
+					"type": "list",
+					"items": [
+						"The creature has the {@condition Frightened|XPHB} condition.",
+						"The creature has the {@condition Stunned|XPHB} condition.",
+						"The creature is {@condition Charmed|XPHB} by Zlan and regards anyone who would separate it from the chardalyn as an enemy."
+					]
+				}
 			]
 		}
 	]

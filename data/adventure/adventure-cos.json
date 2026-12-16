@@ -31528,7 +31528,7 @@
 														"Three wooden {@item Holy Symbol|PHB|holy symbols} inlaid with silver and in the shape of a sunburst (worth 50 gp each)",
 														"A {@item silvered shortsword|PHB}",
 														"A {@item hand crossbow|PHB} inlaid with mother-of-pearl (worth 250 gp)",
-														"A bundle of twenty {@item silvered crossbow bolt|PHB|silvered crossbow bolts}",
+														"A bundle of twenty {@item silvered bolt|PHB|silvered crossbow bolts}",
 														"A worn leather case with gold buckles (worth 100 gp) containing three sharpened wooden stakes, a sack of garlic, a jar of salt, a box of holy wafers, six {@item Holy Water (flask)|PHB|vials of holy water}, a polished steel mirror, and a bone scroll tube with a silver stopper and chain (worth 25 gp). The tube contains a {@item Scroll of Protection||spell scroll of protection from fiends} and a {@item Scroll of Protection||spell scroll of protection from undead}."
 													]
 												}
@@ -40493,7 +40493,7 @@
 												{
 													"type": "list",
 													"items": [
-														"A wooden trunk covered with claw marks that holds a {@item battleaxe|PHB}, a {@item flail|PHB}, a {@item morningstar|PHB}, a {@item light crossbow|PHB}, and 10 {@item silvered crossbow bolt|PHB|silvered crossbow bolts}",
+														"A wooden trunk covered with claw marks that holds a {@item battleaxe|PHB}, a {@item flail|PHB}, a {@item morningstar|PHB}, a {@item light crossbow|PHB}, and 10 {@item silvered bolt|PHB|silvered crossbow bolts}",
 														"A narrow wardrobe containing three sets of {@item fine clothes|PHB}, two sets of {@item traveler's clothes|PHB}, several pairs of shoes, a harlequin mask, and three wigs",
 														"A {@item climber's kit|PHB}, a {@item disguise kit|PHB}, a {@item healer's kit|PHB}, and a {@item poisoner's kit|PHB}",
 														"A lyre with golden strings (worth 50 gp)",

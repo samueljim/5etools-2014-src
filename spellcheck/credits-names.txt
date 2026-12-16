@@ -128,6 +128,7 @@ Bogg
 Bohn
 Bokun
 Bolen
+Bondora
 Borellean
 Boronska
 Borsics
@@ -791,7 +792,9 @@ Oladipo
 Oltendorf
 Ophidimancer
 Oquendo
+ornerine
 Ortegón
+Ostap
 Ostertag
 Ouimet
 Ovalle
@@ -815,6 +818,8 @@ Pejic
 Pekul
 Petrisor
 Petruzzelli
+Pett
+Pett's
 Philstrom
 Pilla
 Pille
@@ -840,6 +845,7 @@ Przemysław
 Pulanco
 Punzalan
 Purdham
+Pursley
 Pushee
 Pustaver
 Puttress
@@ -859,16 +865,19 @@ Ramey
 Ramiel
 Ramin
 Ramírez
+Raph
 Raso
 Raudry
 Rausch
 Rebbeck
+Rebecca
 Redman
 Refrynn
 Rehbein
 Rehman
 Reichler
 Reichlin
+Renata
 Renie
 Renout
 Resch
@@ -879,6 +888,7 @@ Richford
 Ried
 Riedel
 Riedner
+Riegel
 Riepshuff
 Rijn
 Robh
@@ -901,6 +911,7 @@ Ruggaber
 Ruggenberg
 Ruppel
 Ruppert
+Ruty
 Ryer
 Sabrena
 Sadczenko

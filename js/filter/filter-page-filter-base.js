@@ -1,5 +1,6 @@
 import {FilterItemClassSubclass} from "./filter-item.js";
-import {MISC_FILTER_VALUE__BASIC_RULES_2014, MISC_FILTER_VALUE__BASIC_RULES_2024, MISC_FILTER_VALUE__SRD_5_1, MISC_FILTER_VALUE__SRD_5_2} from "./filter-constants.js";
+import {MISC_FILTER_VALUE__BASIC_RULES_2014, MISC_FILTER_VALUE__BASIC_RULES_2024, MISC_FILTER_VALUE__RULES_2024, MISC_FILTER_VALUE__SRD_5_1, MISC_FILTER_VALUE__SRD_5_2} from "./filter-constants.js";
+import {RulesetUtil} from "../utils-ruleset.js";
 
 /** @abstract */
 export class PageFilterBase {
@@ -115,9 +116,6 @@ export class PageFilterBase {
 		if (!ent?.reprintedAs?.length) return false;
 		return ent.reprintedAs
 			.some(it => {
-				// Ignore '24+ reprints
-				if (it.edition && it.edition !== "classic") return false;
-
 				if (!UrlUtil.URL_TO_HASH_BUILDER[ent.__prop]) {
 					if (fnMissingBuilder) fnMissingBuilder(ent);
 					return true;
@@ -158,6 +156,7 @@ export class PageFilterBase {
 		if (ent.basicRules2024) ent._fMisc.push(MISC_FILTER_VALUE__BASIC_RULES_2024);
 
 		if (SourceUtil.isLegacySourceWotc(ent.source)) ent._fMisc.push("Legacy");
+		if (RulesetUtil.isModernSource(ent.source)) ent._fMisc.push(MISC_FILTER_VALUE__RULES_2024); // Fork
 
 		if (ent.isReprinted) ent._fMisc.push("Reprinted");
 		if (ent._isCopy) ent._fMisc.push("Modified Copy");

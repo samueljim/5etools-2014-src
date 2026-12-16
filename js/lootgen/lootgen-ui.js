@@ -2,9 +2,11 @@ import {LootGenOutput} from "./lootgen-output.js";
 import {
 	LOOT_TABLES_TYPE__DMG_MAGIC_ITEMS,
 	LOOT_TABLES_TYPE__XGE_FAUX,
+	LOOT_TABLES_TYPE__XDMG_THEMES,
 } from "./lootgen-const.js";
+import {PILL_STATE__IGNORE} from "../filter/filter-constants.js";
 import {LootgenStateManager} from "./lootgen-state.js";
-import {LootGenGeneratorFindTreasure} from "./lootgen-generator-findtreasure.js";
+import {LootGenGeneratorFindTreasure, LootGenGeneratorFindTreasure24} from "./lootgen-generator-findtreasure.js";
 import {LootGenGeneratorLootTables} from "./lootgen-generator-loottables.js";
 import {LootGenGeneratorPartyLoot} from "./lootgen-generator-partyloot.js";
 import {LootGenGeneratorDragonHoard} from "./lootgen-generator-dragonhoard.js";
@@ -40,6 +42,14 @@ export class LootGenUi extends BaseComponent {
 			allData: items,
 		});
 		this._modalFilterGemsArtObjects = null;
+
+		this._generatorFindTreasure24 = new LootGenGeneratorFindTreasure24({
+			ClsLootGenOutput: this._ClsLootGenOutput,
+			stateManager: this._stateManager,
+			outputManager: this._outputManager,
+			dataManager: this._dataManager,
+			rendererWrapped: this._rendererWrapped,
+		});
 
 		this._generatorFindTreasure = new LootGenGeneratorFindTreasure({
 			ClsLootGenOutput: this._ClsLootGenOutput,
@@ -82,6 +92,7 @@ export class LootGenUi extends BaseComponent {
 		});
 
 		this._generators = [
+			this._generatorFindTreasure24,
 			this._generatorFindTreasure,
 			this._generatorLootTables,
 			this._generatorPartyLoot,
@@ -147,12 +158,30 @@ export class LootGenUi extends BaseComponent {
 				};
 			});
 
+		const tablesMagicItemsXdmg = await ["Arcana", "Armaments", "Implements", "Relics"]
+			.flatMap(theme => {
+				return ["Common", "Uncommon", "Rare", "Very Rare", "Legendary"]
+					.map(rarity => ({
+						name: `${theme} - ${rarity}`,
+						type: `${theme.toLowerCase()}.${rarity.toLowerCase()}`,
+						theme,
+						rarity,
+					}));
+			})
+			.pMap(async info => ({
+				type: info.type,
+				theme: info.theme,
+				rarity: info.rarity,
+				tableEntry: await DataLoader.pCacheAndGet(UrlUtil.PG_TABLES, Parser.SRC_XDMG, UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_TABLES]({name: info.name, source: Parser.SRC_XDMG})),
+			}));
+
 		const hkFilterChangeSpells = () => this._handleFilterChangeSpells();
 		this._modalFilterSpells.pageFilter.filterBox.on(FILTER_BOX_EVNT_VALCHANGE, hkFilterChangeSpells);
 		hkFilterChangeSpells();
 
 		const hkFilterChangeItems = () => this._handleFilterChangeItems({
 			tablesMagicItemsDmg,
+			tablesMagicItemsXdmg,
 		});
 		this._modalFilterItems.pageFilter.filterBox.on(FILTER_BOX_EVNT_VALCHANGE, hkFilterChangeItems);
 		hkFilterChangeItems();
@@ -172,15 +201,42 @@ export class LootGenUi extends BaseComponent {
 	_handleFilterChangeItems (
 		{
 			tablesMagicItemsDmg,
+			tablesMagicItemsXdmg,
 		},
 	) {
 		const f = this._modalFilterItems.pageFilter.filterBox.getValues();
 		this._dataManager.setDataItemsFiltered(this._dataManager.getDataItems().filter(it => this._modalFilterItems.pageFilter.toDisplay(f, it)));
 
+		const filterExpression = this._modalFilterItems.pageFilter.filterBox.getFilterTagExpression({isAddSearchTerm: false});
+		this._dataManager.setDataItemsFilteredLegacy(
+			this._modalFilterItems.getEntitiesMatchingFilterExpression({
+				filterExpression,
+				valuesOverride: {
+					"Miscellaneous": {
+						"Reprinted": PILL_STATE__IGNORE,
+					},
+				},
+			}),
+		);
+
 		const xgeTables = this._getXgeFauxTables();
 
 		this._generatorLootTables.setTableMetas(
 			[
+				...tablesMagicItemsXdmg.map(({type, theme, rarity, tableEntry}) => {
+					tableEntry = MiscUtil.copy(tableEntry);
+					tableEntry.type = "table";
+					delete tableEntry.chapter;
+					return {
+						type,
+						metaType: LOOT_TABLES_TYPE__XDMG_THEMES,
+						theme,
+						rarity,
+						tableEntry,
+						table: this._dataManager.getData().magicItems.find(it => it.type === type),
+						tag: `{@table ${theme} - ${rarity}|XDMG|${theme} - ${rarity}}`,
+					};
+				}),
 				...tablesMagicItemsDmg.map(({type, tableEntry}) => {
 					tableEntry = MiscUtil.copy(tableEntry);
 					tableEntry.type = "table";
@@ -215,7 +271,8 @@ export class LootGenUi extends BaseComponent {
 	_getXgeFauxTables () {
 		const byTier = {};
 
-		this._dataManager.getDataItemsFiltered()
+		// Use "legacy" item set, as "tier" info no longer used
+		this._dataManager.getDataItemsFilteredLegacy()
 			.forEach(item => {
 				const tier = item.tier || "other";
 				const rarity = item.rarity || (Renderer.item.isMundane(item) ? "unknown" : "unknown (magic)");
@@ -274,8 +331,15 @@ export class LootGenUi extends BaseComponent {
 
 		const tabMetasLookup = this._renderTabsDict(
 			{
+				[this._generatorFindTreasure24.identifier]: new TabUiUtil.TabMeta({
+					name: "Adventure Rewards by CR ('24)",
+					title: `Random Treasure by CR (${Parser.sourceJsonToFull(Parser.SRC_XDMG)})`,
+					hasBorder: true,
+					hasBackground: true,
+				}),
 				[this._generatorFindTreasure.identifier]: new TabUiUtil.TabMeta({
-					name: "Random Treasure by CR",
+					name: "Random Treasure by CR ('14)",
+					title: `Random Treasure by CR (${Parser.sourceJsonToFull(Parser.SRC_DMG)})`,
 					hasBorder: true,
 					hasBackground: true,
 				}),

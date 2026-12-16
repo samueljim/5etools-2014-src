@@ -316,7 +316,7 @@ class PageFilterSpells extends PageFilterBase {
 			group: SourceUtil.getFilterGroup(r.source || Parser.SRC_PHB),
 		};
 		if (r.baseName) opts.nest = r.baseName;
-		else opts.nest = "(No Subraces)";
+		else opts.nest = "(No Subspecies)";
 		return new FilterItem(opts).getSerialized();
 	}
 	// endregion
@@ -347,7 +347,7 @@ class PageFilterSpells extends PageFilterBase {
 			variantClassFilter: this._variantClassFilter,
 		});
 		this._raceFilter = new Filter({
-			header: "Race",
+			header: "Species",
 			nests: {},
 			groupFn: it => it.group,
 		});
@@ -436,7 +436,7 @@ class PageFilterSpells extends PageFilterBase {
 		});
 		this._areaTypeFilter = new Filter({
 			header: "Area Style",
-			items: ["ST", "MT", "R", "N", "C", "Y", "H", "L", "S", "Q", "W"],
+			items: ["ST", "MT", "R", "N", "C", "Y", "H", "E", "L", "S", "Q", "W"],
 			displayFn: Parser.spAreaTypeToFull,
 			itemSortFn: null,
 		});

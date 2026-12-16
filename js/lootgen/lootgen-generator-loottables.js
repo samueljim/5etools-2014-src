@@ -1,6 +1,7 @@
 import {LootGenGeneratorBase} from "./lootgen-generator-base.js";
 import {
 	LOOT_TABLES_TYPE__DMG_MAGIC_ITEMS,
+	LOOT_TABLES_TYPE__XDMG_THEMES,
 	LOOT_TABLES_TYPE__XGE_FAUX,
 } from "./lootgen-const.js";
 import {LootGenMagicItem} from "./lootgen-magicitem.js";
@@ -100,6 +101,7 @@ export class LootGenGeneratorLootTables extends LootGenGeneratorBase {
 		if (!tblMeta) return "\u2014";
 
 		if (tblMeta.tier && tblMeta.rarity) return `Tier: ${this._lt_tableMetas[ix].tier}; Rarity: ${this._lt_tableMetas[ix].rarity}`;
+		if (tblMeta.theme && tblMeta.rarity) return `Theme: ${this._lt_tableMetas[ix].theme}; Rarity: ${this._lt_tableMetas[ix].rarity}`;
 
 		return tblMeta.tableEntry.caption;
 	}
@@ -108,6 +110,7 @@ export class LootGenGeneratorLootTables extends LootGenGeneratorBase {
 		switch (tableMeta.metaType) {
 			case LOOT_TABLES_TYPE__DMG_MAGIC_ITEMS: return this._rendererWrapped.er(`Based on the tables and rules in the {@book ${Parser.sourceJsonToFull(Parser.SRC_DMG)}|DMG|7|Treasure Tables}, pages 133-149.`);
 			case LOOT_TABLES_TYPE__XGE_FAUX: return this._rendererWrapped.er(`Tables auto-generated based on the rules in {@book ${Parser.sourceJsonToFull(Parser.SRC_XGE)} (Choosing Items Piecemeal)|XGE|2|choosing items piecemeal}, pages 135-136.`);
+			case LOOT_TABLES_TYPE__XDMG_THEMES: return this._rendererWrapped.er(`Based on the tables and rules in the {@book ${Parser.sourceJsonToFull(Parser.SRC_XDMG)}|XDMG|6|Random Magic Items}, pages 326-331.`);
 			default: throw new Error(`Unhandled table meta-type "${tableMeta.metaType}"`);
 		}
 	}
@@ -129,6 +132,7 @@ export class LootGenGeneratorLootTables extends LootGenGeneratorBase {
 		switch (tableMeta.metaType) {
 			case LOOT_TABLES_TYPE__DMG_MAGIC_ITEMS: return tableMeta.tableEntry.caption;
 			case LOOT_TABLES_TYPE__XGE_FAUX: return `${tableMeta.tier} ${tableMeta.rarity}`;
+			case LOOT_TABLES_TYPE__XDMG_THEMES: return `${tableMeta.theme} ${tableMeta.rarity}`;
 			default: throw new Error(`Unhandled table meta-type "${tableMeta.metaType}"`);
 		}
 	}
@@ -137,6 +141,7 @@ export class LootGenGeneratorLootTables extends LootGenGeneratorBase {
 		switch (tableMeta.metaType) {
 			case LOOT_TABLES_TYPE__DMG_MAGIC_ITEMS: return `Rolled against {@b {@table ${tableMeta.tableEntry.caption}|${Parser.SRC_DMG}}}`;
 			case LOOT_TABLES_TYPE__XGE_FAUX: return `Rolled on the table for {@b ${tableMeta.tier} ${tableMeta.rarity}} items`;
+			case LOOT_TABLES_TYPE__XDMG_THEMES: return `Rolled on the table for {@b ${tableMeta.rarity} ${tableMeta.theme}}`;
 			default: throw new Error(`Unhandled table meta-type "${tableMeta.metaType}"`);
 		}
 	}

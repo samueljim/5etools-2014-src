@@ -2,6 +2,7 @@ import {ActionTag, DiceConvert, SenseTag, SkillTag, TagCondition, TaggerUtils} f
 import {ConverterConst} from "./converterutils-const.js";
 import {VetoolsConfig} from "../utils-config/utils-config-config.js";
 import {ConverterTaggerInitializable} from "./converterutils-tagger-base.js";
+import {SITE_STYLE__CLASSIC, SITE_STYLE__ONE} from "../consts.js";
 import {mutWalkTaggableEntries, WALKER_CONVERTER, WALKER_CONVERTER_KEY_BLOCKLIST} from "./converterutils-walker.js";
 
 export class TagJsons {
@@ -12,6 +13,9 @@ export class TagJsons {
 		await SpellTag.pInit(spells);
 		await ItemTag.pInit();
 		await ActionTag.pInit();
+		await TrapTag.pInit();
+		await HazardTag.pInit();
+		await CoreRuleTag.pInit();
 		await FeatTag.pInit();
 		await AdventureBookTag.pInit();
 		await CreatureTag.pInit();
@@ -22,7 +26,7 @@ export class TagJsons {
 	 * @param {?Set<string>} keySet
 	 * @param {boolean} isOptimistic
 	 * @param {?Array<object>} creaturesToTag
-	 * @param {"classic" | null} styleHint
+	 * @param {"classic" | "one" | null} styleHint
 	 * @param {?ConverterStringBlocklist} blocklistNames
 	 * @param {?Set<Function>} blocklistClazzTaggers
 	 */
@@ -35,16 +39,20 @@ export class TagJsons {
 			{ClazzTagger: TagCondition},
 			{ClazzTagger: SkillTag, isStrict: true},
 			// spells > senses, as "casts Darkvision" should reference the spell
+			// spells > rules, as "Cone of Cold" can be mis-tagged as "Cone [AoE] of Cold"
 			{ClazzTagger: SpellTag},
 			{ClazzTagger: SenseTag},
 			// items > actions, as "Hide Armor" can be mis-tagged as "Hide"
 			{ClazzTagger: ItemTag},
 			{ClazzTagger: ActionTag, isStrict: true},
 			{ClazzTagger: TableTag},
+			{ClazzTagger: TrapTag, isStrict: true},
 			{ClazzTagger: TrapTag},
+			{ClazzTagger: HazardTag, isStrict: true},
 			{ClazzTagger: HazardTag},
 			{ClazzTagger: ChanceTag},
 			{ClazzTagger: QuickrefTag},
+			{ClazzTagger: CoreRuleTag},
 			{ClazzTagger: DiceConvert},
 			{ClazzTagger: FeatTag},
 			{ClazzTagger: AdventureBookTag},
@@ -71,7 +79,7 @@ export class TagJsons {
 	 * @param json
 	 * @param {?Set<string>} keySet
 	 * @param {boolean} isOptimistic
-	 * @param {"classic" | null} styleHint
+	 * @param {"classic" | "one" | null} styleHint
 	 * @param {?ConverterStringBlocklist} blocklistNames
 	 * @param {?Set<Function>} blocklistClazzTaggers
 	 */
@@ -81,10 +89,15 @@ export class TagJsons {
 		const optsShared = {styleHint, isOptimistic, blocklistNames};
 
 		const taggerMetas = [
+			{ClazzTagger: TagCondition},
 			{ClazzTagger: SkillTag},
 			{ClazzTagger: ItemTag},
 			{ClazzTagger: ActionTag},
-			{ClazzTagger: SpellTag, isPreOnly: true},
+			{ClazzTagger: SpellTag},
+			{ClazzTagger: TrapTag},
+			{ClazzTagger: HazardTag},
+			{ClazzTagger: CoreRuleTag},
+			{ClazzTagger: CreatureTag},
 		]
 			.filter(({ClazzTagger}) => !blocklistClazzTaggers?.has(ClazzTagger));
 
@@ -92,10 +105,7 @@ export class TagJsons {
 			keySet,
 			fnTag: obj => {
 				for (const {ClazzTagger} of taggerMetas) obj = ClazzTagger.tryRunPreStrictCapsWords(obj, optsShared);
-				for (const {ClazzTagger, isPreOnly} of taggerMetas) {
-					if (isPreOnly) continue;
-					obj = ClazzTagger.tryRunStrictCapsWords(obj, optsShared);
-				}
+				for (const {ClazzTagger} of taggerMetas) obj = ClazzTagger.tryRunStrictCapsWords(obj, optsShared);
 
 				return obj;
 			},
@@ -105,6 +115,7 @@ export class TagJsons {
 
 export class SpellTag extends ConverterTaggerInitializable {
 	static _SPELL_NAMES = {};
+	static _SPELL_NAMES_LEGACY = {};
 	static _SPELL_NAME_REGEX = null;
 	static _SPELL_NAME_REGEX_SPELL = null;
 	static _SPELL_NAME_REGEX_AND = null;
@@ -120,9 +131,16 @@ export class SpellTag extends ConverterTaggerInitializable {
 
 	static async _pInit (spells) {
 		spells
-			.forEach(sp => this._SPELL_NAMES[sp.name.toLowerCase()] = {name: sp.name, source: sp.source});
+			.forEach(sp => {
+				const tgt = SourceUtil.isClassicSource(sp.source) ? this._SPELL_NAMES_LEGACY : this._SPELL_NAMES;
+				tgt[sp.name.toLowerCase()] = {name: sp.name, source: sp.source};
+			});
 
-		const ptSpellNames = Object.keys(this._SPELL_NAMES)
+		const ptSpellNames = [
+			...Object.keys(this._SPELL_NAMES),
+			...Object.keys(this._SPELL_NAMES_LEGACY),
+		]
+			.unique()
 			.filter(n => !this._NON_STANDARD.has(n))
 			.sort((a, b) => b.length - a.length)
 			.map(RegExp.escape)
@@ -133,6 +151,7 @@ export class SpellTag extends ConverterTaggerInitializable {
 
 		const ptSpellNamesList = `(?:${ptSpellNames})\\b(?:(?:,? (?:and|or) |, )(?:${ptSpellNames})\\b)*`;
 		this._SPELL_NAME_REGEX_CAST = new RegExp(`\\b(?<prefix>casts?(?: the(?: spell)?)? )(?<spells>${ptSpellNamesList})`, "gi");
+		this._SPELL_NAME_REGEX_STRICT = new RegExp(`^(${Object.values(this._SPELL_NAMES).map(it => RegExp.escape(it.name)).join("|")})$`, "g");
 	}
 
 	static _getWalkedStringEnt ({ent, styleHint, blocklistNames, fnTag}) {
@@ -163,7 +182,8 @@ export class SpellTag extends ConverterTaggerInitializable {
 
 	static _getSpellMeta ({name, styleHint}) {
 		name = name.toLowerCase();
-		return this._SPELL_NAMES[name];
+		if (styleHint === SITE_STYLE__ONE && this._SPELL_NAMES[name]) return this._SPELL_NAMES[name];
+		return this._SPELL_NAMES_LEGACY[name];
 	}
 
 	static _fnTagSpellNames ({strMod, styleHint, blocklistNames}) {
@@ -188,7 +208,7 @@ export class SpellTag extends ConverterTaggerInitializable {
 		if (isOptimistic) {
 			strMod = strMod
 				.replace(this._SPELL_NAME_REGEX_SPELL, (...m) => {
-					const spellMeta = this._SPELL_NAMES[m[1].toLowerCase()];
+					const spellMeta = this._getSpellMeta({name: m[1], styleHint});
 					if (!spellMeta) return m[0];
 					if (blocklistNames?.isBlocked(spellMeta.name)) return m[0];
 					return `{@spell ${m[1]}${spellMeta.source !== Parser.SRC_PHB ? `|${spellMeta.source}` : ""}} ${m[2]}`;
@@ -198,7 +218,7 @@ export class SpellTag extends ConverterTaggerInitializable {
 		// Tag common spells which often don't have e.g. the word "spell" nearby
 		strMod = strMod
 			.replace(/\b(antimagic field|dispel magic)\b/gi, (...m) => {
-				const spellMeta = this._SPELL_NAMES[m[1].toLowerCase()];
+				const spellMeta = this._getSpellMeta({name: m[1], styleHint});
 				if (!spellMeta) return m[0];
 				if (blocklistNames?.isBlocked(spellMeta.name)) return m[0];
 				return `{@spell ${m[1]}${spellMeta.source !== Parser.SRC_PHB ? `|${spellMeta.source}` : ""}}`;
@@ -208,7 +228,7 @@ export class SpellTag extends ConverterTaggerInitializable {
 
 		strMod = strMod
 			.replace(this._SPELL_NAME_REGEX_AND, (...m) => {
-				const spellMeta = this._SPELL_NAMES[m[1].toLowerCase()];
+				const spellMeta = this._getSpellMeta({name: m[1], styleHint});
 				if (!spellMeta) return m[0];
 				if (blocklistNames?.isBlocked(spellMeta.name)) return m[0];
 				return `{@spell ${m[1]}${spellMeta.source !== Parser.SRC_PHB ? `|${spellMeta.source}` : ""}} ${m[2]}`;
@@ -240,6 +260,71 @@ export class SpellTag extends ConverterTaggerInitializable {
 			fnTag: this._fnTagExplicitCasts.bind(this),
 		});
 	}
+
+	/* -------------------------------------------- */
+
+	static _tryRunStrictCapsWords (ent, {styleHint = null, blocklistNames = null} = {}) {
+		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
+
+		if (blocklistNames && ent.name) blocklistNames = blocklistNames.getWithBlocklistIgnore([ent.name]);
+
+		return WALKER_CONVERTER.walk(
+			ent,
+			{
+				string: (str) => {
+					const ptrStack = {_: ""};
+					TaggerUtils.walkerStringHandlerStrictCapsWords(
+						["@spell"],
+						ptrStack,
+						str,
+						{
+							fnTag: (strMod) => this._fnTagStrict({strMod, styleHint, blocklistNames}),
+						},
+					);
+					return ptrStack._
+						.replace(/{@spell (Resistance)\|XPHB}( to)/g, "$1$2")
+						.replace(/(bypasses ){@spell (Resistance)\|XPHB}/g, "$1$2")
+
+						.replace(/{@spell (Darkvision)\|XPHB}( can't| \d+ (?:ft\.|feet))/g, "$1$2")
+
+						.replace(/(Dim Light or ){@spell (Darkness)\|XPHB}/g, "$1$2")
+						.replace(/(magical ){@spell (Darkness)\|XPHB}/g, "$1$2")
+
+						.replace(/{@spell (Fly)\|XPHB}( \d+ (?:ft\.|feet))/g, "$1$2")
+					;
+				},
+			},
+		);
+	}
+
+	static _fnTagStrict ({strMod, styleHint, blocklistNames}) {
+		const mBase = strMod.match(this._SPELL_NAME_REGEX_STRICT);
+		if (mBase?.length) {
+			const [strMatch] = mBase;
+			const spellMeta = this._getSpellMeta({name: strMatch, styleHint});
+			if (!spellMeta) return strMatch;
+			if (blocklistNames?.isBlocked(spellMeta.name)) return strMatch;
+			return `{@spell ${strMatch}|${spellMeta.source}}`;
+		}
+
+		// Split title-case runs on lowercase conjunctions/etc., as we may have e.g.:
+		//   - "Fireball or Counterspell"
+		//   - "replace one Fireball with Hold Monster" (Pit Fiend; XMM)
+		const pts = this._getCapsWordConjunctionTokens(strMod);
+		if (pts.length === 1) return strMod;
+
+		return pts
+			.map(pt => {
+				return pt
+					.replace(this._SPELL_NAME_REGEX_STRICT, (...m) => {
+						const spellMeta = this._getSpellMeta({name: m[1], styleHint});
+						if (!spellMeta) return m[0];
+						if (blocklistNames?.isBlocked(spellMeta.name)) return m[0];
+						return `{@spell ${m[1]}|${spellMeta.source}}`;
+					});
+			})
+			.join(" ");
+	}
 }
 
 export class ItemTag extends ConverterTaggerInitializable {
@@ -256,11 +341,39 @@ export class ItemTag extends ConverterTaggerInitializable {
 	static async _pInit () {
 		const itemArr = await Renderer.item.pBuildList();
 		const standardItems = itemArr.filter(it => !SourceUtil.isNonstandardSource(it.source));
+		const [standardItemsClassic, standardItemsOne] = standardItems.segregate(ent => SourceUtil.isClassicSource(ent.source));
 
 		const itemProperties = await DataLoader.pCacheAndGetAllSite("itemProperty");
 		const standardItemProperties = itemProperties.filter(it => !SourceUtil.isNonstandardSource(it.source));
+		const [standardItemPropertiesClassic, standardItemPropertiesOne] = standardItemProperties.segregate(ent => SourceUtil.isClassicSource(ent.source));
 
-		await this._pInit_classic({standardItems, standardProperties: standardItemProperties});
+		await this._pInit_one({standardItems: standardItemsOne, standardProperties: standardItemPropertiesOne});
+		await this._pInit_classic({standardItems: standardItemsClassic, standardProperties: standardItemPropertiesClassic});
+	}
+
+	static _ITEM_NAMES__ONE = {};
+	static _ITEM_PROPERTY_NAMES__ONE = {};
+	static ITEM_NAMES_REGEX_OTHER__ONE = null;
+	static _ITEM_NAMES_REGEX_EQUIPMENT__ONE = null;
+	static _ITEM_NAMES_REGEX_STRICT__ONE = null;
+	static _ITEM_NAMES_GEMSTONE__ONE = {};
+	static _ITEM_NAMES_REGEX_GEMSTONE__ONE = null;
+	static _ITEM_PROPERTY_REGEX__ONE = null;
+
+	static async _pInit_one ({standardItems, standardProperties}) {
+		await this._pInit_generic({
+			standardItems,
+			standardProperties,
+			lookupItemNames: this._ITEM_NAMES__ONE,
+			lookupItemPropertyNames: this._ITEM_PROPERTY_NAMES__ONE,
+			propItemNamesRegexOther: "ITEM_NAMES_REGEX_OTHER__ONE",
+			propItemNamesRegexEquipment: "_ITEM_NAMES_REGEX_EQUIPMENT__ONE",
+			propItemNamesRegexStrict: "_ITEM_NAMES_REGEX_STRICT__ONE",
+			lookupItemNamesGemstone: this._ITEM_NAMES_GEMSTONE__ONE,
+			propItemNamesRegexGemstone: "_ITEM_NAMES_REGEX_GEMSTONE__ONE",
+			propItemPropertyNamesRegex: "_ITEM_PROPERTY_REGEX__ONE",
+			srcPhb: Parser.SRC_XPHB,
+		});
 	}
 
 	static _ITEM_NAMES__CLASSIC = {};
@@ -334,9 +447,9 @@ export class ItemTag extends ConverterTaggerInitializable {
 			.filter(it => {
 				if (it.type && this._TOOL_TYPES.has(DataUtil.itemType.unpackUid(it.type).abbreviation)) return false;
 				// Disallow specific items
-				if (it.name === "Wave" && [Parser.SRC_DMG].includes(it.source)) return false;
+				if (it.name === "Wave" && [Parser.SRC_DMG, Parser.SRC_XDMG].includes(it.source)) return false;
 				// Allow all non-mundane DMG items
-				if (it.source === Parser.SRC_DMG && !Renderer.item.isMundane(it)) return true;
+				if ([Parser.SRC_DMG, Parser.SRC_XDMG].includes(it.source) && !Renderer.item.isMundane(it)) return true;
 				// Allow "sufficiently complex name" items
 				if (it.name.split(" ").length > 2) return true;
 				// Allow basic weapons
@@ -414,7 +527,7 @@ export class ItemTag extends ConverterTaggerInitializable {
 
 	/**
 	 * @param ent
-	 * @param {"classic" | null} styleHint
+	 * @param {"classic" | "one" | null} styleHint
 	 */
 	static _tryRun (ent, {styleHint = null} = {}) {
 		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
@@ -424,6 +537,22 @@ export class ItemTag extends ConverterTaggerInitializable {
 			{
 				string: (str) => {
 					const ptrStack = {_: ""};
+
+					if (styleHint === SITE_STYLE__ONE) {
+						TaggerUtils.walkerStringHandler(
+							["@item"],
+							ptrStack,
+							0,
+							0,
+							str,
+							{
+								fnTag: this._fnTag_one.bind(this),
+							},
+						);
+
+						str = ptrStack._;
+						ptrStack._ = "";
+					}
 
 					TaggerUtils.walkerStringHandler(
 						["@item"],
@@ -438,6 +567,22 @@ export class ItemTag extends ConverterTaggerInitializable {
 
 					str = ptrStack._;
 					ptrStack._ = "";
+
+					if (styleHint === SITE_STYLE__ONE) {
+						TaggerUtils.walkerStringHandler(
+							["@itemProperty"],
+							ptrStack,
+							0,
+							0,
+							str,
+							{
+								fnTag: this._fnTag_one_properties.bind(this),
+							},
+						);
+
+						str = ptrStack._;
+						ptrStack._ = "";
+					}
 
 					TaggerUtils.walkerStringHandler(
 						["@itemProperty"],
@@ -461,6 +606,22 @@ export class ItemTag extends ConverterTaggerInitializable {
 				string: (str) => {
 					const ptrStack = {_: ""};
 
+					if (styleHint === SITE_STYLE__ONE) {
+						TaggerUtils.walkerStringHandler(
+							["@item"],
+							ptrStack,
+							0,
+							0,
+							str,
+							{
+								fnTag: this._fnTag_one_gemstones.bind(this),
+							},
+						);
+
+						str = ptrStack._;
+						ptrStack._ = "";
+					}
+
 					TaggerUtils.walkerStringHandler(
 						["@item"],
 						ptrStack,
@@ -476,6 +637,18 @@ export class ItemTag extends ConverterTaggerInitializable {
 				},
 			},
 		);
+	}
+
+	static _fnTag_one (strMod) {
+		if (this.ITEM_NAMES_REGEX_OTHER__ONE != null) {
+			strMod = strMod
+				.replace(this.ITEM_NAMES_REGEX_OTHER__ONE, (...m) => {
+					const itemMeta = this._ITEM_NAMES__ONE[m[1].toLowerCase()];
+					return `{@item ${m[1]}|${itemMeta.source}}`;
+				});
+		}
+
+		return strMod;
 	}
 
 	static _fnTag_classic (strMod) {
@@ -509,12 +682,32 @@ export class ItemTag extends ConverterTaggerInitializable {
 			});
 	}
 
+	static _fnTag_one_gemstones (strMod) {
+		return this._fnTag_gemstones({
+			strMod,
+			itemNamesRegex: this._ITEM_NAMES_REGEX_GEMSTONE__ONE,
+			itemNames: this._ITEM_NAMES_GEMSTONE__ONE,
+		});
+	}
+
 	static _fnTag_classic_gemstones (strMod) {
 		return this._fnTag_gemstones({
 			strMod,
 			itemNamesRegex: this._ITEM_NAMES_REGEX_GEMSTONE__CLASSIC,
 			itemNames: this._ITEM_NAMES_GEMSTONE__CLASSIC,
 		});
+	}
+
+	static _fnTag_one_properties (strMod) {
+		if (this._ITEM_PROPERTY_REGEX__ONE != null) {
+			strMod = strMod
+				.replace(this._ITEM_PROPERTY_REGEX__ONE, (...m) => {
+					const meta = this._ITEM_PROPERTY_NAMES__ONE[m[1].toLowerCase()];
+					return `{@itemProperty ${meta.abbreviation}|${meta.source}|${m[1]}}`;
+				});
+		}
+
+		return strMod;
 	}
 
 	static _fnTag_classic_properties (strMod) {
@@ -534,11 +727,29 @@ export class ItemTag extends ConverterTaggerInitializable {
 	static tryRunBasicEquipment (ent, {styleHint = null} = {}) {
 		if (!this._IS_INIT) throw new Error("Not initialized!");
 
+		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
+
 		return this._WALKER.walk(
 			ent,
 			{
 				string: (str) => {
 					const ptrStack = {_: ""};
+
+					if (styleHint === SITE_STYLE__ONE) {
+						TaggerUtils.walkerStringHandler(
+							["@item"],
+							ptrStack,
+							0,
+							0,
+							str,
+							{
+								fnTag: this._fnTagBasicEquipment_one.bind(this),
+							},
+						);
+
+						str = ptrStack._;
+						ptrStack._ = "";
+					}
 
 					TaggerUtils.walkerStringHandler(
 						["@item"],
@@ -556,6 +767,17 @@ export class ItemTag extends ConverterTaggerInitializable {
 		);
 	}
 
+	static _fnTagBasicEquipment_one (strMod) {
+		if (this._ITEM_NAMES_REGEX_EQUIPMENT__ONE == null) return strMod;
+
+		return strMod
+			.replace(this._ITEM_NAMES_REGEX_EQUIPMENT__ONE, (...m) => {
+				const itemMeta = this._ITEM_NAMES__ONE[m[1].toLowerCase()];
+				return `{@item ${m[1]}|${itemMeta.source}}`;
+			})
+		;
+	}
+
 	static _fnTagBasicEquipment_classic (strMod) {
 		if (this._ITEM_NAMES_REGEX_EQUIPMENT__CLASSIC == null) return strMod;
 
@@ -569,7 +791,9 @@ export class ItemTag extends ConverterTaggerInitializable {
 
 	/* -------------------------------------------- */
 
-	static _tryRunStrictCapsWords (ent) {
+	static _tryRunStrictCapsWords (ent, {styleHint = null} = {}) {
+		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
+
 		return WALKER_CONVERTER.walk(
 			ent,
 			{
@@ -580,7 +804,7 @@ export class ItemTag extends ConverterTaggerInitializable {
 						ptrStack,
 						str,
 						{
-							fnTag: (strMod, context) => this._fnTagStrict({strMod, context}),
+							fnTag: (strMod, context) => this._fnTagStrict({strMod, styleHint, context}),
 						},
 					);
 					return ptrStack._;
@@ -589,7 +813,7 @@ export class ItemTag extends ConverterTaggerInitializable {
 		);
 	}
 
-	static _fnTagStrict ({strMod, context}) {
+	static _fnTagStrict ({strMod, styleHint, context}) {
 		if (
 			Parser.DMG_TYPES.includes(strMod.toLowerCase())
 			&& (
@@ -597,6 +821,14 @@ export class ItemTag extends ConverterTaggerInitializable {
 				|| this._RE_DAMAGE_TYPE_LIST_PREFIX.test(context.str.slice(0, context.ixStart))
 			)
 		) return strMod;
+
+		if (styleHint === SITE_STYLE__ONE) {
+			const out = strMod.replace(this._ITEM_NAMES_REGEX_STRICT__ONE, (...m) => {
+				const itemMeta = this._ITEM_NAMES__ONE[m[1].toLowerCase()];
+				return `{@item ${m[1]}|${itemMeta.source}}`;
+			});
+			if (out !== strMod) return out;
+		}
 
 		return strMod.replace(this._ITEM_NAMES_REGEX_STRICT__CLASSIC, (...m) => {
 			const itemMeta = this._ITEM_NAMES__CLASSIC[m[1].toLowerCase()];
@@ -635,15 +867,50 @@ export class TableTag {
 	}
 }
 
-export class TrapTag {
+export class TrapTag extends ConverterTaggerInitializable {
+	static _RE_BASIC_XDMG = null;
+	static _RE_BASIC_XDMG_LOWER = null;
 	static _RE_TRAP_SEE = /\b(?<name>Fire-Breathing Statue|Sphere of Annihilation|Collapsing Roof|Falling Net|Pits|Poison Darts|Poison Needle|Rolling Sphere)(?<suffix> \(see)/gi;
 
-	static tryRun (it) {
+	static async _pInit () {
+		const trapData = await DataLoader.pCacheAndGetAllSite("trap");
+
+		const coreTraps = [...trapData]
+			.filter(ent => ent.source === Parser.SRC_XDMG);
+
+		this._RE_BASIC_XDMG = new RegExp(`\\b(?<name>${(coreTraps.map(ent => ent.name).join("|"))})\\b`, "g");
+		this._RE_BASIC_XDMG_LOWER = new RegExp(`\\b(?<name>${(coreTraps.map(ent => ent.name.toLowerCase()).join("|"))})\\b`, "g");
+	}
+
+	/**
+	 * @param ent
+	 * @param {"classic" | "one" | null} styleHint
+	 */
+	static _tryRun (ent, {styleHint = null} = {}) {
+		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
+
 		return WALKER_CONVERTER.walk(
-			it,
+			ent,
 			{
 				string: (str) => {
 					const ptrStack = {_: ""};
+
+					if (styleHint === SITE_STYLE__ONE) {
+						TaggerUtils.walkerStringHandler(
+							["@trap"],
+							ptrStack,
+							0,
+							0,
+							str,
+							{
+								fnTag: this._fnTag_one.bind(this),
+							},
+						);
+
+						str = ptrStack._;
+						ptrStack._ = "";
+					}
+
 					TaggerUtils.walkerStringHandler(
 						["@trap"],
 						ptrStack,
@@ -651,7 +918,7 @@ export class TrapTag {
 						0,
 						str,
 						{
-							fnTag: this._fnTag.bind(this),
+							fnTag: this._fnTag_classic.bind(this),
 						},
 					);
 					return ptrStack._;
@@ -660,7 +927,14 @@ export class TrapTag {
 		);
 	}
 
-	static _fnTag (strMod) {
+	static _fnTag_one (strMod) {
+		return strMod
+			.replace(this._RE_BASIC_XDMG, (...m) => `{@trap ${m.at(-1).name}|${Parser.SRC_XDMG}}`)
+			.replace(this._RE_BASIC_XDMG_LOWER, (...m) => `{@trap ${m.at(-1).name}|${Parser.SRC_XDMG}}`)
+		;
+	}
+
+	static _fnTag_classic (strMod) {
 		return strMod
 			.replace(this._RE_TRAP_SEE, (...m) => {
 				const {name, suffix} = m.at(-1);
@@ -668,17 +942,80 @@ export class TrapTag {
 			})
 		;
 	}
-}
 
-export class HazardTag {
-	static _RE_HAZARD_SEE = /\b(?<name>High Altitude|Brown Mold|Green Slime|Webs|Yellow Mold|Extreme Cold|Extreme Heat|Heavy Precipitation|Strong Wind|Desecrated Ground|Frigid Water|Quicksand|Razorvine|Slippery Ice|Thin Ice)(?<suffix> \(see)/gi;
+	static _tryRunStrictCapsWords (ent, {styleHint = null} = {}) {
+		if (styleHint === SITE_STYLE__CLASSIC) return ent;
 
-	static tryRun (it) {
 		return WALKER_CONVERTER.walk(
-			it,
+			ent,
 			{
 				string: (str) => {
 					const ptrStack = {_: ""};
+
+					TaggerUtils.walkerStringHandlerStrictCapsWords(
+						["@trap"],
+						ptrStack,
+						str,
+						{
+							fnTag: strMod => this._fnTagStrict_one(strMod),
+						},
+					);
+
+					return ptrStack._;
+				},
+			},
+		);
+	}
+
+	static _fnTagStrict_one (strMod) {
+		return strMod
+			.replace(this._RE_BASIC_XDMG, (...m) => `{@trap ${m.at(-1).name}|${Parser.SRC_XDMG}}`)
+		;
+	}
+}
+
+export class HazardTag extends ConverterTaggerInitializable {
+	static _RE_BASIC_XPHB = null;
+	static _RE_HAZARD_SEE = /\b(?<name>High Altitude|Brown Mold|Green Slime|Webs|Yellow Mold|Extreme Cold|Extreme Heat|Heavy Precipitation|Strong Wind|Desecrated Ground|Frigid Water|Quicksand|Razorvine|Slippery Ice|Thin Ice)(?<suffix> \(see)/gi;
+
+	static async _pInit () {
+		const hazardData = await DataLoader.pCacheAndGetAllSite("hazard");
+
+		const coreHazards = [...hazardData]
+			.filter(ent => ent.source === Parser.SRC_XPHB);
+
+		this._RE_BASIC_XPHB = new RegExp(`\\b(?<name>${(coreHazards.map(ent => ent.name).join("|"))})\\b`, "g");
+	}
+
+	/**
+	 * @param ent
+	 * @param {"classic" | "one" | null} styleHint
+	 */
+	static _tryRun (ent, {styleHint = null} = {}) {
+		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
+
+		return WALKER_CONVERTER.walk(
+			ent,
+			{
+				string: (str) => {
+					const ptrStack = {_: ""};
+
+					if (styleHint === SITE_STYLE__ONE) {
+						TaggerUtils.walkerStringHandler(
+							["@hazard"],
+							ptrStack,
+							0,
+							0,
+							str,
+							{
+								fnTag: this._fnTag_one.bind(this),
+							},
+						);
+
+						str = ptrStack._;
+						ptrStack._ = "";
+					}
+
 					TaggerUtils.walkerStringHandler(
 						["@hazard"],
 						ptrStack,
@@ -686,21 +1023,61 @@ export class HazardTag {
 						0,
 						str,
 						{
-							fnTag: this._fnTag.bind(this),
+							fnTag: this._fnTag_classic.bind(this),
 						},
 					);
+
 					return ptrStack._;
 				},
 			},
 		);
 	}
 
-	static _fnTag (strMod) {
+	static _fnTag_one (strMod) {
+		return strMod
+			.replace(this._RE_BASIC_XPHB, (...m) => `{@hazard ${m.at(-1).name}|${Parser.SRC_XPHB}}`)
+		;
+	}
+
+	static _fnTag_classic (strMod) {
 		return strMod
 			.replace(this._RE_HAZARD_SEE, (...m) => {
 				const {name, suffix} = m.at(-1);
 				return `{@hazard ${name}}${suffix}`;
 			})
+		;
+	}
+
+	static _tryRunStrictCapsWords (ent, {styleHint = null} = {}) {
+		if (styleHint === SITE_STYLE__CLASSIC) return ent;
+
+		return WALKER_CONVERTER.walk(
+			ent,
+			{
+				string: (str) => {
+					const ptrStack = {_: ""};
+
+					TaggerUtils.walkerStringHandlerStrictCapsWords(
+						["@hazard"],
+						ptrStack,
+						str,
+						{
+							fnTag: strMod => this._fnTagStrict_one(strMod),
+						},
+					);
+
+					return ptrStack._
+						.replace(/(?<prefix>\bstarts )burning\b/g, (...m) => {
+							return `${m.at(-1).prefix}{@hazard burning|XPHB}`;
+						});
+				},
+			},
+		);
+	}
+
+	static _fnTagStrict_one (strMod) {
+		return strMod
+			.replace(this._RE_BASIC_XPHB, (...m) => `{@hazard ${m.at(-1).name}|${Parser.SRC_XPHB}}`)
 		;
 	}
 }
@@ -766,24 +1143,86 @@ export class CreatureTag extends ConverterTaggerInitializable {
 	static _LOOKUP_CLASSIC = null;
 	static _LOOKUP_CLASSIC_PLURAL = null;
 
+	static _LOOKUP_ONE = null;
+	static _LOOKUP_ONE_PLURAL = null;
+
 	static _RE_CLASSIC = null;
 	static _RE_CLASSIC_PLURAL = null;
+	static _RE_ONE = null;
+	static _RE_ONE_PLURAL = null;
 
 	static async _pInit () {
-		// TODO(Future)
+		const creatures = await DataLoader.pCacheAndGetAllSite(UrlUtil.PG_BESTIARY);
+
+		this._LOOKUP_CLASSIC = {};
+		this._LOOKUP_CLASSIC_PLURAL = {};
+		this._LOOKUP_ONE = {};
+		this._LOOKUP_ONE_PLURAL = {};
+
+		creatures
+			.forEach(
+				function (mon) {
+					const {lookup, lookupPlural} = this[Number(SourceUtil.isClassicSource(SourceUtil.getEntitySource(mon)))];
+
+					lookup[mon.name.toLowerCase()] = mon.source;
+					lookupPlural[mon.name.toPlural().toLowerCase()] = `${mon.name}|${mon.source}`;
+				},
+				[
+					{lookup: this._LOOKUP_ONE, lookupPlural: this._LOOKUP_ONE_PLURAL},
+					{lookup: this._LOOKUP_CLASSIC, lookupPlural: this._LOOKUP_CLASSIC_PLURAL},
+				],
+			);
+
+		// (Note `_CLASSIC` versions not initialized, as unused)
+		this._RE_ONE = new RegExp(`^(${Object.keys(this._LOOKUP_ONE).map(RegExp.escape).join("|")})$`, "gi");
+		this._RE_ONE_PLURAL = new RegExp(`^(${Object.keys(this._LOOKUP_ONE_PLURAL).map(RegExp.escape).join("|")})$`, "gi");
 	}
 
 	/* -------------------------------------------- */
 
 	/**
 	 * @param ent
-	 * @param {"classic" | null} styleHint
+	 * @param {"classic" | "one" | null} styleHint
 	 */
 	static _tryRun (ent, {styleHint = null} = {}) {
 		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
 
 		// No-op
 		return ent;
+	}
+
+	/* -------------------------------------------- */
+
+	static _tryRunStrictCapsWords (ent) {
+		return WALKER_CONVERTER.walk(
+			ent,
+			{
+				string: (str) => {
+					const ptrStack = {_: ""};
+					TaggerUtils.walkerStringHandlerStrictCapsWords(
+						["@creature"],
+						ptrStack,
+						str,
+						{
+							fnTag: (strMod) => this._fnTagStrict({strMod}),
+						},
+					);
+					return ptrStack._;
+				},
+			},
+		);
+	}
+
+	static _fnTagStrict ({strMod}) {
+		return strMod
+			.replace(this._RE_ONE, (...m) => {
+				const source = this._LOOKUP_ONE[m[1].toLowerCase()];
+				return `{@creature ${m[1]}|${source}}`;
+			})
+			.replace(this._RE_ONE_PLURAL, (...m) => {
+				const uid = this._LOOKUP_ONE_PLURAL[m[1].toLowerCase()];
+				return `{@creature ${uid}|${m[1]}}`;
+			});
 	}
 }
 
@@ -818,9 +1257,12 @@ export class ChanceTag {
 }
 
 export class QuickrefTag {
-	static tryRun (it) {
+	static tryRun (ent, {styleHint = null} = {}) {
+		// Avoid tagging; we expect these to be tagged as core rules
+		if (styleHint === SITE_STYLE__ONE) return ent;
+
 		return WALKER_CONVERTER.walk(
-			it,
+			ent,
 			{
 				string: (str) => {
 					const ptrStack = {_: ""};
@@ -866,6 +1308,123 @@ QuickrefTag._LOOKUP_COVER = {
 	"three-quarters cover": "Cover||3",
 	"total cover": "Cover||3",
 };
+
+export class CoreRuleTag extends ConverterTaggerInitializable {
+	static _RE_BASIC_XPHB = null;
+	static _BLOCKLIST_XPHB = new Set([
+		"Target",
+		"Monster",
+		"Weapon",
+		"Spell",
+		"Illusions",
+	]);
+	static _ALIASES_XPHB = {
+		"Proficiency Bonus": "Proficiency",
+		"Half Cover": "Cover",
+		"Three-Quarters Cover": "Cover",
+		"Total Cover": "Cover",
+		"Short": "Short Rest",
+		"Hit Point Die": "Hit Point Dice",
+		"Death Saving Throws": "Death Saving Throw",
+		"D20 Tests": "D20 Test",
+	};
+	static _LOOKUP_XPHB = {};
+
+	static async _pInit () {
+		const variantruleData = await DataUtil.variantrule.loadJSON();
+
+		const coreRules = [...variantruleData.variantrule]
+			.filter(rule => SourceUtil.getEntitySource(rule) === Parser.SRC_XPHB && rule.ruleType === "C" && !this._BLOCKLIST_XPHB.has(rule.name));
+
+		coreRules
+			.forEach(rule => {
+				this._LOOKUP_XPHB[rule.name] = rule;
+			});
+		coreRules
+			.forEach(rule => {
+				const nameNoSquareBrackets = rule.name.replace(/ \[[^\]]+\]$/, "").trim();
+				const nameNoPlural = rule.name.replace(/s$/, "").trim();
+
+				this._LOOKUP_XPHB[nameNoSquareBrackets] ||= rule;
+				this._LOOKUP_XPHB[nameNoPlural] ||= rule;
+			});
+		Object.entries(this._ALIASES_XPHB)
+			.forEach(([alias, name]) => {
+				this._LOOKUP_XPHB[alias] = this._LOOKUP_XPHB[name];
+			});
+
+		this._RE_BASIC_XPHB = TaggerUtils.getNameRegex(Object.keys(this._LOOKUP_XPHB), {flags: "g"});
+	}
+
+	static _tryRun (it, {styleHint = null} = {}) {
+		if (styleHint === SITE_STYLE__CLASSIC) return it;
+
+		return WALKER_CONVERTER.walk(
+			it,
+			{
+				string: (str) => {
+					const ptrStack = {_: ""};
+					TaggerUtils.walkerStringHandler(
+						["@variantrule"],
+						ptrStack,
+						0,
+						0,
+						str,
+						{
+							fnTag: this._fnTag.bind(this),
+						},
+					);
+					return ptrStack._;
+				},
+			},
+		);
+	}
+
+	static _fnTag (strMod, context) {
+		return strMod
+			.replace(this._RE_BASIC_XPHB, (...m) => {
+				const {name} = m.at(-1);
+				const ixStart = context.ixStart + m.at(-3);
+				const ptPrecedes = context.str.slice(0, ixStart);
+				const ptFollows = context.str.slice(ixStart + name.length);
+
+				if (name === "Short" && !/^ or Long Rest\b/.test(Renderer.stripTags(ptFollows))) return m[0];
+				if (name === "Action" && /\bLegendary $/.test(ptPrecedes)) return m[0];
+				if (name === "Flying" && /^ Sword\b/.test(ptFollows)) return m[0];
+
+				const rule = this._LOOKUP_XPHB[name];
+				if (name === rule.name) return `{@variantrule ${name}|${Parser.SRC_XPHB}}`;
+				return `{@variantrule ${rule.name}|${Parser.SRC_XPHB}|${name}}`;
+			})
+		;
+	}
+
+	static _tryRunStrictCapsWords (ent, {styleHint = null} = {}) {
+		if (styleHint === SITE_STYLE__CLASSIC) return ent;
+
+		return WALKER_CONVERTER.walk(
+			ent,
+			{
+				string: (str) => {
+					const ptrStack = {_: ""};
+					TaggerUtils.walkerStringHandlerStrictCapsWords(
+						["@variantrule"],
+						ptrStack,
+						str,
+						{
+							fnTag: (strMod, context) => this._fnTagStrict_one(strMod, context),
+						},
+					);
+					return ptrStack._;
+				},
+			},
+		);
+	}
+
+	static _fnTagStrict_one (strMod, context) {
+		return this._fnTag(strMod, context);
+	}
+}
 
 export class FeatTag extends ConverterTaggerInitializable {
 	static _FEAT_LOOKUP = [];

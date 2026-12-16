@@ -625,6 +625,9 @@
 			"name": "Adult Deep Dragon",
 			"source": "FTD",
 			"page": 174,
+			"reprintedAs": [
+				"Adult Deep Dragon|FRAiF"
+			],
 			"size": [
 				"H"
 			],
@@ -3339,6 +3342,9 @@
 			"name": "Ancient Deep Dragon",
 			"source": "FTD",
 			"page": 173,
+			"reprintedAs": [
+				"Ancient Deep Dragon|FRAiF"
+			],
 			"size": [
 				"G"
 			],
@@ -4859,6 +4865,9 @@
 			"name": "Ancient Sea Serpent",
 			"source": "FTD",
 			"page": 219,
+			"referenceSources": [
+				"FRAiF"
+			],
 			"size": [
 				"G"
 			],
@@ -7973,6 +7982,9 @@
 			"name": "Deep Dragon Wyrmling",
 			"source": "FTD",
 			"page": 175,
+			"reprintedAs": [
+				"Deep Dragon Wyrmling|FRAiF"
+			],
 			"size": [
 				"M"
 			],
@@ -9167,6 +9179,9 @@
 			"name": "Draconic Spirit",
 			"source": "FTD",
 			"page": 21,
+			"reprintedAs": [
+				"Draconic Spirit|XPHB"
+			],
 			"summonedBySpell": "Summon Draconic Spirit|FTD",
 			"summonedBySpellLevel": 5,
 			"size": [
@@ -16539,6 +16554,9 @@
 			"name": "Young Deep Dragon",
 			"source": "FTD",
 			"page": 175,
+			"reprintedAs": [
+				"Young Deep Dragon|FRAiF"
+			],
 			"size": [
 				"L"
 			],

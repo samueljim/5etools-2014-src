@@ -284,6 +284,89 @@
 					"height": 1000
 				}
 			]
+		},
+		{
+			"name": "Warlock",
+			"source": "XPHB",
+			"entries": [
+				{
+					"type": "section",
+					"name": "Warlock",
+					"source": "XPHB",
+					"page": 152,
+					"entries": [
+						"Warlocks quest for knowledge that lies hidden in the fabric of the multiverse. They often begin their search for magical power by delving into tomes of forbidden lore, dabbling in invocations meant to attract the power of extraplanar beings, or seeking places of power where the influence of these beings can be felt. In no time, each Warlock is drawn into a binding pact with a powerful patron. Drawing on the ancient knowledge of beings such as angels, archfey, demons, devils, hags, and alien entities of the Far Realm, Warlocks piece together arcane secrets to bolster their own power.",
+						"Warlocks view their patrons as resources, as means to the end of achieving magical power. Some Warlocks respect, revere, or even love their patrons; some serve their patrons grudgingly; and some seek to undermine their patrons even as they wield the power their patrons have given them.",
+						"Once a pact is made, a Warlock's thirst for knowledge and power can't be slaked with mere study. Most Warlocks spend their days pursuing greater power and deeper knowledge, which typically means some kind of adventure."
+					]
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Warlock.webp"
+					},
+					"width": 1700,
+					"height": 2283,
+					"title": "An Occultist Empowered by Otherworldly Pacts",
+					"credit": "Nèstor Ossandón Leal"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/114-04-029.skull-spiders.webp"
+					},
+					"width": 1021,
+					"height": 1440,
+					"credit": "Wayne England"
+				}
+			]
+		},
+		{
+			"name": "Warlock",
+			"source": "WoW",
+			"entries": [
+				{
+					"type": "section",
+					"name": "Warlock",
+					"entries": [
+						"Throughout the ages, many mortals have bargained with the demonic forces of the Burning Legion and the entities of the Void to gain power. To these warlocks, the destructive might of demons isn't something to be feared, but an opportunity to be coveted. The worst of them seek domination over others. The best of them wield demonic power as a weapon against the demons it comes from, turning the might of the Burning Legion against itself.",
+						"Warlocks summon demon minions to fight alongside them\u2014wretched imps, loyal voidwalkers, manipulative sayaad (succubi and incubi), relentless felhunters, and more. While their minions harry their enemies, warlocks scour their foes with searing flames, demonic corruption, and ravaging curses.",
+						{
+							"type": "inset",
+							"name": "Warlock Patrons",
+							"entries": [
+								"The Fiend Patron subclass draws on the powers of the fel forces of the Burning Legion. The Great Old One Patron subclass gains its magic from the powers of the Void, including the Old Gods. Any given Warlock might have a multitude of both fel and Void patrons, but a Warlock's subclass shapes their spells and other abilities."
+							]
+						}
+					]
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/WoW/Warlock.webp"
+					},
+					"width": 1700,
+					"height": 2433,
+					"title": "Gnome Warlock",
+					"credit": "Dan Scott, Blizzard Artist"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/WoW/Warlock Crest.webp"
+					},
+					"width": 1700,
+					"height": 588
+				}
+			]
 		}
 	],
 	"subclassFluff": [
@@ -383,6 +466,135 @@
 					},
 					"width": 800,
 					"height": 1470
+				}
+			]
+		},
+		{
+			"name": "Archfey Patron",
+			"shortName": "Archfey",
+			"source": "XPHB",
+			"className": "Warlock",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Archfey Warlock.webp"
+					},
+					"width": 850,
+					"height": 2300,
+					"title": "Archfey Patron Subclass",
+					"credit": "Erion Makuo"
+				}
+			]
+		},
+		{
+			"name": "Celestial Patron",
+			"shortName": "Celestial",
+			"source": "XPHB",
+			"className": "Warlock",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Celestial Warlock.webp"
+					},
+					"width": 850,
+					"height": 2470,
+					"title": "Celestial Patron Subclass",
+					"credit": "Ekaterina Burmak"
+				}
+			]
+		},
+		{
+			"name": "Fiend Patron",
+			"shortName": "Fiend",
+			"source": "XPHB",
+			"className": "Warlock",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Fiend Warlock.webp"
+					},
+					"width": 850,
+					"height": 2486,
+					"title": "Fiend Patron Subclass",
+					"credit": "Jodie Muir"
+				}
+			]
+		},
+		{
+			"name": "Great Old One Patron",
+			"shortName": "Great Old One",
+			"source": "XPHB",
+			"className": "Warlock",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Great Old One Warlock.webp"
+					},
+					"width": 850,
+					"height": 1995,
+					"title": "Great Old One Patron Subclass",
+					"credit": "Magali Villeneuve"
+				}
+			]
+		},
+		{
+			"name": "Undead Patron",
+			"shortName": "Undead",
+			"source": "RHW",
+			"className": "Warlock",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/RHW/Undead Patron Warlock.webp"
+					},
+					"width": 850,
+					"height": 1806,
+					"title": "Undead Patron Warlock",
+					"credit": "Ignatius Budi"
+				}
+			]
+		},
+		{
+			"name": "Vestige Patron",
+			"shortName": "Vestige",
+			"source": "AU",
+			"className": "Warlock",
+			"classSource": "XPHB",
+			"entries": [
+				{
+					"type": "quote",
+					"entries": [
+						"The multiverse is full of gods, though not all their names grace the halls of temples. Communing with a forgotten god's benevolence is a noble pursuit."
+					],
+					"by": "Alustriel"
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/AU/Vestige Patron Warlock.webp"
+					},
+					"width": 850,
+					"height": 1914,
+					"title": "Vestige Patron Warlock",
+					"credit": "Katerina Ladon"
 				}
 			]
 		}

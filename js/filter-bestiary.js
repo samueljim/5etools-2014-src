@@ -271,7 +271,7 @@ class PageFilterBestiary extends PageFilterBase {
 		});
 		this._treasureFilter = new Filter({
 			header: "Treasure",
-			items: [],
+			items: [...Parser.TREASURE_TYPES],
 			displayFn: StrUtil.toTitleCase.bind(StrUtil),
 		});
 		this._groupFilter = new Filter({

@@ -6,6 +6,25 @@
 	},
 	"backgroundFluff": [
 		{
+			"name": "Aberrant Heir",
+			"source": "EFA",
+			"entries": [
+				"Your aberrant dragonmark has made life challenging since it manifested. You might have hidden it successfully for most of your life or managed to avoid notice. Alternatively, you might have encountered suspicion and fear, perhaps coupled with the outright antagonism of one or more dragonmarked houses. You might have formed an association with the House Tarkanan criminal organization (named for one of the most notorious leaders of the aberrant dragonmarked in the War of the Mark twenty-five centuries ago). Or you might struggle to find your own way in the world, relying on your wits and the power of your mark."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/EFA/Aberrant Heir.webp"
+					},
+					"width": 850,
+					"height": 285,
+					"credit": "Kevin Gnutzmans"
+				}
+			]
+		},
+		{
 			"name": "Acolyte",
 			"source": "PHB",
 			"entries": [
@@ -20,6 +39,44 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"name": "Acolyte",
+			"source": "XPHB",
+			"entries": [
+				"You devoted yourself to service in a temple, either nestled in a town or secluded in a sacred grove. There you performed rites in honor of a god or pantheon. You served under a priest and studied religion. Thanks to your priest's instruction and your own devotion, you also learned how to channel a modicum of divine power in service to your place of worship and the people who prayed there."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/XPHB/Acolyte.webp"
+					},
+					"width": 2513,
+					"height": 952,
+					"credit": "Titus Lunter"
+				}
+			]
+		},
+		{
+			"name": "Agent of the Ninth Quill",
+			"source": "AU",
+			"entries": [
+				"Your sharp mind and keen burgling skills led you to fall in with the Ninth Quill, a collective of thieves, saboteurs, and spies who steal magical lore and relics from others. Through your escapades\u2014from purloining magic items and arcane tomes to sabotaging groups of mages\u2014you've developed cunning skills and magical tricks to further your spy craft."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/AU/Agent of the Ninth Quill.webp"
+					},
+					"width": 1700,
+					"height": 637,
+					"credit": "Swatches Studio"
 				}
 			]
 		},
@@ -42,6 +99,25 @@
 		},
 		{
 			"name": "Archaeologist",
+			"source": "EFA",
+			"entries": [
+				"You've made a lifelong study of the lost and fallen cultures of the past, visiting their ruins, deciphering their written records, and examining their surviving masterworks. Perhaps you studied at Morgrave University or a similar institution, supplementing your time in the library with fieldwork amid ancient ruins in remote locations. Some archaeologists plunder the treasures of the past in search of wealth or fame, but most consider it their calling to learn from the past. In any case, the archaeologists of Eberron combine the qualities of learned historians with the grit of treasure hunters."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/EFA/Archaeologist.webp"
+					},
+					"width": 850,
+					"height": 298,
+					"credit": "Cullen Cole"
+				}
+			]
+		},
+		{
+			"name": "Archaeologist",
 			"source": "ToA",
 			"entries": [
 				{
@@ -54,6 +130,25 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"name": "Artisan",
+			"source": "XPHB",
+			"entries": [
+				"You began mopping floors and scrubbing counters in an artisan's workshop for a few coppers per day as soon as you were strong enough to carry a bucket. When you were old enough to apprentice, you learned to create basic crafts of your own, as well as how to sweet-talk the occasional demanding customer. Your trade has also given you a keen eye for detail."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/XPHB/Artisan.webp"
+					},
+					"width": 2513,
+					"height": 914,
+					"credit": "Luca Bancone"
 				}
 			]
 		},
@@ -389,6 +484,25 @@
 			]
 		},
 		{
+			"name": "Bejeweled Conclave Spy",
+			"source": "AU",
+			"entries": [
+				"Publicly, you're a courtier, a mediator, or an entertainer. But behind that glamorous visage is a mind honed for gathering secrets. Trained by the enchanters of the Bejeweled Conclave, you know how to use your charm and wit (plus a little magic) to infiltrate organizations, uncover information, and broker deals."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/AU/Bejeweled Conclave Spy.webp"
+					},
+					"width": 1700,
+					"height": 631,
+					"credit": "Swatches Studio"
+				}
+			]
+		},
+		{
 			"name": "Boros Legionnaire",
 			"source": "GGR",
 			"entries": [
@@ -403,6 +517,13 @@
 						}
 					]
 				}
+			]
+		},
+		{
+			"name": "Carouser",
+			"source": "ABH",
+			"entries": [
+				"You grew to adulthood in the beating heart of a large city, such as Baldur's Gate. You spent countless evenings in taverns, playhouses, parlors, and gambling dens, savoring all the city had to offer. You're a natural at interacting with people to learn their secrets, whether over a high-stakes game or at a high-class soiree. You might have been thrown out of an establishment or ten, but only by people who don't know how to party."
 			]
 		},
 		{
@@ -451,6 +572,44 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"name": "Charlatan",
+			"source": "XPHB",
+			"entries": [
+				"Once you were old enough to order an ale, you soon had a favorite stool in every tavern within ten miles of where you were born. As you traveled the circuit from public house to watering hole, you learned to prey on unfortunates who were in the market for a comforting lie or two\u2014perhaps a sham potion or forged ancestry records."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/XPHB/Charlatan.webp"
+					},
+					"width": 2513,
+					"height": 952,
+					"credit": "Luca Bancone"
+				}
+			]
+		},
+		{
+			"name": "Chondathan Freebooter",
+			"source": "FRHoF",
+			"entries": [
+				"Though most youths in Chondath accept their four-year term of compulsory military service, you bristled at that authoritarian attempt to control your life. You forsook your nationhood, discarded your given name, and worked as a freebooter with the first ship that would have you. Since then, you've traveled the Vilhon Reach. Though you've never sailed more than a few dozen leagues from land, you make up for it with deep local connections and the breadth of your experiences."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/FRHoF/Chondathan Freebooter.webp"
+					},
+					"width": 1700,
+					"height": 648,
+					"credit": "Miro Petrov"
 				}
 			]
 		},
@@ -530,6 +689,25 @@
 			]
 		},
 		{
+			"name": "Cosmic Dawn Experiment",
+			"source": "AU",
+			"entries": [
+				"Your body has been warped by the transmutation practices of the Bringers of the Cosmic Dawn. Perhaps you were inadvertently caught up in one of the organization's experiments, or maybe you were a member of the organization and sought to improve your physical form through magical might. Whatever the case, you use your strange anatomy to your benefit."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/AU/Cosmic Dawn Experiment.webp"
+					},
+					"width": 1700,
+					"height": 685,
+					"credit": "Sylvain Sarrailh"
+				}
+			]
+		},
+		{
 			"name": "Courtier",
 			"source": "SCAG",
 			"entries": [
@@ -549,6 +727,25 @@
 			]
 		},
 		{
+			"name": "Covenant of the Grave Recruit",
+			"source": "AU",
+			"entries": [
+				"Death has always fascinated you. You've studied that morbid topic alongside members of the Covenant of the Grave, analyzing the macabre with scientific precision. Through these studies, you've amassed knowledge of medication, necromancy, and history."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/AU/Covenant of the Grave Recruit.webp"
+					},
+					"width": 1700,
+					"height": 615,
+					"credit": "Sylvain Sarrailh"
+				}
+			]
+		},
+		{
 			"name": "Criminal",
 			"source": "PHB",
 			"entries": [
@@ -562,6 +759,63 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"name": "Criminal",
+			"source": "XPHB",
+			"entries": [
+				"You eked out a living in dark alleyways, cutting purses or burgling shops. Perhaps you were part of a small gang of like-minded wrongdoers who looked out for each other. Or maybe you were a lone wolf, fending for yourself against the local thieves' guild and more fearsome lawbreakers."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/XPHB/Criminal.webp"
+					},
+					"width": 2513,
+					"height": 914,
+					"credit": "Noor Rahman"
+				}
+			]
+		},
+		{
+			"name": "Crucible Storm Chaser",
+			"source": "AU",
+			"entries": [
+				"Your daredevil tendencies and thirst for excitement led you to the Crucible Keepers, an organization dedicated to studying natural and magical catastrophes. From playing with molten glass to charging into a hurricane's eye, you thrive when disaster is mere steps away."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/AU/Crucible Storm Chaser.webp"
+					},
+					"width": 1700,
+					"height": 675,
+					"credit": "Álvaro Calvo Escudero"
+				}
+			]
+		},
+		{
+			"name": "Dead Magic Dweller",
+			"source": "FRHoF",
+			"entries": [
+				"The dead magic zones of the Anauroch desert are anathema to spellcasters and monsters that rely on magic\u2014which is exactly why you made your life there. Perhaps you're on the run from Red Wizards, or you ran afoul of a powerful djinni in Calimshan. Whatever the case, you decided that living in Anauroch was your best option. After long months or years, you're stronger, wiser, and armed with hard-earned knowledge of desert medicine and wasteland survival."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/FRHoF/Dead Magic Dweller.webp"
+					},
+					"width": 1700,
+					"height": 626,
+					"credit": "Erel Maatita"
 				}
 			]
 		},
@@ -584,6 +838,64 @@
 			]
 		},
 		{
+			"name": "Discredited Neural Tuner",
+			"source": "PL",
+			"entries": [
+				"At one time, you were an operator or technician at Mordenheim Kinetics who performed ethically questionable work in the facility's darkest depths. But something happened that displeased the powers that be, and you were severely disciplined for it. Maybe you had a crisis of conscience and tried to sabotage Dr. Mordenheim's work, or perhaps you did everything right and have no idea why you were punished.",
+				"Whatever the case, you were ambushed in the night and carried away by company security. You awoke in one of Mordenheim Kinetics' grimy waste disposal chambers, where failed experiments are rendered down to their essential parts to be reused and recycled. Luckily, you escaped that grisly fate, and now you exist on the facility's outskirts as a disgraced recreant. With little left to lose, you are driven to discover the truth behind the shadowy enterprise that once employed you."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/PL/Discredited Neural Tuner.webp"
+					},
+					"width": 1701,
+					"height": 977,
+					"credit": "Christopher Scoles"
+				}
+			]
+		},
+		{
+			"name": "Dragon Cultist",
+			"source": "FRHoF",
+			"entries": [
+				"You are an initiate of the Cult of the Dragon. You discovered or were brought to a cell cult, where you exemplified the values honored by dragon cultists: duplicity, secrecy, and determination. In exchange for your oath to serve the cult, the cult offered you the company of fellow dragon worshipers, plus access to resources that might help further your studies in the realms of arcana and occultism."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/FRHoF/Dragon Cultist.webp"
+					},
+					"width": 1700,
+					"height": 650,
+					"credit": "Swatches Studio, Sam White"
+				}
+			]
+		},
+		{
+			"name": "Emerald Enclave Caretaker",
+			"source": "FRHoF",
+			"entries": [
+				"As a Caretaker with the Emerald Enclave, you take care of those who care for the world. Either alongside your fellow Emerald Enclave members or by yourself, you've learned essential skills for living with the land: how to track game, where to forage for useful herbs, and even how to forecast the weather. You use these talents to maintain the balance between civilization and the wilds and to rid the world of unnatural creatures."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/FRHoF/Emerald Enclave Caretaker.webp"
+					},
+					"width": 1700,
+					"height": 628,
+					"credit": "Polar Engine"
+				}
+			]
+		},
+		{
 			"name": "Entertainer",
 			"source": "PHB",
 			"entries": [
@@ -597,6 +909,45 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"name": "Entertainer",
+			"source": "XPHB",
+			"entries": [
+				"You spent much of your youth following roving fairs and carnivals, performing odd jobs for musicians and acrobats in exchange for lessons. You may have learned how to walk a tightrope, how to play a {@item lute|XPHB} in a distinct style, or how to recite poetry with impeccable diction. To this day, you thrive on applause and long for the stage."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/XPHB/Entertainer.webp"
+					},
+					"width": 2513,
+					"height": 952,
+					"credit": "Kenny Vo"
+				}
+			]
+		},
+		{
+			"name": "Fabricated Mind",
+			"source": "PL",
+			"entries": [
+				"You are the result of monstrous experimental neurotechnology. Your mind isn't merely a copy of someone else's, but something wholly new and unique. You came into being sentient and fully realized somewhere in the halls of Mordenheim Kinetics, with no clue as to who\u2014or what\u2014created you.",
+				"Your synthetic nature drives you to adventure. Perhaps you hope to find an identity of your own or potential allies with similarly mysterious origins. Or perhaps you seek vengeance on the technicians responsible for your tormented existence."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/PL/Fabricated Mind.webp"
+					},
+					"width": 1701,
+					"height": 977,
+					"credit": "Ken Fairclough"
 				}
 			]
 		},
@@ -697,6 +1048,25 @@
 			]
 		},
 		{
+			"name": "Familiar Trainer",
+			"source": "AU",
+			"entries": [
+				"A magical familiar bonded with you when you were young, accompanying you throughout your adolescence. Now, you can't imagine life without your furry\u2014or feathery, scaly, or slimy\u2014friend at your side. You've learned to work in tandem with your familiar, and when adventure presents its challenges, your familiar is quick to remind you of the small joys in life."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/AU/Familiar Trainer.webp"
+					},
+					"width": 1700,
+					"height": 634,
+					"credit": "Swatches Studio"
+				}
+			]
+		},
+		{
 			"name": "Far Traveler",
 			"source": "SCAG",
 			"entries": [
@@ -787,6 +1157,25 @@
 			]
 		},
 		{
+			"name": "Farmer",
+			"source": "XPHB",
+			"entries": [
+				"You grew up close to the land. Years tending animals and cultivating the earth rewarded you with patience and good health. You have a keen appreciation for nature's bounty alongside a healthy respect for nature's wrath."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/XPHB/Farmer.webp"
+					},
+					"width": 2513,
+					"height": 914,
+					"credit": "Kenny Vo"
+				}
+			]
+		},
+		{
 			"name": "Feylost",
 			"source": "WBtW",
 			"entries": [
@@ -820,6 +1209,25 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"name": "Flaming Fist Mercenary",
+			"source": "FRHoF",
+			"entries": [
+				"The chief law enforcement branch of Baldur's Gate is the Flaming Fist, a brawny mercenary guild led by the city's grand duke. You once served as a Flaming Fist, where you learned how to preempt trouble with your intimidating stare and, when necessary, absorb deadly blows. Flaming Fist mercenaries, active or retired, are known as some of the toughest, most resilient warriors along the Sword Coast, and you seek to maintain that reputation."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/FRHoF/Flaming Fist Mercenary.webp"
+					},
+					"width": 1700,
+					"height": 648,
+					"credit": "Luca Bancone"
 				}
 			]
 		},
@@ -873,6 +1281,25 @@
 					"width": 850,
 					"height": 2399,
 					"credit": "Robson Michel"
+				}
+			]
+		},
+		{
+			"name": "Genie Touched",
+			"source": "FRHoF",
+			"entries": [
+				"Although genies no longer rule Calimshan, genie magic is still common in your homeland. Perhaps you inadvertently summoned a djinni from a magic lamp, or maybe you came upon an oasis guarded by a marid. A dao might have saved you from a landslide, or you bargained with an efreeti for fleeting wealth. However your fate intersected with that of a genie, the experience left you with a keen eye, a silver tongue, and more than a touch of magic."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/FRHoF/Genie Touched.webp"
+					},
+					"width": 1700,
+					"height": 626,
+					"credit": "Luca Bancone"
 				}
 			]
 		},
@@ -1006,6 +1433,44 @@
 			]
 		},
 		{
+			"name": "Guard",
+			"source": "XPHB",
+			"entries": [
+				"Your feet ache when you remember the countless hours you spent at your post in the tower. You were trained to keep one eye looking outside the wall, watching for marauders sweeping from the nearby forest, and your other eye looking inside the wall, searching for cutpurses and troublemakers."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/XPHB/Guard.webp"
+					},
+					"width": 2513,
+					"height": 952,
+					"credit": "Noor Rahman"
+				}
+			]
+		},
+		{
+			"name": "Guide",
+			"source": "XPHB",
+			"entries": [
+				"You came of age outdoors, far from settled lands. Your home was anywhere you chose to spread your bedroll. There are wonders in the wilderness\u2014strange monsters, pristine forests and streams, overgrown ruins of great halls once trod by giants\u2014and you learned to fend for yourself as you explored them. From time to time, you guided friendly nature priests who instructed you in the fundamentals of channeling the magic of the wild."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/XPHB/Guide.webp"
+					},
+					"width": 2513,
+					"height": 914,
+					"credit": "Erel Maatita"
+				}
+			]
+		},
+		{
 			"name": "Guild Artisan",
 			"source": "PHB",
 			"entries": [
@@ -1019,6 +1484,44 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"name": "Harper",
+			"source": "FRHoF",
+			"entries": [
+				"You accepted an invitation to join the Harpers, pledging an oath to uphold the Harper code and act in service to the common good. Like all Harpers, you understand the value of teamwork as well as when it's best to go it alone. Harper veterans have taught you the order's secrets\u2014magical melodies, special watchwords, and legerdemain\u2014and have entrusted you to use such knowledge to surveil and undermine the forces of evil."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/FRHoF/Harper.webp"
+					},
+					"width": 1700,
+					"height": 649,
+					"credit": "Katerina Ladon"
+				}
+			]
+		},
+		{
+			"name": "Haunted One",
+			"source": "RHW",
+			"entries": [
+				"You are haunted by the events of your past. Whether it was a lone terrible incident or an accumulation of painful moments, you bear the unshakable weight of what happened to you. You've tried to bury it and run away from it, to no avail; it can't be slain with a sword or banished via magic. Nevertheless, you persist."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/RHW/Haunted One.webp"
+					},
+					"width": 1700,
+					"height": 619,
+					"credit": "Mikael Javaid"
 				}
 			]
 		},
@@ -1069,6 +1572,63 @@
 			]
 		},
 		{
+			"name": "Hermit",
+			"source": "XPHB",
+			"entries": [
+				"You spent your early years secluded in a hut or monastery located well beyond the outskirts of the nearest settlement. In those days, your only companions were the creatures of the forest and those who would occasionally visit to bring news of the outside world and supplies. The solitude allowed you to spend many hours pondering the mysteries of creation."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/XPHB/Hermit.webp"
+					},
+					"width": 2513,
+					"height": 952,
+					"credit": "Pedro Cardoso"
+				}
+			]
+		},
+		{
+			"name": "Horizon Weaver Initiate",
+			"source": "AU",
+			"entries": [
+				"Your adolescence was marked by unquenchable wanderlust. You left home and began your travels as soon as you were able. Along the way, you encountered the adventurous conjurers of the Horizon Weavers, who taught you some of their teleportation magic to further your explorations."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/AU/Horizon Weaver Initiate.webp"
+					},
+					"width": 1700,
+					"height": 694,
+					"credit": "Sylvain Sarrailh"
+				}
+			]
+		},
+		{
+			"name": "House Agent",
+			"source": "EFA",
+			"entries": [
+				"You are connected to one of the dragonmarked houses, but you haven't (yet) manifested a dragonmark. You might be a member of the family by birth or an employee of the house with no familial connection. You've earned your living by doing the business of the house, serving as the hands, feet, and eyes of house leadership in the world. You might have many old friends, mentors, and rivals in the house you serve, plus allies or enemies in other houses."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/EFA/House Agent.webp"
+					},
+					"width": 850,
+					"height": 291,
+					"credit": "Calder Moore"
+				}
+			]
+		},
+		{
 			"name": "House Agent",
 			"source": "ERLW",
 			"entries": [
@@ -1082,6 +1642,272 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"name": "House Cannith Heir",
+			"source": "EFA",
+			"entries": [
+				"As a scion of House Cannith, you carry a proud legacy. Cannith creates wonders of the modern world, and you're expected to contribute to the ongoing success of the house through invention, scholarship, business, or diplomacy. The only thing that can stand in your way is the deep rift within your own house. The sooner the three barons sort out which of them is the true head of the house (and you, no doubt, have your preference), the sooner House Cannith can claim its rightful position of leadership among all the dragonmarked houses."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/EFA/House Cannith Heir.webp"
+					},
+					"width": 850,
+					"height": 301,
+					"credit": "Kevin Gnutzmans"
+				}
+			]
+		},
+		{
+			"name": "House Deneith Heir",
+			"source": "EFA",
+			"entries": [
+				"As an heir of House Deneith, you've been trained for combat\u2014not to seek it out, but not to shy from it either. You've learned the importance of duty, honor, and the laws used to govern society when duty and honor fail. As you established your name in the house, you might have worked as a bodyguard for some minor dignitary, as a mercenary, or as a marshal hunting fugitives. Now you're prepared to claim your rightful standing in the mightiest of the dragonmarked houses."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/EFA/House Deneith Heir.webp"
+					},
+					"width": 850,
+					"height": 291,
+					"credit": "Ahmed Zulfiqar"
+				}
+			]
+		},
+		{
+			"name": "House Ghallanda Heir",
+			"source": "EFA",
+			"entries": [
+				"Thanks to your connections to House Ghallanda, you grew up accustomed to creature comforts, lively conversation, good drink, and delicious food. You might be a charming and witty scion of the house who loves nothing more than a pleasant evening beside a warm hearth. Or you could be a schemer who exploits bonds of trust and friendship to bend others to your will. You might pursue an adventuring career to master the cuisines of other cultures and ages, expand your network of useful contacts, or earn enough money to open your own inn."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/EFA/House Ghallanda Heir.webp"
+					},
+					"width": 850,
+					"height": 300,
+					"credit": "Cullen Cole"
+				}
+			]
+		},
+		{
+			"name": "House Jorasco Heir",
+			"source": "EFA",
+			"entries": [
+				"House Jorasco teaches that illness and injury stalk the living like ghosts, robbing people of health and longevity. You've been taught ways to combat these scourges, both magically and medically. You're trained to use those skills in the service of others\u2014and to ascertain that you are always appropriately compensated for this service, ensuring the health and longevity of House Jorasco. You might be a kindly healer with no stomach for combat or a dispassionate specialist who knows exactly how to incapacitate or kill an enemy with precise strikes."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/EFA/House Jorasco Heir.webp"
+					},
+					"width": 850,
+					"height": 291,
+					"credit": "Arthur Loftis"
+				}
+			]
+		},
+		{
+			"name": "House Kundarak Heir",
+			"source": "EFA",
+			"entries": [
+				"As an heir of House Kundarak, you take great pride in your family and its work of safeguarding the valuables of Khorvaire. Your house has always been a leader among the clans of the Mror Holds. Though it has never held the crown, it has a reputation for professionalism, honor, and order. You might strive to uphold that reputation, you might place your own sense of honor over your family's, or you could rebel against the house's expectations and flout the demands of honor."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/EFA/House Kundarak Heir.webp"
+					},
+					"width": 850,
+					"height": 300,
+					"credit": "Ahmed Zulfiqar"
+				}
+			]
+		},
+		{
+			"name": "House Lyrandar Heir",
+			"source": "EFA",
+			"entries": [
+				"As an heir of House Lyrandar, the wind is your ally, the sea and sky your dominion. Despite the devastation of the Last War, your house is on the ascendancy, buoyed by its mastery of the new airship technology. You might have spent your early career on the sea as a sailor or navigator; as a shipwright; or as a member of the Raincallers' Guild, manipulating the weather and assisting with irrigation and similar public works. Or you might have been among the first in your house to take to the skies as part of an airship crew. Service to the house might call you to hunt pirates in the Lhazaar Sea, to explore ancient ruins in search of magical technology to bind elemental forces, or to salvage a wrecked airship in the Mournland."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/EFA/House Lyrandar Heir.webp"
+					},
+					"width": 850,
+					"height": 288,
+					"credit": "Dave Sarabia"
+				}
+			]
+		},
+		{
+			"name": "House Medani Heir",
+			"source": "EFA",
+			"entries": [
+				"As a member of House Medani, your life revolves around subterfuge\u2014not engaging in it, but preventing others from doing so. You see the world around you as an intricate web of schemes, plots, and counterplots. Assessing the range of possibilities, you use instinct to predict threats to your clients and defend against them well before those threats can turn into danger. Defending against an assassin's blade is a job any Deneith sellsword or Tharashk enforcer can do\u2014making sure no one ever draws that blade is the Medani way."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/EFA/House Medani Heir.webp"
+					},
+					"width": 850,
+					"height": 304,
+					"credit": "Kenny Yo"
+				}
+			]
+		},
+		{
+			"name": "House Orien Heir",
+			"source": "EFA",
+			"entries": [
+				"Before the Last War, Orien's influence covered Khorvaire, and its trade roads and lightning rails were the lifeblood of a vibrant kingdom. But the war cut those arteries, leaving Galifar dead and House Orien bloodied. While the house's couriers and shippers still keep goods moving on both sides of the continent, finding a way to reestablish routes across the Mournland remains the house's top priority. In the meantime, Orien adventurers can serve their house by investigating missing couriers, recovering goods stolen from caravans, and troubleshooting disruptions to the lightning rail."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/EFA/House Orien Heir.webp"
+					},
+					"width": 850,
+					"height": 291,
+					"credit": "Kenny Yo"
+				}
+			]
+		},
+		{
+			"name": "House Phiarlan Heir",
+			"source": "EFA",
+			"entries": [
+				"Though you have seen wealth, fame, and beauty as a child of House Phiarlan, you consider knowledge (and the power it brings) the greatest treasure of all. You might pursue that power as an artist or performer, always alert for secrets even as you regale the world with story, song, acrobatics, or art. Or you might foster ties to the secretive espionage arm of your house: the Serpentine Table."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/EFA/House Phiarlan Heir.webp"
+					},
+					"width": 850,
+					"height": 292,
+					"credit": "Arthur Loftis"
+				}
+			]
+		},
+		{
+			"name": "House Sivis Heir",
+			"source": "EFA",
+			"entries": [
+				"For nearly thirty centuries, your family has worked to maintain order. Communication is the cord that binds civilization together, and your ancestors settled the disputes of sovereigns and helped the dragonmarked houses find a place in the world. Few people realize the influence House Sivis has had on the shape of the modern age\u2014just as few know how often a royal adviser holds more power than the actual ruler. While the other dragonmarked houses fight for fame and recognition, House Sivis plays a long game of subtle influence behind the scenes, keeping order amid the chaos of unending intrigue."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/EFA/House Sivis Heir.webp"
+					},
+					"width": 850,
+					"height": 292,
+					"credit": "Yinfanowei Harrison"
+				}
+			]
+		},
+		{
+			"name": "House Tharashk Heir",
+			"source": "EFA",
+			"entries": [
+				"Heirs of other houses lead lives of luxury, but in House Tharashk you learned self-reliance from an early age. What your young house lacks in resources, it makes up for in spirit and determination. Tharashk has a destiny to fulfill, and you have a part in it. Whether in combat or in social interaction, you have learned to play the role of the hunter: study your enemies, exploit their weaknesses, and do whatever it takes to achieve victory."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/EFA/House Tharashk Heir.webp"
+					},
+					"width": 850,
+					"height": 304,
+					"credit": "Calder Moore"
+				}
+			]
+		},
+		{
+			"name": "House Thuranni Heir",
+			"source": "EFA",
+			"entries": [
+				"Given House Thuranni's short history and focus on espionage, its leaders expect you to further the interests of the house at every opportunity. During the house's formative years as an independent entity, every move you make has been watched closely. This isn't to say that every Thuranni heir must actively spy at the behest of house elders. But even the house's most insular artists and artisans must keep up with current political events and pass on or collect information when asked."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/EFA/House Thuranni Heir.webp"
+					},
+					"width": 850,
+					"height": 289,
+					"credit": "Arthur Loftis"
+				}
+			]
+		},
+		{
+			"name": "House Vadalis Heir",
+			"source": "EFA",
+			"entries": [
+				"You have grown up with respect for both family and nature. You understand the culture of the Five Nations, but you don't get drawn into the games of ambition and status that others play. You know the beauty and power inherent in life, the mysteries of birth and death, and the miracles that happen in between. Your insights into the natural world allow you to see through the lies and deception of city folk\u2014and never let on how much of their subterfuge you recognize."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/EFA/House Vadalis Heir.webp"
+					},
+					"width": 850,
+					"height": 304,
+					"credit": "Ahmed Zulfiqar"
+				}
+			]
+		},
+		{
+			"name": "Ice Fisher",
+			"source": "FRHoF",
+			"entries": [
+				"You come from a proud line of ice fishers out of Ten-Towns in Icewind Dale. Catching knucklehead trout isn't the most glorious trade in the North, but it's an honest living. You've trained your senses for the slightest tug on the line, wrestled big trout out of ice-covered lakes, and gutted enough knucklehead trout to feed your village many times over. These experiences have toughened your body and mind for a life of adventuring."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/FRHoF/Ice Fisher.webp"
+					},
+					"width": 1700,
+					"height": 627,
+					"credit": "Erel Maatita"
 				}
 			]
 		},
@@ -1188,6 +2014,25 @@
 			}
 		},
 		{
+			"name": "Inquisitive",
+			"source": "EFA",
+			"entries": [
+				"You have honed your talents of investigation and deduction\u2014fueled by a boundless curiosity\u2014to explore mysteries, find missing people, recover stolen goods, unearth corruption and conspiracies, and solve crimes. As an inquisitive, you might have pursued freelance work, signed on with an inquisitive agency (perhaps one licensed by a dragonmarked house such as Medani or Tharashk), reported for a broadsheet, or worked for a police force."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/EFA/Inquisitive.webp"
+					},
+					"width": 850,
+					"height": 288,
+					"credit": "Esther Wu"
+				}
+			]
+		},
+		{
 			"name": "Inquisitor",
 			"source": "PSI",
 			"entries": [
@@ -1214,6 +2059,25 @@
 					"height": 919,
 					"title": "Moorland Inquisitor",
 					"credit": "David Palumbo"
+				}
+			]
+		},
+		{
+			"name": "Investigator",
+			"source": "RHW",
+			"entries": [
+				"You relentlessly seek the truth. Perhaps you witnessed something remarkable or terrible and now desire to unravel its mystery, or maybe you're motivated by universal justice and honesty. Whether the cases you're embroiled in are local crimes or eldritch conspiracies, you're driven to reveal what others would keep hidden."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/RHW/Investigator.webp"
+					},
+					"width": 1700,
+					"height": 619,
+					"credit": "Mikael Javaid"
 				}
 			]
 		},
@@ -1283,6 +2147,25 @@
 			]
 		},
 		{
+			"name": "Knight of the Gauntlet",
+			"source": "FRHoF",
+			"entries": [
+				"Not all who answer the call of a higher power are content to pore over scripture in a stuffy temple apse. You chose the path of the holy warrior by joining the Order of the Gauntlet. As a knight of the Gauntlet, you exercise righteous scorn for the forces of evil, unswerving camaraderie for your siblings in arms, and heartfelt compassion for the survivors of war. With weapon and holy symbol in hand, you've sworn not to rest until the light of justice has vanquished the shadow of chaos across Faerûn."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/FRHoF/Knight of the Gauntlet.webp"
+					},
+					"width": 1700,
+					"height": 648,
+					"credit": "Eric Belisle"
+				}
+			]
+		},
+		{
 			"name": "Knight of the Order",
 			"source": "SCAG",
 			"entries": [
@@ -1330,10 +2213,48 @@
 			]
 		},
 		{
+			"name": "Lords' Alliance Vassal",
+			"source": "FRHoF",
+			"entries": [
+				"You've pledged your loyalty to a member-city of the Lords' Alliance. As an Alliance agent, you must uphold the tenets of the Alliance and seek to increase safety and prosperity along the Sword Coast. You're sworn to bring honor and glory to your lord's house, whether that means securing trade roads for a merchant-lord of Waterdeep or vanquishing monsters upriver of Daggerford. You've trained in the arts of swordplay and statecraft and are as deft with a blade as you are with a quill."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/FRHoF/Lords' Alliance Vassal.webp"
+					},
+					"width": 1700,
+					"height": 626,
+					"credit": "Ignatius Budi"
+				}
+			]
+		},
+		{
 			"name": "Lorehold Student",
 			"source": "SCC",
 			"entries": [
 				"You have spent your youth preparing to be a student of Lorehold College, reading every book on the college's recommended reading list for prospective students. Your academic passions are in the broad field of history. You might dream of using magic to contact great historical figures or your own ancestors or of recreating the mighty magic of a distant age."
+			]
+		},
+		{
+			"name": "Lorwyn Expert",
+			"source": "LFL",
+			"entries": [
+				"You hail from Lorwyn, a land of eternal sunshine, or you have studied the place with great intensity. You consider the majestic creature Eirdu the living embodiment of the sun, and you love embarking on whimsical adventures. You hold your loved ones close, even if only emotionally, for you've seen some venture into Shadowmoor or beyond and become faded versions of themselves. You're nevertheless courageous and always long for new experiences."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/LFL/Lorwyn Expert.webp"
+					},
+					"width": 1700,
+					"height": 1030,
+					"credit": "Aurore Folny"
+				}
 			]
 		},
 		{
@@ -1438,6 +2359,102 @@
 			]
 		},
 		{
+			"name": "Merchant",
+			"source": "XPHB",
+			"entries": [
+				"You were apprenticed to a trader, caravan master, or shopkeeper, learning the fundamentals of commerce. You traveled broadly, and you earned a living by buying and selling the raw materials artisans need to practice their craft or finished works from such crafters. You might have transported goods from one place to another (by ship, wagon, or caravan) or bought them from traveling traders and sold them in your own shop."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/XPHB/Merchant.webp"
+					},
+					"width": 2513,
+					"height": 914,
+					"credit": "Kamila Szutenberg"
+				}
+			]
+		},
+		{
+			"name": "Mist Wanderer",
+			"source": "RHW",
+			"entries": [
+				"You once knew your home. But one day, the Mists rose and drew you into a Domain of Dread. Ever since, you have wandered between domains, braving the mercurial Mists as you search for a way home. Your time in these cursed realms has changed you, yet you find solace in communities of fellow wanderers throughout the Mists."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/RHW/Mist Wanderer.webp"
+					},
+					"width": 1700,
+					"height": 619,
+					"credit": "Mikael Javaid"
+				}
+			]
+		},
+		{
+			"name": "Moonwell Pilgrim",
+			"source": "FRHoF",
+			"entries": [
+				"Like many who hail from the Moonshae Isles, you grew up revering the blessed land, its unique gods, and the mysterious shrines called the moonwells. As a moonwell pilgrim, you undertook a quest to visit and commune with every moonwell on (or off) the map. Along your idyllic journeys, you collected a repertoire of Moonshavian folk songs, painted landscapes of enchanting vistas, and even learned how to wield a bit of primal magic."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/FRHoF/Moonwell Pilgrim.webp"
+					},
+					"width": 1700,
+					"height": 649,
+					"credit": "Luca Bancone"
+				}
+			]
+		},
+		{
+			"name": "Mulhorandi Tomb Raider",
+			"source": "FRHoF",
+			"entries": [
+				"You grew up in a land of living god-kings, and as a child you were told countless stories of ancient empires and buried cities. In these tales, Mulhorand was a land overflowing with forgotten riches\u2014priceless treasures awaiting anyone cunning and brave enough to seek them out. You've taken it upon yourself to explore your homeland's crypts, tombs, and pyramids to reclaim your people's relics."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/FRHoF/Mulhorandi Tomb Raider.webp"
+					},
+					"width": 1700,
+					"height": 627,
+					"credit": "Erel Maatita"
+				}
+			]
+		},
+		{
+			"name": "Mutated Commuter",
+			"source": "PL",
+			"entries": [
+				"Once, you boarded a somber train to the office every day. One day, the train didn't make it to your station. Instead, your commute was interrupted by screeching wheels, folding metal, and noxious smoke. From the smoldering wreckage, you emerged unharmed yet undeniably changed. Your body endured impossible supernatural violence and was mutated by the experience.",
+				"You found yourself at an office park you didn't recognize: a looming edifice called Mordenheim Kinetics. With nothing else around for miles but groaning ocean waves and a silent, mist-shrouded forest, you saw no other option but to enter the campus. Maybe you went looking for help, a phone, something\u2014anything\u2014to make sense of the carnage you'd just endured. The more you search the austere buildings, however, the more you fear your efforts might be in vain."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/PL/Mutated Commuter.webp"
+					},
+					"width": 1701,
+					"height": 975,
+					"credit": "Ken Fairclough"
+				}
+			]
+		},
+		{
 			"name": "Myriad Operative (Criminal)",
 			"source": "EGW",
 			"entries": [
@@ -1452,6 +2469,25 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"name": "Mythalkeeper",
+			"source": "FRHoF",
+			"entries": [
+				"Mythals are sources of great magical power that can alter the Weave or even the very nature of reality. Most were constructed in antiquity, and many have since been damaged or gone dormant. As a mythalkeeper from the Dalelands, your first experience with a mythal was likely in the ruins of Myth Drannor. You roam Faerûn in search of other ruined places of power, hoping to learn more about the history and powers of mythals\u2014or even restore a malfunctioning one."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/FRHoF/Mythalkeeper.webp"
+					},
+					"width": 1700,
+					"height": 648,
+					"credit": "Pedro Cardoso"
 				}
 			]
 		},
@@ -1474,6 +2510,25 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"name": "Noble",
+			"source": "XPHB",
+			"entries": [
+				"You were raised in a castle, surrounded by wealth, power, and privilege. Your family of minor aristocrats ensured that you received a first-class education, some of which you appreciated and some of which you resented. Your time in the castle, especially the many hours you spent observing your family at court, also taught you a great deal about leadership."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/XPHB/Noble.webp"
+					},
+					"width": 2513,
+					"height": 952,
+					"credit": "Noor Rahman"
 				}
 			]
 		},
@@ -1509,6 +2564,25 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"name": "Phantasmic Circus Trouper",
+			"source": "AU",
+			"entries": [
+				"Whether as a performer or a circus hand, you found a home among the members of the Phantasmic Circus. As you traveled across the world bringing magic and wonder to excited audiences, you learned some illusion magic and honed your talents for performance and misdirection."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/AU/Phantasmic Circus Trouper.webp"
+					},
+					"width": 1700,
+					"height": 635,
+					"credit": "Swatches Studio"
 				}
 			]
 		},
@@ -1583,6 +2657,25 @@
 			]
 		},
 		{
+			"name": "Purple Dragon Squire",
+			"source": "FRHoF",
+			"entries": [
+				"You've pledged your life to the safety of Cormyr and sought admission to that realm's order of elite warriors: the Purple Dragon Knights. But before you have the chance to join the ranks officially, you must first serve as a knight's squire. You've found a liege willing to take you on and teach you the order's ways. Will you uphold the Purple Dragon Knights' ideals of glory, honor, and strength and prove yourself worthy of knighthood?"
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/FRHoF/Purple Dragon Squire.webp"
+					},
+					"width": 1700,
+					"height": 626,
+					"credit": "Ioannis Fiore"
+				}
+			]
+		},
+		{
 			"name": "Quandrix Student",
 			"source": "SCC",
 			"entries": [
@@ -1617,6 +2710,44 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"name": "Rashemi Wanderer",
+			"source": "FRHoF",
+			"entries": [
+				"You spent years wandering the highlands of Rashemen, a dangerous windswept heath that's dotted with ancient obelisks enchanted to imprison Fiends and home to dragons, gnolls, and other deadly creatures. Friendships are hard to find in such an isolated land, and you've learned to keep strangers at a distance."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/FRHoF/Rashemi Wanderer.webp"
+					},
+					"width": 1700,
+					"height": 648,
+					"credit": "Bruce Brenneise"
+				}
+			]
+		},
+		{
+			"name": "Reconstructed Runaway",
+			"source": "PL",
+			"entries": [
+				"You died, or so you thought. When you awoke, you weren't the same. Your mind is intact, preserved either physically or digitally as a perfect neuroprint, but your body isn't your own. Rather, it has been replaced by an artificial carapace crafted in the ghoulish laboratories of Mordenheim Kinetics. You know the price tag associated with this experimental surgery, and it's a price you're unable (or simply unwilling) to pay. To make a new life for yourself\u2014whatever \"life\" means now\u2014you must escape the grasp of the company to which you owe your strange existence."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/PL/Reconstructed Runaway.webp"
+					},
+					"width": 1701,
+					"height": 975,
+					"credit": "Christopher Scoles"
 				}
 			]
 		},
@@ -1742,6 +2873,25 @@
 			]
 		},
 		{
+			"name": "Sage",
+			"source": "XPHB",
+			"entries": [
+				"You spent your formative years traveling between manors and monasteries, performing various odd jobs and services in exchange for access to their libraries. You whiled away many a long evening studying books and scrolls, learning the lore of the multiverse\u2014even the rudiments of magic\u2014and your mind yearns for more."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/XPHB/Sage.webp"
+					},
+					"width": 2513,
+					"height": 915,
+					"credit": "Lixin Yin"
+				}
+			]
+		},
+		{
 			"name": "Sailor",
 			"source": "PHB",
 			"entries": [
@@ -1761,6 +2911,63 @@
 			]
 		},
 		{
+			"name": "Sailor",
+			"source": "XPHB",
+			"entries": [
+				"You lived as a seafarer, wind at your back and decks swaying beneath your feet. You've perched on barstools in more ports of call than you can remember, faced mighty storms, and swapped stories with folk who live beneath the waves."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/XPHB/Sailor.webp"
+					},
+					"width": 2513,
+					"height": 952,
+					"credit": "Noor Rahman"
+				}
+			]
+		},
+		{
+			"name": "Scribe",
+			"source": "XPHB",
+			"entries": [
+				"You spent formative years in a scriptorium, a monastery dedicated to the preservation of knowledge, or a government agency, where you learned to write with a clear hand and produce finely written texts. Perhaps you scribed government documents or copied tomes of literature. You might have some skill as a writer of poetry, narrative, or scholarly research. Above all, you have a careful attention to detail, helping you avoid introducing mistakes to the documents you copy and create."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/XPHB/Scribe.webp"
+					},
+					"width": 2513,
+					"height": 914,
+					"credit": "Kamila Szutenberg"
+				}
+			]
+		},
+		{
+			"name": "Seer Apprentice",
+			"source": "AU",
+			"entries": [
+				"As an apprentice among the Seers of Sea and Sky, you learned to interpret minor omens from the clouds above and the fathoms below. The organization's rich network of libraries furthered your education, and you now travel across the world, imparting advice and aid to others."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/AU/Seer Apprentice.webp"
+					},
+					"width": 1700,
+					"height": 694,
+					"credit": "Leon Tukker"
+				}
+			]
+		},
+		{
 			"name": "Selesnya Initiate",
 			"source": "GGR",
 			"entries": [
@@ -1774,6 +2981,44 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"name": "Shadowmasters Exile",
+			"source": "FRHoF",
+			"entries": [
+				"You trained your whole life to become a member of the Shadowmasters, the mysterious thieves' guild that controls the realm of Thesk from behind the scenes. Stealth and quick reflexes were just the start of your Shadowmaster education; you also needed to hone your ruthlessness to ensure the safety of the guild's secrets. But one wrong move led to your expulsion from the order. Now you must walk your own path."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/FRHoF/Shadowmasters Exile.webp"
+					},
+					"width": 1700,
+					"height": 627,
+					"credit": "Bruce Brenneise"
+				}
+			]
+		},
+		{
+			"name": "Shadowmoor Expert",
+			"source": "LFL",
+			"entries": [
+				"You are from Shadowmoor or have studied it for years. It's a gloomy, chaotic place perpetually lit by pale moonlight. You might survive Shadowmoor's merciless conditions thanks to your wit and cunning, or you might keep threats at bay with your brawn and bravery. Regardless of where you tread, you keenly understand that friendship is a rare commodity. You believe that knowing who to trust and who to keep at arm's length isn't just practical\u2014it's often a matter of life or death."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/LFL/Shadowmoor Expert.webp"
+					},
+					"width": 1700,
+					"height": 1030,
+					"credit": "Aurore Folny"
 				}
 			]
 		},
@@ -1854,6 +3099,63 @@
 			]
 		},
 		{
+			"name": "Soldier",
+			"source": "XPHB",
+			"entries": [
+				"You began training for war as soon as you reached adulthood and carry precious few memories of life before you took up arms. Battle is in your blood. Sometimes you catch yourself reflexively performing the basic fighting exercises you learned first. Eventually, you put that training to use on the battlefield, protecting the realm by waging war."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/XPHB/Soldier.webp"
+					},
+					"width": 2513,
+					"height": 952,
+					"credit": "Fabià Sans"
+				}
+			]
+		},
+		{
+			"name": "Spellfire Initiate",
+			"source": "FRHoF",
+			"entries": [
+				"You bear the gift of spellfire: a rare form of magic that channels the raw power of the Weave. Wielding spellfire takes a heavy toll on the body. You've trained both mind and body to efficiently wield this sacred power."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/FRHoF/Spellfire Initiate.webp"
+					},
+					"width": 1700,
+					"height": 648,
+					"credit": "Taras Susak"
+				}
+			]
+		},
+		{
+			"name": "Spirit Medium",
+			"source": "RHW",
+			"entries": [
+				"Through strange rituals and fateful encounters, you've discovered that you bear a unique connection to the spirits of the dead and damned. Your body is a conduit for such spirits, granting you prescient insight from beyond. But these spirits' intentions aren't always innocent, and their gifts come at a haunting cost."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/RHW/Spirit Medium.webp"
+					},
+					"width": 1700,
+					"height": 619,
+					"credit": "Mikael Javaid"
+				}
+			]
+		},
+		{
 			"name": "Urban Bounty Hunter",
 			"source": "SCAG",
 			"entries": [
@@ -1916,6 +3218,32 @@
 						}
 					]
 				}
+			]
+		},
+		{
+			"name": "Vampire Devotee",
+			"source": "ABH",
+			"entries": [
+				"You were in service to a vampire or a small group of vampires lairing together. The Undead drank your blood more times than you can count. You might have served willingly, perhaps with aspirations of one day becoming a vampire yourself. Or you might have been magically charmed and retain only a few muddled memories of your time as a vampire familiar. In either case, your time in the vampire den is over."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/ABH/Vampire Devotee.webp"
+					},
+					"width": 1700,
+					"height": 600,
+					"credit": "Luca Bancone"
+				}
+			]
+		},
+		{
+			"name": "Vampire Survivor",
+			"source": "ABH",
+			"entries": [
+				"You witnessed or survived a vampire attack. You might have been directly involved in this confrontation, or perhaps you were frozen in terror by what you saw. Regardless, you remain vigilant for monster attacks and pride yourself on being ready for anything. No vampire will catch you or your allies by surprise again."
 			]
 		},
 		{
@@ -2179,6 +3507,25 @@
 			]
 		},
 		{
+			"name": "Ward of the Sheltering Hands",
+			"source": "AU",
+			"entries": [
+				"A turn of ill luck led you to the Sheltering Hands, an altruistic organization dedicated to defending the downtrodden. The organization helped you regain your footing and taught you some of its protective magic\u2014in the hope that one day you too would shelter the less fortunate in their time of need."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/AU/Ward of the Sheltering Hands.webp"
+					},
+					"width": 1700,
+					"height": 619,
+					"credit": "Sylvain Sarrailh"
+				}
+			]
+		},
+		{
 			"name": "Waterdhavian Noble",
 			"source": "SCAG",
 			"entries": [
@@ -2194,6 +3541,25 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"name": "Wayfarer",
+			"source": "XPHB",
+			"entries": [
+				"You grew up on the streets surrounded by similarly ill-fated castoffs, a few of them friends and a few of them rivals. You slept where you could and did odd jobs for food. At times, when the hunger became unbearable, you resorted to theft. Still, you never lost your pride and never abandoned hope. Fate is not yet finished with you."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/XPHB/Wayfarer.webp"
+					},
+					"width": 2513,
+					"height": 914,
+					"credit": "Jonas De Ro"
 				}
 			]
 		},
@@ -2253,6 +3619,25 @@
 			"source": "SCC",
 			"entries": [
 				"You filled your childhood with rudimentary alchemical experiments, all in the hope of becoming a student of Witherbloom College. The life sciences are the focus of your reading, which include biology and necromancy. Brewing strange concoctions with medicinal properties, exploring the anatomies of monsters, and cataloging swamp flora are the kinds of studies you might pursue at Witherbloom College."
+			]
+		},
+		{
+			"name": "Zhentarim Mercenary",
+			"source": "FRHoF",
+			"entries": [
+				"Maybe you needed the money. Maybe you longed for a family, no matter how dubious. Or maybe you're just good at getting the job done by any means necessary. Whatever your reason, you enlisted with the Zhentarim, the most notorious mercenary guild in the Realms. Though the Zhentarim's leaders insist the organization is more like a family than a shadowy syndicate, few families exhibit as much dishonesty, nepotism, and corruption as this one. You've honed your cunning, reflexes, and blade to climb the guild's ranks."
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "backgrounds/FRHoF/Zhentarim Mercenary.webp"
+					},
+					"width": 1700,
+					"height": 626,
+					"credit": "Ignatius Budi"
+				}
 			]
 		}
 	]

@@ -1,6 +1,6 @@
 import {ConfigSettingsGroup} from "./util-config-settings-group.js";
 import {ConfigSettingBoolean, ConfigSettingEnum, ConfigSettingExternal, ConfigSettingNumber} from "./utils-config-setting-base.js";
-import {SITE_STYLE__CLASSIC, SITE_STYLE_DISPLAY} from "../consts.js";
+import {SITE_STYLE__CLASSIC, SITE_STYLE__ONE, SITE_STYLE_DISPLAY} from "../consts.js";
 import {StyleSwitcher} from "../styleswitch.js";
 import { M } from "../../lib/dice-box-assets/Dice.js";
 
@@ -20,13 +20,14 @@ const _settingsGroupStyleSwitcher = new ConfigSettingsGroup({
 		)(),
 		new ConfigSettingEnum({
 			configId: "style",
-			name: "Style",
-			help: `The styling to be applied when rendering specific information (stat blocks, etc.).`,
+			name: "Ruleset",
+			help: `Which edition of the rules to use. Classic (2014) shows 2014 content by default and uses 2014 styling and rules; Modern (2024) shows the 2024 revision instead. Content from the other edition is still available by changing the "Miscellaneous" filter on each page.`,
 			isRowLabel: true,
 			isReloadRequired: true,
-			default: SITE_STYLE__CLASSIC,
+			default: SITE_STYLE__CLASSIC, // Fork: default to the 2014 rules
 			values: [
 				SITE_STYLE__CLASSIC,
+				SITE_STYLE__ONE,
 			],
 			fnDisplay: it => SITE_STYLE_DISPLAY[it] || it,
 		}),

@@ -1,5 +1,4 @@
 import {EVNT_VALCHANGE} from "../filter/filter-constants.js";
-import {SITE_STYLE__CLASSIC} from "../consts.js";
 import {BrewSummaryUi} from "./utils-brew-ui-summary.js";
 
 export class GetBrewUi {
@@ -193,7 +192,7 @@ export class GetBrewUi {
 	}
 
 	_isMatchingIndexInfo (info) {
-		return info._brewEdition === SITE_STYLE__CLASSIC;
+		return true;
 	}
 
 	_mutBrewInfoLoaded (brewInfo) {

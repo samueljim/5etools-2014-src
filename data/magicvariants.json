@@ -1,4 +1,9 @@
 {
+	"_meta": {
+		"internalCopies": [
+			"magicvariant"
+		]
+	},
 	"magicvariant": [
 		{
 			"name": "+1 Ammunition",
@@ -6,6 +11,7 @@
 				"CoA",
 				"ToA"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -13,6 +19,12 @@
 				},
 				{
 					"type": "AF|DMG"
+				},
+				{
+					"type": "A|XPHB"
+				},
+				{
+					"type": "AF|XDMG"
 				}
 			],
 			"ammo": true,
@@ -21,6 +33,9 @@
 				"source": "DMG",
 				"page": 150,
 				"srd": true,
+				"reprintedAs": [
+					"+1 Ammunition|XDMG"
+				],
 				"tier": "minor",
 				"rarity": "uncommon",
 				"bonusWeapon": "+1",
@@ -37,12 +52,50 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "+1 Ammunition",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "A|XPHB"
+				},
+				{
+					"type": "AF|XDMG"
+				}
+			],
+			"ammo": true,
+			"entries": [
+				"You have a +1 bonus to attack and damage rolls made with this piece of magic ammunition. Once it hits a target, the ammunition is no longer magical.",
+				"This ammunition is typically found or sold in quantities of ten or twenty pieces. Ten pieces of this ammunition are equivalent in value to a potion of the same rarity {@note ({@table Magic Item Values by Rarity; Magic Item Rarities and Values|XDMG|200 GP})}."
+			],
+			"inherits": {
+				"namePrefix": "+1 ",
+				"source": "XDMG",
+				"page": 228,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "uncommon",
+				"bonusWeapon": "+1",
+				"entries": [
+					"You have a {=bonusWeapon} bonus to attack and damage rolls made with this piece of magic ammunition. Once it hits a target, the ammunition is no longer magical."
+				],
+				"lootTables": [
+					"Armaments - Uncommon|XDMG",
+					"Implements - Uncommon|XDMG"
+				],
+				"miscTags": [
+					"CNS"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "+1 Armor",
 			"referenceSources": [
 				"GotSF",
 				"LMoP",
 				"PaBTSO"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -55,6 +108,9 @@
 				"page": 152,
 				"srd": true,
 				"basicRules": true,
+				"reprintedAs": [
+					"+1 Armor|XDMG"
+				],
 				"tier": "major",
 				"rarity": "rare",
 				"bonusAc": "+1",
@@ -65,11 +121,50 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "+1 Armor",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "+1 ",
+				"source": "XDMG",
+				"page": 230,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "rare",
+				"bonusAc": "+1",
+				"entries": [
+					"You have a {=bonusAc} bonus to AC while wearing this armor."
+				],
+				"classFeatures": [
+					"replicate magic item|artificer|efa|2|efa"
+				],
+				"lootTables": [
+					"Armaments - Rare|XDMG",
+					"Relics - Rare|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "+1 Shield (*)",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
 					"type": "S"
+				},
+				{
+					"type": "S|XPHB"
 				}
 			],
 			"entries": [
@@ -81,11 +176,46 @@
 				"source": "DMG",
 				"page": 200,
 				"srd": true,
+				"reprintedAs": [
+					"+1 Shield (*)|XDMG"
+				],
 				"tier": "major",
 				"rarity": "uncommon",
 				"bonusAc": "+1",
 				"entries": [
 					"While holding this shield, you have a {=bonusAc} bonus to AC. This bonus is in addition to the shield's normal bonus to AC."
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "+1 Shield (*)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "S|XPHB"
+				}
+			],
+			"entries": [
+				"{@note * This generic variant has the same name and source as the item {@item +1 Shield|XDMG}}.",
+				"While holding this Shield, you have a +1 bonus to {@variantrule Armor Class|XPHB}, in addition to the Shield's normal bonus to AC."
+			],
+			"inherits": {
+				"namePrefix": "+1 ",
+				"source": "XDMG",
+				"page": 303,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "uncommon",
+				"bonusAc": "+1",
+				"entries": [
+					"While holding this Shield, you have a {=bonusAc} bonus to {@variantrule Armor Class|XPHB}, in addition to the Shield's normal bonus to AC."
+				],
+				"classFeatures": [
+					"replicate magic item|artificer|efa|2|efa"
+				],
+				"lootTables": [
+					"Armaments - Uncommon|XDMG"
 				]
 			},
 			"hasFluffImages": true
@@ -104,6 +234,7 @@
 				"TftYP-DiT",
 				"ToFW"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -119,6 +250,9 @@
 				"page": 213,
 				"srd": true,
 				"basicRules": true,
+				"reprintedAs": [
+					"+1 Weapon|XDMG"
+				],
 				"tier": "major",
 				"rarity": "uncommon",
 				"bonusWeapon": "+1",
@@ -127,6 +261,34 @@
 				],
 				"lootTables": [
 					"Magic Item Table F"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "+1 Weapon",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weapon": true
+				}
+			],
+			"inherits": {
+				"namePrefix": "+1 ",
+				"source": "XDMG",
+				"page": 324,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "uncommon",
+				"bonusWeapon": "+1",
+				"entries": [
+					"You have a {=bonusWeapon} bonus to attack and damage rolls made with this magic weapon."
+				],
+				"classFeatures": [
+					"replicate magic item|artificer|efa|2|efa"
+				],
+				"lootTables": [
+					"Armaments - Uncommon|XDMG"
 				]
 			},
 			"hasFluffImages": true
@@ -153,6 +315,7 @@
 		},
 		{
 			"name": "+2 Ammunition",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -160,6 +323,12 @@
 				},
 				{
 					"type": "AF|DMG"
+				},
+				{
+					"type": "A|XPHB"
+				},
+				{
+					"type": "AF|XDMG"
 				}
 			],
 			"ammo": true,
@@ -168,6 +337,9 @@
 				"source": "DMG",
 				"page": 150,
 				"srd": true,
+				"reprintedAs": [
+					"+2 Ammunition|XDMG"
+				],
 				"tier": "minor",
 				"rarity": "rare",
 				"bonusWeapon": "+2",
@@ -184,11 +356,49 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "+2 Ammunition",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "A|XPHB"
+				},
+				{
+					"type": "AF|XDMG"
+				}
+			],
+			"ammo": true,
+			"entries": [
+				"You have a +2 bonus to attack and damage rolls made with this piece of magic ammunition. Once it hits a target, the ammunition is no longer magical.",
+				"This ammunition is typically found or sold in quantities of ten or twenty pieces. Ten pieces of this ammunition are equivalent in value to a potion of the same rarity {@note ({@table Magic Item Values by Rarity; Magic Item Rarities and Values|XDMG|2,000 GP})}."
+			],
+			"inherits": {
+				"namePrefix": "+2 ",
+				"source": "XDMG",
+				"page": 228,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "rare",
+				"bonusWeapon": "+2",
+				"entries": [
+					"You have a {=bonusWeapon} bonus to attack and damage rolls made with this piece of magic ammunition. Once it hits a target, the ammunition is no longer magical."
+				],
+				"lootTables": [
+					"Armaments - Rare|XDMG",
+					"Implements - Rare|XDMG"
+				],
+				"miscTags": [
+					"CNS"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "+2 Armor",
 			"referenceSources": [
 				"CoS",
 				"TftYP-AtG"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -201,6 +411,9 @@
 				"page": 152,
 				"srd": true,
 				"basicRules": true,
+				"reprintedAs": [
+					"+2 Armor|XDMG"
+				],
 				"tier": "major",
 				"rarity": "very rare",
 				"bonusAc": "+2",
@@ -211,11 +424,50 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "+2 Armor",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "+2 ",
+				"source": "XDMG",
+				"page": 230,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "very rare",
+				"bonusAc": "+2",
+				"entries": [
+					"You have a {=bonusAc} bonus to AC while wearing this armor."
+				],
+				"classFeatures": [
+					"replicate magic item|artificer|efa|2|efa"
+				],
+				"lootTables": [
+					"Armaments - Very Rare|XDMG",
+					"Relics - Very Rare|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "+2 Shield (*)",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
 					"type": "S"
+				},
+				{
+					"type": "S|XPHB"
 				}
 			],
 			"entries": [
@@ -227,6 +479,9 @@
 				"source": "DMG",
 				"page": 200,
 				"srd": true,
+				"reprintedAs": [
+					"+2 Shield (*)|XDMG"
+				],
 				"tier": "major",
 				"rarity": "rare",
 				"bonusAc": "+2",
@@ -237,11 +492,44 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "+2 Shield (*)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "S|XPHB"
+				}
+			],
+			"entries": [
+				"{@note * This generic variant has the same name and source as the item {@item +2 Shield|XDMG}}.",
+				"While holding this Shield, you have a +2 bonus to {@variantrule Armor Class|XPHB}, in addition to the Shield's normal bonus to AC."
+			],
+			"inherits": {
+				"namePrefix": "+2 ",
+				"source": "XDMG",
+				"page": 303,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "rare",
+				"bonusAc": "+2",
+				"entries": [
+					"While holding this Shield, you have a {=bonusAc} bonus to {@variantrule Armor Class|XPHB}, in addition to the Shield's normal bonus to AC."
+				],
+				"classFeatures": [
+					"replicate magic item|artificer|efa|2|efa"
+				],
+				"lootTables": [
+					"Armaments - Rare|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "+2 Weapon",
 			"referenceSources": [
 				"BGDIA",
 				"GotSF"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -257,6 +545,9 @@
 				"page": 213,
 				"srd": true,
 				"basicRules": true,
+				"reprintedAs": [
+					"+2 Weapon|XDMG"
+				],
 				"tier": "major",
 				"rarity": "rare",
 				"bonusWeapon": "+2",
@@ -265,6 +556,34 @@
 				],
 				"lootTables": [
 					"Magic Item Table G"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "+2 Weapon",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weapon": true
+				}
+			],
+			"inherits": {
+				"namePrefix": "+2 ",
+				"source": "XDMG",
+				"page": 324,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "rare",
+				"bonusWeapon": "+2",
+				"entries": [
+					"You have a {=bonusWeapon} bonus to attack and damage rolls made with this magic weapon."
+				],
+				"classFeatures": [
+					"replicate magic item|artificer|efa|2|efa"
+				],
+				"lootTables": [
+					"Armaments - Rare|XDMG"
 				]
 			},
 			"hasFluffImages": true
@@ -291,6 +610,7 @@
 		},
 		{
 			"name": "+3 Ammunition",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -298,6 +618,12 @@
 				},
 				{
 					"type": "AF|DMG"
+				},
+				{
+					"type": "A|XPHB"
+				},
+				{
+					"type": "AF|XDMG"
 				}
 			],
 			"ammo": true,
@@ -306,6 +632,9 @@
 				"source": "DMG",
 				"page": 150,
 				"srd": true,
+				"reprintedAs": [
+					"+3 Ammunition|XDMG"
+				],
 				"tier": "minor",
 				"rarity": "very rare",
 				"bonusWeapon": "+3",
@@ -322,7 +651,45 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "+3 Ammunition",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "A|XPHB"
+				},
+				{
+					"type": "AF|XDMG"
+				}
+			],
+			"ammo": true,
+			"entries": [
+				"You have a +3 bonus to attack and damage rolls made with this piece of magic ammunition. Once it hits a target, the ammunition is no longer magical.",
+				"This ammunition is typically found or sold in quantities of ten or twenty pieces. Ten pieces of this ammunition are equivalent in value to a potion of the same rarity {@note ({@table Magic Item Values by Rarity; Magic Item Rarities and Values|XDMG|20,000 GP})}."
+			],
+			"inherits": {
+				"namePrefix": "+3 ",
+				"source": "XDMG",
+				"page": 228,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "very rare",
+				"bonusWeapon": "+3",
+				"entries": [
+					"You have a {=bonusWeapon} bonus to attack and damage rolls made with this piece of magic ammunition. Once it hits a target, the ammunition is no longer magical."
+				],
+				"lootTables": [
+					"Armaments - Very Rare|XDMG",
+					"Implements - Very Rare|XDMG"
+				],
+				"miscTags": [
+					"CNS"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "+3 Armor",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -335,6 +702,9 @@
 				"page": 152,
 				"srd": true,
 				"basicRules": true,
+				"reprintedAs": [
+					"+3 Armor|XDMG"
+				],
 				"tier": "major",
 				"rarity": "legendary",
 				"bonusAc": "+3",
@@ -344,11 +714,46 @@
 			}
 		},
 		{
+			"name": "+3 Armor",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "+3 ",
+				"source": "XDMG",
+				"page": 230,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "legendary",
+				"bonusAc": "+3",
+				"entries": [
+					"You have a {=bonusAc} bonus to AC while wearing this armor."
+				],
+				"lootTables": [
+					"Armaments - Legendary|XDMG",
+					"Relics - Legendary|XDMG"
+				]
+			}
+		},
+		{
 			"name": "+3 Shield (*)",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
 					"type": "S"
+				},
+				{
+					"type": "S|XPHB"
 				}
 			],
 			"entries": [
@@ -360,6 +765,9 @@
 				"source": "DMG",
 				"page": 200,
 				"srd": true,
+				"reprintedAs": [
+					"+3 Shield (*)|XDMG"
+				],
 				"tier": "major",
 				"rarity": "very rare",
 				"bonusAc": "+3",
@@ -370,7 +778,37 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "+3 Shield (*)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "S|XPHB"
+				}
+			],
+			"entries": [
+				"{@note * This generic variant has the same name and source as the item {@item +3 Shield|XDMG}}.",
+				"While holding this Shield, you have a +3 bonus to {@variantrule Armor Class|XPHB}, in addition to the Shield's normal bonus to AC."
+			],
+			"inherits": {
+				"namePrefix": "+3 ",
+				"source": "XDMG",
+				"page": 303,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "very rare",
+				"bonusAc": "+3",
+				"entries": [
+					"While holding this Shield, you have a {=bonusAc} bonus to {@variantrule Armor Class|XPHB}, in addition to the Shield's normal bonus to AC."
+				],
+				"lootTables": [
+					"Armaments - Very Rare|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "+3 Weapon",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -386,6 +824,9 @@
 				"page": 213,
 				"srd": true,
 				"basicRules": true,
+				"reprintedAs": [
+					"+3 Weapon|XDMG"
+				],
 				"tier": "major",
 				"rarity": "very rare",
 				"bonusWeapon": "+3",
@@ -394,6 +835,31 @@
 				],
 				"lootTables": [
 					"Magic Item Table H"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "+3 Weapon",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weapon": true
+				}
+			],
+			"inherits": {
+				"namePrefix": "+3 ",
+				"source": "XDMG",
+				"page": 324,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "very rare",
+				"bonusWeapon": "+3",
+				"entries": [
+					"You have a {=bonusWeapon} bonus to attack and damage rolls made with this magic weapon."
+				],
+				"lootTables": [
+					"Armaments - Very Rare|XDMG"
 				]
 			},
 			"hasFluffImages": true
@@ -461,6 +927,12 @@
 				},
 				{
 					"type": "AF|DMG"
+				},
+				{
+					"type": "A|XPHB"
+				},
+				{
+					"type": "AF|XDMG"
 				}
 			],
 			"excludes": {
@@ -484,6 +956,7 @@
 		},
 		{
 			"name": "Adamantine Armor",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -491,6 +964,12 @@
 				},
 				{
 					"type": "MA"
+				},
+				{
+					"type": "HA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
 				}
 			],
 			"excludes": {
@@ -501,6 +980,9 @@
 				"source": "DMG",
 				"page": 150,
 				"srd": true,
+				"reprintedAs": [
+					"Adamantine Armor|XDMG"
+				],
 				"tier": "major",
 				"rarity": "uncommon",
 				"entries": [
@@ -510,7 +992,38 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Adamantine Armor",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"excludes": {
+				"name": "Hide Armor"
+			},
+			"inherits": {
+				"namePrefix": "Adamantine ",
+				"source": "XDMG",
+				"page": 227,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "uncommon",
+				"entries": [
+					"This suit of armor is reinforced with adamantine, one of the hardest substances in existence. While you're wearing it, any {@variantrule Critical Hit|XPHB} against you becomes a normal hit."
+				],
+				"lootTables": [
+					"Armaments - Uncommon|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "Adamantine Weapon",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -528,6 +1041,9 @@
 				"namePrefix": "Adamantine ",
 				"source": "XGE",
 				"page": 78,
+				"reprintedAs": [
+					"Adamantine Weapon|XDMG"
+				],
 				"tier": "major",
 				"rarity": "unknown",
 				"valueExpression": "[[baseItem.value]] + 50000",
@@ -535,6 +1051,166 @@
 					"Whenever you hit an object with this weapon, the hit is a critical hit."
 				]
 			}
+		},
+		{
+			"name": "Adamantine Weapon",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "A|XPHB"
+				},
+				{
+					"type": "AF|XDMG"
+				},
+				{
+					"type": "M|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Adamantine ",
+				"source": "XDMG",
+				"page": 227,
+				"rarity": "uncommon",
+				"entries": [
+					"This weapon or piece of ammunition is made of adamantine, one of the hardest substances in existence. Whenever this weapon or piece of ammunition hits an object, the hit is a {@variantrule Critical Hit|XPHB}."
+				],
+				"lootTables": [
+					"Armaments - Uncommon|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "All-Seeing Blade of the Guardian",
+			"source": "AU",
+			"_copy": {
+				"name": "Resistant Blade of the Guardian",
+				"source": "AU",
+				"_mod": {
+					"inherits.entries": {
+						"mode": "appendArr",
+						"items": {
+							"type": "entries",
+							"name": "All-Seeing",
+							"entries": [
+								"The DM decides the weapon evolves one final time, becoming Legendary and gaining the {@table Magic Item Property Tables; Legendary Magic Item Properties|AU|All-Seeing} property. The DM decides this represents the Paladin becoming a paragon of watchful protection."
+							]
+						}
+					},
+					"inherits.namePrefix": {
+						"mode": "setProp",
+						"value": "All-Seeing "
+					},
+					"inherits.rarity": {
+						"mode": "setProp",
+						"value": "legendary"
+					}
+				},
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Ammunition of Slaying",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "A|XPHB"
+				},
+				{
+					"type": "AF|XDMG"
+				}
+			],
+			"ammo": true,
+			"inherits": {
+				"nameSuffix": " of Slaying",
+				"source": "XDMG",
+				"page": 228,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "very rare",
+				"entries": [
+					"This magic ammunition is meant to slay creatures of a particular type, which the DM chooses or determines randomly by rolling on the table below. If a creature of that type takes damage from the ammunition, the creature makes a {@dc 17} Constitution saving throw, taking an extra {@damage 6d10} Force damage on a failed save or half as much extra damage on a successful one.",
+					"After dealing its extra damage to a creature, the ammunition becomes nonmagical.",
+					{
+						"type": "table",
+						"colLabels": [
+							"1d100",
+							"Creature Type"
+						],
+						"colStyles": [
+							"col-2 text-center",
+							"col-10"
+						],
+						"rows": [
+							[
+								"01-10",
+								"Aberrations"
+							],
+							[
+								"11-15",
+								"Beasts"
+							],
+							[
+								"16-20",
+								"Celestials"
+							],
+							[
+								"21-25",
+								"Constructs"
+							],
+							[
+								"26-35",
+								"Dragons"
+							],
+							[
+								"36-45",
+								"Elementals"
+							],
+							[
+								"46-50",
+								"Humanoids"
+							],
+							[
+								"51-60",
+								"Fey"
+							],
+							[
+								"61-70",
+								"Fiends"
+							],
+							[
+								"71-75",
+								"Giants"
+							],
+							[
+								"76-80",
+								"Monstrosities"
+							],
+							[
+								"81-85",
+								"Oozes"
+							],
+							[
+								"86-90",
+								"Plants"
+							],
+							[
+								"91-00",
+								"Undead"
+							]
+						]
+					}
+				],
+				"lootTables": [
+					"Armaments - Very Rare|XDMG"
+				],
+				"miscTags": [
+					"CNS"
+				]
+			},
+			"hasFluffImages": true
 		},
 		{
 			"name": "Antimagic Armor",
@@ -548,6 +1224,15 @@
 				},
 				{
 					"type": "HA"
+				},
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
 				}
 			],
 			"inherits": {
@@ -570,15 +1255,89 @@
 			}
 		},
 		{
+			"name": "Aquatic Wave-Swept Weapon",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Greatsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Longsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Rapier",
+					"source": "XPHB"
+				},
+				{
+					"name": "Scimitar",
+					"source": "XPHB"
+				},
+				{
+					"name": "Shortsword",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Aquatic Wave-Swept ",
+				"source": "AU",
+				"page": 129,
+				"rarity": "rare",
+				"reqAttune": true,
+				"propertyAdd": [
+					"Evo|AU"
+				],
+				"bonusWeapon": "+2",
+				"modifySpeed": {
+					"static": {
+						"swim": 30
+					}
+				},
+				"entries": [
+					"This weapon is covered in oceanic motifs, from wavelike etchings on its blade to stylized sea monsters embroidered onto its leather hilt.",
+					{
+						"type": "entries",
+						"name": "Barnacled",
+						"entries": [
+							"Barnacles dot this blade's guard and the flat sides of its etched blade.",
+							"You have a +1 bonus to attack rolls and damage rolls made with this magic weapon. While holding this weapon, you can take a {@action Magic|XPHB} action to touch up to a gallon of liquid and infuse it with brine, turning fresh water into saltwater, for instance."
+						]
+					},
+					{
+						"type": "entries",
+						"name": "Aquatic",
+						"entries": [
+							"The wavelike etchings on this weapon's blade glow with light, shedding {@variantrule Bright Light|XPHB} in a 5-foot radius and {@variantrule Dim Light|XPHB} for an additional 5 feet.",
+							"Your bonus to attack rolls and damage rolls made with this magic weapon increases to +2. While you hold the weapon, you can breathe underwater, and you have a {@variantrule Swim Speed|XPHB} of 30 feet."
+						]
+					}
+				],
+				"light": [
+					{
+						"bright": 5,
+						"dim": 10
+					}
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "Armblade",
 			"type": "GV|DMG",
 			"requires": [
 				{
 					"type": "M"
+				},
+				{
+					"type": "M|XPHB"
 				}
 			],
 			"excludes": {
-				"property": "2H"
+				"property": [
+					"2H",
+					"2H|XPHB"
+				]
 			},
 			"inherits": {
 				"nameSuffix": " Armblade",
@@ -600,6 +1359,7 @@
 		},
 		{
 			"name": "Armor of Acid Resistance",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -611,6 +1371,9 @@
 				"source": "DMG",
 				"page": 152,
 				"srd": true,
+				"reprintedAs": [
+					"Armor of Acid Resistance|XDMG"
+				],
 				"resist": [
 					"acid"
 				],
@@ -624,7 +1387,39 @@
 			}
 		},
 		{
+			"name": "Armor of Acid Resistance",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Acid Resistance",
+				"source": "XDMG",
+				"page": 231,
+				"srd52": true,
+				"basicRules2024": true,
+				"resist": [
+					"acid"
+				],
+				"rarity": "rare",
+				"reqAttune": true,
+				"hasRefs": true,
+				"entries": [
+					"{#itemEntry Armor of Resistance|XDMG}"
+				]
+			}
+		},
+		{
 			"name": "Armor of Cold Resistance",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -636,6 +1431,9 @@
 				"source": "DMG",
 				"page": 152,
 				"srd": true,
+				"reprintedAs": [
+					"Armor of Cold Resistance|XDMG"
+				],
 				"resist": [
 					"cold"
 				],
@@ -650,7 +1448,40 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Armor of Cold Resistance",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Cold Resistance",
+				"source": "XDMG",
+				"page": 231,
+				"srd52": true,
+				"basicRules2024": true,
+				"resist": [
+					"cold"
+				],
+				"rarity": "rare",
+				"reqAttune": true,
+				"hasRefs": true,
+				"entries": [
+					"{#itemEntry Armor of Resistance|XDMG}"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "Armor of Fire Resistance",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -662,6 +1493,9 @@
 				"source": "DMG",
 				"page": 152,
 				"srd": true,
+				"reprintedAs": [
+					"Armor of Fire Resistance|XDMG"
+				],
 				"resist": [
 					"fire"
 				],
@@ -675,7 +1509,39 @@
 			}
 		},
 		{
+			"name": "Armor of Fire Resistance",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Fire Resistance",
+				"source": "XDMG",
+				"page": 231,
+				"srd52": true,
+				"basicRules2024": true,
+				"resist": [
+					"fire"
+				],
+				"rarity": "rare",
+				"reqAttune": true,
+				"hasRefs": true,
+				"entries": [
+					"{#itemEntry Armor of Resistance|XDMG}"
+				]
+			}
+		},
+		{
 			"name": "Armor of Force Resistance",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -687,6 +1553,9 @@
 				"source": "DMG",
 				"page": 152,
 				"srd": true,
+				"reprintedAs": [
+					"Armor of Force Resistance|XDMG"
+				],
 				"resist": [
 					"force"
 				],
@@ -700,11 +1569,45 @@
 			}
 		},
 		{
+			"name": "Armor of Force Resistance",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Force Resistance",
+				"source": "XDMG",
+				"page": 231,
+				"srd52": true,
+				"basicRules2024": true,
+				"resist": [
+					"force"
+				],
+				"rarity": "rare",
+				"reqAttune": true,
+				"hasRefs": true,
+				"entries": [
+					"{#itemEntry Armor of Resistance|XDMG}"
+				]
+			}
+		},
+		{
 			"name": "Armor of Fungal Spores",
 			"type": "GV|DMG",
 			"requires": [
 				{
 					"type": "MA"
+				},
+				{
+					"type": "MA|XPHB"
 				}
 			],
 			"inherits": {
@@ -720,6 +1623,7 @@
 		},
 		{
 			"name": "Armor of Gleaming",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -727,12 +1631,21 @@
 				},
 				{
 					"type": "MA"
+				},
+				{
+					"type": "HA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
 				}
 			],
 			"inherits": {
 				"nameSuffix": " of Gleaming",
 				"source": "XGE",
 				"page": 136,
+				"reprintedAs": [
+					"Armor of Gleaming|XDMG"
+				],
 				"tier": "minor",
 				"rarity": "common",
 				"entries": [
@@ -741,7 +1654,36 @@
 			}
 		},
 		{
+			"name": "Armor of Gleaming",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Gleaming",
+				"source": "XDMG",
+				"page": 230,
+				"rarity": "common",
+				"entries": [
+					"This armor never gets dirty."
+				],
+				"lootTables": [
+					"Armaments - Common|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "Armor of Lightning Resistance",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -753,6 +1695,9 @@
 				"source": "DMG",
 				"page": 152,
 				"srd": true,
+				"reprintedAs": [
+					"Armor of Lightning Resistance|XDMG"
+				],
 				"resist": [
 					"lightning"
 				],
@@ -766,7 +1711,39 @@
 			}
 		},
 		{
+			"name": "Armor of Lightning Resistance",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Lightning Resistance",
+				"source": "XDMG",
+				"page": 231,
+				"srd52": true,
+				"basicRules2024": true,
+				"resist": [
+					"lightning"
+				],
+				"rarity": "rare",
+				"reqAttune": true,
+				"hasRefs": true,
+				"entries": [
+					"{#itemEntry Armor of Resistance|XDMG}"
+				]
+			}
+		},
+		{
 			"name": "Armor of Necrotic Resistance",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -778,6 +1755,9 @@
 				"source": "DMG",
 				"page": 152,
 				"srd": true,
+				"reprintedAs": [
+					"Armor of Necrotic Resistance|XDMG"
+				],
 				"resist": [
 					"necrotic"
 				],
@@ -791,7 +1771,39 @@
 			}
 		},
 		{
+			"name": "Armor of Necrotic Resistance",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Necrotic Resistance",
+				"source": "XDMG",
+				"page": 231,
+				"srd52": true,
+				"basicRules2024": true,
+				"resist": [
+					"necrotic"
+				],
+				"rarity": "rare",
+				"reqAttune": true,
+				"hasRefs": true,
+				"entries": [
+					"{#itemEntry Armor of Resistance|XDMG}"
+				]
+			}
+		},
+		{
 			"name": "Armor of Poison Resistance",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -803,6 +1815,9 @@
 				"source": "DMG",
 				"page": 152,
 				"srd": true,
+				"reprintedAs": [
+					"Armor of Poison Resistance|XDMG"
+				],
 				"resist": [
 					"poison"
 				],
@@ -816,7 +1831,39 @@
 			}
 		},
 		{
+			"name": "Armor of Poison Resistance",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Poison Resistance",
+				"source": "XDMG",
+				"page": 231,
+				"srd52": true,
+				"basicRules2024": true,
+				"resist": [
+					"poison"
+				],
+				"rarity": "rare",
+				"reqAttune": true,
+				"hasRefs": true,
+				"entries": [
+					"{#itemEntry Armor of Resistance|XDMG}"
+				]
+			}
+		},
+		{
 			"name": "Armor of Psychic Resistance",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -828,6 +1875,9 @@
 				"source": "DMG",
 				"page": 152,
 				"srd": true,
+				"reprintedAs": [
+					"Armor of Psychic Resistance|XDMG"
+				],
 				"resist": [
 					"psychic"
 				],
@@ -841,7 +1891,39 @@
 			}
 		},
 		{
+			"name": "Armor of Psychic Resistance",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Psychic Resistance",
+				"source": "XDMG",
+				"page": 231,
+				"srd52": true,
+				"basicRules2024": true,
+				"resist": [
+					"psychic"
+				],
+				"rarity": "rare",
+				"reqAttune": true,
+				"hasRefs": true,
+				"entries": [
+					"{#itemEntry Armor of Resistance|XDMG}"
+				]
+			}
+		},
+		{
 			"name": "Armor of Radiant Resistance",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -853,6 +1935,9 @@
 				"source": "DMG",
 				"page": 152,
 				"srd": true,
+				"reprintedAs": [
+					"Armor of Radiant Resistance|XDMG"
+				],
 				"resist": [
 					"radiant"
 				],
@@ -866,11 +1951,45 @@
 			}
 		},
 		{
+			"name": "Armor of Radiant Resistance",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Radiant Resistance",
+				"source": "XDMG",
+				"page": 231,
+				"srd52": true,
+				"basicRules2024": true,
+				"resist": [
+					"radiant"
+				],
+				"rarity": "rare",
+				"reqAttune": true,
+				"hasRefs": true,
+				"entries": [
+					"{#itemEntry Armor of Resistance|XDMG}"
+				]
+			}
+		},
+		{
 			"name": "Armor of Safeguarding",
 			"type": "GV|DMG",
 			"requires": [
 				{
 					"type": "HA"
+				},
+				{
+					"type": "HA|XPHB"
 				}
 			],
 			"inherits": {
@@ -908,6 +2027,12 @@
 				},
 				{
 					"type": "HA"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
 				}
 			],
 			"inherits": {
@@ -925,6 +2050,7 @@
 		},
 		{
 			"name": "Armor of Thunder Resistance",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -936,6 +2062,9 @@
 				"source": "DMG",
 				"page": 152,
 				"srd": true,
+				"reprintedAs": [
+					"Armor of Thunder Resistance|XDMG"
+				],
 				"resist": [
 					"thunder"
 				],
@@ -945,6 +2074,163 @@
 				"hasRefs": true,
 				"entries": [
 					"{#itemEntry Armor of Resistance}"
+				]
+			}
+		},
+		{
+			"name": "Armor of Thunder Resistance",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Thunder Resistance",
+				"source": "XDMG",
+				"page": 231,
+				"srd52": true,
+				"basicRules2024": true,
+				"resist": [
+					"thunder"
+				],
+				"rarity": "rare",
+				"reqAttune": true,
+				"hasRefs": true,
+				"entries": [
+					"{#itemEntry Armor of Resistance|XDMG}"
+				]
+			}
+		},
+		{
+			"name": "Armor of Vulnerability (Bludgeoning)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Vulnerability (Bludgeoning)",
+				"source": "XDMG",
+				"page": 231,
+				"srd52": true,
+				"basicRules2024": true,
+				"resist": [
+					"bludgeoning"
+				],
+				"vulnerable": [
+					"piercing",
+					"slashing"
+				],
+				"rarity": "rare",
+				"reqAttune": true,
+				"curse": true,
+				"entries": [
+					"While wearing this armor, you have {@variantrule Resistance|XPHB} to Bludgeoning damage.",
+					{
+						"type": "entries",
+						"name": "Curse",
+						"entries": [
+							"This armor is cursed, a fact that is revealed only when the {@spell Identify|XPHB} spell is cast on the armor or you attune to it. Attuning to the armor curses you until you are targeted by a {@spell Remove Curse|XPHB} spell or similar magic; removing the armor fails to end the curse. While cursed, you have {@variantrule Vulnerability|XPHB} to Piercing and Slashing damage."
+						]
+					}
+				]
+			}
+		},
+		{
+			"name": "Armor of Vulnerability (Piercing)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Vulnerability (Piercing)",
+				"source": "XDMG",
+				"page": 231,
+				"srd52": true,
+				"basicRules2024": true,
+				"resist": [
+					"piercing"
+				],
+				"vulnerable": [
+					"bludgeoning",
+					"slashing"
+				],
+				"rarity": "rare",
+				"reqAttune": true,
+				"curse": true,
+				"entries": [
+					"While wearing this armor, you have {@variantrule Resistance|XPHB} to Piercing damage.",
+					{
+						"type": "entries",
+						"name": "Curse",
+						"entries": [
+							"This armor is cursed, a fact that is revealed only when the {@spell Identify|XPHB} spell is cast on the armor or you attune to it. Attuning to the armor curses you until you are targeted by a {@spell Remove Curse|XPHB} spell or similar magic; removing the armor fails to end the curse. While cursed, you have {@variantrule Vulnerability|XPHB} to Bludgeoning and Slashing damage."
+						]
+					}
+				]
+			}
+		},
+		{
+			"name": "Armor of Vulnerability (Slashing)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Vulnerability (Slashing)",
+				"source": "XDMG",
+				"page": 231,
+				"srd52": true,
+				"basicRules2024": true,
+				"resist": [
+					"slashing"
+				],
+				"vulnerable": [
+					"bludgeoning",
+					"piercing"
+				],
+				"rarity": "rare",
+				"reqAttune": true,
+				"curse": true,
+				"entries": [
+					"While wearing this armor, you have {@variantrule Resistance|XPHB} to Slashing damage.",
+					{
+						"type": "entries",
+						"name": "Curse",
+						"entries": [
+							"This armor is cursed, a fact that is revealed only when the {@spell Identify|XPHB} spell is cast on the armor or you attune to it. Attuning to the armor curses you until you are targeted by a {@spell Remove Curse|XPHB} spell or similar magic; removing the armor fails to end the curse. While cursed, you have {@variantrule Vulnerability|XPHB} to Bludgeoning and Piercing damage."
+						]
+					}
 				]
 			}
 		},
@@ -960,6 +2246,15 @@
 				},
 				{
 					"type": "HA"
+				},
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
 				}
 			],
 			"inherits": {
@@ -989,6 +2284,7 @@
 		},
 		{
 			"name": "Arrow of Slaying (*)",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -1014,6 +2310,9 @@
 				"source": "DMG",
 				"page": 152,
 				"srd": true,
+				"reprintedAs": [
+					"Ammunition of Slaying|XDMG"
+				],
 				"tier": "minor",
 				"rarity": "very rare",
 				"entries": [
@@ -1050,6 +2349,83 @@
 			}
 		},
 		{
+			"name": "Ascendant Wave-Swept Weapon",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Greatsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Longsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Rapier",
+					"source": "XPHB"
+				},
+				{
+					"name": "Scimitar",
+					"source": "XPHB"
+				},
+				{
+					"name": "Shortsword",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Ascendant Wave-Swept ",
+				"source": "AU",
+				"page": 129,
+				"rarity": "very rare",
+				"reqAttune": true,
+				"propertyAdd": [
+					"Evo|AU"
+				],
+				"bonusWeapon": "+3",
+				"modifySpeed": {
+					"static": {
+						"fly": 30,
+						"swim": 30
+					}
+				},
+				"entries": [
+					"This weapon is covered in oceanic motifs, from wavelike etchings on its blade to stylized sea monsters embroidered onto its leather hilt.",
+					{
+						"type": "entries",
+						"name": "Barnacled",
+						"entries": [
+							"Barnacles dot this blade's guard and the flat sides of its etched blade.",
+							"You have a +1 bonus to attack rolls and damage rolls made with this magic weapon. While holding this weapon, you can take a {@action Magic|XPHB} action to touch up to a gallon of liquid and infuse it with brine, turning fresh water into saltwater, for instance."
+						]
+					},
+					{
+						"type": "entries",
+						"name": "Aquatic",
+						"entries": [
+							"The wavelike etchings on this weapon's blade glow with light, shedding {@variantrule Bright Light|XPHB} in a 5-foot radius and {@variantrule Dim Light|XPHB} for an additional 5 feet.",
+							"Your bonus to attack rolls and damage rolls made with this magic weapon increases to +2. While you hold the weapon, you can breathe underwater, and you have a {@variantrule Swim Speed|XPHB} of 30 feet."
+						]
+					},
+					{
+						"type": "entries",
+						"name": "Ascendant",
+						"entries": [
+							"The sea monsters embroidered on this weapon's hilt are studded with chips of colorful gemstones.",
+							"Your bonus to attack rolls and damage rolls made with this magic weapon increases to +3. While you hold this weapon, you have a {@variantrule Fly Speed|XPHB} of 30 feet; when you use this {@variantrule Fly Speed|XPHB}, a salty sea breeze carries you through the air."
+						]
+					}
+				],
+				"light": [
+					{
+						"bright": 5,
+						"dim": 10
+					}
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "Barding",
 			"type": "GV|DMG",
 			"requires": [
@@ -1077,6 +2453,55 @@
 			}
 		},
 		{
+			"name": "Barnacled Wave-Swept Weapon",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Greatsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Longsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Rapier",
+					"source": "XPHB"
+				},
+				{
+					"name": "Scimitar",
+					"source": "XPHB"
+				},
+				{
+					"name": "Shortsword",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Barnacled Wave-Swept ",
+				"source": "AU",
+				"page": 129,
+				"rarity": "uncommon",
+				"reqAttune": true,
+				"propertyAdd": [
+					"Evo|AU"
+				],
+				"bonusWeapon": "+1",
+				"entries": [
+					"This weapon is covered in oceanic motifs, from wavelike etchings on its blade to stylized sea monsters embroidered onto its leather hilt.",
+					{
+						"type": "entries",
+						"name": "Barnacled",
+						"entries": [
+							"Barnacles dot this blade's guard and the flat sides of its etched blade.",
+							"You have a +1 bonus to attack rolls and damage rolls made with this magic weapon. While holding this weapon, you can take a {@action Magic|XPHB} action to touch up to a gallon of liquid and infuse it with brine, turning fresh water into saltwater, for instance."
+						]
+					}
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "Berserker Axe",
 			"referenceSources": [
 				"DSotDQ",
@@ -1087,6 +2512,7 @@
 				"TftYP-THSoT",
 				"TftYP-ToH"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -1098,6 +2524,9 @@
 				"source": "DMG",
 				"page": 155,
 				"srd": true,
+				"reprintedAs": [
+					"Berserker Axe|XDMG"
+				],
 				"tier": "major",
 				"rarity": "rare",
 				"reqAttune": true,
@@ -1116,6 +2545,54 @@
 				],
 				"lootTables": [
 					"Magic Item Table G"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Berserker Axe",
+			"referenceSources": [
+				"DrDe-SD"
+			],
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Battleaxe",
+					"source": "XPHB"
+				},
+				{
+					"name": "Greataxe",
+					"source": "XPHB"
+				},
+				{
+					"name": "Halberd",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Berserker ",
+				"source": "XDMG",
+				"page": 236,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "rare",
+				"reqAttune": true,
+				"curse": true,
+				"bonusWeapon": "+1",
+				"entries": [
+					"You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon. In addition, while you are attuned to this weapon, your {@variantrule Hit Points|XPHB|Hit Point} maximum increases by 1 for each level you have attained.",
+					{
+						"type": "entries",
+						"name": "Curse",
+						"entries": [
+							"This weapon is cursed, and becoming attuned to it extends the curse to you. As long as you remain cursed, you are unwilling to part with the weapon, keeping it within reach at all times. You also have {@variantrule Disadvantage|XPHB} on attack rolls with weapons other than this one.",
+							"Whenever another creature damages you while the weapon is in your possession, you must succeed on a {@dc 15} Wisdom saving throw or go berserk. This berserk state ends when you start your turn and there are no creatures within 60 feet of you that you can see or hear.",
+							"While berserk, you regard the creature nearest to you that you can see or hear as your enemy. If there are multiple possible creatures, choose one at random. On each of your turns, you must move as close to the creature as possible and take the {@action Attack|XPHB} action, targeting the creature. If you're unable to get close enough to the creature to attack it with the weapon, your turn ends after you've used up all your available movement. If the creature dies or can no longer be seen or heard by you, the next nearest creature that you can see or hear becomes your new target."
+						]
+					}
+				],
+				"lootTables": [
+					"Armaments - Rare|XDMG"
 				]
 			},
 			"hasFluffImages": true
@@ -1157,6 +2634,12 @@
 				},
 				{
 					"type": "AF|DMG"
+				},
+				{
+					"type": "A|XPHB"
+				},
+				{
+					"type": "AF|XDMG"
 				}
 			],
 			"ammo": true,
@@ -1256,6 +2739,7 @@
 		},
 		{
 			"name": "Cast-Off Armor",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -1266,6 +2750,9 @@
 				"namePrefix": "Cast-Off ",
 				"source": "XGE",
 				"page": 136,
+				"reprintedAs": [
+					"Cast-Off Armor|XDMG"
+				],
 				"tier": "minor",
 				"rarity": "common",
 				"entries": [
@@ -1274,11 +2761,42 @@
 			}
 		},
 		{
+			"name": "Cast-Off Armor",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Cast-Off ",
+				"source": "XDMG",
+				"page": 243,
+				"rarity": "common",
+				"entries": [
+					"You can doff this armor as a {@action Magic|XPHB} action."
+				],
+				"lootTables": [
+					"Armaments - Common|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "Clockwork Armor",
 			"type": "GV|DMG",
 			"requires": [
 				{
 					"type": "HA"
+				},
+				{
+					"type": "HA|XPHB"
 				}
 			],
 			"inherits": {
@@ -1352,6 +2870,7 @@
 		},
 		{
 			"name": "Dancing Sword",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -1363,6 +2882,9 @@
 				"source": "DMG",
 				"page": 161,
 				"srd": true,
+				"reprintedAs": [
+					"Dancing Sword|XDMG"
+				],
 				"tier": "major",
 				"rarity": "very rare",
 				"reqAttune": true,
@@ -1378,10 +2900,75 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Dancing Sword",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"sword": true
+				}
+			],
+			"inherits": {
+				"namePrefix": "Dancing ",
+				"source": "XDMG",
+				"page": 248,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "very rare",
+				"reqAttune": true,
+				"entries": [
+					"You can take a {@variantrule Bonus Action|XPHB} to toss this magic weapon into the air. When you do so, the weapon begins to hover, flies up to 30 feet, and attacks one creature of your choice within 5 feet of itself. The weapon uses your attack roll and adds your ability modifier to damage rolls.",
+					"While the weapon hovers, you can take a {@variantrule Bonus Action|XPHB} to cause it to fly up to 30 feet to another spot within 30 feet of you. As part of the same {@variantrule Bonus Action|XPHB}, you can cause the weapon to attack one creature within 5 feet of the weapon.",
+					"After the hovering weapon attacks for the fourth time, it flies back to you and tries to return to your hand. If you have no hand free, the weapon falls to the ground in your space. If the weapon has no unobstructed path to you, it moves as close to you as it can and then falls to the ground. It also ceases to hover if you grasp it or are more than 30 feet away from it."
+				],
+				"lootTables": [
+					"Arcana - Very Rare|XDMG",
+					"Armaments - Very Rare|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Dazzling Weapon",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple"
+				},
+				{
+					"weaponCategory": "martial"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Dazzling ",
+				"source": "EFA",
+				"page": 112,
+				"rarity": "rare",
+				"reqAttune": true,
+				"bonusWeapon": "+1",
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d4}",
+				"charges": 4,
+				"entries": [
+					"This magic weapon grants a {=bonusWeapon} bonus to attack and damage rolls made with it. While holding it, you can take a {@variantrule Bonus Action|XPHB} to cause it to shed {@variantrule Bright Light|XPHB} in a 30-foot radius and {@variantrule Dim Light|XPHB} for an additional 30 feet. You can extinguish the light as a {@variantrule Bonus Action|XPHB}.",
+					"The weapon has 4 charges. You can take a {@variantrule Reaction|XPHB} immediately after being hit by an attack roll to expend 1 of the weapon's charges and force the attacker to make a DC 15 Constitution saving throw. On a failed save, the attacker has the {@condition Blinded|XPHB} condition until the end of its next turn. The weapon regains {@dice 1d4} expended charges daily at dawn."
+				],
+				"light": [
+					{
+						"bright": 30,
+						"dim": 60
+					}
+				],
+				"classFeatures": [
+					"replicate magic item|artificer|efa|2|efa"
+				]
+			}
+		},
+		{
 			"name": "Defender",
 			"referenceSources": [
 				"TftYP-ToH"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -1393,6 +2980,9 @@
 				"source": "DMG",
 				"page": 164,
 				"srd": true,
+				"reprintedAs": [
+					"Defender|XDMG"
+				],
 				"tier": "major",
 				"rarity": "legendary",
 				"reqAttune": true,
@@ -1409,11 +2999,84 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Defender",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "M|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Defender ",
+				"source": "XDMG",
+				"page": 252,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "legendary",
+				"reqAttune": true,
+				"bonusWeapon": "+3",
+				"bonusAc": "+1",
+				"entries": [
+					"You gain a +3 bonus to attack rolls and damage rolls made with this magic weapon.",
+					"The first time you attack with the weapon on each of your turns, you can transfer some or all of the weapon's bonus to your {@variantrule Armor Class|XPHB}. For example, you could reduce the bonus to your attack rolls and damage rolls to {=bonusAc} and gain a +2 bonus to {@variantrule Armor Class|XPHB}. The adjusted bonuses remain in effect until the start of your next turn, although you must hold the weapon to gain a bonus to AC from it."
+				],
+				"lootTables": [
+					"Armaments - Legendary|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Demon Armor",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Demon ",
+				"source": "XDMG",
+				"page": 252,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "very rare",
+				"reqAttune": true,
+				"curse": true,
+				"grantsLanguage": true,
+				"bonusWeapon": "+1",
+				"bonusAc": "+1",
+				"entries": [
+					"While wearing this armor, you gain a {=bonusAc} bonus to {@variantrule Armor Class|XPHB}, and you know Abyssal. In addition, the armor's clawed gauntlets allow your Unarmed Strikes to deal {@damage 1d8} Slashing damage instead of the usual Bludgeoning damage, and you gain a {=bonusWeapon} bonus to the attack and damage rolls of your Unarmed Strikes.",
+					{
+						"type": "entries",
+						"name": "Curse",
+						"entries": [
+							"Once you don this cursed armor, you can't doff it unless you are targeted by a {@spell Remove Curse|XPHB} spell or similar magic. While wearing the armor, you have {@variantrule Disadvantage|XPHB} on attack rolls against demons and on saving throws against their spells and special abilities."
+						]
+					}
+				],
+				"lootTables": [
+					"Armaments - Very Rare|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "Demon Skin",
 			"type": "GV|DMG",
 			"requires": [
 				{
 					"type": "HA"
+				},
+				{
+					"type": "HA|XPHB"
 				}
 			],
 			"inherits": {
@@ -1471,12 +3134,38 @@
 			}
 		},
 		{
+			"name": "Dispelling Ammunition",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "A|XPHB"
+				},
+				{
+					"type": "AF|XDMG"
+				}
+			],
+			"ammo": true,
+			"inherits": {
+				"namePrefix": "Dispelling ",
+				"source": "AU",
+				"page": 118,
+				"rarity": "uncommon",
+				"entries": [
+					"When a target takes damage from this magical piece of ammunition, any ongoing spell of level 3 or lower on the target ends. Once it deals damage to a target, the ammunition is no longer magical."
+				],
+				"miscTags": [
+					"CNS"
+				]
+			}
+		},
+		{
 			"name": "Dragon Slayer",
 			"referenceSources": [
 				"DIP",
 				"PotA",
 				"TftYP-AtG"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -1488,6 +3177,9 @@
 				"source": "DMG",
 				"page": 166,
 				"srd": true,
+				"reprintedAs": [
+					"Dragon Slayer|XDMG"
+				],
 				"tier": "major",
 				"rarity": "rare",
 				"bonusWeapon": "+1",
@@ -1497,6 +3189,35 @@
 				],
 				"lootTables": [
 					"Magic Item Table G"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Dragon Slayer",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple"
+				},
+				{
+					"weaponCategory": "martial"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Dragon Slayer ",
+				"source": "XDMG",
+				"page": 254,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "rare",
+				"bonusWeapon": "+1",
+				"entries": [
+					"You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon.",
+					"The weapon deals an extra {@damage 3d6} damage of the weapon's type if the target is a Dragon."
+				],
+				"lootTables": [
+					"Armaments - Rare|XDMG"
 				]
 			},
 			"hasFluffImages": true
@@ -1565,6 +3286,12 @@
 				},
 				{
 					"type": "AF|DMG"
+				},
+				{
+					"type": "A|XPHB"
+				},
+				{
+					"type": "AF|XDMG"
 				}
 			],
 			"excludes": {
@@ -1708,6 +3435,722 @@
 			}
 		},
 		{
+			"name": "Dwarven Plate",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Half Plate Armor",
+					"source": "XPHB"
+				},
+				{
+					"name": "Plate Armor",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Dwarven ",
+				"source": "XDMG",
+				"page": 255,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "very rare",
+				"bonusAc": "+2",
+				"entries": [
+					"While wearing this armor, you gain a {=bonusAc} bonus to {@variantrule Armor Class|XPHB}. In addition, if an effect moves you against your will along the ground, you can take a {@variantrule Reaction|XPHB} to reduce the distance you are moved by up to 10 feet."
+				],
+				"lootTables": [
+					"Armaments - Very Rare|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Efreeti Chain",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Chain Mail",
+					"source": "XPHB"
+				},
+				{
+					"name": "Chain Shirt",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Efreeti ",
+				"source": "XDMG",
+				"page": 257,
+				"basicRules2024": true,
+				"immune": [
+					"fire"
+				],
+				"rarity": "legendary",
+				"reqAttune": true,
+				"grantsLanguage": true,
+				"bonusAc": "+3",
+				"entries": [
+					"While wearing this armor, you gain a {=bonusAc} bonus to {@variantrule Armor Class|XPHB}, you have {@variantrule Immunity|XPHB} to Fire damage, and you know Primordial. In addition, you can stand on and move across molten rock as if it were solid ground."
+				],
+				"lootTables": [
+					"Armaments - Legendary|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Elven Chain",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Chain Mail",
+					"source": "XPHB"
+				},
+				{
+					"name": "Chain Shirt",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Elven ",
+				"source": "XDMG",
+				"page": 257,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "rare",
+				"grantsProficiency": true,
+				"bonusAc": "+1",
+				"entries": [
+					"You gain a {=bonusAc} bonus to {@variantrule Armor Class|XPHB} while you wear this armor. You are considered trained with this armor even if you lack training with Medium or Heavy armor."
+				],
+				"classFeatures": [
+					"replicate magic item|artificer|efa|2|efa"
+				],
+				"lootTables": [
+					"Armaments - Rare|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Energy Bow",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Longbow",
+					"source": "XPHB"
+				},
+				{
+					"name": "Shortbow",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Energy ",
+				"source": "XDMG",
+				"page": 257,
+				"srd52": true,
+				"basicRules2024": true,
+				"otherSources": [
+					{
+						"source": "UtHftLH"
+					},
+					{
+						"source": "HBTD",
+						"page": 13
+					}
+				],
+				"rarity": "very rare",
+				"reqAttune": true,
+				"bonusWeapon": "+1",
+				"entries": [
+					"You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon, which has no string. Each time you pull your arm back in a firing motion, a magical arrow made of golden energy appears nocked and ready to fire. An arrow produced by this weapon deals Force damage instead of Piercing damage on a hit, and it disappears after it hits or misses its target. Until it disappears, the arrow emits {@variantrule Bright Light|XPHB} in a 20-foot radius and {@variantrule Dim Light|XPHB} for an additional 20 feet.",
+					"This weapon has the following additional properties.",
+					{
+						"type": "entries",
+						"name": "Arrow of Restraint",
+						"entries": [
+							"Whenever you use this weapon to make a ranged attack against a creature, you can try to restrain the target instead of dealing damage to it. If the arrow hits, the target must succeed on a {@dc 15} Strength saving throw or have the {@condition Restrained|XPHB} condition for 1 minute. As an action, a creature {@condition Restrained|XPHB} by an arrow can make a {@dc 20} Strength ({@skill Athletics|XPHB}) check to try to break the restraint, ending the effect on itself on a successful check."
+						]
+					},
+					{
+						"type": "entries",
+						"name": "Arrow of Transport",
+						"entries": [
+							"As a {@action Magic|XPHB} action, you can fire one energy arrow from this weapon at a target you can see within 60 feet of yourself. The target can be either a willing Medium or smaller creature or an object that isn't being worn or carried, provided the object is small enough to fit inside a 5-foot {@variantrule Cube [Area of Effect]|XPHB|Cube}. The arrow teleports the target to an unoccupied space you can see within 10 feet of you."
+						]
+					},
+					{
+						"type": "entries",
+						"name": "Energy Ladder",
+						"entries": [
+							"As a {@action Magic|XPHB} action, you can loose a flurry of energy arrows from this weapon at a wall up to 60 feet away from yourself. The arrows become glowing rungs that stick out of the wall, forming a magical ladder up to 60 feet long on the wall. This ladder lasts for 1 minute before disappearing."
+						]
+					}
+				],
+				"light": [
+					{
+						"bright": 20,
+						"dim": 40
+					}
+				],
+				"lootTables": [
+					"Armaments - Very Rare|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Enspelled Armor (Cantrip)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Enspelled (Cantrip) ",
+				"source": "XDMG",
+				"page": 258,
+				"rarity": "uncommon",
+				"reqAttune": true,
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d6}",
+				"charges": 6,
+				"entries": [
+					"Bound into this armor is a cantrip. The cantrip is determined when the armor is created and must belong to the {@filter Abjuration or Illusion|spells|school=A;I|level=0} school of magic. The armor has 6 charges and regains {@dice 1d6} expended charges daily at dawn. While wearing the armor, you can expend 1 charge to cast its spell.",
+					"The spell's saving throw DC is 13, and its attack bonus is {@hit 5}."
+				],
+				"spellScrollLevel": 0
+			}
+		},
+		{
+			"name": "Enspelled Armor (Level 1)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Enspelled (Level 1) ",
+				"source": "XDMG",
+				"page": 258,
+				"rarity": "uncommon",
+				"reqAttune": true,
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d6}",
+				"charges": 6,
+				"entries": [
+					"Bound into this armor is a level 1 spell. The spell is determined when the armor is created and must belong to the {@filter Abjuration or Illusion|spells|school=A;I|level=1} school of magic. The armor has 6 charges and regains {@dice 1d6} expended charges daily at dawn. While wearing the armor, you can expend 1 charge to cast its spell.",
+					"The spell's saving throw DC is 13, and its attack bonus is {@hit 5}."
+				],
+				"spellScrollLevel": 1
+			}
+		},
+		{
+			"name": "Enspelled Armor (Level 2)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Enspelled (Level 2) ",
+				"source": "XDMG",
+				"page": 258,
+				"rarity": "rare",
+				"reqAttune": true,
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d6}",
+				"charges": 6,
+				"entries": [
+					"Bound into this armor is a level 2 spell. The spell is determined when the armor is created and must belong to the {@filter Abjuration or Illusion|spells|school=A;I|level=2} school of magic. The armor has 6 charges and regains {@dice 1d6} expended charges daily at dawn. While wearing the armor, you can expend 1 charge to cast its spell.",
+					"The spell's saving throw DC is 13, and its attack bonus is {@hit 5}."
+				],
+				"spellScrollLevel": 2
+			}
+		},
+		{
+			"name": "Enspelled Armor (Level 3)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Enspelled (Level 3) ",
+				"source": "XDMG",
+				"page": 258,
+				"rarity": "rare",
+				"reqAttune": true,
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d6}",
+				"charges": 6,
+				"entries": [
+					"Bound into this armor is a level 3 spell. The spell is determined when the armor is created and must belong to the {@filter Abjuration or Illusion|spells|school=A;I|level=3} school of magic. The armor has 6 charges and regains {@dice 1d6} expended charges daily at dawn. While wearing the armor, you can expend 1 charge to cast its spell.",
+					"The spell's saving throw DC is 15, and its attack bonus is {@hit 7}."
+				],
+				"spellScrollLevel": 3
+			}
+		},
+		{
+			"name": "Enspelled Armor (Level 4)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Enspelled (Level 4) ",
+				"source": "XDMG",
+				"page": 258,
+				"rarity": "very rare",
+				"reqAttune": true,
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d6}",
+				"charges": 6,
+				"entries": [
+					"Bound into this armor is a level 4 spell. The spell is determined when the armor is created and must belong to the {@filter Abjuration or Illusion|spells|school=A;I|level=4} school of magic. The armor has 6 charges and regains {@dice 1d6} expended charges daily at dawn. While wearing the armor, you can expend 1 charge to cast its spell.",
+					"The spell's saving throw DC is 15, and its attack bonus is {@hit 7}."
+				],
+				"spellScrollLevel": 4
+			}
+		},
+		{
+			"name": "Enspelled Armor (Level 5)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Enspelled (Level 5) ",
+				"source": "XDMG",
+				"page": 258,
+				"rarity": "very rare",
+				"reqAttune": true,
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d6}",
+				"charges": 6,
+				"entries": [
+					"Bound into this armor is a level 5 spell. The spell is determined when the armor is created and must belong to the {@filter Abjuration or Illusion|spells|school=A;I|level=5} school of magic. The armor has 6 charges and regains {@dice 1d6} expended charges daily at dawn. While wearing the armor, you can expend 1 charge to cast its spell.",
+					"The spell's saving throw DC is 17, and its attack bonus is {@hit 9}."
+				],
+				"spellScrollLevel": 5
+			}
+		},
+		{
+			"name": "Enspelled Armor (Level 6)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Enspelled (Level 6) ",
+				"source": "XDMG",
+				"page": 258,
+				"rarity": "legendary",
+				"reqAttune": true,
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d6}",
+				"charges": 6,
+				"entries": [
+					"Bound into this armor is a level 6 spell. The spell is determined when the armor is created and must belong to the {@filter Abjuration or Illusion|spells|school=A;I|level=6} school of magic. The armor has 6 charges and regains {@dice 1d6} expended charges daily at dawn. While wearing the armor, you can expend 1 charge to cast its spell.",
+					"The spell's saving throw DC is 17, and its attack bonus is {@hit 9}."
+				],
+				"spellScrollLevel": 6
+			}
+		},
+		{
+			"name": "Enspelled Armor (Level 7)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Enspelled (Level 7) ",
+				"source": "XDMG",
+				"page": 258,
+				"rarity": "legendary",
+				"reqAttune": true,
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d6}",
+				"charges": 6,
+				"entries": [
+					"Bound into this armor is a level 7 spell. The spell is determined when the armor is created and must belong to the {@filter Abjuration or Illusion|spells|school=A;I|level=7} school of magic. The armor has 6 charges and regains {@dice 1d6} expended charges daily at dawn. While wearing the armor, you can expend 1 charge to cast its spell.",
+					"The spell's saving throw DC is 18, and its attack bonus is {@hit 10}."
+				],
+				"spellScrollLevel": 7
+			}
+		},
+		{
+			"name": "Enspelled Armor (Level 8)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Enspelled (Level 8) ",
+				"source": "XDMG",
+				"page": 258,
+				"rarity": "legendary",
+				"reqAttune": true,
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d6}",
+				"charges": 6,
+				"entries": [
+					"Bound into this armor is a level 8 spell. The spell is determined when the armor is created and must belong to the {@filter Abjuration or Illusion|spells|school=A;I|level=8} school of magic. The armor has 6 charges and regains {@dice 1d6} expended charges daily at dawn. While wearing the armor, you can expend 1 charge to cast its spell.",
+					"The spell's saving throw DC is 18, and its attack bonus is {@hit 10}."
+				],
+				"spellScrollLevel": 8
+			}
+		},
+		{
+			"name": "Enspelled Weapon (Cantrip)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple"
+				},
+				{
+					"weaponCategory": "martial"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Enspelled (Cantrip) ",
+				"source": "XDMG",
+				"page": 258,
+				"rarity": "uncommon",
+				"reqAttune": true,
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d6}",
+				"charges": 6,
+				"entries": [
+					"Bound into this weapon is a cantrip. The cantrip is determined when the weapon is created and must belong to the {@filter Conjuration, Divination, Evocation, Necromancy, or Transmutation|spells|school=C;D;V;N;T|level=0} school of magic. The weapon has 6 charges and regains {@dice 1d6} expended charges daily at dawn. While holding the weapon, you can expend 1 charge to cast its spell.",
+					"The spell's saving throw DC is 13, and its attack bonus is {@hit 5}."
+				],
+				"spellScrollLevel": 0
+			}
+		},
+		{
+			"name": "Enspelled Weapon (Level 1)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple"
+				},
+				{
+					"weaponCategory": "martial"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Enspelled (Level 1) ",
+				"source": "XDMG",
+				"page": 258,
+				"rarity": "uncommon",
+				"reqAttune": true,
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d6}",
+				"charges": 6,
+				"entries": [
+					"Bound into this weapon is a level 1 spell. The spell is determined when the weapon is created and must belong to the {@filter Conjuration, Divination, Evocation, Necromancy, or Transmutation|spells|school=C;D;V;N;T|level=1} school of magic. The weapon has 6 charges and regains {@dice 1d6} expended charges daily at dawn. While holding the weapon, you can expend 1 charge to cast its spell.",
+					"The spell's saving throw DC is 13, and its attack bonus is {@hit 5}."
+				],
+				"spellScrollLevel": 1
+			}
+		},
+		{
+			"name": "Enspelled Weapon (Level 2)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple"
+				},
+				{
+					"weaponCategory": "martial"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Enspelled (Level 2) ",
+				"source": "XDMG",
+				"page": 258,
+				"rarity": "rare",
+				"reqAttune": true,
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d6}",
+				"charges": 6,
+				"entries": [
+					"Bound into this weapon is a level 2 spell. The spell is determined when the weapon is created and must belong to the {@filter Conjuration, Divination, Evocation, Necromancy, or Transmutation|spells|school=C;D;V;N;T|level=2} school of magic. The weapon has 6 charges and regains {@dice 1d6} expended charges daily at dawn. While holding the weapon, you can expend 1 charge to cast its spell.",
+					"The spell's saving throw DC is 13, and its attack bonus is {@hit 5}."
+				],
+				"spellScrollLevel": 2
+			}
+		},
+		{
+			"name": "Enspelled Weapon (Level 3)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple"
+				},
+				{
+					"weaponCategory": "martial"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Enspelled (Level 3) ",
+				"source": "XDMG",
+				"page": 258,
+				"rarity": "rare",
+				"reqAttune": true,
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d6}",
+				"charges": 6,
+				"entries": [
+					"Bound into this weapon is a level 3 spell. The spell is determined when the weapon is created and must belong to the {@filter Conjuration, Divination, Evocation, Necromancy, or Transmutation|spells|school=C;D;V;N;T|level=3} school of magic. The weapon has 6 charges and regains {@dice 1d6} expended charges daily at dawn. While holding the weapon, you can expend 1 charge to cast its spell.",
+					"The spell's saving throw DC is 15, and its attack bonus is {@hit 7}."
+				],
+				"spellScrollLevel": 3
+			}
+		},
+		{
+			"name": "Enspelled Weapon (Level 4)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple"
+				},
+				{
+					"weaponCategory": "martial"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Enspelled (Level 4) ",
+				"source": "XDMG",
+				"page": 258,
+				"rarity": "very rare",
+				"reqAttune": true,
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d6}",
+				"charges": 6,
+				"entries": [
+					"Bound into this weapon is a level 4 spell. The spell is determined when the weapon is created and must belong to the {@filter Conjuration, Divination, Evocation, Necromancy, or Transmutation|spells|school=C;D;V;N;T|level=4} school of magic. The weapon has 6 charges and regains {@dice 1d6} expended charges daily at dawn. While holding the weapon, you can expend 1 charge to cast its spell.",
+					"The spell's saving throw DC is 15, and its attack bonus is {@hit 7}."
+				],
+				"spellScrollLevel": 4
+			}
+		},
+		{
+			"name": "Enspelled Weapon (Level 5)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple"
+				},
+				{
+					"weaponCategory": "martial"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Enspelled (Level 5) ",
+				"source": "XDMG",
+				"page": 258,
+				"rarity": "very rare",
+				"reqAttune": true,
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d6}",
+				"charges": 6,
+				"entries": [
+					"Bound into this weapon is a level 5 spell. The spell is determined when the weapon is created and must belong to the {@filter Conjuration, Divination, Evocation, Necromancy, or Transmutation|spells|school=C;D;V;N;T|level=5} school of magic. The weapon has 6 charges and regains {@dice 1d6} expended charges daily at dawn. While holding the weapon, you can expend 1 charge to cast its spell.",
+					"The spell's saving throw DC is 17, and its attack bonus is {@hit 9}."
+				],
+				"spellScrollLevel": 5
+			}
+		},
+		{
+			"name": "Enspelled Weapon (Level 6)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple"
+				},
+				{
+					"weaponCategory": "martial"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Enspelled (Level 6) ",
+				"source": "XDMG",
+				"page": 258,
+				"rarity": "legendary",
+				"reqAttune": true,
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d6}",
+				"charges": 6,
+				"entries": [
+					"Bound into this weapon is a level 6 spell. The spell is determined when the weapon is created and must belong to the {@filter Conjuration, Divination, Evocation, Necromancy, or Transmutation|spells|school=C;D;V;N;T|level=6} school of magic. The weapon has 6 charges and regains {@dice 1d6} expended charges daily at dawn. While holding the weapon, you can expend 1 charge to cast its spell.",
+					"The spell's saving throw DC is 17, and its attack bonus is {@hit 9}."
+				],
+				"spellScrollLevel": 6
+			}
+		},
+		{
+			"name": "Enspelled Weapon (Level 7)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple"
+				},
+				{
+					"weaponCategory": "martial"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Enspelled (Level 7) ",
+				"source": "XDMG",
+				"page": 258,
+				"rarity": "legendary",
+				"reqAttune": true,
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d6}",
+				"charges": 6,
+				"entries": [
+					"Bound into this weapon is a level 7 spell. The spell is determined when the weapon is created and must belong to the {@filter Conjuration, Divination, Evocation, Necromancy, or Transmutation|spells|school=C;D;V;N;T|level=7} school of magic. The weapon has 6 charges and regains {@dice 1d6} expended charges daily at dawn. While holding the weapon, you can expend 1 charge to cast its spell.",
+					"The spell's saving throw DC is 18, and its attack bonus is {@hit 10}."
+				],
+				"spellScrollLevel": 7
+			}
+		},
+		{
+			"name": "Enspelled Weapon (Level 8)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple"
+				},
+				{
+					"weaponCategory": "martial"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Enspelled (Level 8) ",
+				"source": "XDMG",
+				"page": 258,
+				"rarity": "legendary",
+				"reqAttune": true,
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d6}",
+				"charges": 6,
+				"entries": [
+					"Bound into this weapon is a level 8 spell. The spell is determined when the weapon is created and must belong to the {@filter Conjuration, Divination, Evocation, Necromancy, or Transmutation|spells|school=C;D;V;N;T|level=8} school of magic. The weapon has 6 charges and regains {@dice 1d6} expended charges daily at dawn. While holding the weapon, you can expend 1 charge to cast its spell.",
+					"The spell's saving throw DC is 18, and its attack bonus is {@hit 10}."
+				],
+				"spellScrollLevel": 8
+			}
+		},
+		{
+			"name": "Executioner's Axe",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Battleaxe",
+					"source": "XPHB"
+				},
+				{
+					"name": "Greataxe",
+					"source": "XPHB"
+				},
+				{
+					"name": "Halberd",
+					"source": "XPHB"
+				},
+				{
+					"name": "Handaxe",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Executioner's ",
+				"source": "XDMG",
+				"page": 259,
+				"rarity": "very rare",
+				"bonusWeapon": "+1",
+				"entries": [
+					"You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon.",
+					"Any Humanoid you hit with the weapon takes an extra {@damage 2d6} Slashing damage, and you gain {@variantrule Temporary Hit Points|XPHB} equal to the extra damage dealt."
+				],
+				"lootTables": [
+					"Armaments - Very Rare|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "Feywrought Armor",
 			"type": "GV|DMG",
 			"requires": [
@@ -1719,6 +4162,15 @@
 				},
 				{
 					"type": "HA"
+				},
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
 				}
 			],
 			"inherits": {
@@ -1753,6 +4205,7 @@
 				"ToA",
 				"WBtW"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -1764,6 +4217,9 @@
 				"source": "DMG",
 				"page": 170,
 				"srd": true,
+				"reprintedAs": [
+					"Flame Tongue|XDMG"
+				],
 				"tier": "major",
 				"rarity": "rare",
 				"reqAttune": true,
@@ -1778,6 +4234,40 @@
 				],
 				"lootTables": [
 					"Magic Item Table G"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Flame Tongue",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "M|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Flame Tongue ",
+				"source": "XDMG",
+				"page": 263,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "rare",
+				"reqAttune": true,
+				"entries": [
+					"While holding this magic weapon, you can take a {@variantrule Bonus Action|XPHB} and use a command word to cause flames to engulf the damage-dealing part of the weapon. These flames shed {@variantrule Bright Light|XPHB} in a 40-foot radius and {@variantrule Dim Light|XPHB} for an additional 40 feet. While the weapon is ablaze, it deals an extra {@damage 2d6} Fire damage on a hit. The flames last until you take a {@variantrule Bonus Action|XPHB} to issue the command again or until you drop, stow, or sheathe the weapon."
+				],
+				"light": [
+					{
+						"bright": 40,
+						"dim": 80
+					}
+				],
+				"classFeatures": [
+					"replicate magic item|artificer|efa|2|efa"
+				],
+				"lootTables": [
+					"Armaments - Rare|XDMG"
 				]
 			},
 			"hasFluffImages": true
@@ -1848,6 +4338,7 @@
 			"referenceSources": [
 				"WBtW"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -1859,6 +4350,9 @@
 				"source": "DMG",
 				"page": 171,
 				"srd": true,
+				"reprintedAs": [
+					"Frost Brand|XDMG"
+				],
 				"resist": [
 					"fire"
 				],
@@ -1878,6 +4372,66 @@
 				],
 				"lootTables": [
 					"Magic Item Table H"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Frost Brand",
+			"referenceSources": [
+				"DrDe-SD"
+			],
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Glaive",
+					"source": "XPHB"
+				},
+				{
+					"name": "Greatsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Longsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Rapier",
+					"source": "XPHB"
+				},
+				{
+					"name": "Scimitar",
+					"source": "XPHB"
+				},
+				{
+					"name": "Shortsword",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Frost Brand ",
+				"source": "XDMG",
+				"page": 263,
+				"srd52": true,
+				"basicRules2024": true,
+				"resist": [
+					"fire"
+				],
+				"rarity": "very rare",
+				"reqAttune": true,
+				"entries": [
+					"When you hit with an attack roll using this magic weapon, the target takes an extra {@damage 1d6} Cold damage. In addition, while you hold the weapon, you have {@variantrule Resistance|XPHB} to Fire damage.",
+					"In freezing temperatures, the weapon sheds {@variantrule Bright Light|XPHB} in a 10-foot radius and {@variantrule Dim Light|XPHB} for an additional 10 feet.",
+					"When you draw this weapon, you can extinguish all nonmagical flames within 30 feet of yourself. Once used, this property can't be used again for 1 hour."
+				],
+				"light": [
+					{
+						"bright": 10,
+						"dim": 20
+					}
+				],
+				"lootTables": [
+					"Armaments - Very Rare|XDMG"
 				]
 			},
 			"hasFluffImages": true
@@ -1914,6 +4468,7 @@
 			"referenceSources": [
 				"SKT"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -1928,6 +4483,9 @@
 				"source": "DMG",
 				"page": 172,
 				"srd": true,
+				"reprintedAs": [
+					"Giant Slayer|XDMG"
+				],
 				"tier": "major",
 				"rarity": "rare",
 				"bonusWeapon": "+1",
@@ -1937,6 +4495,35 @@
 				],
 				"lootTables": [
 					"Magic Item Table G"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Giant Slayer",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple"
+				},
+				{
+					"weaponCategory": "martial"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Giant Slayer ",
+				"source": "XDMG",
+				"page": 264,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "rare",
+				"bonusWeapon": "+1",
+				"entries": [
+					"You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon.",
+					"When you hit a Giant with this weapon, the Giant takes an extra {@damage 2d6} damage of the weapon's type and must succeed on a {@dc 15} Strength saving throw or have the {@condition Prone|XPHB} condition."
+				],
+				"lootTables": [
+					"Armaments - Rare|XDMG"
 				]
 			},
 			"hasFluffImages": true
@@ -1980,6 +4567,15 @@
 				},
 				{
 					"type": "HA"
+				},
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
 				}
 			],
 			"inherits": {
@@ -2004,6 +4600,97 @@
 					}
 				}
 			}
+		},
+		{
+			"name": "Goading Ammunition",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "A|XPHB"
+				},
+				{
+					"type": "AF|XDMG"
+				}
+			],
+			"ammo": true,
+			"inherits": {
+				"namePrefix": "Goading ",
+				"source": "AU",
+				"page": 119,
+				"rarity": "uncommon",
+				"entries": [
+					"If this piece of magic ammunition hits a creature and deals damage, the target makes a {@dc 13} Charisma saving throw. On a failed save, the target can't take {@variantrule Reaction|XPHB|Reactions} until the start of its next turn, as it sputters and rages impotently. Once it hits a target, the ammunition is no longer magical."
+				],
+				"miscTags": [
+					"CNS"
+				]
+			}
+		},
+		{
+			"name": "Hammer of Thunderbolts",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Maul",
+					"source": "XPHB"
+				},
+				{
+					"name": "Warhammer",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Thunderbolts",
+				"source": "XDMG",
+				"page": 265,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "legendary",
+				"reqAttune": true,
+				"ability": {
+					"str": 4
+				},
+				"bonusWeapon": "+1",
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d4 + 1}",
+				"charges": 5,
+				"entries": [
+					"You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon.",
+					"The weapon has 5 charges. You can expend 1 charge and make a ranged attack with the weapon, hurling it as if it had {@itemProperty T|XPHB|Thrown} with a normal range of 20 feet and a long range of 60 feet.",
+					"If the attack hits, the weapon unleashes a thunderclap audible out to 300 feet. The target and every creature within 30 feet of it other than you must succeed on a {@dc 17} Constitution saving throw or have the {@condition Stunned|XPHB} condition until the end of your next turn. Immediately after hitting or missing, the weapon flies back to your hand. The weapon regains {@dice 1d4 + 1} expended charges daily at dawn.",
+					{
+						"type": "entries",
+						"name": "Giant's Bane",
+						"entries": [
+							"While you are attuned to the weapon and wearing either a {@item Belt of Giant Strength|XDMG} or {@item Gauntlets of Ogre Power|XDMG} to which you are also attuned, you gain the following benefits:",
+							{
+								"type": "list",
+								"style": "list-hang-notitle",
+								"items": [
+									{
+										"type": "item",
+										"name": "Giants' Bane",
+										"entries": [
+											"When you roll a 20 on the {@dice d20} for an attack roll made with this weapon against a Giant, the creature must succeed on a {@dc 17} Constitution saving throw or die."
+										]
+									},
+									{
+										"type": "item",
+										"name": "Might of Giants",
+										"entries": [
+											"The Strength score bestowed by your {@item Belt of Giant Strength|XDMG} or {@item Gauntlets of Ogre Power|XDMG} increases by 4, to a maximum of 30."
+										]
+									}
+								]
+							}
+						]
+					}
+				],
+				"lootTables": [
+					"Armaments - Legendary|XDMG"
+				]
+			},
+			"hasFluffImages": true
 		},
 		{
 			"name": "Hellfire Weapon",
@@ -2035,6 +4722,7 @@
 			"referenceSources": [
 				"CoA"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -2046,6 +4734,9 @@
 				"source": "DMG",
 				"page": 174,
 				"srd": true,
+				"reprintedAs": [
+					"Holy Avenger|XDMG"
+				],
 				"tier": "major",
 				"rarity": "legendary",
 				"reqAttune": "by a paladin",
@@ -2066,11 +4757,51 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Holy Avenger",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple"
+				},
+				{
+					"weaponCategory": "martial"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Holy Avenger ",
+				"source": "XDMG",
+				"page": 269,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "legendary",
+				"reqAttune": "by a paladin",
+				"reqAttuneTags": [
+					{
+						"class": "paladin"
+					}
+				],
+				"bonusWeapon": "+3",
+				"entries": [
+					"You gain a +3 bonus to attack rolls and damage rolls made with this magic weapon. When you hit a Fiend or an Undead with it, that creature takes an extra {@damage 2d10} Radiant damage.",
+					"While you hold the drawn weapon, it creates a 10-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} originating from you. You and all creatures {@variantrule Friendly [Attitude]|XPHB|Friendly} to you in the {@variantrule Emanation [Area of Effect]|XPHB|Emanation} have {@variantrule Advantage|XPHB} on saving throws against spells and other magical effects. If you have 17 or more levels in the Paladin class, the size of the {@variantrule Emanation [Area of Effect]|XPHB|Emanation} increases to 30 feet."
+				],
+				"lootTables": [
+					"Armaments - Legendary|XDMG",
+					"Relics - Legendary|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "Imbued Wood (Fernian Ash)",
 			"type": "GV|DMG",
 			"requires": [
 				{
 					"type": "SCF",
+					"scfType": "arcane"
+				},
+				{
+					"type": "SCF|XPHB",
 					"scfType": "arcane"
 				}
 			],
@@ -2101,6 +4832,10 @@
 				{
 					"type": "SCF",
 					"scfType": "arcane"
+				},
+				{
+					"type": "SCF|XPHB",
+					"scfType": "arcane"
 				}
 			],
 			"excludes": {
@@ -2129,6 +4864,10 @@
 			"requires": [
 				{
 					"type": "SCF",
+					"scfType": "arcane"
+				},
+				{
+					"type": "SCF|XPHB",
 					"scfType": "arcane"
 				}
 			],
@@ -2159,6 +4898,10 @@
 				{
 					"type": "SCF",
 					"scfType": "arcane"
+				},
+				{
+					"type": "SCF|XPHB",
+					"scfType": "arcane"
 				}
 			],
 			"excludes": {
@@ -2187,6 +4930,10 @@
 			"requires": [
 				{
 					"type": "SCF",
+					"scfType": "arcane"
+				},
+				{
+					"type": "SCF|XPHB",
 					"scfType": "arcane"
 				}
 			],
@@ -2217,6 +4964,10 @@
 				{
 					"type": "SCF",
 					"scfType": "arcane"
+				},
+				{
+					"type": "SCF|XPHB",
+					"scfType": "arcane"
 				}
 			],
 			"excludes": {
@@ -2246,6 +4997,10 @@
 				{
 					"type": "SCF",
 					"scfType": "arcane"
+				},
+				{
+					"type": "SCF|XPHB",
+					"scfType": "arcane"
 				}
 			],
 			"excludes": {
@@ -2274,6 +5029,10 @@
 			"requires": [
 				{
 					"type": "SCF",
+					"scfType": "arcane"
+				},
+				{
+					"type": "SCF|XPHB",
 					"scfType": "arcane"
 				}
 			],
@@ -2318,6 +5077,28 @@
 			}
 		},
 		{
+			"name": "Life-Sapping Blade",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "martial",
+					"property": "F|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Life-Sapping ",
+				"source": "AUD",
+				"page": 118,
+				"rarity": "rare",
+				"reqAttune": true,
+				"bonusWeapon": "+1",
+				"entries": [
+					"This thin, black, iron blade is popular among Thayan assassins and spies.",
+					"You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon. When you hit with an attack roll using this weapon, the target takes an extra {@damage 2d4} Necrotic damage, and it can't regain {@variantrule Hit Points|XPHB} until the end of its next turn. If a creature is reduced to 0 {@variantrule Hit Points|XPHB} by an attack using this weapon, the creature immediately dies and can be restored to life only by a {@spell Resurrection|XPHB} or {@spell True Resurrection|XPHB} spell."
+				]
+			}
+		},
+		{
 			"name": "Living Armor",
 			"type": "GV|DMG",
 			"requires": [
@@ -2357,6 +5138,7 @@
 				"CoS",
 				"WDMM"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -2385,6 +5167,9 @@
 				"source": "DMG",
 				"page": 179,
 				"srd": true,
+				"reprintedAs": [
+					"Luck Blade|XDMG"
+				],
 				"tier": "major",
 				"rarity": "legendary",
 				"reqAttune": true,
@@ -2422,11 +5207,86 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Luck Blade",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Glaive",
+					"source": "XPHB"
+				},
+				{
+					"name": "Greatsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Longsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Rapier",
+					"source": "XPHB"
+				},
+				{
+					"name": "Scimitar",
+					"source": "XPHB"
+				},
+				{
+					"name": "Sickle",
+					"source": "XPHB"
+				},
+				{
+					"name": "Shortsword",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Luck ",
+				"source": "XDMG",
+				"page": 275,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "legendary",
+				"reqAttune": true,
+				"bonusWeapon": "+1",
+				"bonusSavingThrow": "+1",
+				"charges": "{@dice 1d3}",
+				"entries": [
+					"You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon. While the weapon is on your person, you also gain a {=bonusSavingThrow} bonus to saving throws.",
+					{
+						"type": "entries",
+						"name": "Luck",
+						"entries": [
+							"If the weapon is on your person, you can call on its luck (no action required) to reroll one failed {@variantrule D20 Test|XPHB} if you don't have the {@condition Incapacitated|XPHB} condition. You must use the second roll. Once used, this property can't be used again until the next dawn."
+						]
+					},
+					{
+						"type": "entries",
+						"name": "Wish",
+						"entries": [
+							"The weapon has {@dice 1d3} charges. While holding it, you can expend 1 charge and cast {@spell Wish|XPHB} from it. Once used, this property can't be used again until the next dawn. The weapon loses this property if it has no charges."
+						]
+					}
+				],
+				"attachedSpells": {
+					"charges": {
+						"1": [
+							"wish|xphb"
+						]
+					}
+				},
+				"lootTables": [
+					"Armaments - Legendary|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "Mariner's Armor",
 			"referenceSources": [
 				"PotA",
 				"WDMM"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -2437,6 +5297,9 @@
 				"namePrefix": "Mariner's ",
 				"source": "DMG",
 				"page": 181,
+				"reprintedAs": [
+					"Mariner's Armor|XDMG"
+				],
 				"tier": "minor",
 				"rarity": "uncommon",
 				"modifySpeed": {
@@ -2451,6 +5314,36 @@
 					"Magic Item Table B"
 				]
 			}
+		},
+		{
+			"name": "Mariner's Armor",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Mariner's ",
+				"source": "XDMG",
+				"page": 278,
+				"rarity": "uncommon",
+				"entries": [
+					"While wearing this armor, you have a {@variantrule Swim Speed|XPHB} equal to your {@variantrule Speed|XPHB}. In addition, if you start your turn underwater with 0 {@variantrule Hit Points|XPHB}, you immediately regain {@dice 1d4} {@variantrule Hit Points|XPHB}. The armor can't heal anyone again until the next dawn.",
+					"The armor is decorated with fish and shell motifs."
+				],
+				"lootTables": [
+					"Armaments - Uncommon|XDMG",
+					"Relics - Uncommon|XDMG"
+				]
+			},
+			"hasFluffImages": true
 		},
 		{
 			"name": "Mind Blade",
@@ -2477,6 +5370,9 @@
 			"requires": [
 				{
 					"type": "HA"
+				},
+				{
+					"type": "HA|XPHB"
 				}
 			],
 			"inherits": {
@@ -2502,6 +5398,12 @@
 				},
 				{
 					"type": "MA"
+				},
+				{
+					"type": "HA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
 				}
 			],
 			"excludes": {
@@ -2530,6 +5432,7 @@
 				"KftGV",
 				"WDMM"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -2537,6 +5440,12 @@
 				},
 				{
 					"type": "MA"
+				},
+				{
+					"type": "HA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
 				}
 			],
 			"excludes": {
@@ -2547,6 +5456,9 @@
 				"source": "DMG",
 				"page": 182,
 				"srd": true,
+				"reprintedAs": [
+					"Mithral Armor|XDMG"
+				],
 				"tier": "minor",
 				"rarity": "uncommon",
 				"strength": null,
@@ -2561,6 +5473,43 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Mithral Armor",
+			"referenceSources": [
+				"DrDe-FWtVC"
+			],
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"excludes": {
+				"name": "Hide Armor"
+			},
+			"inherits": {
+				"namePrefix": "Mithral ",
+				"source": "XDMG",
+				"page": 279,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "uncommon",
+				"strength": null,
+				"stealth": false,
+				"entries": [
+					"Mithral is a light, flexible metal. A mithral chain shirt or breastplate can be worn under normal clothes.",
+					"If the armor normally imposes disadvantage on Dexterity ({@skill Stealth|XPHB}) checks or has a Strength requirement, the mithral version of the armor doesn't."
+				],
+				"lootTables": [
+					"Arcana - Uncommon|XDMG",
+					"Armaments - Uncommon|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "Mizzium Armor",
 			"type": "GV|DMG",
 			"requires": [
@@ -2569,6 +5518,12 @@
 				},
 				{
 					"type": "MA"
+				},
+				{
+					"type": "HA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
 				}
 			],
 			"excludes": {
@@ -2619,6 +5574,7 @@
 		},
 		{
 			"name": "Moon-Touched Sword",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -2629,6 +5585,9 @@
 				"namePrefix": "Moon-Touched ",
 				"source": "XGE",
 				"page": 138,
+				"reprintedAs": [
+					"Moon-Touched Sword|XDMG"
+				],
 				"tier": "minor",
 				"rarity": "common",
 				"entries": [
@@ -2643,11 +5602,149 @@
 			}
 		},
 		{
+			"name": "Moon-Touched Sword",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"sword": true
+				}
+			],
+			"inherits": {
+				"namePrefix": "Moon-Touched ",
+				"source": "XDMG",
+				"page": 280,
+				"rarity": "common",
+				"entries": [
+					"In {@variantrule Darkness|XPHB}, the unsheathed blade of this weapon sheds moonlight, creating {@variantrule Bright Light|XPHB} in a 15-foot radius and {@variantrule Dim Light|XPHB} for an additional 15 feet."
+				],
+				"light": [
+					{
+						"bright": 15,
+						"dim": 30
+					}
+				],
+				"lootTables": [
+					"Armaments - Common|XDMG",
+					"Implements - Common|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Moonblade",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Greatsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Longsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Rapier",
+					"source": "XPHB"
+				},
+				{
+					"name": "Scimitar",
+					"source": "XPHB"
+				},
+				{
+					"name": "Shortsword",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Moonblade ",
+				"source": "XDMG",
+				"page": 279,
+				"rarity": "legendary",
+				"reqAttune": "by a creature of the weapon's choice",
+				"sentient": true,
+				"bonusWeapon": "+1",
+				"entries": [
+					"Of all the magic items created by elves, one of the most prized and jealously guarded is a Moonblade. In ancient times, nearly all elven noble houses claimed one such weapon. Over the centuries, some of these weapons have faded from the world, their magic lost as family lines have become extinct. Others have vanished with their bearers during great quests. Thus, only a few of these weapons remain.",
+					"Every Moonblade longs for a bearer whose disposition and goals are compatible with its own. If you try to attune to a Moonblade that doesn't want you as its bearer, the weapon not only rejects you but also places a curse on you, causing you to make {@variantrule D20 Test|XPHB|D20 Tests} with {@variantrule Disadvantage|XPHB} for 24 hours or until the curse is ended by a {@spell Remove Curse|XPHB} spell or similar magic. If you're accepted by the weapon and try to attune to it, you become attuned to it instantly, and a new rune appears on it. You remain attuned to the weapon until you die or the weapon is destroyed. A Moonblade functions like a nonmagical weapon of its kind for anyone other than its chosen bearer.",
+					"A Moonblade has one rune on it for each bearer it has willingly served (typically {@dice 1d6 + 1}). The first rune grants a +1 bonus to attack rolls and damage rolls made with this magic weapon. Each rune beyond the first grants the Moonblade an additional property. The DM chooses each property or determines it randomly by rolling on the Moonblade Properties table.",
+					{
+						"type": "entries",
+						"name": "Minor Property",
+						"entries": [
+							"In addition to its aforementioned properties, each Moonblade has a minor property determined by rolling on the Magic Item's Minor Property table."
+						]
+					},
+					{
+						"type": "entries",
+						"name": "Sentience",
+						"entries": [
+							"A Moonblade is a sentient weapon with an Intelligence of 12, a Wisdom of 10, and a Charisma of 12. It has hearing and {@sense Darkvision|XPHB} out to 120 feet. Its alignment matches that of its creator.",
+							"The weapon communicates by transmitting emotions, sending a tingling sensation through the wielder's hand when it wants to communicate something it has sensed. It can communicate through visions or dreams when the wielder is either in a trance or asleep."
+						]
+					},
+					{
+						"type": "entries",
+						"name": "Personality",
+						"entries": [
+							"A Moonblade has a personality similar to that of its creator. Once a Moonblade has decided on an owner, it believes that only that person should wield it, even if the bearer's alignment differs from that of the weapon's or the bearer's goals later clash with the weapon's goals."
+						]
+					},
+					{
+						"type": "table",
+						"caption": "Moonblade Properties",
+						"colLabels": [
+							"1d100",
+							"Property"
+						],
+						"colStyles": [
+							"col-2 text-center",
+							"col-10"
+						],
+						"rows": [
+							[
+								"01-60",
+								"Increase the weapon's bonus to attack rolls and damage rolls by 1, to a maximum of +3. Reroll if the {@i Moonblade} already has a +3 bonus."
+							],
+							[
+								"61-75",
+								"When you hit with an attack roll using the {@i Moonblade}, you deal an extra {@damage 1d6} Force damage. Each time the weapon gains this property after the first, the extra damage increases by {@damage 1d6}, to a maximum of {@damage 3d6}. Reroll if the {@i Moonblade} already deals an extra {@damage 3d6} Force damage on a hit."
+							],
+							[
+								"76-80",
+								"The {@i Moonblade} gains {@itemProperty T|XPHB|Thrown} with a normal range of 20 feet and a long range of 60 feet. Each time you throw the weapon, it flies back to your hand after the attack."
+							],
+							[
+								"81-85",
+								"The {@i Moonblade} scores a {@variantrule Critical Hit|XPHB} on a roll of 19 or 20 on the {@dice d20}."
+							],
+							[
+								"86-95",
+								"You can take a {@variantrule Bonus Action|XPHB} to cause the {@i Moonblade} to flash brightly. Each other creature that is within 30 feet of you and not behind {@variantrule Cover|XPHB|Total Cover} must succeed on a {@dc 15} Constitution saving throw or have the {@condition Blinded|XPHB} condition for 1 minute. A creature repeats the save at the end of each of its turns, ending the effect on itself on a success. You can't use this property again until you finish a {@variantrule Short Rest|XPHB|Short} or {@variantrule Long Rest|XPHB}."
+							],
+							[
+								"96-99",
+								"The Moonblade has the properties of a {@item Ring of Spell Storing|XDMG}."
+							],
+							[
+								"100",
+								"You can take a {@action Magic|XPHB} action to conjure a spectral entity that resembles a shadowy elf if you don't already have one serving you. The entity appears in an unoccupied space within 120 feet of you. It uses the {@creature Shadow|XMM} stat block with these changes: it is a Fey, has a Neutral alignment, and doesn't create new shadows. You control this entity, deciding how it acts and moves. It remains until it drops to 0 {@variantrule Hit Points|XPHB} or you dismiss it as a {@action Magic|XPHB} action."
+							]
+						]
+					}
+				],
+				"lootTables": [
+					"Armaments - Legendary|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "Nine Lives Stealer",
 			"referenceSources": [
 				"CoA",
 				"WDMM"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -2659,6 +5756,9 @@
 				"source": "DMG",
 				"page": 183,
 				"srd": true,
+				"reprintedAs": [
+					"Nine Lives Stealer|XDMG"
+				],
 				"tier": "major",
 				"rarity": "very rare",
 				"reqAttune": true,
@@ -2675,11 +5775,84 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Nine Lives Stealer",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple"
+				},
+				{
+					"weaponCategory": "martial"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Nine Lives Stealer ",
+				"source": "XDMG",
+				"page": 281,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "very rare",
+				"reqAttune": true,
+				"bonusWeapon": "+2",
+				"charges": "{@dice 1d8 + 1}",
+				"entries": [
+					"You gain a +2 bonus to attack rolls and damage rolls made with this magic weapon.",
+					{
+						"type": "entries",
+						"name": "Life Stealing",
+						"entries": [
+							"The weapon has {@dice 1d8 + 1} charges. When you attack a creature that has fewer than 100 {@variantrule Hit Points|XPHB} with this weapon and roll a 20 on the {@dice d20} for the attack roll, the creature must succeed on a {@dc 15} Constitution saving throw or be slain instantly as the sword tears its life force from its body. Constructs and Undead succeed on the save automatically. The weapon loses 1 charge if the creature is slain. When the weapon has no charges remaining, it loses this property."
+						]
+					}
+				],
+				"lootTables": [
+					"Armaments - Very Rare|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Oathbow",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Longbow",
+					"source": "XPHB"
+				},
+				{
+					"name": "Shortbow",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Oath ",
+				"source": "XDMG",
+				"page": 282,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "very rare",
+				"reqAttune": true,
+				"entries": [
+					"When you nock an arrow on this bow, it whispers in Elvish, \"Swift defeat to my enemies.\" When you use this weapon to make a ranged attack, you can utter or sign the following command words: \"Swift death to you who have wronged me.\" The target of your attack becomes your sworn enemy until it dies or until dawn 7 days later. You can have only one such sworn enemy at a time. When your sworn enemy dies, you can choose a new one after the next dawn.",
+					"When you make a ranged attack roll with this weapon against your sworn enemy, you have {@variantrule Advantage|XPHB} on the roll. In addition, your target gains no benefit from {@variantrule Cover|XPHB|Half Cover} or {@variantrule Cover|XPHB|Three-Quarters Cover}, and you suffer no {@variantrule Disadvantage|XPHB} due to long range. If the attack hits, your sworn enemy takes an extra {@damage 3d6} Piercing damage.",
+					"While your sworn enemy lives, you have {@variantrule Disadvantage|XPHB} on attack rolls with all other weapons."
+				],
+				"lootTables": [
+					"Armaments - Very Rare|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "Orb of Shielding (Fernian Basalt)",
 			"type": "GV|DMG",
 			"requires": [
 				{
 					"type": "SCF",
+					"scfType": "arcane"
+				},
+				{
+					"type": "SCF|XPHB",
 					"scfType": "arcane"
 				}
 			],
@@ -2710,6 +5883,10 @@
 				{
 					"type": "SCF",
 					"scfType": "arcane"
+				},
+				{
+					"type": "SCF|XPHB",
+					"scfType": "arcane"
 				}
 			],
 			"excludes": {
@@ -2738,6 +5915,10 @@
 			"requires": [
 				{
 					"type": "SCF",
+					"scfType": "arcane"
+				},
+				{
+					"type": "SCF|XPHB",
 					"scfType": "arcane"
 				}
 			],
@@ -2768,6 +5949,10 @@
 				{
 					"type": "SCF",
 					"scfType": "arcane"
+				},
+				{
+					"type": "SCF|XPHB",
+					"scfType": "arcane"
 				}
 			],
 			"excludes": {
@@ -2796,6 +5981,10 @@
 			"requires": [
 				{
 					"type": "SCF",
+					"scfType": "arcane"
+				},
+				{
+					"type": "SCF|XPHB",
 					"scfType": "arcane"
 				}
 			],
@@ -2826,6 +6015,10 @@
 				{
 					"type": "SCF",
 					"scfType": "arcane"
+				},
+				{
+					"type": "SCF|XPHB",
+					"scfType": "arcane"
 				}
 			],
 			"excludes": {
@@ -2854,6 +6047,10 @@
 			"requires": [
 				{
 					"type": "SCF",
+					"scfType": "arcane"
+				},
+				{
+					"type": "SCF|XPHB",
 					"scfType": "arcane"
 				}
 			],
@@ -2884,6 +6081,10 @@
 				{
 					"type": "SCF",
 					"scfType": "arcane"
+				},
+				{
+					"type": "SCF|XPHB",
+					"scfType": "arcane"
 				}
 			],
 			"excludes": {
@@ -2905,6 +6106,47 @@
 					"If you're holding the orb when you take psychic damage, you can use your reaction to reduce the damage by {@dice 1d4} (to a minimum of 0)."
 				]
 			}
+		},
+		{
+			"name": "Plate Armor of Etherealness (*)",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Half Plate Armor",
+					"source": "XPHB"
+				},
+				{
+					"name": "Plate Armor",
+					"source": "XPHB"
+				}
+			],
+			"entries": [
+				"{@note * This generic variant has the same name and source as the item {@item Plate Armor of Etherealness|XDMG}}.",
+				"While you're wearing this armor, you can take a {@action Magic|XPHB} action and use a command word to gain the effect of the {@spell Etherealness|XPHB} spell. The spell ends immediately if you remove the armor or take a {@action Magic|XPHB} action to repeat the command word. This property of the armor can't be used again until the next dawn."
+			],
+			"inherits": {
+				"nameSuffix": " of Etherealness",
+				"source": "XDMG",
+				"page": 286,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "legendary",
+				"reqAttune": true,
+				"entries": [
+					"While you're wearing this armor, you can take a {@action Magic|XPHB} action and use a command word to gain the effect of the {@spell Etherealness|XPHB} spell. The spell ends immediately if you remove the armor or take a {@action Magic|XPHB} action to repeat the command word. This property of the armor can't be used again until the next dawn."
+				],
+				"attachedSpells": {
+					"daily": {
+						"1e": [
+							"etherealness|xphb"
+						]
+					}
+				},
+				"lootTables": [
+					"Armaments - Legendary|XDMG"
+				]
+			},
+			"hasFluffImages": true
 		},
 		{
 			"name": "Polymorph Blade",
@@ -3029,6 +6271,149 @@
 			}
 		},
 		{
+			"name": "Regal Breastplate of the Tyrant (*)",
+			"source": "AU",
+			"_copy": {
+				"name": "Armor of Psychic Resistance",
+				"source": "XDMG",
+				"_mod": {
+					"inherits.basicRules2024": "remove",
+					"inherits.entries": {
+						"mode": "appendArr",
+						"items": {
+							"type": "entries",
+							"name": "Regal",
+							"entries": [
+								"When the characters travel to an ancient battlefield, the DM decides the armor evolves, becoming Very Rare and gaining the {@table Magic Item Property Tables; Very Rare Magic Item Properties|AU|Regal} property. As the characters explore, they uncover iconography matching that on the armor."
+							]
+						}
+					},
+					"inherits.namePrefix": {
+						"mode": "setProp",
+						"value": "Regal "
+					},
+					"inherits.nameSuffix": {
+						"mode": "setProp",
+						"value": " of the Tyrant"
+					},
+					"inherits.page": {
+						"mode": "setProp",
+						"value": 132
+					},
+					"inherits.propertyAdd": {
+						"mode": "appendIfNotExistsArr",
+						"items": "Evo|AU"
+					},
+					"inherits.rarity": {
+						"mode": "setProp",
+						"value": "very rare"
+					},
+					"inherits.source": {
+						"mode": "setProp",
+						"value": "AU"
+					},
+					"inherits.srd52": "remove"
+				}
+			},
+			"requires": [
+				{
+					"name": "Breastplate",
+					"source": "XPHB"
+				}
+			]
+		},
+		{
+			"name": "Repeating Shot",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple",
+					"property": "A|XPHB"
+				},
+				{
+					"weaponCategory": "martial",
+					"property": "A|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Repeating ",
+				"source": "EFA",
+				"page": 112,
+				"rarity": "uncommon",
+				"reqAttune": true,
+				"bonusWeapon": "+1",
+				"entries": [
+					"This magic weapon grants a {=bonusWeapon} bonus to attack and damage rolls made with it when it's used to make a ranged attack, and it ignores the {@itemProperty LD|XPHB|Loading} property if it has that property.",
+					"If the weapon lacks ammunition, it produces its own, automatically creating one piece of magic ammunition when the wielder makes a ranged attack roll with it. The ammunition created by the weapon vanishes the instant after it hits or misses a target."
+				],
+				"classFeatures": [
+					"replicate magic item|artificer|efa|2|efa"
+				]
+			}
+		},
+		{
+			"name": "Resistant Blade of the Guardian",
+			"source": "AU",
+			"_copy": {
+				"name": "Studious Blade of the Guardian",
+				"source": "AU",
+				"_mod": {
+					"inherits.entries": {
+						"mode": "appendArr",
+						"items": {
+							"type": "entries",
+							"name": "Resistant",
+							"entries": [
+								"When the Paladin defends her companions against infernal forces, the DM decides the weapon evolves again, becoming Very Rare and gaining the {@table Magic Item Property Tables; Very Rare Magic Item Properties|AU|Resistant} property. The DM chooses Fire as the damage type it grants {@variantrule Resistance|XPHB} to, since that's thematically appropriate."
+							]
+						}
+					},
+					"inherits.namePrefix": {
+						"mode": "setProp",
+						"value": "Resistant "
+					},
+					"inherits.rarity": {
+						"mode": "setProp",
+						"value": "very rare"
+					},
+					"inherits.resist": {
+						"mode": "appendIfNotExistsArr",
+						"items": "fire"
+					}
+				},
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Returning Weapon",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple",
+					"property": "T|XPHB"
+				},
+				{
+					"weaponCategory": "martial",
+					"property": "T|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Returning ",
+				"source": "EFA",
+				"page": 112,
+				"rarity": "uncommon",
+				"bonusWeapon": "+1",
+				"entries": [
+					"This magic weapon grants a {=bonusWeapon} bonus to attack and damage rolls made with it, and it returns to your hand immediately after you use it to make a ranged attack roll."
+				],
+				"classFeatures": [
+					"replicate magic item|artificer|efa|2|efa"
+				]
+			}
+		},
+		{
 			"name": "Ruidium Armor",
 			"type": "GV|DMG",
 			"requires": [
@@ -3037,6 +6422,12 @@
 				},
 				{
 					"type": "HA"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
 				}
 			],
 			"excludes": {
@@ -3147,6 +6538,12 @@
 				},
 				{
 					"type": "AF|DMG"
+				},
+				{
+					"type": "A|XPHB"
+				},
+				{
+					"type": "AF|XDMG"
 				}
 			],
 			"excludes": {
@@ -3167,6 +6564,7 @@
 		},
 		{
 			"name": "Silvered Weapon",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -3184,10 +6582,41 @@
 				"source": "PHB",
 				"page": 148,
 				"basicRules": true,
+				"reprintedAs": [
+					"Silvered Weapon|XDMG"
+				],
 				"tier": "major",
 				"rarity": "unknown",
 				"valueExpression": "[[baseItem.value]] + 10000"
 			}
+		},
+		{
+			"name": "Silvered Weapon",
+			"referenceSources": [
+				"DrDe-TDoN"
+			],
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple"
+				},
+				{
+					"weaponCategory": "martial"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Silvered ",
+				"source": "XDMG",
+				"page": 304,
+				"rarity": "common",
+				"entries": [
+					"An alchemical process has bonded silver to this magic weapon. When you score a {@variantrule Critical Hit|XPHB} with it against a creature that is shape-shifted, the weapon deals one additional die of damage."
+				],
+				"lootTables": [
+					"Armaments - Common|XDMG"
+				]
+			},
+			"hasFluffImages": true
 		},
 		{
 			"name": "Slumbering Dragon's Wrath Weapon",
@@ -3211,6 +6640,7 @@
 		},
 		{
 			"name": "Smoldering Armor",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -3221,10 +6651,127 @@
 				"namePrefix": "Smoldering ",
 				"source": "XGE",
 				"page": 139,
+				"reprintedAs": [
+					"Smoldering Armor|XDMG"
+				],
 				"tier": "minor",
 				"rarity": "common",
 				"entries": [
 					"Wisps of harmless, odorless smoke rise from this armor while it is worn."
+				]
+			}
+		},
+		{
+			"name": "Smoldering Armor",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Smoldering ",
+				"source": "XDMG",
+				"page": 305,
+				"rarity": "common",
+				"entries": [
+					"Wisps of harmless, odorless smoke rise from this armor while it is worn."
+				],
+				"lootTables": [
+					"Armaments - Common|XDMG",
+					"Relics - Common|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Sniper's Bracelet",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Heavy Crossbow",
+					"source": "XPHB"
+				},
+				{
+					"name": "Light Crossbow",
+					"source": "XPHB"
+				},
+				{
+					"name": "Longbow",
+					"source": "XPHB"
+				},
+				{
+					"name": "Musket",
+					"source": "XPHB"
+				},
+				{
+					"name": "Pistol",
+					"source": "XPHB"
+				},
+				{
+					"name": "Shortbow",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Sniper's Bracelet ",
+				"source": "AUD",
+				"page": 119,
+				"rarity": "common",
+				"reqAttune": true,
+				"entries": [
+					"As a {@action Magic|XPHB} action while touching this weapon, you can transform it into a bracelet or back into its weapon form. While in bracelet form, it can't be used to make attacks.",
+					"If the weapon lacks ammunition while in its weapon form, it produces its own, automatically creating one piece of magic ammunition when you make a ranged attack roll with it. The ammunition vanishes the instant after it hits or misses a target."
+				]
+			}
+		},
+		{
+			"name": "Spell-Fueling Armor",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				},
+				{
+					"type": "HA|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Spell-Fueling ",
+				"source": "AUD",
+				"page": 119,
+				"rarity": "very rare",
+				"reqAttune": "by a Spellcaster",
+				"reqAttuneTags": [
+					{
+						"spellcasting": true
+					}
+				],
+				"entries": [
+					"Channels bearing arcane runes intersect across this armor, which is favored by spellcasting Thayan knights.",
+					{
+						"type": "entries",
+						"name": "Potent Spellcasting",
+						"entries": [
+							"When you roll damage for a spell while wearing this armor, you can treat any 1 on a damage die as a 2."
+						]
+					},
+					{
+						"type": "entries",
+						"name": "Resurgent Power",
+						"entries": [
+							"When you finish a {@variantrule Short Rest|XPHB} while wearing this armor, you can choose a number of expended spell slots to recover. The spell slots' levels must have a combined total equal to 3 or less. For example, you can recover one level 3 spell slot or three level 1 spell slots. Once used, this property can't be used again until the next dawn."
+						]
+					}
 				]
 			}
 		},
@@ -3307,6 +6854,63 @@
 			}
 		},
 		{
+			"name": "Studious Blade of the Guardian",
+			"source": "AU",
+			"_copy": {
+				"name": "Weapon of Warning",
+				"source": "XDMG",
+				"_mod": {
+					"inherits.classFeatures": "remove",
+					"inherits.entries": {
+						"mode": "appendArr",
+						"items": {
+							"type": "entries",
+							"name": "Studious",
+							"entries": [
+								"The DM decides the weapon evolves to a Rare item and gives it the {@table Magic Item Property Tables; Rare Magic Item Properties|AU|Studious} property, since the Paladin has improved her investigative skills to better understand potential threats."
+							]
+						}
+					},
+					"inherits.lootTables": "remove",
+					"inherits.namePrefix": {
+						"mode": "setProp",
+						"value": "Studious "
+					},
+					"inherits.nameSuffix": {
+						"mode": "setProp",
+						"value": " of the Guardian"
+					},
+					"inherits.page": {
+						"mode": "setProp",
+						"value": 132
+					},
+					"inherits.propertyAdd": {
+						"mode": "appendIfNotExistsArr",
+						"items": "Evo|AU"
+					},
+					"inherits.rarity": {
+						"mode": "setProp",
+						"value": "rare"
+					},
+					"inherits.source": {
+						"mode": "setProp",
+						"value": "AU"
+					},
+					"inherits.srd52": "remove"
+				},
+				"_preserve": {
+					"page": true
+				}
+			},
+			"requires": [
+				{
+					"name": "Greatsword",
+					"source": "XPHB"
+				}
+			],
+			"hasFluffImages": false
+		},
+		{
 			"name": "Stygian Spear",
 			"type": "GV|DMG",
 			"requires": [
@@ -3344,11 +6948,43 @@
 			}
 		},
 		{
+			"name": "Subjugating Breastplate of the Tyrant (*)",
+			"source": "AU",
+			"_copy": {
+				"name": "Regal Breastplate of the Tyrant (*)",
+				"source": "AU",
+				"_mod": {
+					"inherits.entries": {
+						"mode": "appendArr",
+						"items": {
+							"type": "entries",
+							"name": "Subjugating",
+							"entries": [
+								"The characters' investigation leads them to an old castle, where they face an ancient, brutal tyrant wearing a tabard with iconography matching this armor. The characters defeat the tyrant thanks to the Fighter's heroics. The DM decides the armor evolves, becoming Legendary and gaining the {@table Magic Item Property Tables; Legendary Magic Item Properties|AU|Subjugating} property."
+							]
+						}
+					},
+					"inherits.namePrefix": {
+						"mode": "setProp",
+						"value": "Subjugating "
+					},
+					"inherits.rarity": {
+						"mode": "setProp",
+						"value": "legendary"
+					}
+				},
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
 			"name": "Sword of Life Stealing",
 			"referenceSources": [
 				"CoA",
 				"VEoR"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -3360,6 +6996,9 @@
 				"source": "DMG",
 				"page": 206,
 				"srd": true,
+				"reprintedAs": [
+					"Sword of Life Stealing|XDMG"
+				],
 				"tier": "major",
 				"rarity": "rare",
 				"reqAttune": true,
@@ -3369,6 +7008,52 @@
 				],
 				"lootTables": [
 					"Magic Item Table G"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Sword of Life Stealing",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Glaive",
+					"source": "XPHB"
+				},
+				{
+					"name": "Greatsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Longsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Rapier",
+					"source": "XPHB"
+				},
+				{
+					"name": "Scimitar",
+					"source": "XPHB"
+				},
+				{
+					"name": "Shortsword",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Life Stealing",
+				"source": "XDMG",
+				"page": 314,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "rare",
+				"reqAttune": true,
+				"entries": [
+					"When you attack a creature with this magic weapon and roll a 20 on the {@dice d20} for the attack roll, that target takes an extra 15 Necrotic damage if it isn't a Construct or an Undead, and you gain {@variantrule Temporary Hit Points|XPHB} equal to the amount of Necrotic damage taken."
+				],
+				"lootTables": [
+					"Armaments - Rare|XDMG"
 				]
 			},
 			"hasFluffImages": true
@@ -3415,6 +7100,7 @@
 				"LRDT",
 				"WDMM"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -3427,6 +7113,9 @@
 				"source": "DMG",
 				"page": 206,
 				"srd": true,
+				"reprintedAs": [
+					"Sword of Sharpness|XDMG"
+				],
 				"tier": "major",
 				"rarity": "very rare",
 				"reqAttune": true,
@@ -3444,6 +7133,45 @@
 				],
 				"lootTables": [
 					"Magic Item Table H"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Sword of Sharpness",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Glaive",
+					"source": "XPHB"
+				},
+				{
+					"name": "Greatsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Longsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Scimitar",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Sharpness",
+				"source": "XDMG",
+				"page": 314,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "very rare",
+				"reqAttune": true,
+				"entries": [
+					"When you attack an object with this magic weapon and hit, maximize your weapon damage dice against the target.",
+					"When you attack a creature with this weapon and roll a 20 on the {@dice d20} for the attack roll, that target takes an extra 14 Slashing damage and gains 1 {@condition Exhaustion|XPHB} level."
+				],
+				"lootTables": [
+					"Armaments - Very Rare|XDMG"
 				]
 			},
 			"hasFluffImages": true
@@ -3479,6 +7207,7 @@
 				"TftYP-AtG",
 				"TftYP-ToH"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -3489,6 +7218,9 @@
 				"nameSuffix": " of Vengeance",
 				"source": "DMG",
 				"page": 206,
+				"reprintedAs": [
+					"Sword of Vengeance|XDMG"
+				],
 				"tier": "major",
 				"rarity": "uncommon",
 				"reqAttune": true,
@@ -3513,7 +7245,63 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Sword of Vengeance",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Glaive",
+					"source": "XPHB"
+				},
+				{
+					"name": "Greatsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Longsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Rapier",
+					"source": "XPHB"
+				},
+				{
+					"name": "Scimitar",
+					"source": "XPHB"
+				},
+				{
+					"name": "Shortsword",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Vengeance",
+				"source": "XDMG",
+				"page": 314,
+				"rarity": "uncommon",
+				"reqAttune": true,
+				"curse": true,
+				"bonusWeapon": "+1",
+				"entries": [
+					"You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon.",
+					{
+						"type": "entries",
+						"name": "Curse",
+						"entries": [
+							"This weapon is cursed and possessed by a vengeful spirit. Becoming attuned to it extends the curse to you. As long as you remain cursed, you are unwilling to part with the weapon, keeping it on your person at all times. While attuned to this weapon, you have {@variantrule Disadvantage|XPHB} on attack rolls made with weapons other than this one.",
+							"In addition, while the weapon is on your person, you must succeed on a {@dc 15} Wisdom saving throw whenever you take damage from another creature in combat. On a failed save, you must attack the creature that damaged you until you drop to 0 {@variantrule Hit Points|XPHB} or it does or until you can't reach the creature to make a melee attack against it.",
+							"You can break the curse in the usual ways. Alternatively, casting {@spell Banishment|XPHB} on the weapon forces the vengeful spirit to leave it. The weapon then becomes a +1 Weapon with no other properties."
+						]
+					}
+				],
+				"lootTables": [
+					"Armaments - Uncommon|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "Sword of Wounding",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -3525,6 +7313,9 @@
 				"source": "DMG",
 				"page": 207,
 				"srd": true,
+				"reprintedAs": [
+					"Sword of Wounding|XDMG"
+				],
 				"tier": "major",
 				"rarity": "rare",
 				"reqAttune": true,
@@ -3537,6 +7328,292 @@
 				]
 			},
 			"hasFluffImages": true
+		},
+		{
+			"name": "Sword of Wounding",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Glaive",
+					"source": "XPHB"
+				},
+				{
+					"name": "Greatsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Longsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Rapier",
+					"source": "XPHB"
+				},
+				{
+					"name": "Scimitar",
+					"source": "XPHB"
+				},
+				{
+					"name": "Shortsword",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Wounding",
+				"source": "XDMG",
+				"page": 314,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "rare",
+				"reqAttune": true,
+				"entries": [
+					"When you hit a creature with an attack using this magic weapon, the target takes an extra {@damage 2d6} Necrotic damage and must succeed on a {@dc 15} Constitution saving throw or be unable to regain {@variantrule Hit Points|XPHB} for 1 hour. The target repeats the save at the end of each of its turns, ending the effect on itself on a success."
+				],
+				"lootTables": [
+					"Armaments - Rare|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Sylvan Talon",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Dagger",
+					"source": "XPHB"
+				},
+				{
+					"name": "Rapier",
+					"source": "XPHB"
+				},
+				{
+					"name": "Scimitar",
+					"source": "XPHB"
+				},
+				{
+					"name": "Shortsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Sickle",
+					"source": "XPHB"
+				},
+				{
+					"name": "Spear",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Sylvan Talon ",
+				"source": "XDMG",
+				"page": 314,
+				"rarity": "common",
+				"reqAttune": true,
+				"entries": [
+					"While this weapon is on your person, you understand the non-written communication of all Fey, and they understand yours.",
+					{
+						"type": "entries",
+						"name": "Secret Message",
+						"entries": [
+							"As a {@action Magic|XPHB} action, you can use the weapon to cast {@spell Message|XPHB}. Once this property is used, it can't be used again until the next dawn."
+						]
+					}
+				],
+				"attachedSpells": {
+					"daily": {
+						"1e": [
+							"message|xphb"
+						]
+					}
+				},
+				"lootTables": [
+					"Armaments - Common|XDMG",
+					"Implements - Common|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Thayan Sword",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Greatsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Longsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Scimitar",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Thayan ",
+				"source": "AUD",
+				"page": 121,
+				"rarity": "rare",
+				"reqAttune": true,
+				"bonusWeapon": "+1",
+				"recharge": "dawn",
+				"rechargeAmount": "{@dice 1d4}",
+				"charges": 4,
+				"entries": [
+					"Thayan Swords are often awarded to premier Thayan knights when they complete their training.",
+					"You gain a +1 bonus to attack rolls and damage rolls made with this magic weapon.",
+					{
+						"type": "entries",
+						"name": "Knight of the Arcane",
+						"entries": [
+							"The sword has 4 charges and regains {@dice 1d4} charges daily at dawn. While holding the sword, you can expend 1 charge to cast one of the following spells (save {@dc 15}):",
+							{
+								"type": "list",
+								"items": [
+									"{@spell Searing Smite|XPHB}",
+									"{@spell Thunderous Smite|XPHB}",
+									"{@spell Wrathful Smite|XPHB}"
+								]
+							}
+						]
+					},
+					{
+						"type": "entries",
+						"name": "Resurgent Warrior",
+						"entries": [
+							"If you're reduced to 0 {@variantrule Hit Points|XPHB} but not killed outright while holding this sword, you can drop to 1 {@variantrule Hit Points|XPHB|Hit Point} instead. Once used, this property can't be used again until the next dawn."
+						]
+					}
+				],
+				"attachedSpells": {
+					"charges": {
+						"1": [
+							"searing smite|xphb",
+							"thunderous smite|xphb",
+							"wrathful smite|xphb"
+						]
+					}
+				}
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Tramontane Armor",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "LA|XPHB"
+				},
+				{
+					"type": "MA|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Tramontane ",
+				"source": "AU",
+				"page": 124,
+				"rarity": "very rare",
+				"reqAttune": true,
+				"bonusAc": "+1",
+				"entries": [
+					"You gain a {=bonusAc} bonus to {@variantrule Armor Class|XPHB} while wearing this armor. The armor is enchanted to look like a scholarly or priestly robe.",
+					{
+						"type": "entries",
+						"name": "Mountain Walker",
+						"entries": [
+							"While you're wearing this armor, {@variantrule Difficult Terrain|XPHB} composed of heavy snow, ice, rubble, or undergrowth doesn't cost you extra movement."
+						]
+					},
+					{
+						"type": "entries",
+						"name": "Grasping Tendrils",
+						"entries": [
+							"As a {@action Magic|XPHB} action, you can activate the armor, causing the hems of its sleeves and body to extend into ribbonlike tendrils.",
+							"As a {@variantrule Bonus Action|XPHB} while the armor is active, you can force each creature of your choice in a 20-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} originating from you to make a {@dc 15} Strength saving throw. On a failed save, a creature has the {@condition Grappled|XPHB} condition (escape {@dc 15}) and is pulled up to 20 feet straight toward you.",
+							"The armor remains active for 1 minute or until you take another {@action Magic|XPHB} action to deactivate it. Once you activate the armor, it can't be activated again until the next dawn."
+						]
+					}
+				]
+			}
+		},
+		{
+			"name": "Trick Weapon",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple",
+					"type": "M|XPHB"
+				},
+				{
+					"weaponCategory": "martial",
+					"type": "M|XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Trick ",
+				"source": "AUD",
+				"page": 121,
+				"rarity": "common",
+				"entries": [
+					"As a {@action Magic|XPHB} action while touching this weapon, you can transform it into a mundane item or back into its weapon form. It can't be used to make attacks while transformed into a mundane item.",
+					"Different Trick Weapons transform into different items. The DM chooses the mundane item or determines it randomly by rolling on the following table.",
+					{
+						"type": "table",
+						"colLabels": [
+							"{@dice 1d10}",
+							"The Weapon Transforms into a..."
+						],
+						"colStyles": [
+							"col-2 text-center",
+							"col-10"
+						],
+						"rows": [
+							[
+								"1",
+								"Bracelet"
+							],
+							[
+								"2",
+								"Comb"
+							],
+							[
+								"3",
+								"Crutch"
+							],
+							[
+								"4",
+								"Fake coin"
+							],
+							[
+								"5",
+								"Hairpin"
+							],
+							[
+								"6",
+								"Jingle bell"
+							],
+							[
+								"7",
+								"Pendant necklace"
+							],
+							[
+								"8",
+								"Playing card"
+							],
+							[
+								"9",
+								"Quill pen"
+							],
+							[
+								"10",
+								"Spoon"
+							]
+						]
+					}
+				]
+			}
 		},
 		{
 			"name": "Vicious +1 Weapon",
@@ -3571,6 +7648,7 @@
 			"referenceSources": [
 				"CoA"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -3589,6 +7667,9 @@
 				"source": "DMG",
 				"page": 209,
 				"srd": true,
+				"reprintedAs": [
+					"Vicious Weapon|XDMG"
+				],
 				"tier": "major",
 				"rarity": "rare",
 				"entries": [
@@ -3602,10 +7683,38 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Vicious Weapon",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple"
+				},
+				{
+					"weaponCategory": "martial"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Vicious ",
+				"source": "XDMG",
+				"page": 318,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "rare",
+				"entries": [
+					"This magic weapon deals an extra {@damage 2d6} damage to any creature it hits. This extra damage is of the same type as the weapon's normal damage."
+				],
+				"lootTables": [
+					"Armaments - Rare|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "Vorpal Sword",
 			"referenceSources": [
 				"LLK"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -3618,6 +7727,9 @@
 				"source": "DMG",
 				"page": 209,
 				"srd": true,
+				"reprintedAs": [
+					"Vorpal Sword|XDMG"
+				],
 				"tier": "major",
 				"rarity": "legendary",
 				"reqAttune": true,
@@ -3628,6 +7740,46 @@
 				],
 				"lootTables": [
 					"Magic Item Table I"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
+			"name": "Vorpal Sword",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"name": "Glaive",
+					"source": "XPHB"
+				},
+				{
+					"name": "Greatsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Longsword",
+					"source": "XPHB"
+				},
+				{
+					"name": "Scimitar",
+					"source": "XPHB"
+				}
+			],
+			"inherits": {
+				"namePrefix": "Vorpal ",
+				"source": "XDMG",
+				"page": 318,
+				"srd52": true,
+				"basicRules2024": true,
+				"rarity": "legendary",
+				"reqAttune": true,
+				"bonusWeapon": "+3",
+				"entries": [
+					"You gain a +3 bonus to attack rolls and damage rolls made with this magic weapon. In addition, the weapon ignores {@variantrule Resistance|XPHB} to Slashing damage.",
+					"When you use this weapon to attack a creature that has at least one head and roll a 20 on the {@dice d20} for the attack roll, you cut off one of the creature's heads. The creature dies if it can't survive without the lost head. A creature is immune to this effect if it has {@variantrule Immunity|XPHB} to Slashing damage, if it doesn't have or need a head, or if the DM decides that the creature is too big for its head to be cut off with this weapon. Such a creature instead takes an extra 30 Slashing damage from the hit. If the creature has Legendary {@variantrule Resistance|XPHB}, it can expend one daily use of that trait to avoid losing its head, taking the extra damage instead."
+				],
+				"lootTables": [
+					"Armaments - Legendary|XDMG"
 				]
 			},
 			"hasFluffImages": true
@@ -3657,6 +7809,7 @@
 		},
 		{
 			"name": "Walloping Ammunition",
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -3664,6 +7817,12 @@
 				},
 				{
 					"type": "AF|DMG"
+				},
+				{
+					"type": "A|XPHB"
+				},
+				{
+					"type": "AF|XDMG"
 				}
 			],
 			"ammo": true,
@@ -3671,12 +7830,42 @@
 				"namePrefix": "Walloping ",
 				"source": "XGE",
 				"page": 139,
+				"reprintedAs": [
+					"Walloping Ammunition|XDMG"
+				],
 				"tier": "minor",
 				"rarity": "common",
 				"entries": [
-					" This ammunition packs a wallop. A creature hit by the ammunition must succeed on a {@dc 10} Strength saving throw or be knocked {@condition prone}."
+					"This ammunition packs a wallop. A creature hit by the ammunition must succeed on a {@dc 10} Strength saving throw or be knocked {@condition prone}."
 				]
 			}
+		},
+		{
+			"name": "Walloping Ammunition",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"type": "A|XPHB"
+				},
+				{
+					"type": "AF|XDMG"
+				}
+			],
+			"ammo": true,
+			"inherits": {
+				"namePrefix": "Walloping ",
+				"source": "XDMG",
+				"page": 318,
+				"rarity": "common",
+				"entries": [
+					"A creature hit by this ammunition must succeed on a {@dc 10} Strength saving throw or have the {@condition Prone|XPHB} condition."
+				],
+				"lootTables": [
+					"Armaments - Common|XDMG",
+					"Implements - Common|XDMG"
+				]
+			},
+			"hasFluffImages": true
 		},
 		{
 			"name": "Weapon of Agonizing Paralysis",
@@ -3684,6 +7873,9 @@
 			"requires": [
 				{
 					"type": "M"
+				},
+				{
+					"type": "M|XPHB"
 				}
 			],
 			"inherits": {
@@ -3774,6 +7966,7 @@
 				"CRCotN",
 				"JttRC"
 			],
+			"edition": "classic",
 			"type": "GV|DMG",
 			"requires": [
 				{
@@ -3784,6 +7977,9 @@
 				"nameSuffix": " of Warning",
 				"source": "DMG",
 				"page": 213,
+				"reprintedAs": [
+					"Weapon of Warning|XDMG"
+				],
 				"tier": "major",
 				"rarity": "uncommon",
 				"reqAttune": true,
@@ -3797,6 +7993,50 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Weapon of Warning",
+			"type": "GV|XDMG",
+			"requires": [
+				{
+					"weaponCategory": "simple"
+				},
+				{
+					"weaponCategory": "martial"
+				}
+			],
+			"inherits": {
+				"nameSuffix": " of Warning",
+				"source": "XDMG",
+				"page": 324,
+				"srd52": true,
+				"rarity": "uncommon",
+				"reqAttune": true,
+				"entries": [
+					"As long as this weapon is within your reach and you are attuned to it, you and allies within 30 feet of you gain the following benefits.",
+					{
+						"type": "entries",
+						"name": "Alarm",
+						"entries": [
+							"The weapon magically awakens each subject who is sleeping naturally when combat begins. This benefit doesn't wake a subject from magically induced sleep."
+						]
+					},
+					{
+						"type": "entries",
+						"name": "Supernatural Readiness",
+						"entries": [
+							"Each subject has {@variantrule Advantage|XPHB} on its {@variantrule Initiative|XPHB} rolls."
+						]
+					}
+				],
+				"classFeatures": [
+					"replicate magic item|artificer|efa|2|efa"
+				],
+				"lootTables": [
+					"Armaments - Uncommon|XDMG"
+				]
+			},
+			"hasFluffImages": true
+		},
+		{
 			"name": "Winged Ammunition",
 			"type": "GV|DMG",
 			"requires": [
@@ -3805,6 +8045,12 @@
 				},
 				{
 					"type": "AF|DMG"
+				},
+				{
+					"type": "A|XPHB"
+				},
+				{
+					"type": "AF|XDMG"
 				}
 			],
 			"excludes": {
@@ -3827,6 +8073,9 @@
 			"requires": [
 				{
 					"type": "LA"
+				},
+				{
+					"type": "LA|XPHB"
 				}
 			],
 			"inherits": {

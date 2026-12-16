@@ -2533,7 +2533,7 @@ globalThis.Renderer = class {
 			}
 
 			default: {
-				const {name, source, displayText, others, page, hash, hashPreEncoded, pageHover, sourceHover, hashHover, hashPreEncodedHover, preloadId, linkText, subhashes, subhashesHover, isFauxPage} = Renderer.utils.getTagMeta(tag, text);
+				const {name, source, displayText, others, page, hash, hashPreEncoded, pageHover, sourceHover, hashHover, hashPreEncodedHover, preloadId, linkText, subhashes, subhashesHover, isFauxPage, isAllowRedirect} = Renderer.utils.getTagMeta(tag, text);
 
 				const fauxEntry = {
 					type: "link",
@@ -2559,6 +2559,7 @@ globalThis.Renderer = class {
 				if (linkText) fauxEntry.entry = linkText;
 				if (subhashes) fauxEntry.href.subhashes = subhashes;
 				if (subhashesHover) fauxEntry.href.hover.subhashes = subhashesHover;
+				if (isAllowRedirect) fauxEntry.href.hover.isAllowRedirect = isAllowRedirect;
 
 				this._recursiveRender(fauxEntry, textStack, meta);
 
@@ -2671,6 +2672,7 @@ globalThis.Renderer = class {
 			hash: procHash,
 			preloadId: entry.href.hover.preloadId,
 			isFauxPage: entry.href.hover.isFauxPage,
+			isAllowRedirect: entry.href.hover.isAllowRedirect,
 		});
 	}
 
@@ -3093,8 +3095,12 @@ Renderer.parseScaleDice = function (tag, text) {
 	return out;
 };
 
-Renderer.getAbilityData = function (abArr, {isOnlyShort, isCurrentLineage} = {}) {
+Renderer.getAbilityData = function (abArr, {isOnlyShort, isCurrentLineage = false, isBackgroundShortForm = false} = {}) {
 	if (isOnlyShort && isCurrentLineage) return new Renderer._AbilityData({asTextShort: "Lineage"});
+	if (isOnlyShort && isBackgroundShortForm) {
+		if (abArr.length === 2 && abArr[0].choose?.weighted?.from?.length === 3) return new Renderer._AbilityData({asTextShort: `Origin (${abArr[0].choose?.weighted?.from.map(it => it.uppercaseFirst()).join("/")})`});
+		if (abArr.length === 2 && abArr[0].choose?.weighted?.from?.length === 6) return new Renderer._AbilityData({asTextShort: `Origin (Any)`});
+	}
 
 	const outerStack = (abArr || [null]).map(it => Renderer.getAbilityData._doRenderOuter(it));
 	if (outerStack.length <= 1) return outerStack[0];
@@ -3566,9 +3572,6 @@ Renderer.utils = class {
 
 		const ptReprinted = ent.reprintedAs
 			.map(it => {
-				// Ignore '24+ reprints
-				if (it.edition && it.edition !== "classic") return "";
-
 				const uid = it.uid ?? it;
 				const tag_ = it.tag ?? tag;
 
@@ -3583,10 +3586,7 @@ Renderer.utils = class {
 
 				return `${Renderer.get().render(asTag)} in <i class="ve-help-subtle" title="${Parser.sourceJsonToFull(source).qq()}">${Parser.sourceJsonToAbv(source)}</i>`;
 			})
-			.filter(Boolean)
 			.join("; ");
-
-		if (!ptReprinted) return "";
 
 		return `Reprinted as ${ptReprinted}`;
 	}
@@ -4141,7 +4141,7 @@ Renderer.utils = class {
 	}
 
 	static getFluffTabContent ({entity, fluff, isImageTab = false}) {
-		Renderer.get().setFirstSection(true);
+		Renderer.get().setFirstSection(true).resetHeaderIndex();
 
 		return (fluff[isImageTab ? "images" : "entries"] || [])
 			.map((fluffEntry, ix) => {
@@ -4567,18 +4567,20 @@ Renderer.utils = class {
 			return isListMode ? "Special" : v;
 		}
 
-		static _getEntry_race ({v, isListMode, keyOptions}) {
+		static _getEntry_race ({v, isListMode, keyOptions, styleHint}) {
 			const parts = v.map((it, i) => {
 				if (isListMode) {
 					return `${it.name.toTitleCase()}${it.subrace != null ? ` (${it.subrace})` : ""}`;
 				} else {
 					const raceName = it.displayEntry
 						? it.displayEntry
-						: i === 0 ? it.name.toTitleCase() : it.name;
+						: (i === 0 || styleHint !== "classic")
+							? it.name.toTitleCase()
+							: it.name;
 					return `${raceName}${it.subrace != null ? ` (${it.subrace})` : ""}`;
 				}
 			});
-			return isListMode ? parts.join("/") : `${parts.joinConjunct(", ", " or ")}`;
+			return isListMode ? parts.join("/") : `${parts.joinConjunct(", ", " or ")}${styleHint === "one" ? " Species" : ""}`;
 		}
 
 		static _getEntry_background ({v, isListMode, keyOptions, styleHint}) {
@@ -4588,7 +4590,9 @@ Renderer.utils = class {
 				} else {
 					return it.displayEntry
 						? it.displayEntry
-						: i === 0 ? it.name.toTitleCase() : it.name;
+						: (i === 0 || styleHint !== "classic")
+							? it.name.toTitleCase()
+							: it.name;
 				}
 			});
 			return isListMode ? parts.join("/") : parts.joinConjunct(", ", " or ");
@@ -4766,7 +4770,7 @@ Renderer.utils = class {
 				return v.map(n => this._SCF_TYPE_TO_NAME[n] || `Spellcasting ${n.toTitleCase()}`).join("/");
 			}
 
-			const ptScfSuffix = "spellcasting focus";
+			const ptScfSuffix = styleHint === "classic" ? "spellcasting focus" : "{@variantrule Spellcasting Focus|XPHB}";
 			if (v === true) {
 				return `Ability to use a ${ptScfSuffix}`;
 			}
@@ -4776,11 +4780,11 @@ Renderer.utils = class {
 					if (!i) {
 						const a = Parser.getArticle(this._SCF_TYPE_TO_NAME[scf] || scf);
 						if (!this._SCF_TYPE_TO_NAME[scf]) return `${a} ${scf}`;
-						return `${a} {@item ${this._SCF_TYPE_TO_NAME[scf]}}`;
+						return `${a} {@item ${this._SCF_TYPE_TO_NAME[scf]}${styleHint === "classic" ? "" : "|XPHB"}}`;
 					}
 
 					if (!this._SCF_TYPE_TO_NAME[scf]) return scf;
-					return `{@item ${this._SCF_TYPE_TO_NAME[scf]}}`;
+					return `{@item ${this._SCF_TYPE_TO_NAME[scf]}${styleHint === "classic" ? "" : "|XPHB"}}`;
 				})
 				.joinConjunct(", ", " or ");
 
@@ -5239,7 +5243,7 @@ Renderer.utils = class {
 	}
 
 	static _getTagMeta_generic (tag, text) {
-		const {name, source, displayText, others} = DataUtil.generic.unpackUid(text, tag);
+		const {name, source, displayText, others, isAllowRedirect} = DataUtil.generic.unpackUid(text, tag);
 		const hash = UrlUtil.encodeForHash([name, source]);
 
 		const out = {
@@ -5256,6 +5260,8 @@ Renderer.utils = class {
 			linkText: null,
 
 			hashPreEncoded: true,
+
+			isAllowRedirect,
 		};
 
 		switch (tag) {
@@ -5285,6 +5291,7 @@ Renderer.utils = class {
 			case "@recipe": out.page = UrlUtil.PG_RECIPES; break;
 			case "@crochet": out.page = UrlUtil.PG_HOMECRAFTS; break;
 			case "@deck": out.page = UrlUtil.PG_DECKS; break;
+			case "@facility": out.page = UrlUtil.PG_BASTIONS; break;
 
 			case "@legroup": {
 				out.page = "legendaryGroup";
@@ -5382,8 +5389,6 @@ Renderer.utils = class {
 			case "@itemProperty": { out.isFauxPage = true; out.page = "itemProperty"; break; }
 			case "@itemMastery": { out.isFauxPage = true; out.page = "itemMastery"; break; }
 			case "@cite": { out.isFauxPage = true; out.page = "citation"; break; }
-			// (Stubbed, as unused in 2014)
-			case "@facility": { out.isFauxPage = true; out.page = "facility"; break; }
 
 			// TODO(Future) revise/expand
 			case "@backgroundFluff": { out.isFauxPage = true; out.page = "backgroundFluff"; break; }
@@ -5418,7 +5423,7 @@ Renderer.utils = class {
 			} else if (args.length === 2) {
 				const val = Renderer.utils._applyTemplate_getValue(ent, args[1]);
 				switch (args[0]) {
-					case "getFullImmRes": return Parser.getFullImmRes(val);
+					case "getFullImmRes": return Parser.getFullImmRes(val, {isTitleCase: VetoolsConfig.get("styleSwitcher", "style") === "one"});
 					default: throw new Error(`Unknown template function "${args[0]}"`);
 				}
 			} else throw new Error(`Unhandled number of arguments ${args.length}`);
@@ -6305,11 +6310,10 @@ Renderer.tag = class {
 		page = UrlUtil.PG_CONDITIONS_DISEASES;
 	};
 
-	// (Stubbed, as unused in 2014)
 	static TagFacility = class extends this._TagPipedDisplayTextThird {
 		tagName = "facility";
-		defaultSource = VeCt.STR_GENERIC;
-		page = "facility";
+		defaultSource = Parser.SRC_XDMG;
+		page = UrlUtil.PG_BASTIONS;
 	};
 
 	static TagFeat = class extends this._TagPipedDisplayTextThird {
@@ -6344,7 +6348,7 @@ Renderer.tag = class {
 
 	static TagItemMastery = class extends this._TagPipedDisplayTextThird {
 		tagName = "itemMastery";
-		defaultSource = VeCt.STR_GENERIC; // TODO(Future) adjust as/when these are published
+		defaultSource = Parser.SRC_XPHB;
 		page = "itemMastery";
 	};
 
@@ -7285,6 +7289,34 @@ class _RenderCompactFeatsImplClassic extends _RenderCompactFeatsImplBase {
 	}
 }
 
+class _RenderCompactFeatsImplOne extends _RenderCompactFeatsImplBase {
+	_style = "one";
+
+	/* -------------------------------------------- */
+
+	_getCompactRenderedString ({ent, renderer, opts}) {
+		const {
+			htmlPtIsExcluded,
+			htmlPtName,
+
+			htmlPtPrerequisites,
+
+			htmlPtEntries,
+		} = this._getCommonHtmlParts({
+			ent,
+			renderer,
+			opts,
+		});
+
+		return `
+			${htmlPtIsExcluded}
+			${htmlPtName}
+			${htmlPtPrerequisites ? `<tr><td colspan="6" class="ve-pb-2 ve-pt-0">${htmlPtPrerequisites}</td></tr>` : ""}
+			<tr><td colspan="6" class="ve-pb-2 ${htmlPtPrerequisites ? "" : "ve-pt-0"}">${htmlPtEntries}</td></tr>
+		`;
+	}
+}
+
 Renderer.feat = class {
 	static _mergeAbilityIncrease_getListItemText (abilityObj) {
 		return Renderer.feat._mergeAbilityIncrease_getText(abilityObj);
@@ -7388,6 +7420,7 @@ Renderer.feat = class {
 	/* -------------------------------------------- */
 
 	static _RENDER_CLASSIC = new _RenderCompactFeatsImplClassic();
+	static _RENDER_ONE = new _RenderCompactFeatsImplOne();
 
 	/**
 	 * @param ent
@@ -7399,6 +7432,7 @@ Renderer.feat = class {
 		const styleHint = VetoolsConfig.get("styleSwitcher", "style");
 		switch (styleHint) {
 			case "classic": return this._RENDER_CLASSIC.getCompactRenderedString(ent, opts);
+			case "one": return this._RENDER_ONE.getCompactRenderedString(ent, opts);
 			default: throw new Error(`Unhandled style "${styleHint}"!`);
 		}
 	}
@@ -7479,8 +7513,76 @@ class _RenderCompactClassesImplClassic extends _RenderCompactClassesImplBase {
 	}
 }
 
+class _RenderCompactClassesImplOne extends _RenderCompactClassesImplBase {
+	_style = "one";
+
+	/* -------------------------------------------- */
+
+	_getHtmlParts (
+		{
+			ent,
+			renderer,
+		},
+	) {
+		return {
+			htmlPtCoreTraits: this._getHtmlParts_coreTraits({ent}),
+		};
+	}
+
+	/* ----- */
+
+	_getHtmlParts_coreTraits ({ent, renderer}) {
+		const pts = [
+			Renderer.class.getHtmlPtPrimaryAbility(ent, {renderer, styleHint: this._style}),
+			Renderer.class.getHtmlPtHitPoints(ent, {renderer, styleHint: this._style}),
+			Renderer.class.getHtmlPtSavingThrows(ent, {renderer, styleHint: this._style}),
+			Renderer.class.getHtmlPtSkills(ent, {renderer, styleHint: this._style}),
+			Renderer.class.getHtmlPtWeaponProficiencies(ent, {renderer, styleHint: this._style}),
+			Renderer.class.getHtmlPtToolProficiencies(ent, {renderer, styleHint: this._style}),
+			Renderer.class.getHtmlPtArmorProficiencies(ent, {renderer, styleHint: this._style}),
+			Renderer.class.getHtmlPtStartingEquipment(ent, {renderer, styleHint: this._style}),
+		]
+			.filter(Boolean)
+			.join(`<div class="ve-py-1 ve-w-100"></div>`);
+
+		return `<tr><td colspan="6" class="ve-pb-2 ve-pt-0">
+			${pts}
+		</td></tr>`;
+	}
+
+	/* -------------------------------------------- */
+
+	_getCompactRenderedString ({ent, renderer, opts}) {
+		const {
+			htmlPtIsExcluded,
+			htmlPtName,
+
+			htmlPtEntries,
+		} = this._getCommonHtmlParts({
+			ent,
+			renderer,
+			opts,
+		});
+		const {
+			htmlPtCoreTraits,
+		} = this._getHtmlParts({
+			ent,
+			renderer,
+		});
+
+		return `
+			${htmlPtIsExcluded}
+			${htmlPtName}
+			${htmlPtCoreTraits}
+			<tr><td colspan="6" class="ve-py-0"><hr class="ve-hr-2"></td></tr>
+			<tr><td colspan="6" class="ve-pb-2 ve-pt-0">${htmlPtEntries}</td></tr>
+		`;
+	}
+}
+
 Renderer.class = class {
 	static _RENDER_CLASSIC = new _RenderCompactClassesImplClassic();
+	static _RENDER_ONE = new _RenderCompactClassesImplOne();
 
 	/**
 	 * @param ent
@@ -7494,20 +7596,54 @@ Renderer.class = class {
 		const styleHint = VetoolsConfig.get("styleSwitcher", "style");
 		switch (styleHint) {
 			case "classic": return this._RENDER_CLASSIC.getCompactRenderedString(ent, opts);
+			case "one": return this._RENDER_ONE.getCompactRenderedString(ent, opts);
 			default: throw new Error(`Unhandled style "${styleHint}"!`);
 		}
 	}
 
 	/* -------------------------------------------- */
 
-	static getHitDiceEntry (clsHd) { return clsHd ? `{@dice ${clsHd.number}d${clsHd.faces}||Hit die}` : null; }
+	/**
+	 * @param clsHd
+	 * @param {"classic" | null} styleHint
+	 */
+	static getHitDiceEntry (clsHd, {styleHint = null} = {}) {
+		if (!clsHd) return null;
 
-	static getHitPointsAtFirstLevel (clsHd) { return clsHd ? `${clsHd.number * clsHd.faces} + your Constitution modifier` : null; }
+		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
 
-	static getHitPointsAtHigherLevels (className, clsHd) {
-		return className && clsHd
-			? `${Renderer.get().render(Renderer.class.getHitDiceEntry(clsHd))} (or ${((clsHd.number * clsHd.faces) / 2 + 1)}) + your Constitution modifier per ${className} level after 1st`
-			: null;
+		return styleHint === "classic"
+			? `{@dice ${clsHd.number}d${clsHd.faces}||Hit die}`
+			: `{@dice ${clsHd.number}d${clsHd.faces}|${clsHd.number === 1 ? "" : clsHd.number}D${clsHd.faces}|Hit die}`;
+	}
+
+	/**
+	 * @param clsHd
+	 * @param {"classic" | null} styleHint
+	 */
+	static getHitPointsAtFirstLevel (clsHd, {styleHint = null} = {}) {
+		if (!clsHd) return null;
+
+		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
+
+		return styleHint === "classic"
+			? `${clsHd.number * clsHd.faces} + your Constitution modifier`
+			: `${clsHd.number * clsHd.faces} + Con. modifier`;
+	}
+
+	/**
+	 * @param className
+	 * @param clsHd
+	 * @param {"classic" | null} styleHint
+	 */
+	static getHitPointsAtHigherLevels (className, clsHd, {styleHint = null} = {}) {
+		if (!className || !clsHd) return null;
+
+		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
+
+		return styleHint === "classic"
+			? `${Renderer.get().render(Renderer.class.getHitDiceEntry(clsHd, {styleHint}))} (or ${((clsHd.number * clsHd.faces) / 2 + 1)}) + your Constitution modifier per ${className} level after 1st`
+			: `${Renderer.get().render(Renderer.class.getHitDiceEntry(clsHd, {styleHint}))} + your Con. modifier, or, ${((clsHd.number * clsHd.faces) / 2 + 1)} + your Con. modifier`;
 	}
 
 	/* -------------------------------------------- */
@@ -7519,14 +7655,36 @@ Renderer.class = class {
 	static getRenderedArmorProfs (armorProfs, {styleHint = null} = {}) {
 		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
 
-		return armorProfs
+		const [profsArmor, profsOther] = armorProfs
+			.segregate(it => ["light", "medium", "heavy"].includes(it));
+
+		const ptsArmor = profsArmor
+			.map((a, i, arr) => Renderer.get().render(`{@filter ${styleHint === "classic" ? a : a.toTitleCase()}${styleHint === "classic" || i === arr.length - 1 ? " armor" : ""}|items|type=${a} armor}`));
+
+		const ptsOther = profsOther
 			.map(a => {
 				if (a.full) return Renderer.get().render(a.full);
-				if (["light", "medium", "heavy"].includes(a)) return Renderer.get().render(`{@filter ${styleHint === "classic" ? a : a.toTitleCase()} armor|items|type=${a} armor}`);
-				if (a === "shield") return Renderer.get().render(`{@item shield|PHB|shields}`);
+				if (a === "shield") {
+					if (styleHint === "classic") Renderer.get().render(`{@item shield|PHB|shields}`);
+					return Renderer.get().render(`{@item shield|XPHB|Shields}`);
+				}
 				return Renderer.get().render(a);
-			})
-			.join(", ");
+			});
+
+		if (styleHint === "classic") {
+			return [
+				...ptsArmor,
+				...ptsOther,
+			]
+				.join(", ");
+		}
+
+		return [
+			ptsArmor.joinConjunct(", ", " and "),
+			...ptsOther,
+		]
+			.filter(Boolean)
+			.joinConjunct(", ", " and ");
 	}
 
 	/**
@@ -7536,16 +7694,34 @@ Renderer.class = class {
 	static getRenderedWeaponProfs (weaponProfs, {styleHint = null} = {}) {
 		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
 
-		return weaponProfs
+		const [profsSimpleMartial, profsOther] = weaponProfs
+			.segregate(it => ["simple", "martial"].includes(it));
+
+		const ptsSimpleMartial = profsSimpleMartial
+			.map((w, i, arr) => Renderer.get().render(`{@filter ${styleHint === "classic" ? w : w.toTitleCase()}${styleHint === "classic" || i === arr.length - 1 ? " weapons" : ""}|items|type=${w} weapon}`));
+
+		const ptsOther = profsOther
 			.map(w => {
-				if (["simple", "martial"].includes(w)) return Renderer.get().render(`{@filter ${styleHint === "classic" ? w : w.toTitleCase()} weapons|items|type=${w} weapon}`);
 				if (w.optional) return `<span class="ve-help ve-help--hover" title="Optional Proficiency">${Renderer.get().render(w.proficiency)}</span>`;
 				return Renderer.get().render(w);
-			})
-			.join(", ");
+			});
+
+		const pts = [
+			...ptsSimpleMartial,
+			...ptsOther,
+		];
+
+		return styleHint === "classic" ? pts.join(", ") : pts.joinConjunct(", ", " and ");
 	}
 
-	static getRenderedToolProfs (toolProfs) { return toolProfs.map(it => Renderer.get().render(it)).join(", "); }
+	/**
+	 * @param toolProfs
+	 * @param {"classic" | null} styleHint
+	 */
+	static getRenderedToolProfs (toolProfs, {styleHint = null} = {}) {
+		const pts = toolProfs.map(it => Renderer.get().render(it));
+		return styleHint === "classic" ? pts.join(", ") : pts.joinConjunct(", ", " and ");
+	}
 
 	/**
 	 * @param skills
@@ -7673,8 +7849,14 @@ Renderer.class = class {
 		return {_displayName: `Level ${ent.level}: ${ent._displayName || ent.name}`, ...ent};
 	}
 
-	static getDisplayNamedSubclassFeatureEntry (ent, {styleHint = null} = {}) {
+	static getDisplayNamedSubclassFeatureEntry (ent, {styleHint = null, isEditionMismatch = false} = {}) {
 		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
+
+		// N.b.: enabled for "classic" style to support viewing "one" classes in "classic" view...
+		if (/* styleHint === "classic" || */!ent.level || !ent.entries?.length) return ent;
+		// ...unless edition mismatch, as this suggests (a) existing text, and (b), features which may have
+		//   their levels otherwise mis-labelled.
+		if (isEditionMismatch) return ent;
 
 		const cpy = MiscUtil.copyFast(ent);
 		cpy.entries = cpy.entries
@@ -7885,8 +8067,13 @@ class _RenderCompactSubclassesImplClassic extends _RenderCompactSubclassesImplBa
 	_style = "classic";
 }
 
+class _RenderCompactSubclassesImplOne extends _RenderCompactSubclassesImplBase {
+	_style = "one";
+}
+
 Renderer.subclass = class {
 	static _RENDER_CLASSIC = new _RenderCompactSubclassesImplClassic();
+	static _RENDER_ONE = new _RenderCompactSubclassesImplOne();
 
 	/**
 	 * @param ent
@@ -7898,6 +8085,7 @@ Renderer.subclass = class {
 		const styleHint = VetoolsConfig.get("styleSwitcher", "style");
 		switch (styleHint) {
 			case "classic": return this._RENDER_CLASSIC.getCompactRenderedString(ent, opts);
+			case "one": return this._RENDER_ONE.getCompactRenderedString(ent, opts);
 			default: throw new Error(`Unhandled style "${styleHint}"!`);
 		}
 	}
@@ -8048,8 +8236,13 @@ class _RenderCompactSpellsImplClassic extends _RenderCompactSpellsImplBase {
 	_style = "classic";
 }
 
+class _RenderCompactSpellsImplOne extends _RenderCompactSpellsImplBase {
+	_style = "one";
+}
+
 Renderer.spell = class {
 	static _RENDER_CLASSIC = new _RenderCompactSpellsImplClassic();
+	static _RENDER_ONE = new _RenderCompactSpellsImplOne();
 
 	/**
 	 * @param ent
@@ -8060,6 +8253,7 @@ Renderer.spell = class {
 		const styleHint = VetoolsConfig.get("styleSwitcher", "style");
 		switch (styleHint) {
 			case "classic": return this._RENDER_CLASSIC.getCompactRenderedString(ent, opts);
+			case "one": return this._RENDER_ONE.getCompactRenderedString(ent, opts);
 			default: throw new Error(`Unhandled style "${styleHint}"!`);
 		}
 	}
@@ -8777,6 +8971,10 @@ class _RenderCompactOptionalfeaturesImplClassic extends _RenderCompactOptionalfe
 	_style = "classic";
 }
 
+class _RenderCompactOptionalfeaturesImplOne extends _RenderCompactOptionalfeaturesImplBase {
+	_style = "one";
+}
+
 Renderer.optionalfeature = class {
 	static getListPrerequisiteLevelText (prerequisites) {
 		if (!prerequisites || !prerequisites.some(it => it.level)) return "\u2014";
@@ -8839,6 +9037,7 @@ Renderer.optionalfeature = class {
 	/* -------------------------------------------- */
 
 	static _RENDER_CLASSIC = new _RenderCompactOptionalfeaturesImplClassic();
+	static _RENDER_ONE = new _RenderCompactOptionalfeaturesImplOne();
 
 	/**
 	 * @param ent
@@ -8850,6 +9049,7 @@ Renderer.optionalfeature = class {
 		const styleHint = VetoolsConfig.get("styleSwitcher", "style");
 		switch (styleHint) {
 			case "classic": return this._RENDER_CLASSIC.getCompactRenderedString(ent, opts);
+			case "one": return this._RENDER_ONE.getCompactRenderedString(ent, opts);
 			default: throw new Error(`Unhandled style "${styleHint}"!`);
 		}
 	}
@@ -9038,8 +9238,13 @@ Renderer.race = class {
 			// FIXME(Deprecated) Backwards compatibility for old race data; remove at some point
 			if (race.size && typeof race.size === "string") race.size = [race.size];
 
-			// Ignore `"lineage": true`, as it is only used for filters
-			if (race.lineage && race.lineage !== true) {
+			if (
+				race.lineage
+				// Ignore `"lineage": true`, as it is only used for filters
+				&& race.lineage !== true
+				// Only generate ability/language data on legacy entries
+				&& (race.edition === "classic" || race.edition == null)
+			) {
 				race = MiscUtil.copyFast(race);
 
 				if (race.lineage === "VRGR") {
@@ -13656,7 +13861,7 @@ class _RenderCompactBestiaryImplBase {
 			return `<td colspan="2">
 				${Renderer.monster.getChallengeRatingPart(mon, {styleHint: this._style})}
 				${opts.isShowScalers && !opts.isScaledCr && Parser.isValidCr(mon.cr ? (mon.cr.cr || mon.cr) : null) ? `
-				<button title="Scale Creature By CR (Highly Experimental; based on the &quot;Monster Statistics by Challenge Rating&quot; table in the Dungeon Master's Guide, page 274)" class="mon__btn-scale-cr ve-btn ve-btn-xs ve-btn-default ve-print__hidden">
+				<button title="Scale Creature By CR (Highly Experimental; based on the &quot;Monster Statistics by Challenge Rating&quot; table in the Dungeon Master's Guide (2014), page 274)" class="mon__btn-scale-cr ve-btn ve-btn-xs ve-btn-default ve-print__hidden">
 					<span class="glyphicon glyphicon-signal"></span>
 				</button>
 				` : ""}
@@ -13705,7 +13910,7 @@ class _RenderCompactBestiaryImplBase {
 	}
 
 	_getCommonHtmlParts_tools ({mon, renderer}) {
-		return mon.tool ? `<p><b>Tools</b> ${Renderer.monster.getToolsString(renderer, mon)}</p>` : "";
+		return mon.tool ? `<p><b>Tools</b> ${Renderer.monster.getToolsString(renderer, mon, {styleHint: this._style})}</p>` : "";
 	}
 
 	_getCommonHtmlParts_vulnerabilities ({mon}) {
@@ -14011,6 +14216,187 @@ class _RenderCompactBestiaryImplClassic extends _RenderCompactBestiaryImplBase {
 	}
 }
 
+class _RenderCompactBestiaryImplOne extends _RenderCompactBestiaryImplBase {
+	_style = "one";
+
+	/* -------------------------------------------- */
+
+	_getHtmlParts (
+		{
+			mon,
+			renderer,
+
+			entsTrait,
+		},
+	) {
+		return {
+			htmlPtSavingThrows: this._getHtmlParts_savingThrows({mon, renderer}),
+
+			htmlPtImmunities: this._getHtmlParts_immunities({mon}),
+			htmlPtGear: this._getHtmlParts_gear({mon}),
+
+			htmlPtTraits: this._getHtmlParts_traits({mon, renderer, entsTrait}),
+		};
+	}
+
+	/* ----- */
+
+	_getHtmlParts_savingThrows ({mon, renderer}) {
+		if (!mon.save?.special) return "";
+		return `<p><b>Saving Throws</b> ${Renderer.monster.getSave(renderer, "special", mon.save.special)}</p>`;
+	}
+
+	_getHtmlParts_immunities ({mon}) {
+		const pt = Renderer.monster.getImmunitiesCombinedPart(mon);
+		if (!pt) return "";
+		return `<p><b title="Immunities">Imm.</b> ${pt}</p>`;
+	}
+
+	_getHtmlParts_gear ({mon}) {
+		const pt = Renderer.monster.getGearPart(mon);
+		if (!pt) return "";
+		return `<p><b>Gear</b> ${pt}</p>`;
+	}
+
+	/* ----- */
+
+	_getHtmlParts_traits ({mon, renderer, entsTrait}) {
+		return Renderer.monster.getCompactRenderedStringSection({
+			ent: {...mon, trait: entsTrait},
+			renderer,
+			title: "Traits",
+			key: "trait",
+			depth: 2,
+			styleHint: this._style,
+		});
+	}
+
+	/* -------------------------------------------- */
+
+	_getCompactRenderedString ({mon, renderer, opts}) {
+		const {
+			isInlinedToken,
+
+			isShowCrScaler,
+			isShowSpellLevelScaler,
+			isShowClassLevelScaler,
+			classLevelScalerClass,
+		} = this._getFlags({mon, opts});
+
+		const {
+			entsTrait,
+			entsAction,
+			entsBonusAction,
+			entsReaction,
+			entsLegendaryAction,
+			entsMythicAction,
+			legGroup,
+		} = Renderer.monster.getSubEntries(mon, {renderer});
+
+		const {
+			htmlPtIsExcluded,
+			htmlPtName,
+			htmlPtSizeTypeAlignment,
+
+			htmlPtAttributeHeaders,
+			htmlPtAttributeValues,
+
+			htmlPtAbilityScores,
+
+			htmlPtsResources,
+			htmlPtSkills,
+			htmlPtTools,
+			htmlPtVulnerabilities,
+			htmlPtResistances,
+			htmlPtSenses,
+			htmlPtLanguages,
+
+			htmlPtActions,
+			htmlPtBonusActions,
+			htmlPtReactions,
+			htmlPtLegendaryActions,
+			htmlPtMythicActions,
+
+			htmlPtLairActions,
+			htmlPtRegionalEffects,
+
+			htmlPtVariants,
+		} = this._getCommonHtmlParts({
+			mon,
+			renderer,
+			opts,
+
+			isInlinedToken,
+
+			isShowCrScaler,
+			isShowSpellLevelScaler,
+			isShowClassLevelScaler,
+			classLevelScalerClass,
+
+			entsTrait,
+			entsAction,
+			entsBonusAction,
+			entsReaction,
+			entsLegendaryAction,
+			entsMythicAction,
+			legGroup,
+		});
+
+		const {
+			htmlPtSavingThrows,
+
+			htmlPtImmunities,
+			htmlPtGear,
+
+			htmlPtTraits,
+		} = this._getHtmlParts({
+			mon,
+			renderer,
+
+			isInlinedToken,
+
+			entsTrait,
+		});
+
+		return `
+			${htmlPtIsExcluded}
+			${htmlPtName}
+			<tr><td colspan="6" class="ve-pt-0 ve-pb-1"><div class="ve-tbl-border ve-tbl-border--small"></div></td></tr>
+			${htmlPtSizeTypeAlignment}
+			<tr><td colspan="6">
+				<table class="ve-w-100 ve-summary-noback ve-relative ve-table-layout-fixed ve-my-1">
+					${htmlPtAttributeHeaders}
+					${htmlPtAttributeValues}
+				</table>
+			</td></tr>
+			${htmlPtAbilityScores}
+			<tr><td colspan="6">
+				<div class="ve-rd__compact-stat ve-mt-2">
+					${htmlPtsResources.join("")}
+					${htmlPtSavingThrows}
+					${htmlPtSkills}
+					${htmlPtTools}
+					${htmlPtVulnerabilities}
+					${htmlPtResistances}
+					${htmlPtImmunities}
+					${htmlPtGear}
+					${htmlPtSenses}
+					${htmlPtLanguages}
+				</div>
+			</td></tr>
+			${htmlPtTraits}
+			${htmlPtActions}
+			${htmlPtBonusActions}
+			${htmlPtReactions}
+			${htmlPtLegendaryActions}
+			${htmlPtMythicActions}
+			${htmlPtLairActions}
+			${htmlPtRegionalEffects}
+			${htmlPtVariants}
+		`;
+	}
+}
+
 Renderer.monster = class {
 	static CHILD_PROPS = ["action", "bonus", "reaction", "trait", "legendary", "mythic", "variant", "spellcasting"];
 	static CHILD_PROPS__SPELLCASTING_DISPLAY_AS = ["trait", "action", "bonus", "reaction", "legendary", "mythic"];
@@ -14061,10 +14447,20 @@ Renderer.monster = class {
 		const legendaryNameTitle = Renderer.monster.getShortName(mon, {isTitleCase: true, isUseDisplayName});
 		const proPossessive = Renderer.monster.getPronounPossessive(mon);
 
-		const legendaryActionsLairCondition = mon.legendaryActionsLairCondition || `in ${proPossessive} lair`;
+		if (styleHint === "classic") {
+			const legendaryActionsLairCondition = mon.legendaryActionsLairCondition || `in ${proPossessive} lair`;
+			return {
+				entries: [
+					`${legendaryNameTitle} can take ${legendaryActions} legendary action${legendaryActions > 1 ? "s" : ""}${legendaryActionsLair !== legendaryActions ? ` (or ${legendaryActionsLair} when ${legendaryActionsLairCondition})` : ""}, choosing from the options below. Only one legendary action can be used at a time and only at the end of another creature's turn. ${legendaryNameTitle} regains spent legendary actions at the start of ${proPossessive} turn.`,
+				],
+			};
+		}
+
+		const legendaryNameOther = Renderer.monster.getShortName(mon, {isUseDisplayName});
+		const legendaryActionsLairCondition = mon.legendaryActionsLairCondition || "in Lair";
 		return {
 			entries: [
-				`${legendaryNameTitle} can take ${legendaryActions} legendary action${legendaryActions > 1 ? "s" : ""}${legendaryActionsLair !== legendaryActions ? ` (or ${legendaryActionsLair} when ${legendaryActionsLairCondition})` : ""}, choosing from the options below. Only one legendary action can be used at a time and only at the end of another creature's turn. ${legendaryNameTitle} regains spent legendary actions at the start of ${proPossessive} turn.`,
+				`{@note Legendary Action Uses: ${legendaryActions}${legendaryActionsLair !== legendaryActions ? ` (${legendaryActionsLair} ${legendaryActionsLairCondition})` : ""}. Immediately after another creature's turn, ${legendaryNameOther} can expend a use to take one of the following actions. ${legendaryNameTitle} regains all expended uses at the start of each of ${proPossessive} turns.}`,
 			],
 		};
 	}
@@ -14552,17 +14948,16 @@ Renderer.monster = class {
 
 	/**
 	 * @param {object} mon
-	 * @param {"classic" | null} styleHint
+	 * @param {"classic" | "one" | null} styleHint
 	 * @param {boolean} isPlainText
 	 * @return {string}
 	 */
 	static getChallengeRatingPart (mon, {styleHint = null, isPlainText = false} = {}) {
 		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
 
-		if (mon.cr == null) return "\u2014";
-
 		switch (styleHint) {
 			case "classic": return this._getChallengeRatingPart_classic({mon, isPlainText});
+			case "one": return this._getChallengeRatingPart_one({mon, isPlainText});
 			default: throw new Error(`Unhandled style "${styleHint}"!`);
 		}
 	}
@@ -14609,6 +15004,75 @@ Renderer.monster = class {
 			.joinConjunct(", ", " or ");
 	}
 
+	static _getChallengeRatingPart_one ({mon, isPlainText = false} = {}) {
+		const crBase = mon.cr?.cr ?? mon.cr;
+		const xpBase = mon.cr?.xp ?? (Parser.crToNumber(crBase) < VeCt.CR_CUSTOM ? Parser.crToXpNumber(crBase) : 0);
+
+		const ptsXp = Parser.crToNumber(mon.cr) >= VeCt.CR_CUSTOM
+			? [
+				xpBase,
+			]
+			// TODO(ODND) speculative text; revise
+			: [
+				xpBase ? xpBase.toLocaleStringVe() : null,
+				Renderer.monster.hasMythicActions(mon) ? `${(mon.cr?.xpMythic ?? xpBase * 2).toLocaleStringVe()} as a mythic encounter` : null,
+			]
+				.filter(Boolean);
+
+		if (mon.cr != null && typeof mon.cr !== "string") {
+			if (mon.cr.lair || mon.cr.xpLair) ptsXp.push(`${(mon.cr.xpLair ? mon.cr.xpLair.toLocaleStringVe() : null) || Parser.crToXp(mon.cr.lair)} in lair`);
+			if (mon.cr.coven || mon.cr.xpCoven) ptsXp.push(`${(mon.cr.xpCoven ? mon.cr.xpCoven.toLocaleStringVe() : null) || Parser.crToXp(mon.cr.coven)} when part of a coven`);
+		}
+
+		const ptPbVal = Renderer.monster.getPbPart(mon, {isPlainText});
+
+		const ptParens = [
+			ptsXp.length ? `XP ${ptsXp.joinConjunct(", ", ", or ", true)}` : "",
+			ptPbVal ? `${isPlainText ? "PB" : `<span title="Proficiency Bonus">PB</span>`} ${ptPbVal}` : "",
+		]
+			.filter(Boolean)
+			.join("; ");
+
+		return `${crBase || "None"}${ptParens ? ` (${ptParens})` : ""}`;
+	}
+
+	/* -------------------------------------------- */
+
+	static getImmunitiesCombinedPart (mon, {isPlainText = false} = {}) {
+		if (!mon.immune && !mon.conditionImmune) return "";
+
+		const ptImmune = mon.immune ? Parser.getFullImmRes(mon.immune, {isTitleCase: true, isPlainText}) : "";
+		const ptConditionImmune = mon.conditionImmune ? Parser.getFullCondImm(mon.conditionImmune, {isTitleCase: true, isPlainText}) : "";
+
+		const hasSemi = ptImmune && ptConditionImmune && (ptImmune.includes(";") || ptConditionImmune.includes(";"));
+		const joiner = !hasSemi || !isPlainText ? "; " : `<span class="ve-italic">;</span> `;
+
+		return [ptImmune, ptConditionImmune].filter(Boolean).join(joiner);
+	}
+
+	/* -------------------------------------------- */
+
+	static getGearPart (mon, {renderer = null} = {}) {
+		if (!mon.gear?.length && !mon.attachedItems?.length) return "";
+
+		renderer ||= Renderer.get();
+		return (mon.gear || mon.attachedItems)
+			.map(ref => {
+				const uid = ref.item || ref;
+				const quantity = ref.quantity || 1;
+
+				const unpacked = DataUtil.proxy.unpackUid("item", uid, "item");
+				unpacked.name = unpacked.name.toTitleCase();
+				const uidTitle = DataUtil.proxy.getUid("item", unpacked, {isMaintainCase: true});
+
+				if (quantity === 1) return renderer.render(`{@item ${uidTitle}${ref.displayName ? `|${ref.displayName}` : ""}}`);
+
+				const displayName = ref.displayName || unpacked.name.toPlural();
+				return renderer.render(`${Parser.numberToText(quantity)} {@item ${uidTitle}|${displayName}}`);
+			})
+			.join(", ");
+	}
+
 	/* -------------------------------------------- */
 
 	static getRenderWithPlugins ({renderer, mon, fn}) {
@@ -14636,6 +15100,7 @@ Renderer.monster = class {
 	}
 
 	static _RENDER_CLASSIC = new _RenderCompactBestiaryImplClassic();
+	static _RENDER_ONE = new _RenderCompactBestiaryImplOne();
 
 	/**
 	 * @param ent
@@ -14651,6 +15116,7 @@ Renderer.monster = class {
 		const styleHint = VetoolsConfig.get("styleSwitcher", "style");
 		switch (styleHint) {
 			case "classic": return this._RENDER_CLASSIC.getCompactRenderedString(ent, opts);
+			case "one": return this._RENDER_ONE.getCompactRenderedString(ent, opts);
 			default: throw new Error(`Unhandled style "${styleHint}"!`);
 		}
 	}
@@ -14776,9 +15242,71 @@ Renderer.monster = class {
 		<tr>${infosAbilitiesRemaining.map(({entry}) => `<td class="ve-text-center">${renderer.render(entry)}</td>`).join("")}</tr>`;
 	}
 
+	static _ABILITY_ROW_STYLE_TO_CLASS_SCORE = {
+		"physical": "ve-stats__disp-as-score--physical",
+		"mental": "ve-stats__disp-as-score--mental",
+	};
+
+	static _ABILITY_ROW_STYLE_TO_CLASS_BONUS = {
+		"physical": "ve-stats__disp-as-bonus--physical",
+		"mental": "ve-stats__disp-as-bonus--mental",
+	};
+
+	static _getRenderedAbilityScores_one ({mon, renderer}) {
+		renderer ||= Renderer.get();
+
+		const {infosAbilities, entriesSpecial} = this.getAbilityScoresRenderableEntriesMeta(mon, {styleHint: "one"});
+		const ptSpecial = entriesSpecial.map(entry => `<tr><td colspan="6">${renderer.render(entry)}</td></tr>`).join("");
+
+		// e.g. "Behemoth" (XUA2026VillainousOptions)
+		if (infosAbilities.every(info => info.isSpecial)) return ptSpecial;
+
+		const ptHeaders = Array.from(
+			{length: 14},
+			(_, i) => {
+				const colClass = i % 5 === 0
+					? "ve-stats-tbl-ability-scores__lbl-abv"
+					: i % 5 === 4 ? "ve-stats-tbl-ability-scores__lbl-spacer" : "ve-stats-tbl-ability-scores__lbl-score";
+				return `<td class="${colClass}"><div class="ve-muted ve-text-center ve-small-caps ve-no-wrap">${i % 5 === 2 ? "mod" : i % 5 === 3 ? "save" : ""}</div></td>`;
+			},
+		)
+			.join("");
+
+		const ptsCells = infosAbilities
+			.flatMap(({abv, entryScore, entryBonus, entrySave}, i) => {
+				const styleName = i < 3 ? "physical" : "mental";
+				const styleClassNameScore = this._ABILITY_ROW_STYLE_TO_CLASS_SCORE[styleName];
+				const styleClassNameBonus = this._ABILITY_ROW_STYLE_TO_CLASS_BONUS[styleName];
+
+				return [
+					`<td class="ve-stats-tbl-ability-scores__lbl-abv ${styleClassNameScore} ve-stats__disp-as-score--label"><div class="ve-bold ve-small-caps ve-text-right">${abv.toTitleCase()}</div></td>`,
+					`<td class="ve-stats-tbl-ability-scores__lbl-score ${styleClassNameScore}"><div class="ve-text-center">${renderer.render(entryScore)}</div></td>`,
+					`<td class="ve-stats-tbl-ability-scores__lbl-score ${styleClassNameBonus}"><div class="ve-text-center">${renderer.render(entryBonus)}</div></td>`,
+					`<td class="ve-stats-tbl-ability-scores__lbl-score ${styleClassNameBonus}"><div class="ve-text-center">${renderer.render(entrySave)}</div></td>`,
+					i % 3 !== 2 ? `<td class="ve-stats-tbl-ability-scores__lbl-spacer"><div></div></td>` : "",
+				];
+			});
+
+		const ptsCellsPhysical = ptsCells.slice(0, 14);
+		const ptsCellsMental = ptsCells.slice(14);
+
+		return `
+		<tr><td colspan="6" class="ve-pt-0 ve-pb-3">
+			<table class="ve-w-100">
+				<tbody>
+					<tr>${ptHeaders}</tr>
+					<tr>${ptsCellsPhysical.join("")}</tr>
+					<tr>${ptsCellsMental.join("")}</tr>
+				</tbody>
+			</table>
+		</td></tr>
+
+		${ptSpecial}`;
+	}
+
 	/**
 	 * @param {object}} mon
-	 * @param {"classic" | null} styleHint
+	 * @param {"classic" | "one" | null} styleHint
 	 * @param {?Renderer} renderer
 	 */
 	static getRenderedAbilityScores (mon, {styleHint = null, renderer = null} = {}) {
@@ -14786,6 +15314,7 @@ Renderer.monster = class {
 
 		switch (styleHint) {
 			case "classic": return Renderer.monster._getRenderedAbilityScores_classic({mon, renderer});
+			case "one": return Renderer.monster._getRenderedAbilityScores_one({mon, renderer});
 			default: throw new Error(`Unhandled style "${styleHint}"!`);
 		}
 	}
@@ -14939,7 +15468,7 @@ Renderer.monster = class {
 
 	/* -------------------------------------------- */
 
-	static _TOOL_PROF_TO_SOURCE = {
+	static _TOOL_PROF_TO_SOURCE__CLASSIC = {
 		"vehicles": false,
 		"vehicles (air)": false,
 		"vehicles (land)": false,
@@ -14947,8 +15476,14 @@ Renderer.monster = class {
 		"vehicles (space)": false,
 	};
 
-	static getToolsString (renderer, mon) {
+	static _TOOL_PROF_TO_SOURCE__ONE = {
+		"playing card set": {name: "Playing Cards"},
+	};
+
+	static getToolsString (renderer, mon, {styleHint = null} = {}) {
 		if (!mon.tool) return "";
+
+		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
 
 		return Object.entries(mon.tool)
 			.map(([uid, bonus]) => {
@@ -14957,10 +15492,10 @@ Renderer.monster = class {
 					return `${renderer.render(`{@item ${name.toTitleCase()}|${source}} {@d20 ${bonus}||${name.toTitleCase()}}`)}`;
 				}
 
-				const mapping = Renderer.monster._TOOL_PROF_TO_SOURCE[uid];
+				const mapping = Renderer.monster._TOOL_PROF_TO_SOURCE__CLASSIC[uid] ?? Renderer.monster._TOOL_PROF_TO_SOURCE__ONE[uid];
 				if (mapping === false) return `${uid.toTitleCase()} ${renderer.render(`{@d20 ${bonus}||${uid.toTitleCase()}}`)}`;
 
-				const itemFaux = mapping || {name: uid.toTitleCase(), source: Parser.SRC_PHB};
+				const itemFaux = {name: uid.toTitleCase(), source: styleHint === "one" ? Parser.SRC_XPHB : Parser.SRC_PHB, ...(mapping || {})};
 
 				return `${renderer.render(`{@item ${itemFaux.name.toTitleCase()}|${itemFaux.source}} {@d20 ${bonus}||${itemFaux.name.toTitleCase()}}`)}`;
 			})
@@ -16195,6 +16730,8 @@ Renderer.item = class {
 	static _createSpecificVariants (baseItems, genericVariants, opts) {
 		opts = opts || {};
 
+		const styleHint = VetoolsConfig.get("styleSwitcher", "style");
+
 		const genericAndSpecificVariants = [];
 		baseItems.forEach((curBaseItem) => {
 			curBaseItem._category = "Basic";
@@ -16203,6 +16740,8 @@ Renderer.item = class {
 			if (curBaseItem.packContents) return; // e.g. "Arrows (20)"
 
 			genericVariants.forEach((curGenericVariant) => {
+				if (!Renderer.item._createSpecificVariants_isEditionMatch({curBaseItem, curGenericVariant, styleHint})) return;
+
 				if (!Renderer.item._createSpecificVariants_hasRequiredProperty(curBaseItem, curGenericVariant)) return;
 				if (Renderer.item._createSpecificVariants_hasExcludedProperty(curBaseItem, curGenericVariant)) return;
 
@@ -16210,6 +16749,42 @@ Renderer.item = class {
 			});
 		});
 		return genericAndSpecificVariants;
+	}
+
+	/* ----- */
+
+	/**
+	 * When creating specific variants, the application of "classic" and "one" editions
+	 *  goes by the following logic:
+	 *
+	 * |  B. Item | Gen. Var | Apply | Example
+	 * |----------|----------|-------|----------------------------------------
+	 * |     null |     null |     X | "Fool's Blade|BMT" -> "Pitchfork|ToB3-Lairs"
+	 * |  classic |     null |       | "Fool's Blade|BMT" -> "Longsword|PHB"
+	 * |      one |     null |     X | "Fool's Blade|BMT" -> "Longsword|XPHB"
+	 * |     null |  classic |     X | "+1 Weapon|DMG" -> "Pitchfork|ToB3-Lairs" -- TODO(Future): consider cutting this, with a homebrew tag migration
+	 * |  classic |  classic |     X | "+1 Weapon|DMG" -> "Longsword|PHB"
+	 * |      one |  classic |       | "+1 Weapon|DMG" -> "Longsword|XPHB"
+	 * |     null |      one |     X | "+1 Weapon|XDMG" -> "Pitchfork|ToB3-Lairs"
+	 * |  classic |      one |       | "+1 Weapon|XDMG" -> "Longsword|PHB"
+	 * |      one |      one |     X | "+1 Weapon|XDMG" -> "Longsword|XPHB"
+	 *
+	 * This aims to minimize spamming near-duplicates, while preserving as many '14 items as possible.
+	 */
+	static _createSpecificVariants_isEditionMatch ({curBaseItem, curGenericVariant, styleHint}) {
+		if (MiscUtil.isNearStrictlyEqual(curBaseItem.edition, curGenericVariant.edition)) return true;
+
+		// For e.g. Plutonium use, at the user's preference, invert the filter and prefer "classic" edition
+		if (globalThis.IS_VTT && styleHint === "classic") {
+			if (curBaseItem.edition === "one") return false;
+			if (curBaseItem.edition == null) return true;
+			if (curBaseItem.edition === "classic") return curGenericVariant.edition !== "one";
+		}
+
+		if (curBaseItem.edition === "classic") return false;
+		if (curBaseItem.edition == null) return true;
+		if (curBaseItem.edition === "one") return curGenericVariant.edition !== "classic";
+		throw new Error(`Unhandled edition combination "${curBaseItem.edition}"/"${curGenericVariant.edition}" for base item "${curBaseItem.name}" and generic variant "${curGenericVariant.name}"!`);
 	}
 
 	/* ----- */
@@ -16408,7 +16983,12 @@ Renderer.item = class {
 			(specificVariant.lootTables = specificVariant.lootTables || []).push(...opts.linkedLootTables[specificVariant.source][specificVariant.name]);
 		}
 
-		if (baseItem.source !== Parser.SRC_PHB && baseItem.source !== Parser.SRC_DMG) {
+		if (
+			baseItem.source !== Parser.SRC_PHB
+			&& baseItem.source !== Parser.SRC_XPHB
+			&& baseItem.source !== Parser.SRC_DMG
+			&& baseItem.source !== Parser.SRC_XDMG
+		) {
 			Renderer.item._initFullEntries(specificVariant);
 			specificVariant._fullEntries.unshift({
 				type: "wrapper",
@@ -16622,7 +17202,10 @@ Renderer.item = class {
 		if (itemTypeAbv === Parser.ITM_TYP_ABV__LIGHT_ARMOR || itemTypeAbv === Parser.ITM_TYP_ABV__MEDIUM_ARMOR || itemTypeAbv === Parser.ITM_TYP_ABV__HEAVY_ARMOR) {
 			if (item.stealth) {
 				Renderer.item._initFullEntries(item);
-				item._fullEntries.push({type: "wrapper", wrapped: "The wearer has disadvantage on Dexterity ({@skill Stealth}) checks.", data: {[VeCt.ENTDATA_ITEM_MERGED_ENTRY_TAG]: "type"}});
+				const wrapped = styleHint === "classic"
+					? "The wearer has disadvantage on Dexterity ({@skill Stealth}) checks."
+					: "The wearer has {@variantrule Disadvantage|XPHB} on Dexterity ({@skill Stealth|XPHB}) checks.";
+				item._fullEntries.push({type: "wrapper", wrapped, data: {[VeCt.ENTDATA_ITEM_MERGED_ENTRY_TAG]: "type"}});
 			}
 			if (itemTypeAbv === Parser.ITM_TYP_ABV__HEAVY_ARMOR && item.strength) {
 				Renderer.item._initFullEntries(item);
@@ -16633,30 +17216,46 @@ Renderer.item = class {
 			if (item._isItemGroup) {
 				if (item.scfType === "arcane" && item.source !== Parser.SRC_ERLW) {
 					Renderer.item._initFullEntries(item);
-					item._fullEntries.push({type: "wrapper", wrapped: "An arcane focus is a special item\u2014an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item\u2014designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus.", data: {[VeCt.ENTDATA_ITEM_MERGED_ENTRY_TAG]: "type.SCF"}});
+					const wrapped = styleHint === "classic"
+						? "An arcane focus is a special item\u2014an orb, a crystal, a rod, a specially constructed staff, a wand-like length of wood, or some similar item\u2014designed to channel the power of arcane spells. A {@class sorcerer}, {@class warlock}, or {@class wizard} can use such an item as a spellcasting focus."
+						: "An Arcane Focus takes a specific form and is bejeweled or carved to channel arcane magic. A {@class Sorcerer|XPHB}, {@class Warlock|XPHB}, or {@class Wizard|XPHB} can use such an item as a {@variantrule Spellcasting Focus|XPHB}.";
+					item._fullEntries.push({type: "wrapper", wrapped, data: {[VeCt.ENTDATA_ITEM_MERGED_ENTRY_TAG]: "type.SCF"}});
 				}
 				if (item.scfType === "druid") {
 					Renderer.item._initFullEntries(item);
-					item._fullEntries.push({type: "wrapper", wrapped: "A druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A druid can use such an object as a spellcasting focus.", data: {[VeCt.ENTDATA_ITEM_MERGED_ENTRY_TAG]: "type.SCF"}});
+					const wrapped = styleHint === "classic"
+						? "A druidic focus might be a sprig of mistletoe or holly, a wand or scepter made of yew or another special wood, a staff drawn whole out of a living tree, or a totem object incorporating feathers, fur, bones, and teeth from sacred animals. A {@class druid} can use such an object as a spellcasting focus."
+						: "A Druidic Focus takes a specific form and is carved, tied with ribbon, or painted to channel primal magic. A {@class Druid|XPHB} or {@class Ranger|XPHB} can use such an object as a {@variantrule Spellcasting Focus|XPHB}.";
+					item._fullEntries.push({type: "wrapper", wrapped, data: {[VeCt.ENTDATA_ITEM_MERGED_ENTRY_TAG]: "type.SCF"}});
 				}
 				if (item.scfType === "holy") {
 					Renderer.item._initFullEntries(item);
-					item._fullEntries.push({type: "wrapper", wrapped: "A holy symbol is a representation of a god or pantheon. It might be an amulet depicting a symbol representing a deity, the same symbol carefully engraved or inlaid as an emblem on a shield, or a tiny box holding a fragment of a sacred relic. A cleric or paladin can use a holy symbol as a spellcasting focus. To use the symbol in this way, the caster must hold it in hand, wear it visibly, or bear it on a shield.", data: {[VeCt.ENTDATA_ITEM_MERGED_ENTRY_TAG]: "type.SCF"}});
+					const wrapped = styleHint === "classic"
+						? "A holy symbol is a representation of a god or pantheon. It might be an amulet depicting a symbol representing a deity, the same symbol carefully engraved or inlaid as an emblem on a shield, or a tiny box holding a fragment of a sacred relic. A cleric or paladin can use a holy symbol as a spellcasting focus. To use the symbol in this way, the caster must hold it in hand, wear it visibly, or bear it on a shield."
+						: "A Holy Symbol takes a specific form and is bejeweled or painted to channel divine magic. A {@class Cleric|XPHB} or {@class Paladin|XPHB} can use a Holy Symbol as a {@variantrule Spellcasting Focus|XPHB}.";
+					item._fullEntries.push({type: "wrapper", wrapped, data: {[VeCt.ENTDATA_ITEM_MERGED_ENTRY_TAG]: "type.SCF"}});
 				}
 			} else {
 				if (item.scfType === "arcane") {
 					Renderer.item._initFullEntries(item);
-					item._fullEntries.push({type: "wrapper", wrapped: "An arcane focus is a special item designed to channel the power of arcane spells. A sorcerer, warlock, or wizard can use such an item as a spellcasting focus.", data: {[VeCt.ENTDATA_ITEM_MERGED_ENTRY_TAG]: "type.SCF"}});
+					const wrapped = styleHint === "classic"
+						? "An arcane focus is a special item designed to channel the power of arcane spells. A {@class sorcerer}, {@class warlock}, or {@class wizard} can use such an item as a spellcasting focus."
+						: "An Arcane Focus takes a specific form and is bejeweled or carved to channel arcane magic. A {@class Sorcerer|XPHB}, {@class Warlock|XPHB}, or {@class Wizard|XPHB} can use such an item as a {@variantrule Spellcasting Focus|XPHB}.";
+					item._fullEntries.push({type: "wrapper", wrapped, data: {[VeCt.ENTDATA_ITEM_MERGED_ENTRY_TAG]: "type.SCF"}});
 				}
 				if (item.scfType === "druid") {
 					Renderer.item._initFullEntries(item);
-					item._fullEntries.push({type: "wrapper", wrapped: "A druid can use this object as a spellcasting focus.", data: {[VeCt.ENTDATA_ITEM_MERGED_ENTRY_TAG]: "type.SCF"}});
+					const wrapped = styleHint === "classic"
+						? "A {@class druid} can use this object as a spellcasting focus."
+						: "A Druidic Focus takes a specific form and is carved, tied with ribbon, or painted to channel primal magic. A {@class Druid|XPHB} or {@class Ranger|XPHB} can use such an object as a {@variantrule Spellcasting Focus|XPHB}.";
+					item._fullEntries.push({type: "wrapper", wrapped, data: {[VeCt.ENTDATA_ITEM_MERGED_ENTRY_TAG]: "type.SCF"}});
 				}
 				if (item.scfType === "holy") {
 					Renderer.item._initFullEntries(item);
-
-					item._fullEntries.push({type: "wrapper", wrapped: "A holy symbol is a representation of a god or pantheon.", data: {[VeCt.ENTDATA_ITEM_MERGED_ENTRY_TAG]: "type.SCF"}});
-					item._fullEntries.push({type: "wrapper", wrapped: "A cleric or paladin can use a holy symbol as a spellcasting focus. To use the symbol in this way, the caster must hold it in hand, wear it visibly, or bear it on a shield.", data: {[VeCt.ENTDATA_ITEM_MERGED_ENTRY_TAG]: "type.SCF"}});
+					const wrapped = styleHint === "classic"
+						? "A holy symbol is a representation of a god or pantheon. A {@class cleric} or {@class paladin} can use a holy symbol as a spellcasting focus. To use the symbol in this way, the caster must hold it in hand, wear it visibly, or bear it on a shield."
+						: "A Holy Symbol takes a specific form and is bejeweled or painted to channel divine magic. A {@class Cleric|XPHB} or {@class Paladin|XPHB} can use a Holy Symbol as a {@variantrule Spellcasting Focus|XPHB}.";
+					item._fullEntries.push({type: "wrapper", wrapped, data: {[VeCt.ENTDATA_ITEM_MERGED_ENTRY_TAG]: "type.SCF"}});
 				}
 			}
 		}
@@ -16718,6 +17317,9 @@ Renderer.item = class {
 			item._attunementCategory = [attunementCategory, attunementCategoryAlt];
 		}
 
+		// bake in rarity-based value
+		Renderer.item._enhanceItem_mutItemRarityValue({item, styleHint});
+
 		// handle item groups
 		if (item._isItemGroup && item.items?.length && !item.itemsHidden) {
 			Renderer.item._initFullEntries(item);
@@ -16776,6 +17378,25 @@ Renderer.item = class {
 					},
 				},
 			);
+	}
+
+	// See: XDMG, p217
+	static _RARITY_TO_VALUE = {
+		"common": 100_00,
+		"uncommon": 400_00,
+		"rare": 4000_00,
+		"very rare": 40_000_00,
+		"legendary": 200_000_00,
+		"artifact": null,
+	};
+
+	static _enhanceItem_mutItemRarityValue ({item, styleHint}) {
+		if (styleHint === "classic") return;
+
+		const valueFromRarity = this._RARITY_TO_VALUE[item.valueRarity || item.rarity];
+		if (!valueFromRarity) return;
+
+		item._valueFromRarity = valueFromRarity;
 	}
 
 	static unenhanceItem (item) {
@@ -17374,8 +17995,11 @@ Renderer.vehicle = class {
 					? `[{@b Speed} ${ent.pace * 10} ft.]`
 					: null,
 				entryTravelPaceNoteTitle: ent.pace != null
-					? `Based on "Special Travel Pace," DMG p242`
+					? VetoolsConfig.get("styleSwitcher", "style") === "classic"
+						? `Based on "Special Travel Pace," ${Parser.sourceJsonToAbv(Parser.SRC_DMG)} p242`
+						: `Based on "Travel Pace," ${Parser.sourceJsonToAbv(Parser.SRC_XDMG)} p39`
 					: null,
+				entryInitiative: ent.initiative ? `{@b Initiative} {@initiative ${ent.initiative}}` : null,
 
 				entriesOtherActions: entriesOtherActions.length ? entriesOtherActions : null,
 				entriesOtherOthers: entriesOtherOthers.length ? entriesOtherOthers : null,
@@ -17505,6 +18129,7 @@ Renderer.vehicle = class {
 			return `<tr><td colspan="6" class="ve-pb-2">
 				${entriesMetaShip.entryCreatureCapacity ? `<div>${Renderer.get().render(entriesMetaShip.entryCreatureCapacity)}</div>` : ""}
 				${entriesMetaShip.entryCargoCapacity ? `<div>${Renderer.get().render(entriesMetaShip.entryCargoCapacity)}</div>` : ""}
+				${entriesMetaShip.entryInitiative ? `<div>${Renderer.get().render(entriesMetaShip.entryInitiative)}</div>` : ""}
 				${entriesMetaShip.entryTravelPace ? `<div>${Renderer.get().render(entriesMetaShip.entryTravelPace)}</div>` : ""}
 				${entriesMetaShip.entryTravelPaceNote ? `<div class="ve-muted ve-small ve-help-subtle ve-ml-2" ${entriesMetaShip.entryTravelPaceNoteTitle ? `title="${Renderer.stripTags(entriesMetaShip.entryTravelPaceNote).qq()}"` : ""}>${Renderer.get().render(entriesMetaShip.entryTravelPaceNote)}</div>` : ""}
 			</td></tr>`;
@@ -17861,7 +18486,9 @@ Renderer.vehicle = class {
 				entryHitPoints: `{@b Hit Points} ${ent.hp.hp}${ptDtMt ? ` (${ptDtMt})` : ""}`,
 				entrySpeed: `{@b Speed} ${ent.speed} ft.`,
 				entrySpeedNote: `[{@b Travel Pace} ${Math.floor(ent.speed / 10)} miles per hour (${Math.floor(ent.speed * 24 / 10)} miles per day)]`,
-				entrySpeedNoteTitle: `Based on "Special Travel Pace," DMG p242`,
+				entrySpeedNoteTitle: VetoolsConfig.get("styleSwitcher", "style") === "classic"
+					? `Based on "Special Travel Pace," ${Parser.sourceJsonToAbv(Parser.SRC_DMG)} p242`
+					: `Based on "Travel Pace," ${Parser.sourceJsonToAbv(Parser.SRC_XDMG)} p39`,
 			};
 		}
 	};
@@ -18713,6 +19340,168 @@ Renderer.deck = class {
 	}
 };
 
+Renderer.facility = class {
+	static _getFacilityRenderableEntriesMeta_space ({ent}) {
+		if (!ent.space) return null;
+		return ent.space.map(spc => Renderer.facility._getSpaceEntry(spc, {isIncludeCostTime: ent.facilityType === "basic"})).joinConjunct(", ", " or ");
+	}
+
+	static _getFacilityRenderableEntriesMeta_hirelings ({ent}) {
+		if (!ent.hirelings) return null;
+
+		const out = ent.hirelings
+			.map(hire => {
+				const ptSpace = hire.space ? ` {@style (${hire.space.toTitleCase()})|muted}` : "";
+
+				if (hire.exact != null) return `${hire.exact}${ptSpace}`;
+				if (hire.min != null && hire.max != null) return `${hire.min}\u2013${hire.max}${ptSpace}`;
+				if (hire.min != null) return `${hire.min}+ (see below${ptSpace ? ";" : ""}${ptSpace})`;
+
+				return null;
+			})
+			.filter(Boolean)
+			.joinConjunct(", ", " or ");
+
+		if (out) return out;
+		return null;
+	}
+
+	static _getFacilityRenderableEntriesMeta_orders ({ent}) {
+		if (!ent.orders) return null;
+		return ent.orders.map(it => it.toTitleCase()).joinConjunct(", ", " or ");
+	}
+
+	static getFacilityRenderableEntriesMeta (ent) {
+		const entsList = [];
+
+		if (ent.prerequisite) {
+			entsList.push({
+				type: "item",
+				name: `Prerequisite:`,
+				entry: Renderer.utils.prerequisite.getEntry(ent.prerequisite, {styleHint: "one", isSkipPrefix: true}),
+			});
+		} else if (ent.facilityType !== "basic") {
+			entsList.push({type: "item", name: `Prerequisite:`, entry: "None"});
+		}
+
+		const entrySpace = this._getFacilityRenderableEntriesMeta_space({ent});
+		if (entrySpace) entsList.push({type: "item", name: `Space:`, entry: entrySpace});
+
+		const entryHirelings = this._getFacilityRenderableEntriesMeta_hirelings({ent});
+		if (entryHirelings) entsList.push({type: "item", name: `Hirelings:`, entry: entryHirelings});
+
+		const entryOrders = this._getFacilityRenderableEntriesMeta_orders({ent});
+		if (entryOrders) entsList.push({type: "item", name: `Order${ent.orders.length !== 1 ? "s" : ""}:`, entry: entryOrders});
+
+		return {
+			entryLevel: ent.level ? `{@i Level ${ent.level} Bastion Facility}` : null,
+			entriesDescription: [
+				entsList.length
+					? {
+						type: "list",
+						style: "list-hang-notitle",
+						items: entsList,
+					}
+					: null,
+				...(ent.entries || []),
+			]
+				.filter(Boolean),
+			entrySpace,
+			entryHirelings,
+			entryOrders,
+		};
+	}
+
+	static _SPACE_PROGRESSION = ["cramped", "roomy", "vast"];
+
+	static _SPACE_TO_SQUARES = {
+		"cramped": 4,
+		"roomy": 16,
+		"vast": 36,
+	};
+
+	static _SPACE_TO_COST_TIME_BASIC = {
+		"cramped": {cost: 500, time: 20},
+		"roomy": {cost: 1000, time: 45},
+		"vast": {cost: 3000, time: 125},
+	};
+
+	static _getSpaceEntry (spc, {isIncludeCostTime = false} = {}) {
+		const sq = Renderer.facility._SPACE_TO_SQUARES[spc];
+
+		const ptAdditional = [
+			sq ? `{@tip ${sq} sq|${sq} squares}` : null,
+			Renderer.facility._getSpaceEntry_getPriceTimeEntry({spc, isIncludeCostTime}),
+		]
+			.filter(Boolean)
+			.join("; ");
+		const ptSuffix = ptAdditional ? ` {@style [${ptAdditional}]|muted;small}` : "";
+
+		return [spc.toTitleCase(), ptSuffix].filter(Boolean).join(" ");
+	}
+
+	static _getSpaceEntry_getPriceTimeEntry ({spc, isIncludeCostTime}) {
+		if (!isIncludeCostTime) return null;
+		const costTimeInfo = Renderer.facility._SPACE_TO_COST_TIME_BASIC[spc];
+		if (costTimeInfo == null) return null;
+
+		const {cost, time} = costTimeInfo;
+
+		const ptTxt = `${cost} GP, ${time} days`;
+		const ptTipBasic = `${cost} GP and ${time} days to add`;
+
+		const spcPrev = Renderer.facility._SPACE_PROGRESSION[Renderer.facility._SPACE_PROGRESSION.indexOf(spc) - 1];
+		const costTimeInfoPrev = Renderer.facility._SPACE_TO_COST_TIME_BASIC[spcPrev];
+		if (!spcPrev || !costTimeInfoPrev) return `{@tip ${ptTxt}|${ptTipBasic}}`;
+
+		const {cost: costPrev, time: timePrev} = costTimeInfoPrev;
+
+		return `{@tip ${ptTxt}|${ptTipBasic}, or, ${cost - costPrev} GP and ${time - timePrev} days to expand from a ${spcPrev.toTitleCase()} facility}`;
+	}
+
+	/* -------------------------------------------- */
+
+	static getCompactRenderedString (ent) {
+		const entriesMeta = Renderer.facility.getFacilityRenderableEntriesMeta(ent);
+
+		const ptLevel = entriesMeta.entryLevel ? `<tr><td colspan="6" class="ve-pb-2 ve-pt-0">${Renderer.get().render(entriesMeta.entryLevel, 2)}</td></tr>` : "";
+		const ptEntries = entriesMeta.entriesDescription.map(entry => `<div class="ve-my-1p">${Renderer.get().render(entry, 2)}</div>`).join("");
+
+		return `
+			${Renderer.utils.getNameTr(ent)}
+			${ptLevel}
+			${ptEntries ? `<tr><td colspan="6" class="ve-pb-2">${ptEntries}</td></tr>` : ""}
+		`;
+	}
+
+	/* -------------------------------------------- */
+
+	static pGetFluff (ent) {
+		return Renderer.utils.pGetFluff({
+			entity: ent,
+			fluffProp: "facilityFluff",
+		});
+	}
+};
+
+Renderer.bastion = class {
+	static getCompactRenderedString (ent) {
+		switch (ent.__prop) {
+			case "facility": return Renderer.facility.getCompactRenderedString(ent);
+			default: throw new Error(`Unhandled prop "${ent.__prop}"`);
+		}
+	}
+
+	/* -------------------------------------------- */
+
+	static pGetFluff (ent) {
+		switch (ent.__prop) {
+			case "facility": return Renderer.facility.pGetFluff(ent);
+			default: throw new Error(`Unhandled prop "${ent.__prop}"`);
+		}
+	}
+};
+
 Renderer.skill = class {
 	static getSkillRenderableEntriesMeta (ent) {
 		return {
@@ -19139,6 +19928,8 @@ Renderer.generic = class {
 	static getRenderableDurationEntriesMeta (durations, {styleHint} = {}) {
 		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
 
+		const ptSrcStatus = styleHint === "classic" ? "" : `|${Parser.SRC_XPHB}`;
+
 		let hasSubOr = false;
 
 		const outParts = durations
@@ -19147,12 +19938,12 @@ Renderer.generic = class {
 
 				switch (duration.type) {
 					case "special":
-						if (duration.concentration) return `{@status Concentration}`;
+						if (duration.concentration) return `{@status Concentration${ptSrcStatus}}`;
 						return `Special${ptCondition}`;
 					case "instant":
 						return `Instantaneous${ptCondition}`;
 					case "timed":
-						return `${duration.concentration ? `{@status Concentration}, ` : ""}${duration.concentration ? "u" : duration.duration.upTo ? "U" : ""}${duration.concentration || duration.duration.upTo ? "p to " : ""}${duration.duration.amount} ${duration.duration.amount === 1 ? duration.duration.type : `${duration.duration.type}s`}${ptCondition}`;
+						return `${duration.concentration ? `{@status Concentration${ptSrcStatus}}, ` : ""}${duration.concentration ? "u" : duration.duration.upTo ? "U" : ""}${duration.concentration || duration.duration.upTo ? "p to " : ""}${duration.duration.amount} ${duration.duration.amount === 1 ? duration.duration.type : `${duration.duration.type}s`}${ptCondition}`;
 					case "permanent": {
 						if (!duration.ends) return `Permanent${ptCondition}`;
 
@@ -19185,6 +19976,56 @@ Renderer.generic = class {
 		if (ent.tokenHref) return Renderer.utils.getEntryMediaUrl(ent, "tokenHref", "img", {isUrlEncode});
 		if (isIgnoreImplicit) return null;
 		return Renderer.get().getMediaUrl("img", `${mediaDir}/${ent.source}/${Parser.nameToTokenName(ent.name, {isUrlEncode})}.webp`);
+	}
+};
+
+Renderer.redirect = class {
+	static _P_LOADING_VERSION_REDIRECT_LOOKUP = null;
+	static _VERSION_REDIRECT_LOOKUP = null;
+
+	static async pInit () {
+		this._P_LOADING_VERSION_REDIRECT_LOOKUP ||= DataUtil.loadJSON(`${Renderer.get().baseUrl}data/generated/gendata-tag-redirects.json`);
+		const lookup = await this._P_LOADING_VERSION_REDIRECT_LOOKUP;
+		this._VERSION_REDIRECT_LOOKUP ||= lookup;
+	}
+
+	static async pGetRedirectByHash (page, hash) {
+		await this.pInit();
+		return this.getRedirectByHash(page, hash);
+	}
+
+	static async pGetRedirectByUid (prop, uid) {
+		await this.pInit();
+		return this.getRedirectByUid(prop, uid);
+	}
+
+	/* -------------------------------------------- */
+
+	static getRedirectByHash (page, hash) {
+		if (!this._VERSION_REDIRECT_LOOKUP) throw new Error(`Not initialized!`);
+
+		const fromLookup = MiscUtil.get(this._VERSION_REDIRECT_LOOKUP, page, hash);
+		if (!fromLookup) return null;
+
+		const hashNxt = fromLookup.hash || fromLookup;
+		const pageNxt = fromLookup.page || page;
+		const decodedNxt = UrlUtil.autoDecodeHash(hashNxt, {page: pageNxt});
+
+		const pagePropsNxt = UrlUtil.PAGE_TO_PROPS[pageNxt] || [pageNxt];
+		if (pagePropsNxt.some(prop => ExcludeUtil.isExcluded(hashNxt, prop, decodedNxt.source, {isNoCount: true}))) return null;
+
+		return {page: pageNxt, hash: hashNxt, source: decodedNxt.source, name: decodedNxt.name};
+	}
+
+	static getRedirectByUid (prop, uid) {
+		const page = UrlUtil.PROP_TO_PAGE[prop];
+		if (!page) throw new Error(`Unhandled prop "${prop}"`);
+
+		const tag = Parser.getPropTag(prop);
+		const unpacked = DataUtil.proxy.unpackUid(prop, uid, tag, {isLower: true});
+		const hash = UrlUtil.URL_TO_HASH_BUILDER[prop](unpacked);
+
+		return this.getRedirectByHash(page, hash);
 	}
 };
 
@@ -19404,6 +20245,7 @@ Renderer.hover = class {
 			hash,
 			preloadId = null,
 			isFauxPage = false,
+			isAllowRedirect = false,
 		},
 	) {
 		return [
@@ -19418,6 +20260,7 @@ Renderer.hover = class {
 			`data-vet-hash="${hash.qq()}"`,
 			preloadId != null ? `data-vet-preload-id="${`${preloadId}`.qq()}"` : "",
 			isFauxPage ? `data-vet-is-faux-page="true"` : "",
+			isAllowRedirect ? `data-vet-is-allow-redirect="true"` : "",
 			Renderer.hover.getPreventTouchString(),
 		]
 			.filter(Boolean)
@@ -19431,6 +20274,7 @@ Renderer.hover = class {
 			hash: ele.getAttribute("data-vet-hash"),
 			preloadId: ele.getAttribute("data-vet-preload-id"),
 			isFauxPage: ele.getAttribute("data-vet-is-faux-page") === "true",
+			isAllowRedirect: ele.getAttribute("data-vet-is-allow-redirect") === "true",
 		};
 	}
 
@@ -19511,6 +20355,13 @@ Renderer.hover = class {
 	}
 
 	/* -------------------------------------------- */
+
+	static async _pGetLinkContentInfo_pGetLinkVersionRedirectMeta ({page, source, hash, preloadId, customHashId, isAllowRedirect}) {
+		if (!isAllowRedirect || preloadId || customHashId) return null;
+		if (VetoolsConfig.get("styleSwitcher", "style") === "classic") return null;
+
+		return Renderer.redirect.pGetRedirectByHash(page, hash);
+	}
 
 	static _pGetLinkContentInfo_doVerifyToRender ({toRender, page, source, hash, preloadId, customHashId, isFluff}) {
 		if (toRender) return;
@@ -19709,6 +20560,9 @@ Renderer.hover = class {
 		let {page, source, hash} = linkData;
 		const {preloadId, customHashId, isFauxPage, isAllowRedirect} = linkData;
 
+		const redirectMeta = await this._pGetLinkContentInfo_pGetLinkVersionRedirectMeta({page, source, hash, preloadId, customHashId, isAllowRedirect});
+		if (redirectMeta != null) ({page, source, hash} = redirectMeta);
+
 		const toRender = await this._pGetLinkContentInfo_pGetToRender({isFluff, page, source, hash, preloadId, customHashId});
 
 		return {page, source, hash, isFauxPage, isFluff, toRender};
@@ -19764,6 +20618,7 @@ Renderer.hover = class {
 				preloadId: opts.preloadId,
 				customHashId: opts.customHashId,
 				isFauxPage: !!opts.isFauxPage,
+				isAllowRedirect: !!opts.isAllowRedirect,
 			};
 		}
 
@@ -20968,6 +21823,7 @@ Renderer.hover = class {
 			case UrlUtil.PG_CLASS_SUBCLASS_FEATURES: return Renderer.hover.getGenericCompactRenderedString.bind(Renderer.hover);
 			case UrlUtil.PG_CREATURE_FEATURES: return Renderer.hover.getGenericCompactRenderedString.bind(Renderer.hover);
 			case UrlUtil.PG_DECKS: return Renderer.deck.getCompactRenderedString.bind(Renderer.deck);
+			case UrlUtil.PG_BASTIONS: return Renderer.bastion.getCompactRenderedString.bind(Renderer.bastion);
 			// region props
 			case "classfeature":
 			case "classFeature":

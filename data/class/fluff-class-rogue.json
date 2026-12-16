@@ -319,6 +319,101 @@
 					"height": 1000
 				}
 			]
+		},
+		{
+			"name": "Rogue",
+			"source": "XPHB",
+			"entries": [
+				{
+					"type": "section",
+					"name": "Rogue",
+					"source": "XPHB",
+					"page": 128,
+					"entries": [
+						"Rogues rely on cunning, stealth, and their foes' vulnerabilities to get the upper hand in any situation. They have a knack for finding the solution to just about any problem. A few even learn magical tricks to supplement their other abilities. Many Rogues focus on stealth and deception, while others refine skills that help them in a dungeon environment, such as climbing, finding and disarming traps, and opening locks.",
+						"In combat, Rogues prioritize subtle strikes over brute strength. They would rather make one precise strike than wear an opponent down with a barrage of blows.",
+						"Some Rogues began their careers as criminals, while others used their cunning to fight crime. Whatever a Rogue's relation to the law, no common criminal or officer of the law can match the subtle brilliance of the greatest Rogues."
+					]
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Rogue.webp"
+					},
+					"width": 1700,
+					"height": 2255,
+					"title": "A Dexterous Expert in Stealth and Subterfuge",
+					"credit": "Aurore Folny"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/099-04-014.cunning-rogue.webp"
+					},
+					"width": 1843,
+					"height": 1440,
+					"credit": "Bryan Sola"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/101-04-016.rogue-v-dragon.webp"
+					},
+					"width": 1843,
+					"height": 1440,
+					"credit": "Billy Christian"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/104-04-019.sneak-attack.webp"
+					},
+					"width": 1959,
+					"height": 1440,
+					"credit": "Evyn Fong"
+				}
+			]
+		},
+		{
+			"name": "Rogue",
+			"source": "WoW",
+			"entries": [
+				{
+					"type": "section",
+					"name": "Rogue",
+					"entries": [
+						"Rogues are lethal assassins and masters of stealth, whose preferred tactics include ambushes from the shadows, lethally precise strikes, and combinations of attacks that soften the enemy up for a killing blow. For many rogues, their only code of conduct is their employment contract, and their honor is purchased in gold. Others are loyal to organizations such as Stormwind's shadowy SI:7, the rebellious Defias Brotherhood, or the Deathstalkers among the Forsaken."
+					]
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/WoW/Rogue.webp"
+					},
+					"width": 1700,
+					"height": 709,
+					"title": "Worgen Rogue",
+					"credit": "Blizzard Artist, Glenn Rane"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/WoW/Rogue Crest.webp"
+					},
+					"width": 1700,
+					"height": 588
+				}
+			]
 		}
 	],
 	"subclassFluff": [
@@ -447,6 +542,125 @@
 					},
 					"width": 800,
 					"height": 1016
+				}
+			]
+		},
+		{
+			"name": "Arcane Trickster",
+			"shortName": "Arcane Trickster",
+			"source": "XPHB",
+			"className": "Rogue",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Arcane Trickster Rogue.webp"
+					},
+					"width": 850,
+					"height": 2022,
+					"title": "Arcane Trickster Subclass",
+					"credit": "Nathaniel Himawan"
+				}
+			]
+		},
+		{
+			"name": "Assassin",
+			"shortName": "Assassin",
+			"source": "XPHB",
+			"className": "Rogue",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Assassin Rogue.webp"
+					},
+					"width": 850,
+					"height": 2098,
+					"title": "Assassin Subclass",
+					"credit": "Ignatius Budi"
+				}
+			]
+		},
+		{
+			"name": "Soulknife",
+			"shortName": "Soulknife",
+			"source": "XPHB",
+			"className": "Rogue",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Soulknife Rogue.webp"
+					},
+					"width": 850,
+					"height": 1939,
+					"title": "Soulknife Subclass",
+					"credit": "Yuhong Ding"
+				}
+			]
+		},
+		{
+			"name": "Thief",
+			"shortName": "Thief",
+			"source": "XPHB",
+			"className": "Rogue",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Thief Rogue.webp"
+					},
+					"width": 850,
+					"height": 2360,
+					"title": "Thief Subclass",
+					"credit": "Jodie Muir"
+				}
+			]
+		},
+		{
+			"name": "Scion of the Three",
+			"shortName": "Scion of the Three",
+			"source": "FRHoF",
+			"className": "Rogue",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/FRHoF/Scion of the Three Rogue.webp"
+					},
+					"width": 850,
+					"height": 2009,
+					"credit": "Tneh Keong"
+				}
+			]
+		},
+		{
+			"name": "Phantom",
+			"shortName": "Phantom",
+			"source": "RHW",
+			"className": "Rogue",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/RHW/Phantom Rogue.webp"
+					},
+					"width": 850,
+					"height": 1668,
+					"title": "Phantom Rogue",
+					"credit": "Ignatius Budi"
 				}
 			]
 		}

@@ -111,7 +111,7 @@ export class SpellBuilder extends BuilderBase {
 				fromClassList: [
 					{
 						name: "Wizard",
-						source: Parser.SRC_PHB,
+						source: VetoolsConfig.get("styleSwitcher", "style") === SITE_STYLE__CLASSIC ? Parser.SRC_PHB : Parser.SRC_XPHB,
 					},
 				],
 			},
@@ -213,12 +213,15 @@ export class SpellBuilder extends BuilderBase {
 		this.__getDurationInput(cb).vee.appendTo(detailsTab.wrpTab);
 		BuilderUi.getStateIptEntries("Text", cb, this._state, {fnPostProcess: BuilderUi.fnPostProcessDice}, "entries").vee.appendTo(detailsTab.wrpTab);
 		const iptEntriesHigherLevelMeta = BuilderUi.getStateIptEntries(
-			"&quot;At Higher Levels&quot; Text",
+			"&quot;Higher-Level Spell Slot&quot; Text",
 			cb,
 			this._state,
 			{
 				nullable: true,
-				withHeader: "At Higher Levels",
+				fnGetHeader: state => {
+					if (this._meta.styleHint === "classic") return "At Higher Levels";
+					return state.level === 0 ? "Cantrip Upgrade" : "Using a Higher-Level Spell Slot";
+				},
 				fnPostProcess: BuilderUi.fnPostProcessDice,
 				asMeta: true,
 			},
@@ -391,7 +394,7 @@ export class SpellBuilder extends BuilderBase {
 			.vee.onn("change", () => doUpdateState())
 			.vee.val(os && os.page ? os.page : null);
 
-		const compSelSource = this._getCompSelSource("otherSourceSources", doUpdateState, os ? os.source.escapeQuotes() : Parser.SRC_PHB);
+		const compSelSource = this._getCompSelSource("otherSourceSources", doUpdateState, os ? os.source.escapeQuotes() : this._meta.styleHint === SITE_STYLE__CLASSIC ? Parser.SRC_PHB : Parser.SRC_XPHB);
 
 		const out = {getOtherSource};
 
@@ -811,8 +814,12 @@ export class SpellBuilder extends BuilderBase {
 	}
 
 	__getClassesInputs (cb) {
-		const DEFAULT_CLASS = {name: "Wizard", source: Parser.SRC_PHB};
-		const DEFAULT_SUBCLASS = {name: "Evocation", source: Parser.SRC_PHB};
+		const DEFAULT_CLASS = this._meta.styleHint === SITE_STYLE__CLASSIC
+			? {name: "Wizard", source: Parser.SRC_PHB}
+			: {name: "Wizard", source: Parser.SRC_XPHB};
+		const DEFAULT_SUBCLASS = this._meta.styleHint === SITE_STYLE__CLASSIC
+			? {name: "Evocation", shortName: "Evocation", source: Parser.SRC_PHB}
+			: {name: "Evoker", shortName: "Evoker", source: Parser.SRC_XPHB};
 
 		const [rowCls, rowInnerCls] = BuilderUi.getLabelledRowTuple("Classes", {isMarked: true});
 		const [rowSc, rowInnerSc] = BuilderUi.getLabelledRowTuple("Subclasses", {isMarked: true});
@@ -952,7 +959,7 @@ export class SpellBuilder extends BuilderBase {
 	}
 
 	__getRaces (cb) {
-		const [row, rowInner] = BuilderUi.getLabelledRowTuple("Races", {isMarked: true});
+		const [row, rowInner] = BuilderUi.getLabelledRowTuple("Species", {isMarked: true});
 
 		const doUpdateState = () => {
 			const races = raceRows.map(row => row.getRace()).filter(Boolean);
@@ -973,7 +980,7 @@ export class SpellBuilder extends BuilderBase {
 		doRefresh();
 
 		const wrpBtnAdd = veT`<div></div>`.vee.appendTo(rowInner);
-		veT`<button class="ve-btn ve-btn-xs ve-btn-default">Add Race</button>`
+		veT`<button class="ve-btn ve-btn-xs ve-btn-default">Add Species</button>`
 			.vee.appendTo(wrpBtnAdd)
 			.vee.onn("click", () => {
 				this.__getRaces__getRaceRow(doUpdateState, raceRows, null).wrp.vee.appendTo(wrpRows);
@@ -1007,8 +1014,8 @@ export class SpellBuilder extends BuilderBase {
 			.vee.onn("change", () => doUpdateState())
 			.vee.val(race ? race.baseName : null);
 
-		const compSelSource = this._getCompSelSource("raceSources", doUpdateState, race ? race.source : Parser.SRC_PHB);
-		const compSelSourceBase = this._getCompSelSource("baseRaceSources", doUpdateState, race && race.baseSource ? race.baseSource : Parser.SRC_PHB);
+		const compSelSource = this._getCompSelSource("raceSources", doUpdateState, race ? race.source : this._meta.styleHint === SITE_STYLE__CLASSIC ? Parser.SRC_PHB : Parser.SRC_XPHB);
+		const compSelSourceBase = this._getCompSelSource("baseRaceSources", doUpdateState, race && race.baseSource ? race.baseSource : this._meta.styleHint === SITE_STYLE__CLASSIC ? Parser.SRC_PHB : Parser.SRC_XPHB);
 
 		const out = {getRace};
 
@@ -1020,7 +1027,7 @@ export class SpellBuilder extends BuilderBase {
 			<div class="ve-flex-v-center ve-mb-2"><span class="ve-mr-2 mkbru__sub-name--33 ve-help" title="For example, the &quot;Elf&quot; base race has a source of &quot;${Parser.SRC_PHB}&quot;">Base Source</span>${compSelSourceBase.getWrp()}</div>
 			${wrpBtnRemove}
 		</div>`;
-		this.constructor.getBtnRemoveRow(doUpdateState, raceRows, out, wrp, "Race").vee.appendTo(wrpBtnRemove);
+		this.constructor.getBtnRemoveRow(doUpdateState, raceRows, out, wrp, "Species").vee.appendTo(wrpBtnRemove);
 
 		out.wrp = wrp;
 		raceRows.push(out);
@@ -1075,7 +1082,7 @@ export class SpellBuilder extends BuilderBase {
 			.vee.onn("change", () => doUpdateState())
 			.vee.val(identObj ? identObj.name : null);
 
-		const compSelSource = this._getCompSelSource(propTracker, doUpdateState, identObj ? identObj.source : Parser.SRC_PHB);
+		const compSelSource = this._getCompSelSource(propTracker, doUpdateState, identObj ? identObj.source : this._meta.styleHint === SITE_STYLE__CLASSIC ? Parser.SRC_PHB : Parser.SRC_XPHB);
 
 		const out = {getIdentObject};
 

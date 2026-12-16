@@ -5,12 +5,17 @@ class BackgroundSublistManager extends SublistManager {
 		return [
 			new SublistCellTemplate({
 				name: "Name",
-				css: "ve-bold ve-col-4 ve-pl-0 ve-pr-1",
+				css: "ve-bold ve-col-3 ve-pl-0 ve-pr-1",
+				colStyle: "",
+			}),
+			new SublistCellTemplate({
+				name: "Ability",
+				css: "ve-col-5 ve-px-1",
 				colStyle: "",
 			}),
 			new SublistCellTemplate({
 				name: "Skills",
-				css: "ve-col-8 ve-pl-1 ve-pr-0",
+				css: "ve-col-4 ve-pl-1 ve-pr-0",
 				colStyle: "",
 			}),
 		];
@@ -19,7 +24,11 @@ class BackgroundSublistManager extends SublistManager {
 	pGetSublistItem (it, hash) {
 		const name = it.name.replace("Variant ", "");
 		const {summary: skills} = Renderer.generic.getSkillSummary({skillProfs: it.skillProficiencies || [], isShort: true});
-		const cellsText = [name, skills];
+		const cellsText = [
+			name,
+			new SublistCell({text: it._slAbility, css: it._slAbility === VeCt.STR_NONE ? "ve-italic" : ""}),
+			skills,
+		];
 
 		const ele = veT`<div class="ve-lst__row ve-lst__row--sublist ve-flex-col">
 			<a href="#${hash}" class="ve-lst__row-border ve-lst__row-inner">
@@ -79,10 +88,11 @@ class BackgroundPage extends ListPage {
 			listItem,
 			isExcluded,
 			html: `<a href="#${hash}" class="ve-lst__row-border ve-lst__row-inner">
-				<span class="ve-bold ve-col-4 ve-pl-0 ve-pr-1">${name}</span>
-				<span class="ve-col-6 ve-px-1">${bg._skillDisplay}</span>
-			<span class="ve-col-2 ve-text-center ${Parser.sourceJsonToSourceClassname(bg.source)} ve-pl-1 ve-pr-0" title="${Parser.sourceJsonToFull(bg.source)}">${source}</span>
-		</a>`,
+				<span class="ve-bold ve-col-2-5 ve-pl-0 ve-pr-1">${name}</span>
+				<span class="ve-col-3-5 ve-px-1 ${bg._slAbility === VeCt.STR_NONE ? "ve-italic" : ""}">${bg._slAbility}</span>
+				<span class="ve-col-4 ve-px-1">${bg._skillDisplay}</span>
+				<span class="ve-col-2 ve-text-center ${Parser.sourceJsonToSourceClassname(bg.source)}  ve-pl-1 ve-pr-0" title="${Parser.sourceJsonToFull(bg.source)}">${source}</span>
+			</a>`,
 		});
 
 		const listItem = new ListItem({
@@ -92,6 +102,7 @@ class BackgroundPage extends ListPage {
 			values: {
 				source,
 				...ListItem.getCommonValues(bg),
+				ability: bg._slAbility,
 				skills: bg._skillDisplay,
 			},
 			data: {

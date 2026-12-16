@@ -3,6 +3,10 @@
 class PageFilterFeats extends PageFilterBase {
 	// region static
 	static _PREREQ_KEYs_OTHER_IGNORED = new Set(["level"]);
+
+	static _TRAIT_DISPLAY_VALUES = {
+		"Armor Proficiency": "Armor Training",
+	};
 	// endregion
 
 	constructor () {
@@ -45,6 +49,7 @@ class PageFilterFeats extends PageFilterBase {
 				"Tool Proficiency",
 				"Weapon Proficiency",
 			],
+			displayFn: val => this.constructor._TRAIT_DISPLAY_VALUES[val] || val,
 		});
 		this._vulnerableFilter = FilterCommon.getDamageVulnerableFilter();
 		this._resistFilter = FilterCommon.getDamageResistFilter();
@@ -174,8 +179,9 @@ class ModalFilterFeats extends ModalFilterBase {
 
 	_getColumnHeaders () {
 		const btnMeta = [
-			{sort: "name", text: "Name", width: "4"},
-			{sort: "ability", text: "Ability", width: "3"},
+			{sort: "name", text: "Name", width: "3-5"},
+			{sort: "category", text: "Category", width: "1-5"},
+			{sort: "ability", text: "Ability", width: "2"},
 			{sort: "prerequisite", text: "Prerequisite", width: "3"},
 			{sort: "source", text: "Source", width: "1"},
 		];
@@ -204,8 +210,9 @@ class ModalFilterFeats extends ModalFilterBase {
 				<div class="ve-ui-list__btn-inline ve-px-2 ve-no-select" title="Toggle Preview (SHIFT to Toggle Info Preview)">[+]</div>
 			</div>
 
-			<div class="ve-col-4 ve-px-1 ${feat._versionBase_isVersion ? "ve-italic" : ""} ${this._getNameStyle()}">${feat._versionBase_isVersion ? `<span class="ve-px-3"></span>` : ""}${feat.name}</div>
-			<span class="ve-col-3 ve-px-1 ${feat._slAbility === VeCt.STR_NONE ? "ve-italic" : ""}">${feat._slAbility}</span>
+			<div class="ve-col-3-5 ve-px-1 ${feat._versionBase_isVersion ? "ve-italic" : ""} ${this._getNameStyle()}">${feat._versionBase_isVersion ? `<span class="ve-px-3"></span>` : ""}${feat.name}</div>
+			<span class="ve-col-1-5 ve-px-1 ve-text-center ${feat.category == null ? "ve-italic" : ""}" ${feat.category ? `title="${Parser.featCategoryToFull(feat.category).qq()}"` : ""}>${feat.category || "\u2014"}</span>
+			<span class="ve-col-2 ve-px-1 ${feat._slAbility === VeCt.STR_NONE ? "ve-italic" : ""}">${feat._slAbility}</span>
 			<span class="ve-col-3 ve-px-1 ${feat._slPrereq === VeCt.STR_NONE ? "ve-italic" : ""}">${feat._slPrereq}</span>
 			<div class="ve-col-1 ve-pl-1 ve-pr-0 ve-flex-h-center ${Parser.sourceJsonToSourceClassname(feat.source)}" title="${Parser.sourceJsonToFull(feat.source)}">${source}${Parser.sourceJsonToMarkerHtml(feat.source, {isList: true})}</div>
 		</div>`;
@@ -220,6 +227,7 @@ class ModalFilterFeats extends ModalFilterBase {
 				source,
 				sourceJson: feat.source,
 				...ListItem.getCommonValues(feat),
+				category: feat.category || "Other",
 				ability: feat._slAbility,
 				prerequisite: feat._slPrereq,
 			},

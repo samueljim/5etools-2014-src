@@ -2,7 +2,7 @@
 
 // in deployment, `IS_DEPLOYED = "<version number>";` should be set below.
 globalThis.IS_DEPLOYED = undefined;
-globalThis.VERSION_NUMBER = /* 5ETOOLS_VERSION__OPEN */"1.221.11"/* 5ETOOLS_VERSION__CLOSE */;
+globalThis.VERSION_NUMBER = /* 5ETOOLS_VERSION__OPEN */"2.42.0"/* 5ETOOLS_VERSION__CLOSE */;
 globalThis.DEPLOYED_IMG_ROOT = undefined;
 // for the roll20 script to set
 globalThis.IS_VTT = false;
@@ -742,12 +742,14 @@ globalThis.SourceUtil = class {
 			|| Parser.SOURCES_NON_STANDARD_WOTC.has(source);
 	}
 
+	static _CLASSIC_THRESHOLD_TIMESTAMP = null;
+
 	static isClassicSource (source) {
 		if (typeof PrereleaseUtil !== "undefined" && PrereleaseUtil.hasSourceJson(source)) return PrereleaseUtil.isClassicSource(source);
 		if (typeof BrewUtil2 !== "undefined" && BrewUtil2.hasSourceJson(source)) return BrewUtil2.isClassicSource(source);
 
-		// ('14 stub)
-		return true;
+		this._CLASSIC_THRESHOLD_TIMESTAMP ||= new Date(Parser.sourceJsonToDate(Parser.SRC_XPHB));
+		return new Date(Parser.sourceJsonToDate(source)) < this._CLASSIC_THRESHOLD_TIMESTAMP;
 	}
 
 	static FILTER_GROUP_STANDARD = 0;
@@ -3717,6 +3719,7 @@ globalThis.UrlUtil = class {
 	static PG_MAPS = "maps.html";
 	static PG_SEARCH = "search.html";
 	static PG_DECKS = "decks.html";
+	static PG_BASTIONS = "bastions.html";
 
 	static URL_TO_HASH_GENERIC (it) { return UrlUtil.encodeArrayForHash(it.name, it.source); }
 
@@ -4132,6 +4135,7 @@ UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_CHAR_CREATION_OPTIONS] = UrlUtil.URL_TO_H
 UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_RECIPES] = (it) => `${UrlUtil.encodeArrayForHash(it.name, it.source)}${it._scaleFactor ? `${HASH_PART_SEP}${VeCt.HASH_SCALED}${HASH_SUB_KV_SEP}${it._scaleFactor}` : ""}`;
 UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_HOMECRAFTS] = UrlUtil.URL_TO_HASH_GENERIC;
 UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_DECKS] = UrlUtil.URL_TO_HASH_GENERIC;
+UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_BASTIONS] = UrlUtil.URL_TO_HASH_GENERIC;
 UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_NAMES] = ent => UrlUtil.encodeForHash([ent.name, ent.source, ent.option]);
 UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_ENCOUNTERGEN] = ent => UrlUtil.encodeForHash([ent.name, ent.source, `${ent.minlvl ?? 0}-${ent.maxlvl ?? 0}-${ent.caption || ""}`]);
 UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_CLASS_SUBCLASS_FEATURES] = (it) => (it.__prop === "subclassFeature" || it.subclassSource) ? UrlUtil.URL_TO_HASH_BUILDER["subclassFeature"](it) : UrlUtil.URL_TO_HASH_BUILDER["classFeature"](it);
@@ -4186,6 +4190,7 @@ UrlUtil.URL_TO_HASH_BUILDER["charoption"] = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.
 UrlUtil.URL_TO_HASH_BUILDER["recipe"] = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_RECIPES];
 UrlUtil.URL_TO_HASH_BUILDER["crochetPattern"] = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_HOMECRAFTS];
 UrlUtil.URL_TO_HASH_BUILDER["deck"] = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_DECKS];
+UrlUtil.URL_TO_HASH_BUILDER["facility"] = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_BASTIONS];
 UrlUtil.URL_TO_HASH_BUILDER["renderdemo"] = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_DEMO_RENDER];
 
 UrlUtil.URL_TO_HASH_BUILDER["subclass"] = it => {
@@ -4237,16 +4242,16 @@ UrlUtil.PG_TO_NAME[UrlUtil.PG_CONDITIONS_DISEASES] = "Conditions & Diseases";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_FEATS] = "Feats";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_OPT_FEATURES] = "Other Options and Features";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_PSIONICS] = "Psionics";
-UrlUtil.PG_TO_NAME[UrlUtil.PG_RACES] = "Races";
+UrlUtil.PG_TO_NAME[UrlUtil.PG_RACES] = "Species";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_REWARDS] = "Supernatural Gifts & Rewards";
-UrlUtil.PG_TO_NAME[UrlUtil.PG_VARIANTRULES] = "Optional, Variant, and Expanded Rules";
+UrlUtil.PG_TO_NAME[UrlUtil.PG_VARIANTRULES] = "Rules Glossary";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_ADVENTURES] = "Adventures";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_BOOKS] = "Books";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_DEITIES] = "Deities";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_CULTS_BOONS] = "Cults & Supernatural Boons";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_OBJECTS] = "Objects";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_TRAPS_HAZARDS] = "Traps & Hazards";
-UrlUtil.PG_TO_NAME[UrlUtil.PG_QUICKREF] = "Quick Reference";
+UrlUtil.PG_TO_NAME[UrlUtil.PG_QUICKREF] = "Quick Reference (5e/2014)";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_MANAGE_BREW] = "Homebrew Manager";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_MANAGE_PRERELEASE] = "Prerelease Content Manager";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_MAKE_BREW] = "Homebrew Builder";
@@ -4274,6 +4279,7 @@ UrlUtil.PG_TO_NAME[UrlUtil.PG_OBJECT_FEATURES] = "Object Features";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_TRAP_FEATURES] = "Trap Features";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_MAPS] = "Maps";
 UrlUtil.PG_TO_NAME[UrlUtil.PG_DECKS] = "Decks";
+UrlUtil.PG_TO_NAME[UrlUtil.PG_BASTIONS] = "Bastions";
 
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_CREATURE] = UrlUtil.PG_BESTIARY;
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_SPELL] = UrlUtil.PG_SPELLS;
@@ -4328,6 +4334,7 @@ UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_RECIPE] = UrlUtil.PG_RECIPES;
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_CROCHET_PATTERN] = UrlUtil.PG_HOMECRAFTS;
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_STATUS] = UrlUtil.PG_CONDITIONS_DISEASES;
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_DECK] = UrlUtil.PG_DECKS;
+UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_FACILITY] = UrlUtil.PG_BASTIONS;
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_CARD] = "card";
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_SKILLS] = "skill";
 UrlUtil.CAT_TO_PAGE[Parser.CAT_ID_SENSES] = "sense";
@@ -4374,6 +4381,7 @@ UrlUtil.SUBLIST_PAGES = {
 	[UrlUtil.PG_RECIPES]: true,
 	[UrlUtil.PG_HOMECRAFTS]: true,
 	[UrlUtil.PG_DECKS]: true,
+	[UrlUtil.PG_BASTIONS]: true,
 };
 
 UrlUtil.FAUX_PAGES = {
@@ -4744,13 +4752,19 @@ globalThis.MultiSourceUtil = class {
 		switch (prop) {
 			case "class":
 			case "classFluff":
-				return (ent.name || "").toLowerCase().split(" ").at(-1);
+				return this._getClassIndexKey(ent.name);
 			case "subclass":
 			case "subclassFluff":
-				return (ent.className || "").toLowerCase().split(" ").at(-1);
+				return this._getClassIndexKey(ent.className);
 			default:
 				return ent.source;
 		}
+	}
+
+	static _getClassIndexKey (name) {
+		name = (name || "").toLowerCase();
+		if (name.endsWith(" sidekick")) return "sidekick";
+		return name.replace(/\s+/g, "");
 	}
 
 	static isEntityIndexKeyMatch (indexKey, prop, ent) {
@@ -5477,7 +5491,10 @@ globalThis.DataUtil = class {
 			case "item":
 			case "itemGroup":
 			case "baseitem":
-			case "magicvariant": {
+			case "magicvariant":
+			case "itemType":
+			case "itemProperty":
+			case "itemMastery": {
 				const data = await DataUtil.item.loadRawJSON();
 				if (SourceUtil.isSiteSource(source)) return data;
 				return DataUtil._pLoadByMeta_pGetPrereleaseBrew(source);
@@ -5601,6 +5618,9 @@ globalThis.DataUtil = class {
 			if (opts.isLower) uid = uid.toLowerCase();
 			let [name, source, displayText, ...others] = uid.split("|").map(Function.prototype.call.bind(String.prototype.trim));
 
+			// If "ambiguous" source, allow linking to version-dependent entity
+			const isAllowRedirect = !source;
+
 			source = source || Parser.getTagSource(tag, source);
 			if (opts.isLower) source = source.toLowerCase();
 
@@ -5609,6 +5629,7 @@ globalThis.DataUtil = class {
 				source,
 				displayText,
 				others,
+				isAllowRedirect,
 			};
 		}
 
@@ -8079,6 +8100,16 @@ globalThis.DataUtil = class {
 	static action = class extends _DataUtilPropConfigSingleSource {
 		static _PAGE = UrlUtil.PG_ACTIONS;
 		static _FILENAME = "actions.json";
+	};
+
+	static facility = class extends _DataUtilPropConfigSingleSource {
+		static _PAGE = UrlUtil.PG_BASTIONS;
+		static _FILENAME = "bastions.json";
+	};
+
+	static facilityFluff = class extends _DataUtilPropConfigSingleSource {
+		static _PAGE = UrlUtil.PG_BASTIONS;
+		static _FILENAME = "fluff-bastions.json";
 	};
 
 	static namez = class extends _DataUtilPropConfigSingleSource {

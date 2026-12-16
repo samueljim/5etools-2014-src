@@ -35,6 +35,23 @@
 			]
 		},
 		{
+			"name": "Poisoned Darts",
+			"source": "XDMG",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "traps/XDMG/Poisoned Darts.webp"
+					},
+					"width": 1700,
+					"height": 1120,
+					"title": "Bobby and Hank barely avoid a fusillade of poisoned darts!",
+					"credit": "Linda Lithen"
+				}
+			]
+		},
+		{
 			"name": "Surface of the Sun",
 			"source": "BMT",
 			"images": [
@@ -65,6 +82,59 @@
 					"height": 1188,
 					"title": "Diagram 4.7: Test of the Empty Moon",
 					"credit": "Mike Schley"
+				}
+			]
+		}
+	],
+	"hazardFluff": [
+		{
+			"name": "Green Slime",
+			"source": "XDMG",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "hazards/XDMG/Green Slime.webp"
+					},
+					"width": 1700,
+					"height": 1107,
+					"title": "Sheila discovers that green slime is more dangerous than it looks",
+					"credit": "Diana Cearley"
+				}
+			]
+		},
+		{
+			"name": "Webs",
+			"source": "XDMG",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "hazards/XDMG/Webs.webp"
+					},
+					"width": 1700,
+					"height": 1119,
+					"title": "When caught in a web, it's best to get out before the spider shows up",
+					"credit": "Robson Michel"
+				}
+			]
+		},
+		{
+			"name": "Witchbriars",
+			"source": "NF",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "hazards/NF/Witchbriars.webp"
+					},
+					"width": 1700,
+					"height": 1165,
+					"title": "A patch of witchbriars snags a Netherese peasant and mage",
+					"credit": "Zuzanna Wuzyk"
 				}
 			]
 		}

@@ -104,6 +104,38 @@
 			]
 		},
 		{
+			"name": "Keg Launcher",
+			"source": "XDMG",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "objects/XDMG/Keg Launcher.webp"
+					},
+					"width": 850,
+					"height": 1038,
+					"credit": "Kent Davis"
+				}
+			]
+		},
+		{
+			"name": "Mangonel",
+			"source": "XDMG",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "objects/XDMG/Mangonel.webp"
+					},
+					"width": 850,
+					"height": 1191,
+					"credit": "Tom Babbey"
+				}
+			]
+		},
+		{
 			"name": "Spirit Blister",
 			"source": "JttRC",
 			"images": [

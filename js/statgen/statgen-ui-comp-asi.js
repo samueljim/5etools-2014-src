@@ -492,7 +492,7 @@ export class StatGenUiCompAsi extends BaseComponent {
 			return stg;
 		};
 
-		const stgRace = getStgEntity({title: "Race", wrpRows: wrpRowsRace, propEntity: "race", propIxEntity: "common_ixRace"});
+		const stgRace = getStgEntity({title: "Species", wrpRows: wrpRowsRace, propEntity: "race", propIxEntity: "common_ixRace"});
 
 		const stgBackground = getStgEntity({title: "Background", wrpRows: wrpRowsBackground, propEntity: "background", propIxEntity: "common_ixBackground"});
 

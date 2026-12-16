@@ -4,8 +4,20 @@
 			"name": "Aarakocra",
 			"source": "MM",
 			"page": 12,
+			"reprintedAs": [
+				"Aarakocra|XMM"
+			],
 			"typicalSpeakers": [
 				"{@creature aarakocra}"
+			]
+		},
+		{
+			"name": "Aarakocra",
+			"source": "XMM",
+			"page": 10,
+			"typicalSpeakers": [
+				"{@creature Aarakocra Aeromancer|XMM}",
+				"{@creature Aarakocra Skirmisher|XMM}"
 			]
 		},
 		{
@@ -35,6 +47,9 @@
 			"page": 123,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Abyssal|XPHB"
+			],
 			"type": "exotic",
 			"typicalSpeakers": [
 				"{@filter demons|bestiary|tag=demon}"
@@ -42,9 +57,35 @@
 			"script": "Infernal"
 		},
 		{
+			"name": "Abyssal",
+			"source": "XPHB",
+			"page": 37,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "rare",
+			"origin": "Demons of the Abyss"
+		},
+		{
+			"name": "Aglarondan",
+			"source": "FRHoF",
+			"page": 49,
+			"type": "standard",
+			"origin": "Aglarond"
+		},
+		{
+			"name": "Alzhedo",
+			"source": "FRHoF",
+			"page": 49,
+			"type": "standard",
+			"origin": "Calimshan"
+		},
+		{
 			"name": "Alzhedo",
 			"source": "SCAG",
 			"page": 112,
+			"reprintedAs": [
+				"Alzhedo|FRHoF"
+			],
 			"typicalSpeakers": [
 				"Calishite ethnic group"
 			],
@@ -73,14 +114,35 @@
 			"name": "Blink Dog",
 			"source": "MM",
 			"page": 318,
+			"reprintedAs": [
+				"Blink Dog|XMM"
+			],
 			"typicalSpeakers": [
 				"{@creature Blink Dog||blink dogs}"
 			]
 		},
 		{
+			"name": "Blink Dog",
+			"source": "XMM",
+			"page": 46,
+			"typicalSpeakers": [
+				"{@creature Blink Dog|XMM|blink dogs}"
+			]
+		},
+		{
+			"name": "Bothii",
+			"source": "FRHoF",
+			"page": 49,
+			"type": "standard",
+			"origin": "Uthgardt nomads"
+		},
+		{
 			"name": "Bothii",
 			"source": "SKT",
 			"page": 86,
+			"reprintedAs": [
+				"Bothii|FRHoF"
+			],
 			"typicalSpeakers": [
 				"{@creature Uthgardt Barbarian Leader|SKT|Uthgardt barbarians}",
 				"{@creature Uthgardt Shaman|SKT|Uthgardt shamans}"
@@ -90,8 +152,20 @@
 			"name": "Bullywug",
 			"source": "MM",
 			"page": 35,
+			"reprintedAs": [
+				"Bullywug|XMM"
+			],
 			"typicalSpeakers": [
 				"{@creature Bullywug||bullywugs}"
+			]
+		},
+		{
+			"name": "Bullywug",
+			"source": "XMM",
+			"page": 64,
+			"typicalSpeakers": [
+				"{@creature Bullywug Bog Sage|XMM}",
+				"{@creature Bullywug Warrior|XMM}"
 			]
 		},
 		{
@@ -129,6 +203,9 @@
 			"page": 123,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Celestial|XPHB"
+			],
 			"type": "exotic",
 			"typicalSpeakers": [
 				"{@filter celestials|bestiary|type=celestial}"
@@ -136,9 +213,28 @@
 			"script": "Celestial"
 		},
 		{
+			"name": "Celestial",
+			"source": "XPHB",
+			"page": 37,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "rare",
+			"origin": "Celestials"
+		},
+		{
+			"name": "Chessentan",
+			"source": "FRHoF",
+			"page": 49,
+			"type": "standard",
+			"origin": "Chessenta"
+		},
+		{
 			"name": "Chessentan",
 			"source": "SCAG",
 			"page": 112,
+			"reprintedAs": [
+				"Chessentan|FRHoF"
+			],
 			"typicalSpeakers": [
 				"Mulan ethnic group"
 			],
@@ -157,8 +253,18 @@
 		},
 		{
 			"name": "Chondathan",
+			"source": "FRHoF",
+			"page": 49,
+			"type": "standard",
+			"origin": "Chondath"
+		},
+		{
+			"name": "Chondathan",
 			"source": "SCAG",
 			"page": 112,
+			"reprintedAs": [
+				"Chondathan|FRHoF"
+			],
 			"typicalSpeakers": [
 				"Chondathan ethnic group",
 				"Tethyrian ethnic group"
@@ -237,6 +343,9 @@
 			"page": 123,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Common|XPHB"
+			],
 			"type": "standard",
 			"typicalSpeakers": [
 				"{@filter humans|bestiary|type=humanoid|tag=any race;human}"
@@ -259,6 +368,38 @@
 			]
 		},
 		{
+			"name": "Common",
+			"source": "WoW",
+			"page": 68,
+			"type": "standard",
+			"origin": "Humans"
+		},
+		{
+			"name": "Common",
+			"source": "XPHB",
+			"page": 37,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "standard",
+			"origin": "Sigil"
+		},
+		{
+			"name": "Common Sign Language",
+			"source": "WoW",
+			"page": 68,
+			"type": "standard",
+			"origin": "Humans"
+		},
+		{
+			"name": "Common Sign Language",
+			"source": "XPHB",
+			"page": 37,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "standard",
+			"origin": "Sigil"
+		},
+		{
 			"name": "Common Trade Pidgin",
 			"source": "PSX",
 			"page": 6,
@@ -277,6 +418,13 @@
 			]
 		},
 		{
+			"name": "Cyphers of the First Ones",
+			"source": "WoW",
+			"page": 70,
+			"type": "rare",
+			"origin": "First Ones"
+		},
+		{
 			"name": "Daelkyr",
 			"source": "ERLW",
 			"page": 6,
@@ -289,8 +437,18 @@
 		},
 		{
 			"name": "Damaran",
+			"source": "FRHoF",
+			"page": 49,
+			"type": "standard",
+			"origin": "Damara"
+		},
+		{
+			"name": "Damaran",
 			"source": "SCAG",
 			"page": 112,
+			"reprintedAs": [
+				"Damaran|FRHoF"
+			],
 			"typicalSpeakers": [
 				"Damaran ethnic group",
 				"Nar ethnic group"
@@ -328,6 +486,13 @@
 			]
 		},
 		{
+			"name": "Darnassian",
+			"source": "WoW",
+			"page": 68,
+			"type": "standard",
+			"origin": "Night elves"
+		},
+		{
 			"name": "Deep Crow",
 			"source": "AI",
 			"page": 210,
@@ -341,12 +506,24 @@
 			"page": 123,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Deep Speech|XPHB"
+			],
 			"type": "exotic",
 			"typicalSpeakers": [
 				"{@creature mind flayer||mind flayers}",
 				"{@creature beholder||beholders}"
 			],
 			"script": "none"
+		},
+		{
+			"name": "Deep Speech",
+			"source": "XPHB",
+			"page": 37,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "rare",
+			"origin": "Aberrations"
 		},
 		{
 			"name": "Demonic",
@@ -409,6 +586,9 @@
 					"page": 32
 				}
 			],
+			"reprintedAs": [
+				"Draconic|XPHB"
+			],
 			"type": "exotic",
 			"typicalSpeakers": [
 				"{@filter dragons|bestiary|type=dragon}",
@@ -429,6 +609,30 @@
 			]
 		},
 		{
+			"name": "Draconic",
+			"source": "WoW",
+			"page": 68,
+			"type": "standard",
+			"origin": "Dragons"
+		},
+		{
+			"name": "Draconic",
+			"source": "XPHB",
+			"page": 37,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "standard",
+			"origin": "Dragons",
+			"script": "Draconic"
+		},
+		{
+			"name": "Draenei",
+			"source": "WoW",
+			"page": 68,
+			"type": "standard",
+			"origin": "Draenei"
+		},
+		{
 			"name": "Druidic",
 			"source": "GGR",
 			"page": 9,
@@ -444,6 +648,9 @@
 			"page": 64,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Druidic|XPHB"
+			],
 			"type": "secret",
 			"typicalSpeakers": [
 				"{@class druid||druids}/{@creature druid||druids}",
@@ -452,6 +659,29 @@
 			"entries": [
 				"Druidic is the secret language of druids. It can be spoken or used to leave hidden messages. Creatures who know this language automatically spot such a message. Others spot the message's presence with a successful {@dc 15} Wisdom ({@skill Perception}) check but can't decipher it without magic."
 			]
+		},
+		{
+			"name": "Druidic",
+			"source": "WoW",
+			"page": 70,
+			"type": "rare",
+			"origin": "Druidic circles"
+		},
+		{
+			"name": "Druidic",
+			"source": "XPHB",
+			"page": 37,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "rare",
+			"origin": "Druidic circles"
+		},
+		{
+			"name": "Dwarven",
+			"source": "WoW",
+			"page": 68,
+			"type": "standard",
+			"origin": "Dwarves"
 		},
 		{
 			"name": "Dwarvish",
@@ -488,6 +718,9 @@
 					"page": 18
 				}
 			],
+			"reprintedAs": [
+				"Dwarvish|XPHB"
+			],
 			"type": "standard",
 			"typicalSpeakers": [
 				"{@filter dwarves|bestiary|type=humanoid|tag=any race;dwarf}"
@@ -497,6 +730,15 @@
 				"Dwarvish is full of hard consonants and guttural sounds, and those characteristics spill over into whatever other language a dwarf might speak."
 			],
 			"hasFluffImages": true
+		},
+		{
+			"name": "Dwarvish",
+			"source": "XPHB",
+			"page": 37,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "standard",
+			"origin": "Dwarves"
 		},
 		{
 			"name": "Elvish",
@@ -543,6 +785,9 @@
 					"page": 21
 				}
 			],
+			"reprintedAs": [
+				"Elvish|XPHB"
+			],
 			"type": "standard",
 			"typicalSpeakers": [
 				"{@filter elves|bestiary|type=humanoid|tag=any race;elf}"
@@ -554,6 +799,22 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Elvish",
+			"source": "XPHB",
+			"page": 37,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "standard",
+			"origin": "Elves"
+		},
+		{
+			"name": "Eredun",
+			"source": "WoW",
+			"page": 70,
+			"type": "rare",
+			"origin": "Demons of the Burning Legion"
+		},
+		{
 			"name": "Ergot",
 			"source": "DSotDQ",
 			"page": 9,
@@ -562,6 +823,20 @@
 				"Northern Ergoth"
 			],
 			"script": "Common"
+		},
+		{
+			"name": "Forsaken",
+			"source": "WoW",
+			"page": 70,
+			"type": "standard",
+			"origin": "Forsaken"
+		},
+		{
+			"name": "Furbolg",
+			"source": "WoW",
+			"page": 70,
+			"type": "rare",
+			"origin": "Furbolgs"
 		},
 		{
 			"name": "Giant",
@@ -599,6 +874,9 @@
 			"page": 123,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Giant|XPHB"
+			],
 			"type": "standard",
 			"typicalSpeakers": [
 				"{@creature ogre||ogres}",
@@ -606,6 +884,15 @@
 			],
 			"script": "Dwarvish",
 			"hasFluffImages": true
+		},
+		{
+			"name": "Giant",
+			"source": "XPHB",
+			"page": 37,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "standard",
+			"origin": "Giants"
 		},
 		{
 			"name": "Giant Eagle",
@@ -645,6 +932,9 @@
 					"page": 90
 				}
 			],
+			"reprintedAs": [
+				"Gith|XMM"
+			],
 			"typicalSpeakers": [
 				"{@creature Githzerai Monk||githzerai monks}",
 				"{@creature Githyanki Warrior||githyanki warriors}",
@@ -664,13 +954,40 @@
 			]
 		},
 		{
+			"name": "Gith",
+			"source": "XMM",
+			"page": 135,
+			"typicalSpeakers": [
+				"{@creature Githyanki Dracomancer|XMM}",
+				"{@creature Githyanki Knight|XMM}",
+				"{@creature Githyanki Warrior|XMM}",
+				"{@creature Githzerai Monk|XMM}",
+				"{@creature Githzerai Psion|XMM}",
+				"{@creature Githzerai Zerth|XMM}"
+			]
+		},
+		{
 			"name": "Gnoll",
 			"source": "MM",
 			"page": 163,
+			"reprintedAs": [
+				"Gnoll|XMM"
+			],
 			"typicalSpeakers": [
 				"{@creature Gnoll||gnolls}",
 				"{@creature Gnoll Pack Lord||gnoll pack lords}",
 				"{@creature Gnoll Fang of Yeenoghu||gnoll fangs of Yeenoghu}"
+			]
+		},
+		{
+			"name": "Gnoll",
+			"source": "XMM",
+			"page": 141,
+			"typicalSpeakers": [
+				"{@creature Gnoll Demoniac|XMM}",
+				"{@creature Gnoll Fang of Yeenoghu|XMM}",
+				"{@creature Gnoll Pack Lord|XMM}",
+				"{@creature Gnoll Warrior|XMM}"
 			]
 		},
 		{
@@ -705,6 +1022,9 @@
 					"page": 35
 				}
 			],
+			"reprintedAs": [
+				"Gnomish|XPHB"
+			],
 			"type": "standard",
 			"typicalSpeakers": [
 				"{@filter gnomes|bestiary|type=humanoid|tag=any race;gnome}"
@@ -714,6 +1034,22 @@
 				"The Gnomish language, which uses the Dwarvish script, is renowned for its technical treatises and its catalogs of knowledge about the natural world."
 			],
 			"hasFluffImages": true
+		},
+		{
+			"name": "Gnomish",
+			"source": "WoW",
+			"page": 68,
+			"type": "standard",
+			"origin": "Gnomes"
+		},
+		{
+			"name": "Gnomish",
+			"source": "XPHB",
+			"page": 37,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "standard",
+			"origin": "Gnomes"
 		},
 		{
 			"name": "Goblin",
@@ -763,12 +1099,31 @@
 			"page": 123,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Goblin|XPHB"
+			],
 			"type": "standard",
 			"typicalSpeakers": [
 				"{@filter goblinoids|bestiary|tag=goblinoid}"
 			],
 			"script": "Dwarvish",
 			"hasFluffImages": true
+		},
+		{
+			"name": "Goblin",
+			"source": "WoW",
+			"page": 70,
+			"type": "standard",
+			"origin": "Goblins"
+		},
+		{
+			"name": "Goblin",
+			"source": "XPHB",
+			"page": 37,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "standard",
+			"origin": "Goblinoids"
 		},
 		{
 			"name": "Grell",
@@ -830,6 +1185,9 @@
 					"page": 26
 				}
 			],
+			"reprintedAs": [
+				"Halfling|XPHB"
+			],
 			"type": "standard",
 			"typicalSpeakers": [
 				"{@filter halflings|bestiary|type=humanoid|tag=any race;halfling}"
@@ -838,6 +1196,15 @@
 			"entries": [
 				"The Halfling language isn't secret, but halflings are loath to share it with others. They write very little, so they don't have a rich body of literature. Their oral tradition, however, is very strong. Almost all halflings speak Common to converse with the people in whose lands they dwell or through which they are traveling."
 			]
+		},
+		{
+			"name": "Halfling",
+			"source": "XPHB",
+			"page": 37,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "standard",
+			"origin": "Halflings"
 		},
 		{
 			"name": "Halruaan",
@@ -859,6 +1226,13 @@
 			]
 		},
 		{
+			"name": "Hara'ni",
+			"source": "WoW",
+			"page": 68,
+			"type": "standard",
+			"origin": "Haranir"
+		},
+		{
 			"name": "Homarid",
 			"source": "PSD",
 			"page": 15,
@@ -870,8 +1244,19 @@
 			"name": "Hook Horror",
 			"source": "MM",
 			"page": 189,
+			"reprintedAs": [
+				"Hook Horror|XMM"
+			],
 			"typicalSpeakers": [
 				"{@creature Hook Horror||hook horrors}"
+			]
+		},
+		{
+			"name": "Hook Horror",
+			"source": "XMM",
+			"page": 173,
+			"typicalSpeakers": [
+				"{@creature Hook Horror|XMM}"
 			]
 		},
 		{
@@ -890,8 +1275,18 @@
 		},
 		{
 			"name": "Illuskan",
+			"source": "FRHoF",
+			"page": 49,
+			"type": "standard",
+			"origin": "The North"
+		},
+		{
+			"name": "Illuskan",
 			"source": "SCAG",
 			"page": 112,
+			"reprintedAs": [
+				"Illuskan|FRHoF"
+			],
 			"typicalSpeakers": [
 				"Illuskan ethnic group"
 			],
@@ -924,11 +1319,23 @@
 			"page": 123,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Infernal|XPHB"
+			],
 			"type": "exotic",
 			"typicalSpeakers": [
 				"{@filter devils|bestiary|tag=devil}"
 			],
 			"script": "Infernal"
+		},
+		{
+			"name": "Infernal",
+			"source": "XPHB",
+			"page": 37,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "rare",
+			"origin": "Devils of the Nine Hells"
 		},
 		{
 			"name": "Istarian",
@@ -959,6 +1366,13 @@
 				"{@creature vampiric ixitxachitl|OotA}",
 				"{@creature Vampiric Ixitxachitl Cleric|OotA|vampiric ixitxachitl clerics}"
 			]
+		},
+		{
+			"name": "Kalimag",
+			"source": "WoW",
+			"page": 70,
+			"type": "rare",
+			"origin": "Elementals"
 		},
 		{
 			"name": "Keldon",
@@ -1042,6 +1456,13 @@
 			]
 		},
 		{
+			"name": "Lantanese",
+			"source": "FRHoF",
+			"page": 49,
+			"type": "standard",
+			"origin": "Lantan"
+		},
+		{
 			"name": "Leonin",
 			"source": "MOT",
 			"page": 9,
@@ -1098,8 +1519,18 @@
 		},
 		{
 			"name": "Midani",
+			"source": "FRHoF",
+			"page": 49,
+			"type": "standard",
+			"origin": "Bedine nomads"
+		},
+		{
+			"name": "Midani",
 			"source": "SCAG",
 			"page": 112,
+			"reprintedAs": [
+				"Midani|FRHoF"
+			],
 			"typicalSpeakers": [
 				"Bedine ethnic group"
 			],
@@ -1139,6 +1570,9 @@
 			"name": "Modron",
 			"source": "MM",
 			"page": 224,
+			"reprintedAs": [
+				"Modron|XMM"
+			],
 			"typicalSpeakers": [
 				"{@creature Monodrone||monodrones}",
 				"{@creature Duodrone||duodrones}",
@@ -1148,9 +1582,31 @@
 			]
 		},
 		{
+			"name": "Modron",
+			"source": "XMM",
+			"page": 217,
+			"typicalSpeakers": [
+				"{@creature Modron Duodrone|XMM}",
+				"{@creature Modron Monodrone|XMM}",
+				"{@creature Modron Pentadrone|XMM}",
+				"{@creature Modron Quadrone|XMM}",
+				"{@creature Modron Tridrone|XMM}"
+			]
+		},
+		{
+			"name": "Mulhorandi",
+			"source": "FRHoF",
+			"page": 49,
+			"type": "standard",
+			"origin": "Mulhorand"
+		},
+		{
 			"name": "Mulhorandi",
 			"source": "SCAG",
 			"page": 112,
+			"reprintedAs": [
+				"Mulhorandi|FRHoF"
+			],
 			"typicalSpeakers": [
 				"Mulan ethnic group"
 			],
@@ -1176,12 +1632,26 @@
 			]
 		},
 		{
+			"name": "Nathrezim",
+			"source": "WoW",
+			"page": 70,
+			"type": "rare",
+			"origin": "Nathrezim"
+		},
+		{
 			"name": "Naush",
 			"source": "EGW",
 			"page": 9,
 			"entries": [
 				"Originally spoken by the Ki'Nau islanders native to the Menagerie Coast, Naush is a thriving language within the multicultural cities of the Clovis Concord. Even sailors who only speak Common incorporate dozens of Naush words into their nautical jargon."
 			]
+		},
+		{
+			"name": "Nazja",
+			"source": "WoW",
+			"page": 70,
+			"type": "rare",
+			"origin": "Naga"
 		},
 		{
 			"name": "Nerakese",
@@ -1194,6 +1664,27 @@
 			"script": "Istarian"
 		},
 		{
+			"name": "Nerglish",
+			"source": "WoW",
+			"page": 70,
+			"type": "rare",
+			"origin": "Murlocs"
+		},
+		{
+			"name": "Nerubian",
+			"source": "WoW",
+			"page": 70,
+			"type": "rare",
+			"origin": "Nerubians"
+		},
+		{
+			"name": "Netherese",
+			"source": "FRHoF",
+			"page": 49,
+			"type": "standard",
+			"origin": "Netheril"
+		},
+		{
 			"name": "Netherese",
 			"source": "HotDQ",
 			"page": 93,
@@ -1202,6 +1693,9 @@
 					"source": "ToD",
 					"page": 188
 				}
+			],
+			"reprintedAs": [
+				"Netherese|FRHoF"
 			],
 			"script": "Draconic"
 		},
@@ -1227,6 +1721,13 @@
 			"script": "Ogre"
 		},
 		{
+			"name": "Ogre",
+			"source": "WoW",
+			"page": 70,
+			"type": "rare",
+			"origin": "Ogres"
+		},
+		{
 			"name": "Olman",
 			"source": "TftYP",
 			"page": 238
@@ -1247,6 +1748,9 @@
 			"page": 123,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Orc|XPHB"
+			],
 			"type": "standard",
 			"typicalSpeakers": [
 				"{@filter orcs|bestiary|tag=orc}"
@@ -1258,12 +1762,53 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Orc",
+			"source": "XPHB",
+			"page": 37,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "standard",
+			"origin": "Orcs"
+		},
+		{
+			"name": "Orcish",
+			"source": "WoW",
+			"page": 70,
+			"type": "standard",
+			"origin": "Orcs"
+		},
+		{
+			"name": "Orcish Sign Language",
+			"source": "WoW",
+			"page": 70,
+			"type": "standard",
+			"origin": "Orcs"
+		},
+		{
 			"name": "Otyugh",
 			"source": "MM",
 			"page": 248,
+			"reprintedAs": [
+				"Otyugh|XMM"
+			],
 			"typicalSpeakers": [
 				"{@creature Otyugh||otyughs}"
 			]
+		},
+		{
+			"name": "Otyugh",
+			"source": "XMM",
+			"page": 233,
+			"typicalSpeakers": [
+				"{@creature Otyugh|XMM}"
+			]
+		},
+		{
+			"name": "Pandaren",
+			"source": "WoW",
+			"page": 68,
+			"type": "standard",
+			"origin": "Pandaren"
 		},
 		{
 			"name": "Primordial",
@@ -1312,6 +1857,9 @@
 					"page": 9
 				}
 			],
+			"reprintedAs": [
+				"Primordial|XPHB"
+			],
 			"type": "exotic",
 			"typicalSpeakers": [
 				"{@filter elementals|bestiary|type=elemental}"
@@ -1329,6 +1877,28 @@
 			"typicalSpeakers": [
 				"Elementals"
 			]
+		},
+		{
+			"name": "Primordial",
+			"dialects": [
+				"Auran",
+				"Aquan",
+				"Ignan",
+				"Terran"
+			],
+			"source": "XPHB",
+			"page": 37,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "rare",
+			"origin": "Elementals"
+		},
+		{
+			"name": "Qiraji",
+			"source": "WoW",
+			"page": 70,
+			"type": "rare",
+			"origin": "Qiraji"
 		},
 		{
 			"name": "Qualith",
@@ -1357,8 +1927,18 @@
 		},
 		{
 			"name": "Rashemi",
+			"source": "FRHoF",
+			"page": 49,
+			"type": "standard",
+			"origin": "Rashemen"
+		},
+		{
+			"name": "Rashemi",
 			"source": "SCAG",
 			"page": 112,
+			"reprintedAs": [
+				"Rashemi|FRHoF"
+			],
 			"typicalSpeakers": [
 				"Rashemi ethnic group"
 			],
@@ -1374,6 +1954,13 @@
 				}
 			],
 			"hasFluffImages": true
+		},
+		{
+			"name": "Reghedjic",
+			"source": "FRHoF",
+			"page": 49,
+			"type": "standard",
+			"origin": "Reghed nomads"
 		},
 		{
 			"name": "Riedran",
@@ -1409,11 +1996,31 @@
 			"name": "Sahuagin",
 			"source": "MM",
 			"page": 263,
+			"reprintedAs": [
+				"Sahuagin|XMM"
+			],
 			"typicalSpeakers": [
 				"{@creature sahuagin}",
 				"{@creature Sahuagin Priestess||sahuagin priestesses}",
 				"{@creature Sahuagin Baron||sahuagin barons}"
 			]
+		},
+		{
+			"name": "Sahuagin",
+			"source": "XMM",
+			"page": 265,
+			"typicalSpeakers": [
+				"{@creature Sahuagin Baron|XMM}",
+				"{@creature Sahuagin Priest|XMM}",
+				"{@creature Sahuagin Warrior|XMM}"
+			]
+		},
+		{
+			"name": "Sespech",
+			"source": "FRHoF",
+			"page": 49,
+			"type": "standard",
+			"origin": "Sespech"
 		},
 		{
 			"name": "Shaaran",
@@ -1433,6 +2040,20 @@
 					]
 				}
 			]
+		},
+		{
+			"name": "Shalassian",
+			"source": "WoW",
+			"page": 70,
+			"type": "standard",
+			"origin": "Nightborne"
+		},
+		{
+			"name": "Shath'Yar",
+			"source": "WoW",
+			"page": 70,
+			"type": "rare",
+			"origin": "Old Gods"
 		},
 		{
 			"name": "Shou",
@@ -1466,6 +2087,9 @@
 			"name": "Slaad",
 			"source": "MM",
 			"page": 276,
+			"reprintedAs": [
+				"Slaad|XMM"
+			],
 			"typicalSpeakers": [
 				"{@creature Slaad Tadpole||slaad tadpoles}",
 				"{@creature Red Slaad||red slaadi}",
@@ -1473,6 +2097,18 @@
 				"{@creature Green Slaad||green slaadi}",
 				"{@creature Gray Slaad||gray slaadi}",
 				"{@creature Death Slaad||death slaadi}"
+			]
+		},
+		{
+			"name": "Slaad",
+			"source": "XMM",
+			"page": 285,
+			"typicalSpeakers": [
+				"{@creature Blue Slaad|XMM}",
+				"{@creature Death Slaad|XMM}",
+				"{@creature Gray Slaad|XMM}",
+				"{@creature Green Slaad|XMM}",
+				"{@creature Red Slaad|XMM}"
 			]
 		},
 		{
@@ -1568,6 +2204,9 @@
 			"page": 123,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Sylvan|XPHB"
+			],
 			"type": "exotic",
 			"typicalSpeakers": [
 				"{@filter fey creatures|bestiary|type=fey}"
@@ -1576,9 +2215,42 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Sylvan",
+			"source": "XPHB",
+			"page": 37,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "rare",
+			"origin": "The Feywild"
+		},
+		{
+			"name": "Taur-ahe",
+			"source": "WoW",
+			"page": 70,
+			"type": "standard",
+			"origin": "Tauren"
+		},
+		{
+			"name": "Thalassian",
+			"source": "WoW",
+			"page": 68,
+			"type": "standard",
+			"origin": "High Elves"
+		},
+		{
+			"name": "Thayan",
+			"source": "FRHoF",
+			"page": 49,
+			"type": "standard",
+			"origin": "Thay"
+		},
+		{
 			"name": "Thayan",
 			"source": "SCAG",
 			"page": 112,
+			"reprintedAs": [
+				"Thayan|FRHoF"
+			],
 			"typicalSpeakers": [
 				"Mulan ethnic group"
 			],
@@ -1612,6 +2284,9 @@
 			"page": 94,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Thieves' Cant|XPHB"
+			],
 			"type": "secret",
 			"typicalSpeakers": [
 				"{@creature assassin||assassins}",
@@ -1622,12 +2297,47 @@
 			]
 		},
 		{
+			"name": "Thieves' Cant",
+			"source": "WoW",
+			"page": 70,
+			"type": "rare",
+			"origin": "Various criminal guilds"
+		},
+		{
+			"name": "Thieves' Cant",
+			"source": "XPHB",
+			"page": 37,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "rare",
+			"origin": "Various criminal guilds"
+		},
+		{
 			"name": "Thri-kreen",
 			"source": "MM",
 			"page": 288,
+			"reprintedAs": [
+				"Thri-kreen|XMM"
+			],
 			"typicalSpeakers": [
 				"{@creature thri-kreen}"
 			]
+		},
+		{
+			"name": "Thri-kreen",
+			"source": "XMM",
+			"page": 306,
+			"typicalSpeakers": [
+				"{@creature Thri-kreen Marauder|XMM}",
+				"{@creature Thri-kreen Psion|XMM}"
+			]
+		},
+		{
+			"name": "Titan",
+			"source": "WoW",
+			"page": 70,
+			"type": "rare",
+			"origin": "Titans"
 		},
 		{
 			"name": "Tlincalli",
@@ -1641,8 +2351,19 @@
 			"name": "Troglodyte",
 			"source": "MM",
 			"page": 290,
+			"reprintedAs": [
+				"Troglodyte|XMM"
+			],
 			"typicalSpeakers": [
 				"{@creature Troglodyte||troglodytes}"
+			]
+		},
+		{
+			"name": "Troglodyte",
+			"source": "XMM",
+			"page": 309,
+			"typicalSpeakers": [
+				"{@creature Troglodyte|XMM}"
 			]
 		},
 		{
@@ -1667,8 +2388,18 @@
 		},
 		{
 			"name": "Turmic",
+			"source": "FRHoF",
+			"page": 49,
+			"type": "standard",
+			"origin": "Turmish"
+		},
+		{
+			"name": "Turmic",
 			"source": "SCAG",
 			"page": 112,
+			"reprintedAs": [
+				"Turmic|FRHoF"
+			],
 			"typicalSpeakers": [
 				"Turami ethnic group"
 			],
@@ -1709,8 +2440,19 @@
 			"name": "Umber Hulk",
 			"source": "MM",
 			"page": 292,
+			"reprintedAs": [
+				"Umber Hulk|XMM"
+			],
 			"typicalSpeakers": [
 				"{@creature Umber Hulk||umber hulks}"
+			]
+		},
+		{
+			"name": "Umber Hulk",
+			"source": "XMM",
+			"page": 312,
+			"typicalSpeakers": [
+				"{@creature Umber Hulk|XMM}"
 			]
 		},
 		{
@@ -1719,6 +2461,9 @@
 			"page": 123,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Undercommon|XPHB"
+			],
 			"type": "exotic",
 			"typicalSpeakers": [
 				"underdark traders"
@@ -1727,9 +2472,28 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Undercommon",
+			"source": "XPHB",
+			"page": 37,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "rare",
+			"origin": "The Underdark"
+		},
+		{
+			"name": "Untheric",
+			"source": "FRHoF",
+			"page": 49,
+			"type": "standard",
+			"origin": "Unther"
+		},
+		{
 			"name": "Untheric",
 			"source": "SCAG",
 			"page": 112,
+			"reprintedAs": [
+				"Untheric|FRHoF"
+			],
 			"typicalSpeakers": [
 				"Mulan ethnic group"
 			],
@@ -1783,6 +2547,20 @@
 			]
 		},
 		{
+			"name": "Vrykul",
+			"source": "WoW",
+			"page": 70,
+			"type": "rare",
+			"origin": "Vrykul"
+		},
+		{
+			"name": "Vulpera",
+			"source": "WoW",
+			"page": 70,
+			"type": "standard",
+			"origin": "Vulpera"
+		},
+		{
 			"name": "Waelan",
 			"source": "SCAG",
 			"page": 112,
@@ -1814,17 +2592,41 @@
 			"name": "Worg",
 			"source": "MM",
 			"page": 341,
+			"reprintedAs": [
+				"Worg|XMM"
+			],
 			"typicalSpeakers": [
 				"{@creature Worg||worgs}"
+			]
+		},
+		{
+			"name": "Worg",
+			"source": "XMM",
+			"page": 335,
+			"typicalSpeakers": [
+				"{@creature Dire Worg|XMM}",
+				"{@creature Worg|XMM}"
 			]
 		},
 		{
 			"name": "Yeti",
 			"source": "MM",
 			"page": 305,
+			"reprintedAs": [
+				"Yeti|XMM"
+			],
 			"typicalSpeakers": [
 				"{@creature Yeti||yetis}",
 				"{@creature Abominable Yeti||abominable yetis}"
+			]
+		},
+		{
+			"name": "Yeti",
+			"source": "XMM",
+			"page": 339,
+			"typicalSpeakers": [
+				"{@creature Abominable Yeti|XMM}",
+				"{@creature Yeti|XMM}"
 			]
 		},
 		{
@@ -1835,6 +2637,13 @@
 				"{@creature Yakfolk Priest|SKT|yakfolk priests}",
 				"{@creature Yakfolk Warrior|SKT|yakfolk warriors}"
 			]
+		},
+		{
+			"name": "Zandali",
+			"source": "WoW",
+			"page": 70,
+			"type": "standard",
+			"origin": "Trolls"
 		},
 		{
 			"name": "Zemnian",
@@ -1854,6 +2663,13 @@
 				"fonts/languages/PHB/Draconic/Iokharic Bold.otf",
 				"fonts/languages/PHB/Draconic/Iokharic Italic.otf",
 				"fonts/languages/PHB/Draconic/Iokharic Bold Italic.otf"
+			]
+		},
+		{
+			"name": "Draconic",
+			"source": "XPHB",
+			"fonts": [
+				"fonts/languages/XPHB/Draconic/Iokharik-v2.woff2"
 			]
 		},
 		{

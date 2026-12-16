@@ -2,6 +2,7 @@ import {BrewUtilShared} from "./utils-brew-helpers.js";
 import {BrewDoc} from "./utils-brew-models.js";
 import {SITE_STYLE__CLASSIC, SITE_STYLE__ONE} from "../consts.js";
 import {FontManager} from "../utils-font.js";
+import {BrewDocContentMigrator} from "./utils-brew-content-migrator.js";
 
 export class BrewUtil2Base {
 	_STORAGE_KEY_LEGACY;
@@ -328,6 +329,8 @@ export class BrewUtil2Base {
 		if (this._cache_brewsLocal) return this._cache_brewsLocal;
 		if (globalThis.IS_VTT || IS_DEPLOYED || typeof window === "undefined") return this._cache_brewsLocal = [];
 
+		await BrewDocContentMigrator.pInit();
+
 		try {
 			await this._LOCK.pLock({token: lockToken});
 			if (this._cache_brewsLocal) return this._cache_brewsLocal;
@@ -364,6 +367,8 @@ export class BrewUtil2Base {
 	/* -------------------------------------------- */
 
 	async _pGetBrewRaw ({lockToken} = {}) {
+		await BrewDocContentMigrator.pInit();
+
 		try {
 			await this._LOCK.pLock({token: lockToken});
 			return (await this._pGetBrewRaw_());
@@ -958,7 +963,7 @@ export class BrewUtil2Base {
 	}
 
 	_isMatchingCombinedIndexInfo (info) {
-		return info._brewIsPartnered && info._brewEdition === SITE_STYLE__CLASSIC;
+		return info._brewIsPartnered;
 	}
 
 	async pGetCntBrewsPartnered () {
@@ -1149,6 +1154,7 @@ export class BrewUtil2Base {
 		[UrlUtil.PG_RECIPES]: ["recipe"],
 		[UrlUtil.PG_CLASS_SUBCLASS_FEATURES]: ["classFeature", "subclassFeature"],
 		[UrlUtil.PG_DECKS]: ["card", "deck"],
+		[UrlUtil.PG_BASTIONS]: ["facility", "facilityFluff"],
 		[UrlUtil.PG_HOMECRAFTS]: ["crochetPattern", "crochetPatternFluff"],
 	};
 

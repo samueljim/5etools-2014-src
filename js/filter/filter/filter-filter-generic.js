@@ -1,7 +1,8 @@
 import {FilterItem, FilterItemBase, FilterItemRegistry} from "../filter-item.js";
 import {FilterBase} from "./filter-filter-base.js";
-import {MISC_FILTER_VALUE__BASIC_RULES_2014, MISC_FILTER_VALUE__BASIC_RULES_2024, MISC_FILTER_VALUE__SRD_5_1, MISC_FILTER_VALUE__SRD_5_2, PILL_STATE__IGNORE, PILL_STATE__NO, PILL_STATE__YES, PILL_STATES, getPillStateDisplayClass} from "../filter-constants.js";
+import {MISC_FILTER_VALUE__BASIC_RULES_2014, MISC_FILTER_VALUE__BASIC_RULES_2024, MISC_FILTER_VALUE__RULES_2024, MISC_FILTER_VALUE__SRD_5_1, MISC_FILTER_VALUE__SRD_5_2, PILL_STATE__IGNORE, PILL_STATE__NO, PILL_STATE__YES, PILL_STATES, getPillStateDisplayClass} from "../filter-constants.js";
 import {FilterUtils} from "../filter-utils.js";
+import {RulesetUtil} from "../../utils-ruleset.js";
 
 class FilterTransientOptions {
 	/**
@@ -94,7 +95,10 @@ export class Filter extends FilterBase {
 		this._displayFnTitle = opts.displayFnTitle;
 		this._selFn = opts.selFn;
 		this._selFnCache = null;
-		this._deselFn = opts.deselFn;
+		// Fork: default hidden content follows the active ruleset (2014 vs 2024)
+		this._deselFn = opts.isMiscFilter
+			? RulesetUtil.getMiscDeselFn(opts.deselFn, {tagRules2024: MISC_FILTER_VALUE__RULES_2024})
+			: opts.deselFn;
 		this._itemSortFn = opts.itemSortFn === undefined ? SortUtil.ascSort : opts.itemSortFn;
 		this._itemSortFnMini = opts.itemSortFnMini;
 		this._groupFn = opts.groupFn;

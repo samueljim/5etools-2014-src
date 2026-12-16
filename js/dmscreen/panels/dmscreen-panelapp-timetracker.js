@@ -1,6 +1,7 @@
 import {PANEL_TYP_INITIATIVE_TRACKER} from "../dmscreen-consts.js";
 import {DmScreenUtil} from "../dmscreen-util.js";
 import {EncounterBuilderHelpers, ListUtilBestiary} from "../../utils-list-bestiary.js";
+import {VetoolsConfig} from "../../utils-config/utils-config-config.js";
 import {DmScreenPanelAppBase} from "./dmscreen-panelapp-base.js";
 
 export class TimerTrackerMoonSpriteLoader {
@@ -1392,26 +1393,30 @@ class TimeTrackerRoot_Clock_Weather extends TimeTrackerComponent {
 			hovEnvEffects.vee.off("mouseover").vee.off("mousemove").vee.off("mouseleave");
 			const hashes = [];
 			const fnGetHash = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_TRAPS_HAZARDS];
+
+			const styleHint = VetoolsConfig.get("styleSwitcher", "style");
+			const srcHazards = styleHint === "classic" ? Parser.SRC_DMG : Parser.SRC_XDMG;
+
 			if (this._state.temperature === TimeTrackerRoot_Clock_Weather._TEMPERATURES[0]) {
-				hashes.push(fnGetHash(({name: "Extreme Cold", source: Parser.SRC_DMG})));
+				hashes.push(fnGetHash(({name: "Extreme Cold", source: srcHazards})));
 			}
 
 			if (this._state.temperature === TimeTrackerRoot_Clock_Weather._TEMPERATURES.at(-1)) {
-				hashes.push(fnGetHash(({name: "Extreme Heat", source: Parser.SRC_DMG})));
+				hashes.push(fnGetHash(({name: "Extreme Heat", source: srcHazards})));
 			}
 
 			if (["rain-heavy", "thunderstorm", "snow"].includes(this._state.precipitation)) {
-				hashes.push(fnGetHash(({name: "Heavy Precipitation", source: Parser.SRC_DMG})));
+				hashes.push(fnGetHash(({name: "Heavy Precipitation", source: srcHazards})));
 			}
 
 			if (TimeTrackerRoot_Clock_Weather._WIND_SPEEDS.indexOf(this._state.windSpeed) >= 3) {
-				hashes.push(fnGetHash(({name: "Strong Wind", source: Parser.SRC_DMG})));
+				hashes.push(fnGetHash(({name: "Strong Wind", source: srcHazards})));
 			}
 
 			hovEnvEffects.vee.show();
 			if (hashes.length === 1) {
 				const ele = hovEnvEffects;
-				hovEnvEffects.vee.onn("mouseover", evt => Renderer.hover.pHandleLinkMouseOver(evt, ele, {isSpecifiedLinkData: true, page: UrlUtil.PG_TRAPS_HAZARDS, source: Parser.SRC_DMG, hash: hashes[0]}));
+				hovEnvEffects.vee.onn("mouseover", evt => Renderer.hover.pHandleLinkMouseOver(evt, ele, {isSpecifiedLinkData: true, page: UrlUtil.PG_TRAPS_HAZARDS, source: srcHazards, hash: hashes[0]}));
 				hovEnvEffects.vee.onn("mouseleave", evt => Renderer.hover.handleLinkMouseLeave(evt, ele));
 				hovEnvEffects.vee.onn("mousemove", evt => Renderer.hover.handleLinkMouseMove(evt, ele));
 			} else if (hashes.length) {
@@ -1420,8 +1425,8 @@ class TimeTrackerRoot_Clock_Weather extends TimeTrackerComponent {
 				hovEnvEffects
 					.vee.onn("mouseover", async evt => {
 						// load the first on its own, to avoid racing to fill the cache
-						const first = await DataLoader.pCacheAndGet(UrlUtil.PG_TRAPS_HAZARDS, Parser.SRC_DMG, hashes[0]);
-						const others = await Promise.all(hashes.slice(1).map(hash => DataLoader.pCacheAndGet(UrlUtil.PG_TRAPS_HAZARDS, Parser.SRC_DMG, hash)));
+						const first = await DataLoader.pCacheAndGet(UrlUtil.PG_TRAPS_HAZARDS, srcHazards, hashes[0]);
+						const others = await Promise.all(hashes.slice(1).map(hash => DataLoader.pCacheAndGet(UrlUtil.PG_TRAPS_HAZARDS, srcHazards, hash)));
 						const allEntries = [first, ...others].map(it => ({type: "statblockInline", statblockType: "hazard", statblockData: MiscUtil.copy(it)}));
 						const toShow = {
 							type: "entries",

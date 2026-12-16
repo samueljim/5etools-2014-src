@@ -266,7 +266,7 @@ export class AttachedSpellTag {
 
 	static _checkAndTag_tables ({obj, walker, outSet}) {
 		const walkerHandlers = {
-			obj: [
+			object: [
 				(obj) => {
 					if (obj.type !== "table") return obj;
 
@@ -325,7 +325,7 @@ export class BonusTag {
 			return opts.isVariant ? `{=bonusWeaponAttack}${m[2]}` : m[0];
 		});
 
-		strEntries = strEntries.replace(/\+\s*(\d)([^.]+(?:bonus )?(?:to|on)(?: your)? [^.]*(?:AC|Armor Class|armor class))/g, (...m) => {
+		strEntries = strEntries.replace(/\+\s*(\d)([^.]+(?:bonus )?(?:to|on)(?: your)? [^.]*(?:AC|Armor Class|armor class|{@variantrule Armor Class\|XPHB}))/g, (...m) => {
 			obj.bonusAc = `+${m[1]}`;
 			return opts.isVariant ? `{=bonusAc}${m[2]}` : m[0];
 		});
@@ -1011,7 +1011,7 @@ export class InstrumentBaseItemTag {
 	static _LOOKUP_INSTRUMENT = null;
 
 	static init ({items}) {
-		const itemsBaseInstruments = items.filter(item => item._category === "Basic" && [Parser.ITM_TYP__INSTRUMENT].includes(item.type));
+		const itemsBaseInstruments = items.filter(item => item._category === "Basic" && [Parser.ITM_TYP__INSTRUMENT, Parser.ITM_TYP__ODND_INSTRUMENT].includes(item.type));
 		if (!itemsBaseInstruments.length) throw new Error(`No items!`);
 		this._RE_INSTRUMENT = new RegExp(`\\b(?<instrumentName>${itemsBaseInstruments.map(itm => itm.name).unique().map(name => RegExp.escape(name)).join("|")})\\b`);
 		this._LOOKUP_INSTRUMENT = itemsBaseInstruments
@@ -1033,10 +1033,26 @@ export class InstrumentBaseItemTag {
 		const m = this._RE_INSTRUMENT.exec(ent.name);
 		if (!m) return;
 
+		const source = SourceUtil.getEntitySource(ent);
+
 		const {instrumentName} = m.groups;
 		const info = this._LOOKUP_INSTRUMENT[instrumentName.toLowerCase()];
 
-		ent.type ||= Parser.ITM_TYP__INSTRUMENT;
-		ent.baseItem ||= info[Parser.ITM_TYP__INSTRUMENT].baseItemUid;
+		if (SourceUtil.isClassicSource(source)) {
+			if (!info[Parser.ITM_TYP__INSTRUMENT]) {
+				if (opts.cbWarning) opts.cbWarning(`(${ent.name}) Had likely instrument name "${instrumentName}", but no instrument with this name was available in classic sources!`);
+				return;
+			}
+			ent.type ||= Parser.ITM_TYP__INSTRUMENT;
+			ent.baseItem ||= info[Parser.ITM_TYP__INSTRUMENT].baseItemUid;
+			return;
+		}
+
+		if (!info[Parser.ITM_TYP__ODND_INSTRUMENT]) {
+			if (opts.cbWarning) opts.cbWarning(`(${ent.name}) Had likely instrument name "${instrumentName}", but no instrument with this name was available in modern sources!`);
+			return;
+		}
+		ent.type ||= Parser.ITM_TYP__ODND_INSTRUMENT;
+		ent.baseItem ||= info[Parser.ITM_TYP__ODND_INSTRUMENT].baseItemUid;
 	}
 }

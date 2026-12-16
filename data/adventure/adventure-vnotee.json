@@ -158,7 +158,7 @@
 												{
 													"type": "item",
 													"name": "Light",
-													"entry": "Rusted wall sconces hold lit {@item Torch|PHB|torches}. The area is dimly lit."
+													"entry": "Rusted wall sconces hold lit {@item Torch|XPHB|torches}. The area is dimly lit."
 												},
 												{
 													"type": "item",

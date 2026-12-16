@@ -12,6 +12,10 @@
 			"page": 56,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Cleric|XPHB"
+			],
+			"edition": "classic",
 			"hd": {
 				"number": 1,
 				"faces": 8
@@ -512,6 +516,544 @@
 			"subclassTitle": "Divine Domain",
 			"hasFluff": true,
 			"hasFluffImages": true
+		},
+		{
+			"name": "Cleric",
+			"source": "XPHB",
+			"page": 68,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"primaryAbility": [
+				{
+					"wis": true
+				}
+			],
+			"hd": {
+				"number": 1,
+				"faces": 8
+			},
+			"proficiency": [
+				"wis",
+				"cha"
+			],
+			"spellcastingAbility": "wis",
+			"casterProgression": "full",
+			"preparedSpellsProgression": [
+				4,
+				5,
+				6,
+				7,
+				9,
+				10,
+				11,
+				12,
+				14,
+				15,
+				16,
+				16,
+				17,
+				17,
+				18,
+				18,
+				19,
+				20,
+				21,
+				22
+			],
+			"preparedSpellsChange": "restLong",
+			"cantripProgression": [
+				3,
+				3,
+				3,
+				4,
+				4,
+				4,
+				4,
+				4,
+				4,
+				5,
+				5,
+				5,
+				5,
+				5,
+				5,
+				5,
+				5,
+				5,
+				5,
+				5
+			],
+			"featProgression": [
+				{
+					"name": "Epic Boon",
+					"category": [
+						"EB"
+					],
+					"progression": {
+						"19": 1
+					}
+				}
+			],
+			"startingProficiencies": {
+				"skills": [
+					{
+						"choose": {
+							"from": [
+								"history",
+								"insight",
+								"medicine",
+								"persuasion",
+								"religion"
+							],
+							"count": 2
+						}
+					}
+				],
+				"weapons": [
+					"simple"
+				],
+				"armor": [
+					"light",
+					"medium",
+					"shield"
+				],
+				"armorProficiencies": [
+					{
+						"light": true,
+						"medium": true,
+						"shield": true
+					}
+				]
+			},
+			"startingEquipment": {
+				"additionalFromBackground": true,
+				"defaultData": [
+					{
+						"A": [
+							{
+								"item": "chain shirt|xphb"
+							},
+							{
+								"item": "shield|xphb"
+							},
+							{
+								"item": "mace|xphb"
+							},
+							{
+								"item": "holy symbol|xphb"
+							},
+							{
+								"item": "priest's pack|xphb"
+							},
+							{
+								"value": 700
+							}
+						],
+						"B": [
+							{
+								"value": 11000
+							}
+						]
+					}
+				],
+				"entries": [
+					"{@i Choose A or B:} (A) {@item Chain Shirt|XPHB}, {@item Shield|XPHB}, {@item Mace|XPHB}, {@item Holy Symbol|XPHB}, {@item Priest's Pack|XPHB}, 7 GP; or (B) 110 GP"
+				]
+			},
+			"multiclassing": {
+				"proficienciesGained": {
+					"armor": [
+						"light",
+						"medium",
+						"shield"
+					],
+					"armorProficiencies": [
+						{
+							"light": true,
+							"medium": true,
+							"shield": true
+						}
+					]
+				}
+			},
+			"classTableGroups": [
+				{
+					"colLabels": [
+						"Channel Divinity",
+						"{@filter Cantrips|spells|level=0|class=Cleric}",
+						"{@filter Prepared Spells|spells|level=!0|class=Cleric}"
+					],
+					"rows": [
+						[
+							0,
+							3,
+							4
+						],
+						[
+							2,
+							3,
+							5
+						],
+						[
+							2,
+							3,
+							6
+						],
+						[
+							2,
+							4,
+							7
+						],
+						[
+							2,
+							4,
+							9
+						],
+						[
+							3,
+							4,
+							10
+						],
+						[
+							3,
+							4,
+							11
+						],
+						[
+							3,
+							4,
+							12
+						],
+						[
+							3,
+							4,
+							14
+						],
+						[
+							3,
+							5,
+							15
+						],
+						[
+							3,
+							5,
+							16
+						],
+						[
+							3,
+							5,
+							16
+						],
+						[
+							3,
+							5,
+							17
+						],
+						[
+							3,
+							5,
+							17
+						],
+						[
+							3,
+							5,
+							18
+						],
+						[
+							3,
+							5,
+							18
+						],
+						[
+							3,
+							5,
+							19
+						],
+						[
+							4,
+							5,
+							20
+						],
+						[
+							4,
+							5,
+							21
+						],
+						[
+							4,
+							5,
+							22
+						]
+					]
+				},
+				{
+					"title": "Spell Slots per Spell Level",
+					"colLabels": [
+						"{@filter 1|spells|level=1|class=Cleric}",
+						"{@filter 2|spells|level=2|class=Cleric}",
+						"{@filter 3|spells|level=3|class=Cleric}",
+						"{@filter 4|spells|level=4|class=Cleric}",
+						"{@filter 5|spells|level=5|class=Cleric}",
+						"{@filter 6|spells|level=6|class=Cleric}",
+						"{@filter 7|spells|level=7|class=Cleric}",
+						"{@filter 8|spells|level=8|class=Cleric}",
+						"{@filter 9|spells|level=9|class=Cleric}"
+					],
+					"rowsSpellProgression": [
+						[
+							2,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						],
+						[
+							3,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						],
+						[
+							4,
+							2,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						],
+						[
+							4,
+							3,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						],
+						[
+							4,
+							3,
+							2,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						],
+						[
+							4,
+							3,
+							3,
+							0,
+							0,
+							0,
+							0,
+							0,
+							0
+						],
+						[
+							4,
+							3,
+							3,
+							1,
+							0,
+							0,
+							0,
+							0,
+							0
+						],
+						[
+							4,
+							3,
+							3,
+							2,
+							0,
+							0,
+							0,
+							0,
+							0
+						],
+						[
+							4,
+							3,
+							3,
+							3,
+							1,
+							0,
+							0,
+							0,
+							0
+						],
+						[
+							4,
+							3,
+							3,
+							3,
+							2,
+							0,
+							0,
+							0,
+							0
+						],
+						[
+							4,
+							3,
+							3,
+							3,
+							2,
+							1,
+							0,
+							0,
+							0
+						],
+						[
+							4,
+							3,
+							3,
+							3,
+							2,
+							1,
+							0,
+							0,
+							0
+						],
+						[
+							4,
+							3,
+							3,
+							3,
+							2,
+							1,
+							1,
+							0,
+							0
+						],
+						[
+							4,
+							3,
+							3,
+							3,
+							2,
+							1,
+							1,
+							0,
+							0
+						],
+						[
+							4,
+							3,
+							3,
+							3,
+							2,
+							1,
+							1,
+							1,
+							0
+						],
+						[
+							4,
+							3,
+							3,
+							3,
+							2,
+							1,
+							1,
+							1,
+							0
+						],
+						[
+							4,
+							3,
+							3,
+							3,
+							2,
+							1,
+							1,
+							1,
+							1
+						],
+						[
+							4,
+							3,
+							3,
+							3,
+							3,
+							1,
+							1,
+							1,
+							1
+						],
+						[
+							4,
+							3,
+							3,
+							3,
+							3,
+							2,
+							1,
+							1,
+							1
+						],
+						[
+							4,
+							3,
+							3,
+							3,
+							3,
+							2,
+							2,
+							1,
+							1
+						]
+					]
+				}
+			],
+			"classFeatures": [
+				"Spellcasting|Cleric|XPHB|1",
+				"Divine Order|Cleric|XPHB|1",
+				"Channel Divinity|Cleric|XPHB|2",
+				{
+					"classFeature": "Cleric Subclass|Cleric|XPHB|3",
+					"gainSubclassFeature": true
+				},
+				"Ability Score Improvement|Cleric|XPHB|4",
+				"Sear Undead|Cleric|XPHB|5",
+				{
+					"classFeature": "Subclass Feature|Cleric|XPHB|6",
+					"gainSubclassFeature": true
+				},
+				"Blessed Strikes|Cleric|XPHB|7",
+				"Ability Score Improvement|Cleric|XPHB|8",
+				"Divine Intervention|Cleric|XPHB|10",
+				"Ability Score Improvement|Cleric|XPHB|12",
+				"Improved Blessed Strikes|Cleric|XPHB|14",
+				"Ability Score Improvement|Cleric|XPHB|16",
+				{
+					"classFeature": "Subclass Feature|Cleric|XPHB|17",
+					"gainSubclassFeature": true
+				},
+				"Epic Boon|Cleric|XPHB|19",
+				"Greater Divine Intervention|Cleric|XPHB|20"
+			],
+			"subclassTitle": "Cleric Subclass",
+			"hasFluff": true,
+			"hasFluffImages": true
 		}
 	],
 	"subclass": [
@@ -522,6 +1064,10 @@
 			"className": "Cleric",
 			"classSource": "PHB",
 			"page": 59,
+			"reprintedAs": [
+				"Knowledge|Cleric|XPHB|FRHoF"
+			],
+			"edition": "classic",
 			"additionalSpells": [
 				{
 					"prepared": {
@@ -558,6 +1104,37 @@
 			]
 		},
 		{
+			"name": "Knowledge Domain",
+			"shortName": "Knowledge",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"reprintedAs": [
+				"Knowledge|Cleric|XPHB|FRHoF"
+			],
+			"_copy": {
+				"name": "Knowledge Domain",
+				"source": "PHB",
+				"shortName": "Knowledge",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"_preserve": {
+					"page": true,
+					"otherSources": true,
+					"referenceSources": true,
+					"srd": true,
+					"basicRules": true,
+					"reprintedAs": true
+				}
+			},
+			"subclassFeatures": [
+				"Knowledge Domain|Cleric|XPHB|Knowledge||3",
+				"Channel Divinity: Knowledge of the Ages|Cleric|XPHB|Knowledge||3",
+				"Channel Divinity: Read Thoughts|Cleric||Knowledge||6",
+				"Visions of the Past|Cleric||Knowledge||17"
+			]
+		},
+		{
 			"name": "Life Domain",
 			"shortName": "Life",
 			"source": "PHB",
@@ -566,6 +1143,10 @@
 			"page": 60,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Life|Cleric|XPHB|XPHB"
+			],
+			"edition": "classic",
 			"additionalSpells": [
 				{
 					"prepared": {
@@ -602,12 +1183,44 @@
 			]
 		},
 		{
+			"name": "Life Domain",
+			"shortName": "Life",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"_copy": {
+				"name": "Life Domain",
+				"source": "PHB",
+				"shortName": "Life",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"_preserve": {
+					"page": true,
+					"otherSources": true,
+					"referenceSources": true,
+					"srd": true,
+					"basicRules": true,
+					"reprintedAs": true
+				}
+			},
+			"subclassFeatures": [
+				"Life Domain|Cleric|XPHB|Life||3",
+				"Channel Divinity: Preserve Life|Cleric|XPHB|Life||3",
+				"Blessed Healer|Cleric||Life||6",
+				"Supreme Healing|Cleric||Life||17"
+			]
+		},
+		{
 			"name": "Light Domain",
 			"shortName": "Light",
 			"source": "PHB",
 			"className": "Cleric",
 			"classSource": "PHB",
 			"page": 60,
+			"reprintedAs": [
+				"Light|Cleric|XPHB|XPHB"
+			],
+			"edition": "classic",
 			"additionalSpells": [
 				{
 					"prepared": {
@@ -649,12 +1262,41 @@
 			]
 		},
 		{
+			"name": "Light Domain",
+			"shortName": "Light",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"_copy": {
+				"name": "Light Domain",
+				"source": "PHB",
+				"shortName": "Light",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"_preserve": {
+					"page": true,
+					"otherSources": true,
+					"referenceSources": true,
+					"srd": true,
+					"basicRules": true,
+					"reprintedAs": true
+				}
+			},
+			"subclassFeatures": [
+				"Light Domain|Cleric|XPHB|Light||3",
+				"Channel Divinity: Radiance of the Dawn|Cleric|XPHB|Light||3",
+				"Improved Flare|Cleric||Light||6",
+				"Corona of Light|Cleric||Light||17"
+			]
+		},
+		{
 			"name": "Nature Domain",
 			"shortName": "Nature",
 			"source": "PHB",
 			"className": "Cleric",
 			"classSource": "PHB",
 			"page": 61,
+			"edition": "classic",
 			"additionalSpells": [
 				{
 					"known": {
@@ -700,12 +1342,41 @@
 			]
 		},
 		{
+			"name": "Nature Domain",
+			"shortName": "Nature",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"_copy": {
+				"name": "Nature Domain",
+				"source": "PHB",
+				"shortName": "Nature",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"_preserve": {
+					"page": true,
+					"otherSources": true,
+					"referenceSources": true,
+					"srd": true,
+					"basicRules": true,
+					"reprintedAs": true
+				}
+			},
+			"subclassFeatures": [
+				"Nature Domain|Cleric|XPHB|Nature||3",
+				"Channel Divinity: Charm Animals and Plants|Cleric|XPHB|Nature||3",
+				"Dampen Elements|Cleric||Nature||6",
+				"Master of Nature|Cleric||Nature||17"
+			]
+		},
+		{
 			"name": "Tempest Domain",
 			"shortName": "Tempest",
 			"source": "PHB",
 			"className": "Cleric",
 			"classSource": "PHB",
 			"page": 62,
+			"edition": "classic",
 			"additionalSpells": [
 				{
 					"prepared": {
@@ -742,12 +1413,44 @@
 			]
 		},
 		{
+			"name": "Tempest Domain",
+			"shortName": "Tempest",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"_copy": {
+				"name": "Tempest Domain",
+				"source": "PHB",
+				"shortName": "Tempest",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"_preserve": {
+					"page": true,
+					"otherSources": true,
+					"referenceSources": true,
+					"srd": true,
+					"basicRules": true,
+					"reprintedAs": true
+				}
+			},
+			"subclassFeatures": [
+				"Tempest Domain|Cleric|XPHB|Tempest||3",
+				"Channel Divinity: Destructive Wrath|Cleric|XPHB|Tempest||3",
+				"Thunderbolt Strike|Cleric||Tempest||6",
+				"Stormborn|Cleric||Tempest||17"
+			]
+		},
+		{
 			"name": "Trickery Domain",
 			"shortName": "Trickery",
 			"source": "PHB",
 			"className": "Cleric",
 			"classSource": "PHB",
 			"page": 62,
+			"reprintedAs": [
+				"Trickery|Cleric|XPHB|XPHB"
+			],
+			"edition": "classic",
 			"additionalSpells": [
 				{
 					"prepared": {
@@ -784,12 +1487,44 @@
 			]
 		},
 		{
+			"name": "Trickery Domain",
+			"shortName": "Trickery",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"_copy": {
+				"name": "Trickery Domain",
+				"source": "PHB",
+				"shortName": "Trickery",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"_preserve": {
+					"page": true,
+					"otherSources": true,
+					"referenceSources": true,
+					"srd": true,
+					"basicRules": true,
+					"reprintedAs": true
+				}
+			},
+			"subclassFeatures": [
+				"Trickery Domain|Cleric|XPHB|Trickery||3",
+				"Channel Divinity: Invoke Duplicity|Cleric|XPHB|Trickery||3",
+				"Channel Divinity: Cloak of Shadows|Cleric||Trickery||6",
+				"Improved Duplicity|Cleric||Trickery||17"
+			]
+		},
+		{
 			"name": "War Domain",
 			"shortName": "War",
 			"source": "PHB",
 			"className": "Cleric",
 			"classSource": "PHB",
 			"page": 63,
+			"reprintedAs": [
+				"War|Cleric|XPHB|XPHB"
+			],
+			"edition": "classic",
 			"additionalSpells": [
 				{
 					"prepared": {
@@ -826,12 +1561,41 @@
 			]
 		},
 		{
+			"name": "War Domain",
+			"shortName": "War",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"_copy": {
+				"name": "War Domain",
+				"source": "PHB",
+				"shortName": "War",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"_preserve": {
+					"page": true,
+					"otherSources": true,
+					"referenceSources": true,
+					"srd": true,
+					"basicRules": true,
+					"reprintedAs": true
+				}
+			},
+			"subclassFeatures": [
+				"War Domain|Cleric|XPHB|War||3",
+				"Channel Divinity: Guided Strike|Cleric|XPHB|War||3",
+				"Channel Divinity: War God's Blessing|Cleric||War||6",
+				"Avatar of Battle|Cleric||War||17"
+			]
+		},
+		{
 			"name": "Death Domain",
 			"shortName": "Death",
 			"source": "DMG",
 			"className": "Cleric",
 			"classSource": "PHB",
 			"page": 96,
+			"edition": "classic",
 			"additionalSpells": [
 				{
 					"known": {
@@ -879,12 +1643,53 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Death Domain",
+			"shortName": "Death",
+			"source": "DMG",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"_copy": {
+				"name": "Death Domain",
+				"source": "DMG",
+				"shortName": "Death",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"_preserve": {
+					"page": true,
+					"otherSources": true,
+					"referenceSources": true,
+					"srd": true,
+					"basicRules": true,
+					"reprintedAs": true
+				}
+			},
+			"subclassFeatures": [
+				"Death Domain|Cleric|XPHB|Death|DMG|3",
+				"Channel Divinity: Touch of Death|Cleric|XPHB|Death|DMG|3",
+				"Inescapable Destruction|Cleric||Death|DMG|6",
+				"Improved Reaper|Cleric||Death|DMG|17"
+			],
+			"fluff": {
+				"_subclassFluff": {
+					"name": "Death Domain",
+					"source": "DMG",
+					"shortName": "Death",
+					"className": "Cleric",
+					"classSource": "PHB"
+				}
+			}
+		},
+		{
 			"name": "Arcana Domain",
 			"shortName": "Arcana",
 			"source": "SCAG",
 			"className": "Cleric",
 			"classSource": "PHB",
 			"page": 125,
+			"reprintedAs": [
+				"Arcana|Cleric|XPHB|AU"
+			],
+			"edition": "classic",
 			"additionalSpells": [
 				{
 					"known": {
@@ -946,12 +1751,53 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Arcana Domain",
+			"shortName": "Arcana",
+			"source": "SCAG",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"reprintedAs": [
+				"Arcana|Cleric|XPHB|AU"
+			],
+			"_copy": {
+				"name": "Arcana Domain",
+				"source": "SCAG",
+				"shortName": "Arcana",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"_preserve": {
+					"page": true,
+					"otherSources": true,
+					"referenceSources": true,
+					"srd": true,
+					"basicRules": true,
+					"reprintedAs": true
+				}
+			},
+			"subclassFeatures": [
+				"Arcana Domain|Cleric|XPHB|Arcana|SCAG|3",
+				"Channel Divinity: Arcane Abjuration|Cleric|XPHB|Arcana|SCAG|3",
+				"Spell Breaker|Cleric||Arcana|SCAG|6",
+				"Arcane Mastery|Cleric||Arcana|SCAG|17"
+			],
+			"fluff": {
+				"_subclassFluff": {
+					"name": "Arcana Domain",
+					"source": "SCAG",
+					"shortName": "Arcana",
+					"className": "Cleric",
+					"classSource": "PHB"
+				}
+			}
+		},
+		{
 			"name": "Ambition Domain (PSA)",
 			"shortName": "Ambition (PSA)",
 			"source": "PSA",
 			"className": "Cleric",
 			"classSource": "PHB",
 			"page": 27,
+			"edition": "classic",
 			"additionalSpells": [
 				{
 					"prepared": {
@@ -989,6 +1835,43 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Ambition Domain (PSA)",
+			"shortName": "Ambition (PSA)",
+			"source": "PSA",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"_copy": {
+				"name": "Ambition Domain (PSA)",
+				"source": "PSA",
+				"shortName": "Ambition (PSA)",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"_preserve": {
+					"page": true,
+					"otherSources": true,
+					"referenceSources": true,
+					"srd": true,
+					"basicRules": true,
+					"reprintedAs": true
+				}
+			},
+			"subclassFeatures": [
+				"Ambition Domain (PSA)|Cleric|XPHB|Ambition (PSA)|PSA|3",
+				"Channel Divinity: Invoke Duplicity|Cleric|XPHB|Ambition (PSA)|PSA|3",
+				"Channel Divinity: Cloak of Shadows|Cleric||Ambition (PSA)|PSA|6",
+				"Improved Duplicity|Cleric||Ambition (PSA)|PSA|17"
+			],
+			"fluff": {
+				"_subclassFluff": {
+					"name": "Ambition Domain (PSA)",
+					"source": "PSA",
+					"shortName": "Ambition (PSA)",
+					"className": "Cleric",
+					"classSource": "PHB"
+				}
+			}
+		},
+		{
 			"name": "Knowledge Domain (PSA)",
 			"shortName": "Knowledge (PSA)",
 			"source": "PSA",
@@ -996,6 +1879,7 @@
 			"classSource": "PHB",
 			"page": 25,
 			"isReprinted": true,
+			"edition": "classic",
 			"additionalSpells": [
 				{
 					"prepared": {
@@ -1033,12 +1917,50 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Knowledge Domain (PSA)",
+			"shortName": "Knowledge (PSA)",
+			"source": "PSA",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"_copy": {
+				"name": "Knowledge Domain (PSA)",
+				"source": "PSA",
+				"shortName": "Knowledge (PSA)",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"_preserve": {
+					"page": true,
+					"otherSources": true,
+					"referenceSources": true,
+					"srd": true,
+					"basicRules": true,
+					"reprintedAs": true
+				}
+			},
+			"subclassFeatures": [
+				"Knowledge Domain (PSA)|Cleric|XPHB|Knowledge (PSA)|PSA|3",
+				"Channel Divinity: Knowledge of the Ages|Cleric|XPHB|Knowledge||3",
+				"Channel Divinity: Read Thoughts|Cleric||Knowledge||6",
+				"Visions of the Past|Cleric||Knowledge||17"
+			],
+			"fluff": {
+				"_subclassFluff": {
+					"name": "Knowledge Domain (PSA)",
+					"source": "PSA",
+					"shortName": "Knowledge (PSA)",
+					"className": "Cleric",
+					"classSource": "PHB"
+				}
+			}
+		},
+		{
 			"name": "Solidarity Domain (PSA)",
 			"shortName": "Solidarity (PSA)",
 			"source": "PSA",
 			"className": "Cleric",
 			"classSource": "PHB",
 			"page": 24,
+			"edition": "classic",
 			"additionalSpells": [
 				{
 					"prepared": {
@@ -1076,12 +1998,50 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Solidarity Domain (PSA)",
+			"shortName": "Solidarity (PSA)",
+			"source": "PSA",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"_copy": {
+				"name": "Solidarity Domain (PSA)",
+				"source": "PSA",
+				"shortName": "Solidarity (PSA)",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"_preserve": {
+					"page": true,
+					"otherSources": true,
+					"referenceSources": true,
+					"srd": true,
+					"basicRules": true,
+					"reprintedAs": true
+				}
+			},
+			"subclassFeatures": [
+				"Solidarity Domain (PSA)|Cleric|XPHB|Solidarity (PSA)|PSA|3",
+				"Channel Divinity: Preserve Life|Cleric|XPHB|Solidarity (PSA)|PSA|3",
+				"Oketra's Blessing|Cleric||Solidarity (PSA)|PSA|6",
+				"Supreme Healing|Cleric||Solidarity (PSA)|PSA|17"
+			],
+			"fluff": {
+				"_subclassFluff": {
+					"name": "Solidarity Domain (PSA)",
+					"source": "PSA",
+					"shortName": "Solidarity (PSA)",
+					"className": "Cleric",
+					"classSource": "PHB"
+				}
+			}
+		},
+		{
 			"name": "Strength Domain (PSA)",
 			"shortName": "Strength (PSA)",
 			"source": "PSA",
 			"className": "Cleric",
 			"classSource": "PHB",
 			"page": 26,
+			"edition": "classic",
 			"additionalSpells": [
 				{
 					"known": {
@@ -1128,12 +2088,50 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Strength Domain (PSA)",
+			"shortName": "Strength (PSA)",
+			"source": "PSA",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"_copy": {
+				"name": "Strength Domain (PSA)",
+				"source": "PSA",
+				"shortName": "Strength (PSA)",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"_preserve": {
+					"page": true,
+					"otherSources": true,
+					"referenceSources": true,
+					"srd": true,
+					"basicRules": true,
+					"reprintedAs": true
+				}
+			},
+			"subclassFeatures": [
+				"Strength Domain (PSA)|Cleric|XPHB|Strength (PSA)|PSA|3",
+				"Channel Divinity: Feat of Strength|Cleric|XPHB|Strength (PSA)|PSA|3",
+				"Rhonas's Blessing|Cleric||Strength (PSA)|PSA|6",
+				"Avatar of Battle|Cleric||Strength (PSA)|PSA|17"
+			],
+			"fluff": {
+				"_subclassFluff": {
+					"name": "Strength Domain (PSA)",
+					"source": "PSA",
+					"shortName": "Strength (PSA)",
+					"className": "Cleric",
+					"classSource": "PHB"
+				}
+			}
+		},
+		{
 			"name": "Zeal Domain (PSA)",
 			"shortName": "Zeal (PSA)",
 			"source": "PSA",
 			"className": "Cleric",
 			"classSource": "PHB",
 			"page": 28,
+			"edition": "classic",
 			"additionalSpells": [
 				{
 					"prepared": {
@@ -1171,12 +2169,50 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Zeal Domain (PSA)",
+			"shortName": "Zeal (PSA)",
+			"source": "PSA",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"_copy": {
+				"name": "Zeal Domain (PSA)",
+				"source": "PSA",
+				"shortName": "Zeal (PSA)",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"_preserve": {
+					"page": true,
+					"otherSources": true,
+					"referenceSources": true,
+					"srd": true,
+					"basicRules": true,
+					"reprintedAs": true
+				}
+			},
+			"subclassFeatures": [
+				"Zeal Domain (PSA)|Cleric|XPHB|Zeal (PSA)|PSA|3",
+				"Channel Divinity: Consuming Fervor|Cleric|XPHB|Zeal (PSA)|PSA|3",
+				"Resounding Strike|Cleric||Zeal (PSA)|PSA|6",
+				"Blaze of Glory|Cleric||Zeal (PSA)|PSA|17"
+			],
+			"fluff": {
+				"_subclassFluff": {
+					"name": "Zeal Domain (PSA)",
+					"source": "PSA",
+					"shortName": "Zeal (PSA)",
+					"className": "Cleric",
+					"classSource": "PHB"
+				}
+			}
+		},
+		{
 			"name": "Forge Domain",
 			"shortName": "Forge",
 			"source": "XGE",
 			"className": "Cleric",
 			"classSource": "PHB",
 			"page": 18,
+			"edition": "classic",
 			"additionalSpells": [
 				{
 					"prepared": {
@@ -1215,12 +2251,53 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Forge Domain",
+			"shortName": "Forge",
+			"source": "XGE",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"_copy": {
+				"name": "Forge Domain",
+				"source": "XGE",
+				"shortName": "Forge",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"_preserve": {
+					"page": true,
+					"otherSources": true,
+					"referenceSources": true,
+					"srd": true,
+					"basicRules": true,
+					"reprintedAs": true
+				}
+			},
+			"subclassFeatures": [
+				"Forge Domain|Cleric|XPHB|Forge|XGE|3",
+				"Channel Divinity: Artisan's Blessing|Cleric|XPHB|Forge|XGE|3",
+				"Soul of the Forge|Cleric||Forge|XGE|6",
+				"Saint of Forge and Fire|Cleric||Forge|XGE|17"
+			],
+			"fluff": {
+				"_subclassFluff": {
+					"name": "Forge Domain",
+					"source": "XGE",
+					"shortName": "Forge",
+					"className": "Cleric",
+					"classSource": "PHB"
+				}
+			}
+		},
+		{
 			"name": "Grave Domain",
 			"shortName": "Grave",
 			"source": "XGE",
 			"className": "Cleric",
 			"classSource": "PHB",
 			"page": 19,
+			"reprintedAs": [
+				"Grave|Cleric|XPHB|RHW"
+			],
+			"edition": "classic",
 			"additionalSpells": [
 				{
 					"prepared": {
@@ -1264,6 +2341,46 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Grave Domain",
+			"shortName": "Grave",
+			"source": "XGE",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"reprintedAs": [
+				"Grave|Cleric|XPHB|RHW"
+			],
+			"_copy": {
+				"name": "Grave Domain",
+				"source": "XGE",
+				"shortName": "Grave",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"_preserve": {
+					"page": true,
+					"otherSources": true,
+					"referenceSources": true,
+					"srd": true,
+					"basicRules": true,
+					"reprintedAs": true
+				}
+			},
+			"subclassFeatures": [
+				"Grave Domain|Cleric|XPHB|Grave|XGE|3",
+				"Channel Divinity: Path to the Grave|Cleric|XPHB|Grave|XGE|3",
+				"Sentinel at Death's Door|Cleric||Grave|XGE|6",
+				"Keeper of Souls|Cleric||Grave|XGE|17"
+			],
+			"fluff": {
+				"_subclassFluff": {
+					"name": "Grave Domain",
+					"source": "XGE",
+					"shortName": "Grave",
+					"className": "Cleric",
+					"classSource": "PHB"
+				}
+			}
+		},
+		{
 			"name": "Order Domain",
 			"shortName": "Order",
 			"source": "TCE",
@@ -1276,6 +2393,7 @@
 					"page": 25
 				}
 			],
+			"edition": "classic",
 			"additionalSpells": [
 				{
 					"prepared": {
@@ -1313,12 +2431,50 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Order Domain",
+			"shortName": "Order",
+			"source": "TCE",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"_copy": {
+				"name": "Order Domain",
+				"source": "TCE",
+				"shortName": "Order",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"_preserve": {
+					"page": true,
+					"otherSources": true,
+					"referenceSources": true,
+					"srd": true,
+					"basicRules": true,
+					"reprintedAs": true
+				}
+			},
+			"subclassFeatures": [
+				"Order Domain|Cleric|XPHB|Order|TCE|3",
+				"Channel Divinity: Order's Demand|Cleric|XPHB|Order|TCE|3",
+				"Embodiment of the Law|Cleric||Order|TCE|6",
+				"Order's Wrath|Cleric||Order|TCE|17"
+			],
+			"fluff": {
+				"_subclassFluff": {
+					"name": "Order Domain",
+					"source": "TCE",
+					"shortName": "Order",
+					"className": "Cleric",
+					"classSource": "PHB"
+				}
+			}
+		},
+		{
 			"name": "Peace Domain",
 			"shortName": "Peace",
 			"source": "TCE",
 			"className": "Cleric",
 			"classSource": "PHB",
 			"page": 32,
+			"edition": "classic",
 			"additionalSpells": [
 				{
 					"prepared": {
@@ -1356,12 +2512,50 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Peace Domain",
+			"shortName": "Peace",
+			"source": "TCE",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"_copy": {
+				"name": "Peace Domain",
+				"source": "TCE",
+				"shortName": "Peace",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"_preserve": {
+					"page": true,
+					"otherSources": true,
+					"referenceSources": true,
+					"srd": true,
+					"basicRules": true,
+					"reprintedAs": true
+				}
+			},
+			"subclassFeatures": [
+				"Peace Domain|Cleric|XPHB|Peace|TCE|3",
+				"Channel Divinity: Balm of Peace|Cleric|XPHB|Peace|TCE|3",
+				"Protective Bond|Cleric||Peace|TCE|6",
+				"Expansive Bond|Cleric||Peace|TCE|17"
+			],
+			"fluff": {
+				"_subclassFluff": {
+					"name": "Peace Domain",
+					"source": "TCE",
+					"shortName": "Peace",
+					"className": "Cleric",
+					"classSource": "PHB"
+				}
+			}
+		},
+		{
 			"name": "Twilight Domain",
 			"shortName": "Twilight",
 			"source": "TCE",
 			"className": "Cleric",
 			"classSource": "PHB",
 			"page": 34,
+			"edition": "classic",
 			"additionalSpells": [
 				{
 					"prepared": {
@@ -1397,6 +2591,427 @@
 				"Twilight Shroud|Cleric||Twilight|TCE|17"
 			],
 			"hasFluffImages": true
+		},
+		{
+			"name": "Twilight Domain",
+			"shortName": "Twilight",
+			"source": "TCE",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"_copy": {
+				"name": "Twilight Domain",
+				"source": "TCE",
+				"shortName": "Twilight",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"_preserve": {
+					"page": true,
+					"otherSources": true,
+					"referenceSources": true,
+					"srd": true,
+					"basicRules": true,
+					"reprintedAs": true
+				}
+			},
+			"subclassFeatures": [
+				"Twilight Domain|Cleric|XPHB|Twilight|TCE|3",
+				"Channel Divinity: Twilight Sanctuary|Cleric|XPHB|Twilight|TCE|3",
+				"Steps of Night|Cleric||Twilight|TCE|6",
+				"Twilight Shroud|Cleric||Twilight|TCE|17"
+			],
+			"fluff": {
+				"_subclassFluff": {
+					"name": "Twilight Domain",
+					"source": "TCE",
+					"shortName": "Twilight",
+					"className": "Cleric",
+					"classSource": "PHB"
+				}
+			}
+		},
+		{
+			"name": "Life Domain",
+			"shortName": "Life",
+			"source": "XPHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"page": 73,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"additionalSpells": [
+				{
+					"prepared": {
+						"3": [
+							"aid|xphb",
+							"bless|xphb",
+							"cure wounds|xphb",
+							"lesser restoration|xphb"
+						],
+						"5": [
+							"mass healing word|xphb",
+							"revivify|xphb"
+						],
+						"7": [
+							"aura of life|xphb",
+							"death ward|xphb"
+						],
+						"9": [
+							"greater restoration|xphb",
+							"mass cure wounds|xphb"
+						]
+					}
+				}
+			],
+			"subclassFeatures": [
+				"Life Domain|Cleric|XPHB|Life|XPHB|3",
+				"Blessed Healer|Cleric|XPHB|Life|XPHB|6",
+				"Supreme Healing|Cleric|XPHB|Life|XPHB|17"
+			],
+			"hasFluffImages": true
+		},
+		{
+			"name": "Light Domain",
+			"shortName": "Light",
+			"source": "XPHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"page": 74,
+			"edition": "one",
+			"additionalSpells": [
+				{
+					"prepared": {
+						"3": [
+							"burning hands|xphb",
+							"faerie fire|xphb",
+							"scorching ray|xphb",
+							"see invisibility|xphb"
+						],
+						"5": [
+							"daylight|xphb",
+							"fireball|xphb"
+						],
+						"7": [
+							"arcane eye|xphb",
+							"wall of fire|xphb"
+						],
+						"9": [
+							"flame strike|xphb",
+							"scrying|xphb"
+						]
+					}
+				}
+			],
+			"subclassFeatures": [
+				"Light Domain|Cleric|XPHB|Light|XPHB|3",
+				"Improved Warding Flare|Cleric|XPHB|Light|XPHB|6",
+				"Corona of Light|Cleric|XPHB|Light|XPHB|17"
+			],
+			"hasFluffImages": true
+		},
+		{
+			"name": "Trickery Domain",
+			"shortName": "Trickery",
+			"source": "XPHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"page": 75,
+			"edition": "one",
+			"additionalSpells": [
+				{
+					"prepared": {
+						"3": [
+							"charm person|xphb",
+							"disguise self|xphb",
+							"invisibility|xphb",
+							"pass without trace|xphb"
+						],
+						"5": [
+							"hypnotic pattern|xphb",
+							"nondetection|xphb"
+						],
+						"7": [
+							"confusion|xphb",
+							"dimension door|xphb"
+						],
+						"9": [
+							"dominate person|xphb",
+							"modify memory|xphb"
+						]
+					}
+				}
+			],
+			"subclassFeatures": [
+				"Trickery Domain|Cleric|XPHB|Trickery|XPHB|3",
+				"Trickster's Transposition|Cleric|XPHB|Trickery|XPHB|6",
+				"Improved Duplicity|Cleric|XPHB|Trickery|XPHB|17"
+			],
+			"hasFluffImages": true
+		},
+		{
+			"name": "War Domain",
+			"shortName": "War",
+			"source": "XPHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"page": 76,
+			"edition": "one",
+			"additionalSpells": [
+				{
+					"prepared": {
+						"3": [
+							"guiding bolt|xphb",
+							"magic weapon|xphb",
+							"shield of faith|xphb",
+							"spiritual weapon|xphb"
+						],
+						"5": [
+							"crusader's mantle|xphb",
+							"spirit guardians|xphb"
+						],
+						"7": [
+							"fire shield|xphb",
+							"freedom of movement|xphb"
+						],
+						"9": [
+							"hold monster|xphb",
+							"steel wind strike|xphb"
+						]
+					}
+				}
+			],
+			"subclassFeatures": [
+				"War Domain|Cleric|XPHB|War|XPHB|3",
+				"War God's Blessing|Cleric|XPHB|War|XPHB|6",
+				"Avatar of Battle|Cleric|XPHB|War|XPHB|17"
+			],
+			"hasFluffImages": true
+		},
+		{
+			"name": "Knowledge Domain",
+			"shortName": "Knowledge",
+			"source": "FRHoF",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"page": 18,
+			"edition": "one",
+			"additionalSpells": [
+				{
+					"prepared": {
+						"3": [
+							"command|xphb",
+							"comprehend languages|xphb",
+							"detect magic|xphb",
+							"detect thoughts|xphb",
+							"identify|xphb",
+							"mind spike|xphb"
+						],
+						"5": [
+							"dispel magic|xphb",
+							"nondetection|xphb",
+							"tongues|xphb"
+						],
+						"7": [
+							"arcane eye|xphb",
+							"banishment|xphb",
+							"confusion|xphb"
+						],
+						"9": [
+							"legend lore|xphb",
+							"scrying|xphb",
+							"synaptic static|xphb"
+						]
+					}
+				}
+			],
+			"subclassFeatures": [
+				"Knowledge Domain|Cleric|XPHB|Knowledge|FRHoF|3|FRHoF",
+				"Unfettered Mind|Cleric|XPHB|Knowledge|FRHoF|6|FRHoF",
+				"Divine Foreknowledge|Cleric|XPHB|Knowledge|FRHoF|17|FRHoF"
+			],
+			"hasFluffImages": true
+		},
+		{
+			"name": "Grave Domain",
+			"shortName": "Grave",
+			"source": "RHW",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"page": 19,
+			"edition": "one",
+			"additionalSpells": [
+				{
+					"prepared": {
+						"3": [
+							"detect evil and good|xphb",
+							"false life|xphb",
+							"gentle repose|xphb",
+							"ray of enfeeblement|xphb",
+							"spare the dying|xphb"
+						],
+						"5": [
+							"revivify|xphb",
+							"vampiric touch|xphb"
+						],
+						"7": [
+							"blight|xphb",
+							"death ward|xphb"
+						],
+						"9": [
+							"dispel evil and good|xphb",
+							"raise dead|xphb"
+						]
+					}
+				}
+			],
+			"subclassFeatures": [
+				"Grave Domain|Cleric|XPHB|Grave|RHW|3|RHW",
+				"Sentinel at Death's Door|Cleric|XPHB|Grave|RHW|6|RHW",
+				"Divine Reaper|Cleric|XPHB|Grave|RHW|17|RHW"
+			],
+			"hasFluffImages": true
+		},
+		{
+			"name": "Arcana Domain",
+			"shortName": "Arcana",
+			"source": "AU",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"page": 8,
+			"edition": "one",
+			"additionalSpells": [
+				{
+					"known": {
+						"3": [
+							{
+								"choose": "level=0|class=Wizard",
+								"count": 2
+							}
+						]
+					},
+					"prepared": {
+						"3": [
+							"detect magic|xphb",
+							"magic missile|xphb",
+							"magic weapon|xphb",
+							"nystul's magic aura|xphb"
+						],
+						"5": [
+							"counterspell|xphb",
+							"dispel magic|xphb"
+						],
+						"7": [
+							"arcane eye|xphb",
+							"leomund's secret chest|xphb"
+						],
+						"9": [
+							"bigby's hand|xphb",
+							"teleportation circle|xphb"
+						],
+						"17": [
+							{
+								"choose": "level=6|class=Wizard"
+							},
+							{
+								"choose": "level=7|class=Wizard"
+							},
+							{
+								"choose": "level=8|class=Wizard"
+							},
+							{
+								"choose": "level=9|class=Wizard"
+							}
+						]
+					},
+					"ability": "wis"
+				}
+			],
+			"subclassFeatures": [
+				"Arcana Domain|Cleric|XPHB|Arcana|AU|3|AU",
+				"Dispelling Recovery|Cleric|XPHB|Arcana|AU|6|AU",
+				"Magical Mastery|Cleric|XPHB|Arcana|AU|17|AU"
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Discipline Domain",
+			"shortName": "Discipline",
+			"source": "WoW",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"page": 53,
+			"edition": "one",
+			"additionalSpells": [
+				{
+					"ability": "wis",
+					"prepared": {
+						"3": [
+							"arcane vigor|xphb",
+							"guiding bolt|xphb",
+							"magic weapon|xphb",
+							"shield of faith|xphb"
+						],
+						"5": [
+							"prayer of mending|wow",
+							"protection from energy|xphb"
+						],
+						"7": [
+							"guardian of faith|xphb",
+							"stoneskin|xphb"
+						],
+						"9": [
+							"circle of power|xphb",
+							"destructive wave|xphb"
+						]
+					}
+				}
+			],
+			"subclassFeatures": [
+				"Discipline Domain|Cleric|XPHB|Discipline|WoW|3",
+				"Luminous Barrier|Cleric|XPHB|Discipline|WoW|6",
+				"Ultimate Penitence|Cleric|XPHB|Discipline|WoW|17"
+			],
+			"hasFluffImages": true
+		},
+		{
+			"name": "Shadow Domain",
+			"shortName": "Shadow",
+			"source": "WoW",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"page": 53,
+			"edition": "one",
+			"additionalSpells": [
+				{
+					"ability": "wis",
+					"prepared": {
+						"3": [
+							"crown of madness|xphb",
+							"dissonant whispers|xphb",
+							"mind spike|xphb",
+							"shadow word: pain|wow"
+						],
+						"5": [
+							"summon undead|xphb",
+							"vampiric touch|xphb"
+						],
+						"7": [
+							"evard's black tentacles|xphb",
+							"psychic horror|wow"
+						],
+						"9": [
+							"dominate person|xphb",
+							"void eruption|wow"
+						]
+					}
+				}
+			],
+			"subclassFeatures": [
+				"Shadow Domain|Cleric|XPHB|Shadow|WoW|3",
+				"Dispersion|Cleric|XPHB|Shadow|WoW|6",
+				"Vampiric Embrace|Cleric|XPHB|Shadow|WoW|17"
+			]
 		}
 	],
 	"classFeature": [
@@ -1792,6 +3407,426 @@
 			"level": 20,
 			"entries": [
 				"At 20th level, your call for intervention succeeds automatically, no roll required."
+			]
+		},
+		{
+			"name": "Divine Order",
+			"source": "XPHB",
+			"page": 70,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 1,
+			"entries": [
+				"You have dedicated yourself to one of the following sacred roles of your choice.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "options",
+							"count": 1,
+							"entries": [
+								{
+									"type": "refClassFeature",
+									"classFeature": "Protector|Cleric|XPHB|1|XPHB"
+								},
+								{
+									"type": "refClassFeature",
+									"classFeature": "Thaumaturge|Cleric|XPHB|1|XPHB"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Protector",
+			"source": "XPHB",
+			"page": 70,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 1,
+			"entries": [
+				"Trained for battle, you gain proficiency with {@filter Martial weapons|items|type=martial weapon} and training with {@filter Heavy armor|items|type=Heavy Armor}."
+			]
+		},
+		{
+			"name": "Spellcasting",
+			"source": "XPHB",
+			"page": 70,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 1,
+			"entries": [
+				"You have learned to cast spells through prayer and meditation. See {@book chapter 7|XPHB|7} for the rules on spellcasting. The information below details how you use those rules with Cleric spells, which appear on the {@filter Cleric spell list|spells|class=Cleric} later in the class's description.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Cantrips",
+							"entries": [
+								"You know three cantrips of your choice from the {@filter Cleric spell list|spells|class=Cleric}. {@spell Guidance|XPHB}, {@spell Sacred Flame|XPHB}, and {@spell Thaumaturgy|XPHB} are recommended.",
+								"Whenever you gain a Cleric level, you can replace one of your cantrips with another cantrip of your choice from the {@filter Cleric spell list|spells|class=Cleric}.",
+								"When you reach Cleric levels 4 and 10, you learn another cantrip of your choice from the {@filter Cleric spell list|spells|class=Cleric}, as shown in the Cantrips column of the Cleric Features table."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Spell Slots",
+							"entries": [
+								"The Cleric Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a {@variantrule Long Rest|XPHB}."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Prepared Spells of Level 1+",
+							"entries": [
+								"You prepare the list of level 1+ spells that are available for you to cast with this feature. To start, choose four level 1 spells from the {@filter Cleric spell list|spells|class=Cleric}. {@spell Bless|XPHB}, {@spell Cure Wounds|XPHB}, {@spell Guiding Bolt|XPHB}, and {@spell Shield of Faith|XPHB} are recommended.",
+								"The number of spells on your list increases as you gain Cleric levels, as shown in the Prepared Spells column of the Cleric Features table. Whenever that number increases, choose additional spells from the {@filter Cleric spell list|spells|class=Cleric} until the number of spells on your list matches the number on the table. The chosen spells must be of a level for which you have spell slots. For example, if you're a level 3 Cleric, your list of prepared spells can include six spells of levels 1 and 2 in any combination.",
+								"If another Cleric feature gives you spells that you always have prepared, those spells don't count against the number of spells you can prepare with this feature, but those spells otherwise count as Cleric spells for you."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Changing Your Prepared Spells",
+							"entries": [
+								"Whenever you finish a {@variantrule Long Rest|XPHB}, you can change your list of prepared spells, replacing any of the spells there with other Cleric spells for which you have spell slots."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Spellcasting Ability",
+							"entries": [
+								"Wisdom is your spellcasting ability for your Cleric spells."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Spellcasting Focus",
+							"entries": [
+								"You can use a {@item Holy Symbol|XPHB} as a {@variantrule Spellcasting Focus|XPHB} for your Cleric spells."
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Thaumaturge",
+			"source": "XPHB",
+			"page": 70,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 1,
+			"entries": [
+				"You know one extra cantrip from the {@filter Cleric spell list|spells|class=Cleric}. In addition, your mystical connection to the divine gives you a bonus to your Intelligence ({@skill Arcana|XPHB} or {@skill Religion|XPHB}) checks. The bonus equals your Wisdom modifier (minimum of +1)."
+			]
+		},
+		{
+			"name": "Channel Divinity",
+			"source": "XPHB",
+			"page": 70,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 2,
+			"entries": [
+				"You can channel divine energy directly from the Outer Planes to fuel magical effects. You start with two such effects: Divine Spark and Turn Undead, each of which is described below. Each time you use this class's Channel Divinity, choose which Channel Divinity effect from this class to create. You gain additional effect options at higher Cleric levels.",
+				"You can use this class's Channel Divinity twice. You regain one of its expended uses when you finish a {@variantrule Short Rest|XPHB}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}. You gain additional uses when you reach certain Cleric levels, as shown in the Channel Divinity column of the Cleric Features table.",
+				"If a Channel Divinity effect requires a saving throw, the DC equals the spell save DC from this class's Spellcasting feature.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "refClassFeature",
+							"classFeature": "Divine Spark|Cleric|XPHB|2|XPHB"
+						},
+						{
+							"type": "refClassFeature",
+							"classFeature": "Turn Undead|Cleric|XPHB|2|XPHB"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Divine Spark",
+			"source": "XPHB",
+			"page": 70,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 2,
+			"header": 2,
+			"consumes": {
+				"name": "Channel Divinity"
+			},
+			"entries": [
+				"As a {@action Magic|XPHB} action, you point your {@item Holy Symbol|XPHB} at another creature you can see within 30 feet of yourself and focus divine energy at it. Roll {@dice 1d8} and add your Wisdom modifier. You either restore {@variantrule Hit Points|XPHB} to the creature equal to that total or force the creature to make a Constitution saving throw. On a failed save, the creature takes Necrotic or Radiant damage (your choice) equal to that total. On a successful save, the creature takes half as much damage (round down).",
+				"You roll an additional {@dice d8} when you reach Cleric levels 7 ({@dice 2d8}), 13 ({@dice 3d8}), and 18 ({@dice 4d8})."
+			]
+		},
+		{
+			"name": "Turn Undead",
+			"source": "XPHB",
+			"page": 70,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 2,
+			"header": 2,
+			"consumes": {
+				"name": "Channel Divinity"
+			},
+			"entries": [
+				"As a {@action Magic|XPHB} action, you present your {@item Holy Symbol|XPHB} and censure Undead creatures. Each Undead of your choice within 30 feet of you must make a Wisdom saving throw. If the creature fails its save, it has the {@condition Frightened|XPHB} and {@condition Incapacitated|XPHB} conditions for 1 minute. For that duration, it tries to move as far from you as it can on its turns. This effect ends early on the creature if it takes any damage, if you have the {@condition Incapacitated|XPHB} condition, or if you die."
+			]
+		},
+		{
+			"name": "Cleric Subclass",
+			"source": "XPHB",
+			"page": 71,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 3,
+			"entries": [
+				"You gain a Cleric subclass of your choice. A subclass is a specialization that grants you features at certain Cleric levels. For the rest of your career, you gain each of your subclass's features that are of your Cleric level or lower."
+			]
+		},
+		{
+			"name": "Ability Score Improvement",
+			"source": "XPHB",
+			"page": 71,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 4,
+			"entries": [
+				"You gain the {@feat Ability Score Improvement|XPHB} feat or another {@5etools feat|feats.html} of your choice for which you qualify. You gain this feature again at Cleric levels 8, 12, and 16."
+			]
+		},
+		{
+			"name": "Sear Undead",
+			"source": "XPHB",
+			"page": 71,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 5,
+			"entries": [
+				"Whenever you use Turn Undead, you can roll a number of d8s equal to your Wisdom modifier (minimum of {@damage 1d8}) and add the rolls together. Each Undead that fails its saving throw against that use of Turn Undead takes Radiant damage equal to the roll's total. This damage doesn't end the turn effect."
+			]
+		},
+		{
+			"name": "Subclass Feature",
+			"source": "XPHB",
+			"page": 71,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 6,
+			"entries": [
+				"You gain a feature from your Cleric Subclass."
+			]
+		},
+		{
+			"name": "Blessed Strikes",
+			"source": "XPHB",
+			"page": 71,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 7,
+			"entries": [
+				"Divine power infuses you in battle. You gain one of the following options of your choice (if you get either option from a Cleric subclass in an older book, use only the option you choose for this feature).",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "options",
+							"count": 1,
+							"entries": [
+								{
+									"type": "refClassFeature",
+									"classFeature": "Divine Strike|Cleric|XPHB|7"
+								},
+								{
+									"type": "refClassFeature",
+									"classFeature": "Potent Spellcasting|Cleric|XPHB|7"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Divine Strike",
+			"source": "XPHB",
+			"page": 71,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 7,
+			"header": 2,
+			"entries": [
+				"Once on each of your turns when you hit a creature with an attack roll using a weapon, you can cause the target to take an extra {@damage 1d8} Necrotic or Radiant damage (your choice)."
+			]
+		},
+		{
+			"name": "Potent Spellcasting",
+			"source": "XPHB",
+			"page": 71,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 7,
+			"header": 2,
+			"entries": [
+				"Add your Wisdom modifier to the damage you deal with any Cleric cantrip."
+			]
+		},
+		{
+			"name": "Ability Score Improvement",
+			"source": "XPHB",
+			"page": 71,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 8,
+			"entries": [
+				"You gain the {@feat Ability Score Improvement|XPHB} feat or another {@5etools feat|feats.html} of your choice for which you qualify."
+			]
+		},
+		{
+			"name": "Divine Intervention",
+			"source": "XPHB",
+			"page": 71,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 10,
+			"entries": [
+				"You can call on your deity or pantheon to intervene on your behalf. As a {@action Magic|XPHB} action, choose any Cleric spell of level 5 or lower that doesn't require a {@variantrule Reaction|XPHB} to cast. As part of the same action, you cast that spell without expending a spell slot or needing Material components. You can't use this feature again until you finish a {@variantrule Long Rest|XPHB}."
+			]
+		},
+		{
+			"name": "Ability Score Improvement",
+			"source": "XPHB",
+			"page": 71,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 12,
+			"entries": [
+				"You gain the {@feat Ability Score Improvement|XPHB} feat or another {@5etools feat|feats.html} of your choice for which you qualify."
+			]
+		},
+		{
+			"name": "Improved Blessed Strikes",
+			"source": "XPHB",
+			"page": 71,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 14,
+			"entries": [
+				"The option you chose for Blessed Strikes grows more powerful.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Divine Strike",
+							"entries": [
+								"The extra damage of your Divine Strike increases to {@damage 2d8}."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Potent Spellcasting",
+							"entries": [
+								"When you cast a Cleric cantrip and deal damage to a creature with it, you can give vitality to yourself or another creature within 60 feet of yourself, granting a number of {@variantrule Temporary Hit Points|XPHB} equal to twice your Wisdom modifier."
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Ability Score Improvement",
+			"source": "XPHB",
+			"page": 71,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 16,
+			"entries": [
+				"You gain the {@feat Ability Score Improvement|XPHB} feat or another {@5etools feat|feats.html} of your choice for which you qualify."
+			]
+		},
+		{
+			"name": "Subclass Feature",
+			"source": "XPHB",
+			"page": 71,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 17,
+			"entries": [
+				"You gain a feature from your Cleric Subclass."
+			]
+		},
+		{
+			"name": "Epic Boon",
+			"source": "XPHB",
+			"page": 71,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 19,
+			"entries": [
+				"You gain an {@filter Epic Boon feat|feats|category=EB} or another {@5etools feat|feats.html} of your choice for which you qualify. {@feat Boon of Fate|XPHB} is recommended."
+			]
+		},
+		{
+			"name": "Greater Divine Intervention",
+			"source": "XPHB",
+			"page": 71,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"level": 20,
+			"entries": [
+				"You can call on even more powerful divine intervention. When you use your Divine Intervention feature, you can choose {@spell Wish|XPHB} when you select a spell. If you do so, you can't use Divine Intervention again until you finish {@dice 2d4} Long Rests."
 			]
 		}
 	],
@@ -4960,6 +6995,2132 @@
 			"header": 2,
 			"entries": [
 				"Starting at 17th level, you can seize a trace of vitality from a parting soul and use it to heal the living. When an enemy you can see dies within 60 feet of you, you or one creature of your choice that is within 60 feet of you regains hit points equal to the enemy's number of Hit Dice. You can use this feature only if you aren't {@condition incapacitated}. Once you use it, you can't do so again until the start of your next turn."
+			]
+		},
+		{
+			"name": "Arcana Domain",
+			"source": "AU",
+			"page": 8,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Arcana",
+			"subclassSource": "AU",
+			"level": 3,
+			"entries": [
+				"{@i Amplify Your Magical Power}",
+				"Magic suffuses the multiverse and fuels both destruction and creation. Clerics with the Arcana Domain view magical knowledge not as power to be used in pursuit of personal ends, but as a gift they have the responsibility to share.",
+				"Gods associated with the Arcana Domain know the secrets and potential of magic intimately. These gods are often connected to knowledge, secrecy, or power.",
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Arcana Domain Spells|Cleric|XPHB|Arcana|AU|3|AU"
+				},
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Modify Magic|Cleric|XPHB|Arcana|AU|3|AU"
+				},
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Student of Arcana|Cleric|XPHB|Arcana|AU|3|AU"
+				}
+			]
+		},
+		{
+			"name": "Arcana Domain Spells",
+			"source": "AU",
+			"page": 8,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Arcana",
+			"subclassSource": "AU",
+			"level": 3,
+			"header": 1,
+			"entries": [
+				"Your connection to this divine domain means you always have certain spells ready. When you reach a Cleric level specified in the Arcana Domain Spells table, you thereafter always have the listed spells prepared.",
+				{
+					"type": "table",
+					"caption": "Arcana Domain Spells",
+					"page": 8,
+					"colLabels": [
+						"Cleric Level",
+						"Prepared Spells"
+					],
+					"colStyles": [
+						"col-2 text-center",
+						"col-10"
+					],
+					"rows": [
+						[
+							"3",
+							"{@spell Detect Magic|XPHB}, {@spell Magic Missile|XPHB}, {@spell Magic Weapon|XPHB}, {@spell Nystul's Magic Aura|XPHB}"
+						],
+						[
+							"5",
+							"{@spell Counterspell|XPHB}, {@spell Dispel Magic|XPHB}"
+						],
+						[
+							"7",
+							"{@spell Arcane Eye|XPHB}, {@spell Leomund's Secret Chest|XPHB}"
+						],
+						[
+							"9",
+							"{@spell Bigby's Hand|XPHB}, {@spell Teleportation Circle|XPHB}"
+						]
+					]
+				}
+			]
+		},
+		{
+			"name": "Modify Magic",
+			"source": "AU",
+			"page": 8,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Arcana",
+			"subclassSource": "AU",
+			"level": 3,
+			"header": 1,
+			"entries": [
+				"You can use your Channel Divinity to alter your spells as you cast them. When you cast a spell, you can expend one use of your Channel Divinity and change the spell in one of the following ways (no action required).",
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Fortifying Spell|Cleric|XPHB|Arcana|AU|3|AU"
+				},
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Tenacious Spell|Cleric|XPHB|Arcana|AU|3|AU"
+				}
+			]
+		},
+		{
+			"name": "Student of Arcana",
+			"source": "AU",
+			"page": 8,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Arcana",
+			"subclassSource": "AU",
+			"level": 3,
+			"header": 1,
+			"entries": [
+				"You gain the following benefits.",
+				{
+					"type": "entries",
+					"name": "Magical Knowledge",
+					"page": 8,
+					"entries": [
+						"You gain proficiency in the {@skill Arcana|XPHB} skill or one skill of your choice from the skills available to Clerics at level 1."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Cantrips",
+					"page": 8,
+					"entries": [
+						"You learn two {@filter Wizard cantrips|spells|level=0|class=Wizard} of your choice. Whenever you gain a Cleric level, you can replace one of these cantrips with another {@filter Wizard cantrip|spells|level=0|class=Wizard}."
+					]
+				}
+			]
+		},
+		{
+			"name": "Fortifying Spell",
+			"source": "AU",
+			"page": 8,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Arcana",
+			"subclassSource": "AU",
+			"level": 3,
+			"header": 2,
+			"consumes": {
+				"name": "Channel Divinity",
+				"amount": 1
+			},
+			"entries": [
+				"One target of the spell gains a number of {@variantrule Temporary Hit Points|XPHB} equal to {@dice 2d8} plus your Cleric level."
+			]
+		},
+		{
+			"name": "Tenacious Spell",
+			"source": "AU",
+			"page": 8,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Arcana",
+			"subclassSource": "AU",
+			"level": 3,
+			"header": 2,
+			"consumes": {
+				"name": "Channel Divinity",
+				"amount": 1
+			},
+			"entries": [
+				"When you cast a spell that forces a creature to make a saving throw, and a creature you can see succeeds on that saving throw, roll {@dice 1d6} and subtract the number rolled from the target's first saving throw against the spell's effect."
+			]
+		},
+		{
+			"name": "Dispelling Recovery",
+			"source": "AU",
+			"page": 9,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Arcana",
+			"subclassSource": "AU",
+			"level": 6,
+			"header": 2,
+			"entries": [
+				"Immediately after you cast a spell with a spell slot that restores {@variantrule Hit Points|XPHB} to a creature or ends a condition on a creature, you can cast {@spell Dispel Magic|XPHB} as part of that action, {@variantrule Bonus Action|XPHB}, or {@variantrule Reaction|XPHB}, and without expending a spell slot.",
+				"Once you use this feature, you can't use it again until you finish a {@variantrule Short Rest|XPHB|Short} or {@variantrule Long Rest|XPHB}. You also restore your use of it by expending one use of Channel Divinity (no action required)."
+			]
+		},
+		{
+			"name": "Magical Mastery",
+			"source": "AU",
+			"page": 9,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Arcana",
+			"subclassSource": "AU",
+			"level": 17,
+			"header": 2,
+			"entries": [
+				"You learn four {@filter Wizard spells|spells|level=6;7;8;9|class=Wizard}, one from each of levels 6, 7, 8, and 9. You thereafter always have those spells prepared. Whenever you gain a Cleric level, you can replace one of these spells with another {@filter Wizard spell|spells|level=6;7;8;9|class=Wizard} of the same level."
+			]
+		},
+		{
+			"name": "Channel Divinity: Touch of Death",
+			"source": "DMG",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Death",
+			"subclassSource": "DMG",
+			"level": 3,
+			"_copy": {
+				"name": "Channel Divinity: Touch of Death",
+				"source": "DMG",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Death",
+				"subclassSource": "DMG",
+				"level": 2,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Death Domain",
+			"source": "DMG",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Death",
+			"subclassSource": "DMG",
+			"level": 3,
+			"_copy": {
+				"name": "Death Domain",
+				"source": "DMG",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Death",
+				"subclassSource": "DMG",
+				"level": 1,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Blessings of Knowledge",
+			"source": "FRHoF",
+			"page": 18,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Knowledge",
+			"subclassSource": "FRHoF",
+			"level": 3,
+			"entries": [
+				"You gain proficiency with one type of {@item Artisan's Tools|XPHB} of your choice and in two of the following skills of your choice: {@skill Arcana|XPHB}, {@skill History|XPHB}, {@skill Nature|XPHB}, or {@skill Religion|XPHB}. You have {@variantrule Expertise|XPHB} in those two skills."
+			]
+		},
+		{
+			"name": "Knowledge Domain",
+			"source": "FRHoF",
+			"page": 18,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Knowledge",
+			"subclassSource": "FRHoF",
+			"level": 3,
+			"entries": [
+				"{@i Unearth Secrets and Master the Mind}",
+				"The Knowledge Domain values learning and understanding above all. Clerics who tap into this domain study esoteric lore, collect old tomes, delve into secret places, and examine the processes of the mind. To them, knowledge is more valuable than material wealth, and learning is an act of worship. Libraries, universities, and other educational institutions also draw on the power of the Knowledge Domain.",
+				"Gods of knowledge vary from masters of arcane magic to patrons of craft and invention. In Faerûn, Clerics of the Knowledge Domain worship deities of learning and ingenuity such as {@deity Oghma|Faerûnian|FRHoF} and {@deity Gond|Faerûnian|FRHoF}, among many others.",
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Blessings of Knowledge|Cleric|XPHB|Knowledge|FRHoF|3|FRHoF"
+				},
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Knowledge Domain Spells|Cleric|XPHB|Knowledge|FRHoF|3|FRHoF"
+				},
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Mind Magic|Cleric|XPHB|Knowledge|FRHoF|3|FRHoF"
+				}
+			]
+		},
+		{
+			"name": "Knowledge Domain Spells",
+			"source": "FRHoF",
+			"page": 2,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Knowledge",
+			"subclassSource": "FRHoF",
+			"level": 3,
+			"entries": [
+				"When you reach a Cleric level specified in the Knowledge Domain Spells table, you thereafter always have the listed spells prepared.",
+				{
+					"type": "table",
+					"colLabels": [
+						"Cleric Level",
+						"Spells"
+					],
+					"colStyles": [
+						"col-2 text-center",
+						"col-10"
+					],
+					"rows": [
+						[
+							"3",
+							"{@spell Command|XPHB}, {@spell Comprehend Languages|XPHB}*, {@spell Detect Magic|XPHB}*, {@spell Detect Thoughts|XPHB}*, {@spell Identify|XPHB}*, {@spell Mind Spike|XPHB}*"
+						],
+						[
+							"5",
+							"{@spell Dispel Magic|XPHB}, {@spell Nondetection|XPHB}, {@spell Tongues|XPHB}*"
+						],
+						[
+							"7",
+							"{@spell Arcane Eye|XPHB}*, {@spell Banishment|XPHB}, {@spell Confusion|XPHB}"
+						],
+						[
+							"9",
+							"{@spell Legend Lore|XPHB}*, {@spell Scrying|XPHB}*, {@spell Synaptic Static|XPHB}"
+						]
+					],
+					"footnotes": [
+						"*Spell of the Divination school"
+					]
+				}
+			]
+		},
+		{
+			"name": "Mind Magic",
+			"source": "FRHoF",
+			"page": 18,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Knowledge",
+			"subclassSource": "FRHoF",
+			"level": 3,
+			"consumes": {
+				"name": "Channel Divinity",
+				"amount": 1
+			},
+			"entries": [
+				"As a {@action Magic|XPHB} action, you can expend one use of your Channel Divinity to manifest your magical knowledge. Choose one spell from the Divination school on the Knowledge Domain Spells table that you have prepared. As part of that action, you cast that spell without expending a spell slot or needing Material components."
+			]
+		},
+		{
+			"name": "Unfettered Mind",
+			"source": "FRHoF",
+			"page": 18,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Knowledge",
+			"subclassSource": "FRHoF",
+			"level": 6,
+			"header": 2,
+			"entries": [
+				"You gain {@variantrule telepathy|XPHB} out to 60 feet. When you use this {@variantrule telepathy|XPHB}, you can simultaneously contact a number of creatures equal to your Wisdom modifier (minimum of one).",
+				"Additionally, you gain proficiency in Intelligence saving throws. If you already have this proficiency, you instead gain saving throw proficiency with one ability in which you lack it."
+			]
+		},
+		{
+			"name": "Divine Foreknowledge",
+			"source": "FRHoF",
+			"page": 19,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Knowledge",
+			"subclassSource": "FRHoF",
+			"level": 17,
+			"header": 2,
+			"entries": [
+				"As a {@variantrule Bonus Action|XPHB}, you magically expand your mind to the future. For 1 hour, you have {@variantrule Advantage|XPHB} on {@variantrule D20 Test|XPHB|D20 Tests}. Once you use this feature, you can't use it again until you finish a {@variantrule Long Rest|XPHB}. You can also restore your use of this feature by expending a level 6+ spell slot (no action required)."
+			]
+		},
+		{
+			"name": "Channel Divinity: Knowledge of the Ages",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Knowledge",
+			"subclassSource": "PHB",
+			"level": 3,
+			"_copy": {
+				"name": "Channel Divinity: Knowledge of the Ages",
+				"source": "PHB",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Knowledge",
+				"subclassSource": "PHB",
+				"level": 2,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Knowledge Domain",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Knowledge",
+			"subclassSource": "PHB",
+			"level": 3,
+			"_copy": {
+				"name": "Knowledge Domain",
+				"source": "PHB",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Knowledge",
+				"subclassSource": "PHB",
+				"level": 1,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Channel Divinity: Preserve Life",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Life",
+			"subclassSource": "PHB",
+			"level": 3,
+			"_copy": {
+				"name": "Channel Divinity: Preserve Life",
+				"source": "PHB",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Life",
+				"subclassSource": "PHB",
+				"level": 2,
+				"_preserve": {
+					"page": true,
+					"srd": true,
+					"basicRules": true
+				}
+			}
+		},
+		{
+			"name": "Life Domain",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Life",
+			"subclassSource": "PHB",
+			"level": 3,
+			"_copy": {
+				"name": "Life Domain",
+				"source": "PHB",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Life",
+				"subclassSource": "PHB",
+				"level": 1,
+				"_preserve": {
+					"page": true,
+					"srd": true,
+					"basicRules": true
+				}
+			}
+		},
+		{
+			"name": "Channel Divinity: Radiance of the Dawn",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Light",
+			"subclassSource": "PHB",
+			"level": 3,
+			"_copy": {
+				"name": "Channel Divinity: Radiance of the Dawn",
+				"source": "PHB",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Light",
+				"subclassSource": "PHB",
+				"level": 2,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Light Domain",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Light",
+			"subclassSource": "PHB",
+			"level": 3,
+			"_copy": {
+				"name": "Light Domain",
+				"source": "PHB",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Light",
+				"subclassSource": "PHB",
+				"level": 1,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Channel Divinity: Charm Animals and Plants",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Nature",
+			"subclassSource": "PHB",
+			"level": 3,
+			"_copy": {
+				"name": "Channel Divinity: Charm Animals and Plants",
+				"source": "PHB",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Nature",
+				"subclassSource": "PHB",
+				"level": 2,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Nature Domain",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Nature",
+			"subclassSource": "PHB",
+			"level": 3,
+			"_copy": {
+				"name": "Nature Domain",
+				"source": "PHB",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Nature",
+				"subclassSource": "PHB",
+				"level": 1,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Channel Divinity: Destructive Wrath",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Tempest",
+			"subclassSource": "PHB",
+			"level": 3,
+			"_copy": {
+				"name": "Channel Divinity: Destructive Wrath",
+				"source": "PHB",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Tempest",
+				"subclassSource": "PHB",
+				"level": 2,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Tempest Domain",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Tempest",
+			"subclassSource": "PHB",
+			"level": 3,
+			"_copy": {
+				"name": "Tempest Domain",
+				"source": "PHB",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Tempest",
+				"subclassSource": "PHB",
+				"level": 1,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Channel Divinity: Invoke Duplicity",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Trickery",
+			"subclassSource": "PHB",
+			"level": 3,
+			"_copy": {
+				"name": "Channel Divinity: Invoke Duplicity",
+				"source": "PHB",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Trickery",
+				"subclassSource": "PHB",
+				"level": 2,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Trickery Domain",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Trickery",
+			"subclassSource": "PHB",
+			"level": 3,
+			"_copy": {
+				"name": "Trickery Domain",
+				"source": "PHB",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Trickery",
+				"subclassSource": "PHB",
+				"level": 1,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Channel Divinity: Guided Strike",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "War",
+			"subclassSource": "PHB",
+			"level": 3,
+			"_copy": {
+				"name": "Channel Divinity: Guided Strike",
+				"source": "PHB",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "War",
+				"subclassSource": "PHB",
+				"level": 2,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "War Domain",
+			"source": "PHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "War",
+			"subclassSource": "PHB",
+			"level": 3,
+			"_copy": {
+				"name": "War Domain",
+				"source": "PHB",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "War",
+				"subclassSource": "PHB",
+				"level": 1,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Ambition Domain (PSA)",
+			"source": "PSA",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Ambition (PSA)",
+			"subclassSource": "PSA",
+			"level": 3,
+			"_copy": {
+				"name": "Ambition Domain (PSA)",
+				"source": "PSA",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Ambition (PSA)",
+				"subclassSource": "PSA",
+				"level": 1,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Channel Divinity: Invoke Duplicity",
+			"source": "PSA",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Ambition (PSA)",
+			"subclassSource": "PSA",
+			"level": 3,
+			"_copy": {
+				"name": "Channel Divinity: Invoke Duplicity",
+				"source": "PSA",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Ambition (PSA)",
+				"subclassSource": "PSA",
+				"level": 2,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Knowledge Domain (PSA)",
+			"source": "PSA",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Knowledge (PSA)",
+			"subclassSource": "PSA",
+			"level": 3,
+			"_copy": {
+				"name": "Knowledge Domain (PSA)",
+				"source": "PSA",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Knowledge (PSA)",
+				"subclassSource": "PSA",
+				"level": 1,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Channel Divinity: Preserve Life",
+			"source": "PSA",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Solidarity (PSA)",
+			"subclassSource": "PSA",
+			"level": 3,
+			"_copy": {
+				"name": "Channel Divinity: Preserve Life",
+				"source": "PSA",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Solidarity (PSA)",
+				"subclassSource": "PSA",
+				"level": 2,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Solidarity Domain (PSA)",
+			"source": "PSA",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Solidarity (PSA)",
+			"subclassSource": "PSA",
+			"level": 3,
+			"_copy": {
+				"name": "Solidarity Domain (PSA)",
+				"source": "PSA",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Solidarity (PSA)",
+				"subclassSource": "PSA",
+				"level": 1,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Channel Divinity: Feat of Strength",
+			"source": "PSA",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Strength (PSA)",
+			"subclassSource": "PSA",
+			"level": 3,
+			"_copy": {
+				"name": "Channel Divinity: Feat of Strength",
+				"source": "PSA",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Strength (PSA)",
+				"subclassSource": "PSA",
+				"level": 2,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Strength Domain (PSA)",
+			"source": "PSA",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Strength (PSA)",
+			"subclassSource": "PSA",
+			"level": 3,
+			"_copy": {
+				"name": "Strength Domain (PSA)",
+				"source": "PSA",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Strength (PSA)",
+				"subclassSource": "PSA",
+				"level": 1,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Channel Divinity: Consuming Fervor",
+			"source": "PSA",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Zeal (PSA)",
+			"subclassSource": "PSA",
+			"level": 3,
+			"_copy": {
+				"name": "Channel Divinity: Consuming Fervor",
+				"source": "PSA",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Zeal (PSA)",
+				"subclassSource": "PSA",
+				"level": 2,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Zeal Domain (PSA)",
+			"source": "PSA",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Zeal (PSA)",
+			"subclassSource": "PSA",
+			"level": 3,
+			"_copy": {
+				"name": "Zeal Domain (PSA)",
+				"source": "PSA",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Zeal (PSA)",
+				"subclassSource": "PSA",
+				"level": 1,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Circle of Mortality",
+			"source": "RHW",
+			"page": 19,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Grave",
+			"subclassSource": "RHW",
+			"level": 3,
+			"entries": [
+				"You can manipulate the balance between life and death, granting you the following benefits.",
+				{
+					"type": "entries",
+					"name": "Pull of Death",
+					"entries": [
+						"Once per turn, when you deal damage to a creature that's missing any {@variantrule Hit Points|XPHB} by casting a spell or by hitting with an attack roll, that creature takes an extra {@damage 1d4} Necrotic damage. This extra damage increases to {@damage 1d6} when you reach Cleric level 11."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Return to Life",
+					"entries": [
+						"You can cast {@spell Spare the Dying|XPHB} as a {@variantrule Bonus Action|XPHB}.",
+						"Additionally, when you would normally roll one or more dice to restore {@variantrule Hit Points|XPHB} to a creature at 0 {@variantrule Hit Points|XPHB} with a spell or Channel Divinity, don't roll those dice for the healing; instead, use the highest number possible for each die. For example, instead of restoring {@dice 2d4} {@variantrule Hit Points|XPHB} to a creature at 0 {@variantrule Hit Points|XPHB} with a spell, you restore 8."
+					]
+				}
+			]
+		},
+		{
+			"name": "Grave Domain",
+			"source": "RHW",
+			"page": 19,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Grave",
+			"subclassSource": "RHW",
+			"level": 3,
+			"entries": [
+				"{@i Embody Deific Forces of Death}",
+				"The Grave Domain concerns itself with the boundary between life and death. To those who tap into this domain's power, death is a natural and inevitable part of the multiverse. Such Clerics seek to destroy undead and shepherd spirits.",
+				"The magic of this domain also allows these Clerics to stave off death for a time. But this is merely a delay of death, not a denial of it, for the grave will always claim its due.",
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Grave Domain Spells|Cleric|XPHB|Grave|RHW|3|RHW"
+				},
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Circle of Mortality|Cleric|XPHB|Grave|RHW|3|RHW"
+				},
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Path to the Grave|Cleric|XPHB|Grave|RHW|3|RHW"
+				}
+			]
+		},
+		{
+			"name": "Grave Domain Spells",
+			"source": "RHW",
+			"page": 19,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Grave",
+			"subclassSource": "RHW",
+			"level": 3,
+			"entries": [
+				"Your connection to this divine domain ensures you always have certain spells ready. When you reach a Cleric level specified in the Grave Domain Spells table, you thereafter always have the listed spells prepared.",
+				{
+					"type": "table",
+					"caption": "Grave Domain Spells",
+					"colLabels": [
+						"Cleric Level",
+						"Spells"
+					],
+					"colStyles": [
+						"col-2 text-center",
+						"col-10"
+					],
+					"rows": [
+						[
+							"3",
+							"{@spell Detect Evil and Good|XPHB}, {@spell False Life|XPHB}, {@spell Gentle Repose|XPHB}, {@spell Ray of Enfeeblement|XPHB}, {@spell Spare the Dying|XPHB}"
+						],
+						[
+							"5",
+							"{@spell Revivify|XPHB}, {@spell Vampiric Touch|XPHB}"
+						],
+						[
+							"7",
+							"{@spell Blight|XPHB}, {@spell Death Ward|XPHB}"
+						],
+						[
+							"9",
+							"{@spell Dispel Evil and Good|XPHB}, {@spell Raise Dead|XPHB}"
+						]
+					]
+				}
+			]
+		},
+		{
+			"name": "Path to the Grave",
+			"source": "RHW",
+			"page": 19,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Grave",
+			"subclassSource": "RHW",
+			"level": 3,
+			"consumes": {
+				"name": "Channel Divinity",
+				"amount": 1
+			},
+			"entries": [
+				"As a Bonus Action, you present your Holy Symbol and expend a use of Channel Divinity to curse one creature you can see within 30 feet of yourself until the start of your next turn. While cursed, the creature has {@variantrule Disadvantage|XPHB} on attack rolls and saving throws.",
+				"When you or an ally you can see hits the cursed target with an attack roll, you can end the curse early (no action required) to make the attack deal extra Necrotic or Radiant damage (your choice) equal to your Cleric level."
+			]
+		},
+		{
+			"name": "Sentinel at Death's Door",
+			"source": "RHW",
+			"page": 20,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Grave",
+			"subclassSource": "RHW",
+			"level": 6,
+			"header": 2,
+			"entries": [
+				"When you or a {@status Bloodied|XPHB} creature you can see within 60 feet of yourself is hit with an attack roll, you can take a {@variantrule Reaction|XPHB} to halve that attack's damage (round down). If the triggering attack roll was a {@variantrule Critical Hit|XPHB}, any effects triggered by a {@variantrule Critical Hit|XPHB} are canceled.",
+				"You can use this feature a number of times equal to your Wisdom modifier (minimum of once). You regain all expended uses when you finish a {@variantrule Long Rest|XPHB}."
+			]
+		},
+		{
+			"name": "Divine Reaper",
+			"source": "RHW",
+			"page": 20,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Grave",
+			"subclassSource": "RHW",
+			"level": 17,
+			"header": 2,
+			"entries": [
+				"Your deep connection to this domain renders you a hallowed harbinger of death, granting you the following benefits.",
+				{
+					"type": "entries",
+					"name": "Enhanced Necromancy",
+					"entries": [
+						"When you cast a spell of level 5 or lower from the Necromancy school that targets one creature, or when you cast a spell from the {@subclassFeature Grave Domain Spells|Cleric|XPHB|Grave|RHW|3|RHW|Grave Domain Spells table}, you can expend a use of Channel Divinity to target a second creature within the spell's range. If the spell requires costly or consumed Material components, you must provide Material components for each target."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Keeper of Souls",
+					"entries": [
+						"When an enemy dies within 60 feet of you, you or one creature you can see within 60 feet of yourself regains {@variantrule Hit Points|XPHB} equal to twice your Cleric level. You can't use this feature if you have the {@condition Incapacitated|XPHB} condition. Once you use this feature, you can't use it again until you finish a {@variantrule Short Rest|XPHB|Short} or {@variantrule Long Rest|XPHB}, unless you expend a level 6+ spell slot (no action required) to restore your use of it."
+					]
+				}
+			]
+		},
+		{
+			"name": "Arcana Domain",
+			"source": "SCAG",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Arcana",
+			"subclassSource": "SCAG",
+			"level": 3,
+			"_copy": {
+				"name": "Arcana Domain",
+				"source": "SCAG",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Arcana",
+				"subclassSource": "SCAG",
+				"level": 1,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Channel Divinity: Arcane Abjuration",
+			"source": "SCAG",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Arcana",
+			"subclassSource": "SCAG",
+			"level": 3,
+			"_copy": {
+				"name": "Channel Divinity: Arcane Abjuration",
+				"source": "SCAG",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Arcana",
+				"subclassSource": "SCAG",
+				"level": 2,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Channel Divinity: Order's Demand",
+			"source": "TCE",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Order",
+			"subclassSource": "TCE",
+			"level": 3,
+			"_copy": {
+				"name": "Channel Divinity: Order's Demand",
+				"source": "TCE",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Order",
+				"subclassSource": "TCE",
+				"level": 2,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Order Domain",
+			"source": "TCE",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Order",
+			"subclassSource": "TCE",
+			"level": 3,
+			"_copy": {
+				"name": "Order Domain",
+				"source": "TCE",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Order",
+				"subclassSource": "TCE",
+				"level": 1,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Channel Divinity: Balm of Peace",
+			"source": "TCE",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Peace",
+			"subclassSource": "TCE",
+			"level": 3,
+			"_copy": {
+				"name": "Channel Divinity: Balm of Peace",
+				"source": "TCE",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Peace",
+				"subclassSource": "TCE",
+				"level": 2,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Peace Domain",
+			"source": "TCE",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Peace",
+			"subclassSource": "TCE",
+			"level": 3,
+			"_copy": {
+				"name": "Peace Domain",
+				"source": "TCE",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Peace",
+				"subclassSource": "TCE",
+				"level": 1,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Channel Divinity: Twilight Sanctuary",
+			"source": "TCE",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Twilight",
+			"subclassSource": "TCE",
+			"level": 3,
+			"_copy": {
+				"name": "Channel Divinity: Twilight Sanctuary",
+				"source": "TCE",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Twilight",
+				"subclassSource": "TCE",
+				"level": 2,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Twilight Domain",
+			"source": "TCE",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Twilight",
+			"subclassSource": "TCE",
+			"level": 3,
+			"_copy": {
+				"name": "Twilight Domain",
+				"source": "TCE",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Twilight",
+				"subclassSource": "TCE",
+				"level": 1,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Atonement",
+			"source": "WoW",
+			"page": 53,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Discipline",
+			"subclassSource": "WoW",
+			"level": 3,
+			"entries": [
+				"When a level 1+ spell you cast restores {@variantrule Hit Points|XPHB} to one or more creatures, each of those creatures gains a blessing that lasts until the end of your next turn. Whenever you cast a spell that deals damage to a creature using a spell slot, each blessed creature regains additional {@variantrule Hit Points|XPHB} equal to the level of the spell slot you used to cast the damaging spell."
+			]
+		},
+		{
+			"name": "Discipline Domain",
+			"source": "WoW",
+			"page": 53,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Discipline",
+			"subclassSource": "WoW",
+			"level": 3,
+			"entries": [
+				"{@i Cure Allies' Wounds While Smiting Enemies}",
+				"The Discipline Domain focuses on the balance between the Holy Light and its shadowy mirror, the Void. Wielding both powers at once, Clerics who embrace this domain aid their allies and harm their foes, often with a single spell.",
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Discipline Spells|Cleric|XPHB|Discipline|WoW|3"
+				},
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Holy Bolt|Cleric|XPHB|Discipline|WoW|3"
+				},
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Atonement|Cleric|XPHB|Discipline|WoW|3"
+				}
+			]
+		},
+		{
+			"name": "Discipline Spells",
+			"source": "WoW",
+			"page": 53,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Discipline",
+			"subclassSource": "WoW",
+			"level": 3,
+			"entries": [
+				"Your connection to this domain ensures you always have certain spells ready. When you reach a Cleric level specified in the Discipline Domain Spells table, you thereafter always have the listed spells prepared.",
+				{
+					"type": "table",
+					"caption": "Discipline Domain Spells",
+					"colLabels": [
+						"Cleric Level",
+						"Spells"
+					],
+					"colStyles": [
+						"col-2 text-center",
+						"col-10"
+					],
+					"rows": [
+						[
+							"3",
+							"{@spell Arcane Vigor|XPHB}, {@spell Guiding Bolt|XPHB}, {@spell Magic Weapon|XPHB}, {@spell Shield of Faith|XPHB}"
+						],
+						[
+							"5",
+							"{@spell Prayer of Mending|WoW}, {@spell Protection from Energy|XPHB}"
+						],
+						[
+							"7",
+							"{@spell Guardian of Faith|XPHB}, {@spell Stoneskin|XPHB}"
+						],
+						[
+							"9",
+							"{@spell Circle of Power|XPHB}, {@spell Destructive Wave|XPHB}"
+						]
+					]
+				}
+			]
+		},
+		{
+			"name": "Holy Bolt",
+			"source": "WoW",
+			"page": 53,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Discipline",
+			"subclassSource": "WoW",
+			"level": 3,
+			"consumes": {
+				"name": "Channel Divinity"
+			},
+			"entries": [
+				"As a {@variantrule Bonus Action|XPHB}, you present your {@item Holy Symbol|XPHB} and expend a use of your {@classFeature Channel Divinity|Cleric|XPHB|2|XPHB} to make a ranged spell attack, hurling a bolt of holy energy targeting one creature within 60 feet of yourself. On a hit, the target takes Radiant damage equal to {@damage 2d10} plus your Wisdom modifier, and you can choose a creature you can see within 60 feet of yourself to regain {@variantrule Hit Points|XPHB} equal to {@dice 1d10} plus your Wisdom modifier."
+			]
+		},
+		{
+			"name": "Luminous Barrier",
+			"source": "WoW",
+			"page": 53,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Discipline",
+			"subclassSource": "WoW",
+			"level": 6,
+			"header": 2,
+			"consumes": {
+				"name": "Channel Divinity"
+			},
+			"entries": [
+				"As a {@variantrule Bonus Action|XPHB}, you can expend a use of your {@classFeature Channel Divinity|Cleric|XPHB|2|XPHB} to place a magical ward of glowing light on each creature blessed by your {@subclassFeature Atonement|Cleric|XPHB|Discipline|WoW|3|WoW}. Each affected creature gains a number of {@variantrule Temporary Hit Points|XPHB} equal to your Cleric level plus your Wisdom modifier. While a creature has {@variantrule Temporary Hit Points|XPHB} gained from this feature, it has {@variantrule Resistance|XPHB} to all damage."
+			]
+		},
+		{
+			"name": "Ultimate Penitence",
+			"source": "WoW",
+			"page": 53,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Discipline",
+			"subclassSource": "WoW",
+			"level": 17,
+			"header": 2,
+			"entries": [
+				"Your {@subclassFeature Holy Bolt|Cleric|XPHB|Discipline|WoW|3|WoW} grows more powerful as detailed below.",
+				{
+					"type": "entries",
+					"name": "Ascending Step",
+					"entries": [
+						"When you use {@subclassFeature Holy Bolt|Cleric|XPHB|Discipline|WoW|3|WoW}, you can teleport to an unoccupied space you can see within 30 feet before you make an attack roll."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Ascending Volley",
+					"entries": [
+						"When you use {@subclassFeature Holy Bolt|Cleric|XPHB|Discipline|WoW|3|WoW}, you can expend a spell slot as part of the {@variantrule Bonus Action|XPHB} to hurl a number of additional bolts equal to the spell slot level expended. You can direct the bolts to hit one creature or several. Make a separate attack roll for each bolt."
+					]
+				}
+			]
+		},
+		{
+			"name": "Devouring Plague",
+			"source": "WoW",
+			"page": 54,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Shadow",
+			"subclassSource": "WoW",
+			"level": 3,
+			"entries": [
+				"When a creature you can see within 30 feet of you fails a saving throw, you can cause that creature to take {@damage 1d10} Necrotic damage. If you do, you regain {@variantrule Hit Points|XPHB} equal to the Necrotic damage dealt.",
+				"You can use this feature a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}."
+			]
+		},
+		{
+			"name": "Shadow Domain",
+			"source": "WoW",
+			"page": 53,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Shadow",
+			"subclassSource": "WoW",
+			"level": 3,
+			"entries": [
+				"{@i Draw on the Debilitating Power of the Void}",
+				"The Shadow Domain deals with the powers of shadow and the Void\u2014a sinister mirror of the life-giving powers of the Light. Clerics who embrace these powers can wither their enemies' flesh and debilitate their minds.",
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Shadow Spells|Cleric|XPHB|Shadow|WoW|3"
+				},
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Shadowform|Cleric|XPHB|Shadow|WoW|3"
+				},
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Devouring Plague|Cleric|XPHB|Shadow|WoW|3"
+				}
+			]
+		},
+		{
+			"name": "Shadow Spells",
+			"source": "WoW",
+			"page": 53,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Shadow",
+			"subclassSource": "WoW",
+			"level": 3,
+			"entries": [
+				"Your connection to this domain ensures you always have certain spells ready. When you reach a Cleric level specified in the Shadow Domain Spells table, you thereafter always have the listed spells prepared.",
+				{
+					"type": "table",
+					"caption": "Shadow Domain Spells",
+					"colLabels": [
+						"Cleric Level",
+						"Spells"
+					],
+					"colStyles": [
+						"col-2 text-center",
+						"col-10"
+					],
+					"rows": [
+						[
+							"3",
+							"{@spell Crown of Madness|XPHB}, {@spell Dissonant Whispers|XPHB}, {@spell Mind Spike|XPHB}, {@spell Shadow Word: Pain|WoW}"
+						],
+						[
+							"5",
+							"{@spell Summon Undead|XPHB}, {@spell Vampiric Touch|XPHB}"
+						],
+						[
+							"7",
+							"{@spell Evard's Black Tentacles|XPHB}, {@spell Psychic Horror|WoW}"
+						],
+						[
+							"9",
+							"{@spell Dominate Person|XPHB}, {@spell Void Eruption|WoW}"
+						]
+					]
+				}
+			]
+		},
+		{
+			"name": "Shadowform",
+			"source": "WoW",
+			"page": 53,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Shadow",
+			"subclassSource": "WoW",
+			"level": 3,
+			"consumes": {
+				"name": "Channel Divinity"
+			},
+			"entries": [
+				"As a {@variantrule Bonus Action|XPHB}, you can expend a use of your {@classFeature Channel Divinity|Cleric|XPHB|2|XPHB} to take on a shadowy form that grants you the following benefits:",
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Shadow Stealth",
+							"entry": "While you are in an area of {@variantrule Dim Light|XPHB} or {@variantrule Darkness|XPHB}, you can take the {@action Hide|XPHB} action as a {@variantrule Bonus Action|XPHB}."
+						},
+						{
+							"type": "item",
+							"name": "Void Empowerment",
+							"entry": "When you cast a spell using a spell slot that deals Psychic or Necrotic damage, you can add {@damage 1d6} to one damage roll of the spell."
+						}
+					]
+				},
+				"The form lasts for 1 minute, but it ends early if you dismiss it (no action required), if you have the {@condition Incapacitated|XPHB} condition, or if you deal Radiant damage with a spell."
+			]
+		},
+		{
+			"name": "Dispersion",
+			"source": "WoW",
+			"page": 54,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Shadow",
+			"subclassSource": "WoW",
+			"level": 6,
+			"header": 2,
+			"entries": [
+				"When you are hit by an attack roll, you can take a {@variantrule Reaction|XPHB} to disperse into shadowy energy. Until the end of your next turn, you have {@variantrule Resistance|XPHB} to all damage (including the damage from the triggering attack); you can't take any action, {@variantrule Bonus Action|XPHB}, or {@variantrule Reaction|XPHB}; and you have a {@variantrule Fly Speed|XPHB} of 40 feet. When the effect ends, you can spend up to half of your total {@variantrule Hit Point Dice|XPHB}, regaining {@variantrule Hit Points|XPHB} as if you had finished a {@variantrule Short Rest|XPHB}.",
+				"Once you use this feature, you can't use it again until you finish a {@variantrule Short Rest|XPHB|Short} or {@variantrule Long Rest|XPHB}."
+			]
+		},
+		{
+			"name": "Vampiric Embrace",
+			"source": "WoW",
+			"page": 54,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Shadow",
+			"subclassSource": "WoW",
+			"level": 17,
+			"header": 2,
+			"entries": [
+				"While your {@subclassFeature Shadowform|Cleric|XPHB|Shadow|WoW|3|WoW} is active, whenever you roll {@damage 1d6} to add extra damage to a spell, one creature of your choice within 30 feet of you regains that many {@variantrule Hit Points|XPHB}."
+			]
+		},
+		{
+			"name": "Channel Divinity: Artisan's Blessing",
+			"source": "XGE",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Forge",
+			"subclassSource": "XGE",
+			"level": 3,
+			"_copy": {
+				"name": "Channel Divinity: Artisan's Blessing",
+				"source": "XGE",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Forge",
+				"subclassSource": "XGE",
+				"level": 2,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Forge Domain",
+			"source": "XGE",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Forge",
+			"subclassSource": "XGE",
+			"level": 3,
+			"_copy": {
+				"name": "Forge Domain",
+				"source": "XGE",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Forge",
+				"subclassSource": "XGE",
+				"level": 1,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Channel Divinity: Path to the Grave",
+			"source": "XGE",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Grave",
+			"subclassSource": "XGE",
+			"level": 3,
+			"_copy": {
+				"name": "Channel Divinity: Path to the Grave",
+				"source": "XGE",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Grave",
+				"subclassSource": "XGE",
+				"level": 2,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Grave Domain",
+			"source": "XGE",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Grave",
+			"subclassSource": "XGE",
+			"level": 3,
+			"_copy": {
+				"name": "Grave Domain",
+				"source": "XGE",
+				"className": "Cleric",
+				"classSource": "PHB",
+				"subclassShortName": "Grave",
+				"subclassSource": "XGE",
+				"level": 1,
+				"_preserve": {
+					"page": true
+				}
+			}
+		},
+		{
+			"name": "Life Domain",
+			"source": "XPHB",
+			"page": 73,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Life",
+			"subclassSource": "XPHB",
+			"level": 3,
+			"entries": [
+				"{@i Soothe the Hurts of the World}",
+				"The Life Domain focuses on the positive energy that helps sustain all life in the multiverse. Clerics who tap into this domain are masters of healing, using that life force to cure many hurts.",
+				"Existence itself relies on the positive energy associated with this domain, so a Cleric of almost any religious tradition might choose it. This domain is particularly associated with agricultural deities, gods of healing or endurance, and gods of home and community. Religious orders of healing also seek the magic of this domain.",
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Life Domain Spells|Cleric|XPHB|Life|XPHB|3"
+				},
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Disciple of Life|Cleric|XPHB|Life|XPHB|3"
+				},
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Preserve Life|Cleric|XPHB|Life|XPHB|3"
+				}
+			]
+		},
+		{
+			"name": "Disciple of Life",
+			"source": "XPHB",
+			"page": 73,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Life",
+			"subclassSource": "XPHB",
+			"level": 3,
+			"header": 1,
+			"entries": [
+				"When a spell you cast with a spell slot restores {@variantrule Hit Points|XPHB} to a creature, that creature regains additional {@variantrule Hit Points|XPHB} on the turn you cast the spell. The additional {@variantrule Hit Points|XPHB} equal 2 plus the spell slot's level."
+			]
+		},
+		{
+			"name": "Life Domain Spells",
+			"source": "XPHB",
+			"page": 73,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Life",
+			"subclassSource": "XPHB",
+			"level": 3,
+			"header": 1,
+			"entries": [
+				"Your connection to this divine domain ensures you always have certain spells ready. When you reach a Cleric level specified in the Life Domain Spells table, you thereafter always have the listed spells prepared.",
+				{
+					"type": "table",
+					"caption": "Life Domain Spells",
+					"colLabels": [
+						"Cleric Level",
+						"Prepared Spells"
+					],
+					"colStyles": [
+						"col-1 text-center",
+						"col-11"
+					],
+					"rows": [
+						[
+							"3",
+							"{@spell Aid|XPHB}, {@spell Bless|XPHB}, {@spell Cure Wounds|XPHB}, {@spell Lesser Restoration|XPHB}"
+						],
+						[
+							"5",
+							"{@spell Mass Healing Word|XPHB}, {@spell Revivify|XPHB}"
+						],
+						[
+							"7",
+							"{@spell Aura of Life|XPHB}, {@spell Death Ward|XPHB}"
+						],
+						[
+							"9",
+							"{@spell Greater Restoration|XPHB}, {@spell Mass Cure Wounds|XPHB}"
+						]
+					]
+				}
+			]
+		},
+		{
+			"name": "Preserve Life",
+			"source": "XPHB",
+			"page": 73,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Life",
+			"subclassSource": "XPHB",
+			"level": 3,
+			"header": 2,
+			"consumes": {
+				"name": "Channel Divinity"
+			},
+			"entries": [
+				"As a {@action Magic|XPHB} action, you present your {@item Holy Symbol|XPHB} and expend a use of your Channel Divinity to evoke healing energy that can restore a number of {@variantrule Hit Points|XPHB} equal to five times your Cleric level. Choose {@status Bloodied|XPHB} creatures within 30 feet of yourself (which can include you), and divide those {@variantrule Hit Points|XPHB} among them. This feature can restore a creature to no more than half its {@variantrule Hit Points|XPHB|Hit Point} maximum."
+			]
+		},
+		{
+			"name": "Blessed Healer",
+			"source": "XPHB",
+			"page": 74,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Life",
+			"subclassSource": "XPHB",
+			"level": 6,
+			"header": 2,
+			"entries": [
+				"The healing spells you cast on others heal you as well. Immediately after you cast a spell with a spell slot that restores {@variantrule Hit Points|XPHB} to one or more creatures other than yourself, you regain {@variantrule Hit Points|XPHB} equal to 2 plus the spell slot's level."
+			]
+		},
+		{
+			"name": "Supreme Healing",
+			"source": "XPHB",
+			"page": 74,
+			"srd52": true,
+			"basicRules2024": true,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Life",
+			"subclassSource": "XPHB",
+			"level": 17,
+			"header": 2,
+			"entries": [
+				"When you would normally roll one or more dice to restore {@variantrule Hit Points|XPHB} to a creature with a spell or Channel Divinity, don't roll those dice for the healing; instead use the highest number possible for each die. For example, instead of restoring {@dice 2d6} {@variantrule Hit Points|XPHB} to a creature with a spell, you restore 12."
+			]
+		},
+		{
+			"name": "Light Domain",
+			"source": "XPHB",
+			"page": 74,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Light",
+			"subclassSource": "XPHB",
+			"level": 3,
+			"entries": [
+				"{@i Bring Light to Banish Darkness}",
+				"The Light Domain emphasizes the divine power to bring about blazing fire and revelation. Clerics who wield this power are enlightened souls infused with radiance and the power of their deities' discerning vision, charged with chasing away lies and burning away darkness.",
+				"The Light Domain is associated with gods of truth, vigilance, beauty, insight, and renewal. Some of these gods are identified with the sun or as charioteers who guide the sun across the sky. Others are sentinels who pierce deception. Some are deities of beauty and artistry who teach that art is a vehicle for the soul's improvement.",
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Light Domain Spells|Cleric|XPHB|Light|XPHB|3"
+				},
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Radiance of the Dawn|Cleric|XPHB|Light|XPHB|3"
+				},
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Warding Flare|Cleric|XPHB|Light|XPHB|3"
+				}
+			]
+		},
+		{
+			"name": "Light Domain Spells",
+			"source": "XPHB",
+			"page": 74,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Light",
+			"subclassSource": "XPHB",
+			"level": 3,
+			"header": 1,
+			"entries": [
+				"Your connection to this divine domain ensures you always have certain spells ready. When you reach a Cleric level specified in the Light Domain Spells table, you thereafter always have the listed spells prepared.",
+				{
+					"type": "table",
+					"caption": "Light Domain Spells",
+					"colLabels": [
+						"Cleric Level",
+						"Prepared Spells"
+					],
+					"colStyles": [
+						"col-1 text-center",
+						"col-11"
+					],
+					"rows": [
+						[
+							"3",
+							"{@spell Burning Hands|XPHB}, {@spell Faerie Fire|XPHB}, {@spell Scorching Ray|XPHB}, {@spell See Invisibility|XPHB}"
+						],
+						[
+							"5",
+							"{@spell Daylight|XPHB}, {@spell Fireball|XPHB}"
+						],
+						[
+							"7",
+							"{@spell Arcane Eye|XPHB}, {@spell Wall of Fire|XPHB}"
+						],
+						[
+							"9",
+							"{@spell Flame Strike|XPHB}, {@spell Scrying|XPHB}"
+						]
+					]
+				}
+			]
+		},
+		{
+			"name": "Radiance of the Dawn",
+			"source": "XPHB",
+			"page": 74,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Light",
+			"subclassSource": "XPHB",
+			"level": 3,
+			"header": 1,
+			"consumes": {
+				"name": "Channel Divinity"
+			},
+			"entries": [
+				"As a {@action Magic|XPHB} action, you present your {@item Holy Symbol|XPHB} and expend a use of your Channel Divinity to emit a flash of light in a 30-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} originating from yourself. Any magical {@variantrule Darkness|XPHB}\u2014such as that created by the {@spell Darkness|XPHB} spell\u2014in that area is dispelled. Additionally, each creature of your choice in that area must make a Constitution saving throw, taking Radiant damage equal to {@damage 2d10} plus your Cleric level on a failed save or half as much damage on a successful one."
+			]
+		},
+		{
+			"name": "Warding Flare",
+			"source": "XPHB",
+			"page": 74,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Light",
+			"subclassSource": "XPHB",
+			"level": 3,
+			"header": 1,
+			"entries": [
+				"When a creature that you can see within 30 feet of yourself makes an attack roll, you can take a {@variantrule Reaction|XPHB} to impose {@variantrule Disadvantage|XPHB} on the attack roll, causing light to flare before it hits or misses.",
+				"You can use this feature a number of times equal to your Wisdom modifier (minimum of once). You regain all expended uses when you finish a {@variantrule Long Rest|XPHB}."
+			]
+		},
+		{
+			"name": "Improved Warding Flare",
+			"source": "XPHB",
+			"page": 75,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Light",
+			"subclassSource": "XPHB",
+			"level": 6,
+			"header": 2,
+			"entries": [
+				"You regain all expended uses of your Warding Flare when you finish a {@variantrule Short Rest|XPHB|Short} or {@variantrule Long Rest|XPHB}.",
+				"In addition, whenever you use Warding Flare, you can give the target of the triggering attack a number of {@variantrule Temporary Hit Points|XPHB} equal to {@dice 2d6} plus your Wisdom modifier."
+			]
+		},
+		{
+			"name": "Corona of Light",
+			"source": "XPHB",
+			"page": 75,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Light",
+			"subclassSource": "XPHB",
+			"level": 17,
+			"header": 2,
+			"entries": [
+				"As a {@action Magic|XPHB} action, you cause yourself to emit an aura of sunlight that lasts for 1 minute or until you dismiss it (no action required). You emit {@variantrule Bright Light|XPHB} in a 60-foot radius and {@variantrule Dim Light|XPHB} for an additional 30 feet. Your enemies in the {@variantrule Bright Light|XPHB} have {@variantrule Disadvantage|XPHB} on saving throws against your Radiance of the Dawn and any spell that deals Fire or Radiant damage.",
+				"You can use this feature a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}."
+			]
+		},
+		{
+			"name": "Trickery Domain",
+			"source": "XPHB",
+			"page": 75,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Trickery",
+			"subclassSource": "XPHB",
+			"level": 3,
+			"entries": [
+				"{@i Make Mischief and Challenge Authority}",
+				"The Trickery Domain offers magic of deception, illusion, and stealth. Clerics who wield this magic are a disruptive force in the world, puncturing pride, mocking tyrants, freeing captives, and flouting hollow traditions. They prefer subterfuge and pranks to direct confrontation.",
+				"Gods of trickery are mischief-makers and instigators who stand as a constant challenge to the accepted order among both gods and mortals. They embody the forces of change and social upheaval, and they're patrons of thieves, scoundrels, gamblers, rebels, and liberators. Religious orders that operate in secret, especially those that seek to undermine oppressive governments or hierarchies, also draw on the power of the Trickery Domain.",
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Trickery Domain Spells|Cleric|XPHB|Trickery|XPHB|3"
+				},
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Blessing of the Trickster|Cleric|XPHB|Trickery|XPHB|3"
+				},
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Invoke Duplicity|Cleric|XPHB|Trickery|XPHB|3"
+				}
+			]
+		},
+		{
+			"name": "Blessing of the Trickster",
+			"source": "XPHB",
+			"page": 75,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Trickery",
+			"subclassSource": "XPHB",
+			"level": 3,
+			"header": 2,
+			"entries": [
+				"As a {@action Magic|XPHB} action, you can choose yourself or a willing creature within 30 feet of yourself to have {@variantrule Advantage|XPHB} on Dexterity ({@skill Stealth|XPHB}) checks. This blessing lasts until you finish a {@variantrule Long Rest|XPHB} or you use this feature again."
+			]
+		},
+		{
+			"name": "Invoke Duplicity",
+			"source": "XPHB",
+			"page": 75,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Trickery",
+			"subclassSource": "XPHB",
+			"level": 3,
+			"header": 2,
+			"consumes": {
+				"name": "Channel Divinity"
+			},
+			"entries": [
+				"As a {@variantrule Bonus Action|XPHB}, you can expend one use of your Channel Divinity to create a perfect visual illusion of yourself in an unoccupied space you can see within 30 feet of yourself. The illusion is intangible and doesn't occupy its space. It lasts for 1 minute, but it ends early if you dismiss it (no action required) or have the {@condition Incapacitated|XPHB} condition. The illusion is animated and mimics your expressions and gestures. While it persists, you gain the following benefits.",
+				{
+					"type": "entries",
+					"name": "Cast Spells",
+					"entries": [
+						"You can cast spells as though you were in the illusion's space, but you must use your own senses."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Distract",
+					"entries": [
+						"When both you and your illusion are within 5 feet of a creature that can see the illusion, you have {@variantrule Advantage|XPHB} on attack rolls against that creature, given how distracting the illusion is to the target."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Move",
+					"entries": [
+						"As a {@variantrule Bonus Action|XPHB}, you can move the illusion up to 30 feet to an unoccupied space you can see that is within 120 feet of yourself."
+					]
+				}
+			]
+		},
+		{
+			"name": "Trickery Domain Spells",
+			"source": "XPHB",
+			"page": 76,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Trickery",
+			"subclassSource": "XPHB",
+			"level": 3,
+			"header": 2,
+			"entries": [
+				"Your connection to this divine domain ensures you always have certain spells ready. When you reach a Cleric level specified in the Trickery Domain Spells table, you thereafter always have the listed spells prepared.",
+				{
+					"type": "table",
+					"caption": "Trickery Domain Spells",
+					"colLabels": [
+						"Cleric Level",
+						"Prepared Spells"
+					],
+					"colStyles": [
+						"col-1 text-center",
+						"col-11"
+					],
+					"rows": [
+						[
+							"3",
+							"{@spell Charm Person|XPHB}, {@spell Disguise Self|XPHB}, {@spell Invisibility|XPHB}, {@spell Pass without Trace|XPHB}"
+						],
+						[
+							"5",
+							"{@spell Hypnotic Pattern|XPHB}, {@spell Nondetection|XPHB}"
+						],
+						[
+							"7",
+							"{@spell Confusion|XPHB}, {@spell Dimension Door|XPHB}"
+						],
+						[
+							"9",
+							"{@spell Dominate Person|XPHB}, {@spell Modify Memory|XPHB}"
+						]
+					]
+				}
+			]
+		},
+		{
+			"name": "Trickster's Transposition",
+			"source": "XPHB",
+			"page": 76,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Trickery",
+			"subclassSource": "XPHB",
+			"level": 6,
+			"header": 2,
+			"entries": [
+				"Whenever you take the {@variantrule Bonus Action|XPHB} to create or move the illusion of your Invoke Duplicity, you can teleport, swapping places with the illusion."
+			]
+		},
+		{
+			"name": "Improved Duplicity",
+			"source": "XPHB",
+			"page": 76,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "Trickery",
+			"subclassSource": "XPHB",
+			"level": 17,
+			"header": 2,
+			"entries": [
+				"The illusion of your Invoke Duplicity has grown more powerful in the following ways.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Shared Distraction",
+							"entries": [
+								"When you and your allies make attack rolls against a creature within 5 feet of the illusion, the attack rolls have {@variantrule Advantage|XPHB}."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Healing Illusion",
+							"entries": [
+								"When the illusion ends, you or a creature of your choice within 5 feet of it regains a number of {@variantrule Hit Points|XPHB} equal to your Cleric level."
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "War Domain",
+			"source": "XPHB",
+			"page": 76,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "War",
+			"subclassSource": "XPHB",
+			"level": 3,
+			"entries": [
+				"{@i Inspire Valor and Smite Foes}",
+				"War has many manifestations. It can make heroes of ordinary people. It can be desperate and horrific, with acts of cruelty and cowardice eclipsing instances of excellence and courage. Clerics who tap into the magic of the War Domain excel in battle, inspiring others to fight the good fight or offering acts of violence as prayers.",
+				"Gods of the War Domain watch over warriors and reward them for their great deeds. They include champions of honor and chivalry as well as gods of destruction and pillage. Other war gods take a more neutral stance, promoting war in all its manifestations and supporting warriors in any circumstance.",
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "War Domain Spells|Cleric|XPHB|War|XPHB|3"
+				},
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "War Priest|Cleric|XPHB|War|XPHB|3"
+				},
+				{
+					"type": "refSubclassFeature",
+					"subclassFeature": "Guided Strike|Cleric|XPHB|War|XPHB|3"
+				}
+			]
+		},
+		{
+			"name": "Guided Strike",
+			"source": "XPHB",
+			"page": 77,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "War",
+			"subclassSource": "XPHB",
+			"level": 3,
+			"header": 1,
+			"consumes": {
+				"name": "Channel Divinity"
+			},
+			"entries": [
+				"When you or a creature within 30 feet of you misses with an attack roll, you can expend one use of your Channel Divinity and give that roll a +10 bonus, potentially causing it to hit. When you use this feature to benefit another creature's attack roll, you must take a {@variantrule Reaction|XPHB} to do so."
+			]
+		},
+		{
+			"name": "War Domain Spells",
+			"source": "XPHB",
+			"page": 77,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "War",
+			"subclassSource": "XPHB",
+			"level": 3,
+			"header": 1,
+			"entries": [
+				"Your connection to this divine domain ensures you always have certain spells ready. When you reach a Cleric level specified in the War Domain Spells table, you thereafter always have the listed spells prepared.",
+				{
+					"type": "table",
+					"caption": "War Domain Spells",
+					"colLabels": [
+						"Cleric Level",
+						"Prepared Spells"
+					],
+					"colStyles": [
+						"col-1 text-center",
+						"col-11"
+					],
+					"rows": [
+						[
+							"3",
+							"{@spell Guiding Bolt|XPHB}, {@spell Magic Weapon|XPHB}, {@spell Shield of Faith|XPHB}, {@spell Spiritual Weapon|XPHB}"
+						],
+						[
+							"5",
+							"{@spell Crusader's Mantle|XPHB}, {@spell Spirit Guardians|XPHB}"
+						],
+						[
+							"7",
+							"{@spell Fire Shield|XPHB}, {@spell Freedom of Movement|XPHB}"
+						],
+						[
+							"9",
+							"{@spell Hold Monster|XPHB}, {@spell Steel Wind Strike|XPHB}"
+						]
+					]
+				}
+			]
+		},
+		{
+			"name": "War Priest",
+			"source": "XPHB",
+			"page": 77,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "War",
+			"subclassSource": "XPHB",
+			"level": 3,
+			"header": 1,
+			"entries": [
+				"As a {@variantrule Bonus Action|XPHB}, you can make one attack with a weapon or an {@variantrule Unarmed Strike|XPHB}. You can use this {@variantrule Bonus Action|XPHB} a number of times equal to your Wisdom modifier (minimum of once). You regain all expended uses when you finish a {@variantrule Short Rest|XPHB|Short} or {@variantrule Long Rest|XPHB}."
+			]
+		},
+		{
+			"name": "War God's Blessing",
+			"source": "XPHB",
+			"page": 77,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "War",
+			"subclassSource": "XPHB",
+			"level": 6,
+			"header": 2,
+			"consumes": {
+				"name": "Channel Divinity"
+			},
+			"entries": [
+				"You can expend a use of your Channel Divinity to cast {@spell Shield of Faith|XPHB} or {@spell Spiritual Weapon|XPHB} rather than expending a spell slot. When you cast either spell in this way, the spell doesn't require {@status Concentration|XPHB}. Instead the spell lasts for 1 minute, but it ends early if you cast that spell again, have the {@condition Incapacitated|XPHB} condition, or die."
+			]
+		},
+		{
+			"name": "Avatar of Battle",
+			"source": "XPHB",
+			"page": 77,
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"subclassShortName": "War",
+			"subclassSource": "XPHB",
+			"level": 17,
+			"header": 2,
+			"entries": [
+				"You gain {@variantrule Resistance|XPHB} to Bludgeoning, Piercing, and Slashing damage."
 			]
 		}
 	]

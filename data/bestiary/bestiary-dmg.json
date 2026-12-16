@@ -9,6 +9,9 @@
 				"BMT",
 				"TCE"
 			],
+			"reprintedAs": [
+				"Avatar of Death|XDMG"
+			],
 			"size": [
 				"M"
 			],
@@ -102,6 +105,9 @@
 			"name": "Giant Fly",
 			"source": "DMG",
 			"page": 169,
+			"reprintedAs": [
+				"Giant Fly|XDMG"
+			],
 			"size": [
 				"L"
 			],
@@ -145,6 +151,9 @@
 				"CoA",
 				"SatO",
 				"ToFW"
+			],
+			"reprintedAs": [
+				"Larva|XMM"
 			],
 			"size": [
 				"M"

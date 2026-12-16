@@ -1,6 +1,68 @@
 {
 	"encounter": [
 		{
+			"name": "Airborne Encounters",
+			"source": "EFA",
+			"page": 111,
+			"tables": [
+				{
+					"diceExpression": "1d10",
+					"table": [
+						{
+							"min": 1,
+							"max": 1,
+							"result": "A gleaming {@vehicle Lyrandar Air Cruiser|EFA} helmed by a Friendly but pompous {@creature Noble Prodigy|XMM} or {@creature Lyrandar Scion|EFA}"
+						},
+						{
+							"min": 2,
+							"max": 2,
+							"result": "A {@vehicle Strider Airship|EFA} with a Hostile crew of {@dice 2d4} {@creature Pirate|XMM|Pirates} and one {@creature Pirate Captain|XMM}"
+						},
+						{
+							"min": 3,
+							"max": 3,
+							"result": "{@dice 2d6} {@vehicle Lyrandar Skyskiff|EFA|Lyrandar Skyskiffs} gathered for a race; the ships' pilots are Indifferent but disgruntled toward anyone who interrupts their activities"
+						},
+						{
+							"min": 4,
+							"max": 4,
+							"result": "A derelict Lyrandar Air Cruiser, stranded in the sky after its engine's elemental core shattered"
+						},
+						{
+							"min": 5,
+							"max": 5,
+							"result": "{@dice 1d4} {@creature Air Elemental|XMM|Air Elementals} making cloud sculptures"
+						},
+						{
+							"min": 6,
+							"max": 6,
+							"result": "{@dice 2d6} {@creature Griffon|XMM|Griffons} defending their territory"
+						},
+						{
+							"min": 7,
+							"max": 7,
+							"result": "Two {@creature Sphinx of Secrets|XMM|Sphinxes of Secrets}, trying to figure out how the airship flies"
+						},
+						{
+							"min": 8,
+							"max": 8,
+							"result": "Three {@creature Wyvern|XMM|Wyverns} hunting for prey"
+						},
+						{
+							"min": 9,
+							"max": 9,
+							"result": "A flock of {@dice 2d4} {@creature Peryton|XMM|Perytons} hiding in a cloud, waiting to ambush unsuspecting travelers"
+						},
+						{
+							"min": 10,
+							"max": 10,
+							"result": "One {@creature Roc|XMM} looking for food to carry to its nest"
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Arctic",
 			"source": "XGE",
 			"page": 92,
@@ -3966,6 +4028,661 @@
 							"min": 0,
 							"max": 0,
 							"result": "1 {@creature ancient gold dragon}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Forgotten Realms Encounters",
+			"source": "FRAiF",
+			"tables": [
+				{
+					"caption": "Baldur's Gate Encounters",
+					"page": 221,
+					"diceExpression": "1d20",
+					"table": [
+						{
+							"min": 1,
+							"max": 1,
+							"result": "A {@creature Mage Apprentice|XMM} and their {@creature Shield Guardian|XMM} seek an answer to a difficult magical puzzle."
+						},
+						{
+							"min": 2,
+							"max": 2,
+							"result": "{@dice 2d4} {@creature Guard|XMM|Guards} interrogate passersby."
+						},
+						{
+							"min": 3,
+							"max": 3,
+							"result": "A popular {@creature Gladiator|XMM} seeks challengers to publicly demonstrate the gladiator's might."
+						},
+						{
+							"min": 4,
+							"max": 4,
+							"result": "An {@creature Assassin|XMM} asks the characters pointed questions about a nearby establishment."
+						},
+						{
+							"min": 5,
+							"max": 5,
+							"result": "A {@creature Noble|XMM} suggests the characters secure an invitation to a party at Eomane House (see \"{@book Blood Night|FRAiF|6|Blood Night}\" later in this chapter)."
+						},
+						{
+							"min": 6,
+							"max": 6,
+							"result": "A {@creature Doppelganger|XMM} merchant is offloading stolen weapons at a suspiciously low price."
+						},
+						{
+							"min": 7,
+							"max": 7,
+							"result": "{@dice 2d4} {@creature Performer|XMM|Performers} hold an impromptu street show while their {@creature Spy|XMM} ally picks pockets."
+						},
+						{
+							"min": 8,
+							"max": 8,
+							"result": "{@dice 1d3} {@creature Priest Acolyte|XMM|Priest Acolytes} of Oghma peddle tickets to a lecture at the Unrolling Scroll."
+						},
+						{
+							"min": 9,
+							"max": 9,
+							"result": "An old sailor suggests that the Harborhands crew at the dock needs aid (see \"{@book Tide of Teeth|FRAiF|6|Tide of Teeth}\" later in this chapter)."
+						},
+						{
+							"min": 10,
+							"max": 10,
+							"result": "A disguised {@creature Lamia|XMM} bookseller and its {@dice 2d4} {@creature Jackalwere|XMM} minions promise rare tomes that guarantee entry into Candlekeep."
+						},
+						{
+							"min": 11,
+							"max": 11,
+							"result": "{@dice 2d4} {@creature Pirate|XMM|Pirates} on shore leave start a fight."
+						},
+						{
+							"min": 12,
+							"max": 12,
+							"result": "{@dice 1d4} {@creature Druid|XMM|Druids} rail against recent public works that have devastated a local park."
+						},
+						{
+							"min": 13,
+							"max": 13,
+							"result": "Two {@creature Cultist Fanatic|XMM|Cultist Fanatics} devoted to Myrkul hide blanket-covered corpses in an empty shed."
+						},
+						{
+							"min": 14,
+							"max": 14,
+							"result": "A {@creature Tough Boss|XMM} and {@dice 1d4} {@creature Tough|XMM|Toughs} shake down a shopkeeper behind on protection payments."
+						},
+						{
+							"min": 15,
+							"max": 15,
+							"result": "{@dice 2d6} Flaming Fist members (one is a {@creature Warrior Veteran|XMM}, the others are {@creature Warrior Infantry|XMM}) berate citizens about a recent robbery."
+						},
+						{
+							"min": 16,
+							"max": 16,
+							"result": "A merchant ({@creature Noble|XMM}) specializing in {@item Mechanical Wonder|FRAiF|Mechanical Wonders} sends the characters to meet the clever clock-worker Flurn Eightspoke (see \"{@book Clockwork Memories|FRAiF|6|Clockwork Memories}\" later in this chapter)."
+						},
+						{
+							"min": 17,
+							"max": 17,
+							"result": "A {@creature Swarm of Rats|XMM} surges from an alley where {@dice 1d6} {@creature Wererat|XMM|Wererats} wait to ambush wealthy travelers distracted by the swarm."
+						},
+						{
+							"min": 18,
+							"max": 18,
+							"result": "An {@creature Otyugh|XMM} lumbers from a sewer entrance, enraged at a recent civic initiative to sluice clean water through its home."
+						},
+						{
+							"min": 19,
+							"max": 19,
+							"result": "{@dice 2d4} {@creature Commoner|XMM|Commoners} share drinks in celebration of their crew's recent good fortune."
+						},
+						{
+							"min": 20,
+							"max": 20,
+							"result": "{@dice 1d4} {@creature Noble|XMM|Nobles} spill out of one of Cottle's carriages, unsure how they've suddenly arrived in such a disreputable part of town."
+						}
+					]
+				},
+				{
+					"caption": "Calim Desert Encounters",
+					"page": 155,
+					"diceExpression": "1d20",
+					"table": [
+						{
+							"min": 1,
+							"max": 1,
+							"result": "The party spots an oasis out of their way. However, the oasis is a mirage."
+						},
+						{
+							"min": 2,
+							"max": 2,
+							"result": "An {@creature Ankheg|XMM} lair is buried in the sand nearby."
+						},
+						{
+							"min": 3,
+							"max": 3,
+							"result": "Light rain falls. Overnight, the desert blooms with rare flora potentially useful in crafting magic items or working high magic."
+						},
+						{
+							"min": 4,
+							"max": 4,
+							"result": "{@dice 1d6} {@creature Gnoll Warrior|XMM|Gnoll Warriors} riding {@creature Giant Hyena|XMM|Giant Hyenas} seek prisoners."
+						},
+						{
+							"min": 5,
+							"max": 5,
+							"result": "A Calim sandstorm is coming! (See \"{@book Environmental Effects|FRAiF|4|Environmental Effects}\" earlier in this chapter.)"
+						},
+						{
+							"min": 6,
+							"max": 6,
+							"result": "{@dice 3d6} {@creature Bandit|XMM|Bandits}, led by a {@creature Bandit Captain|XMM}, rob any travelers they meet. They ride {@creature Camel|XMM|Camels}."
+						},
+						{
+							"min": 7,
+							"max": 7,
+							"result": "A {@creature Druid|XMM} leads {@b {@dice 2d6}} {@creature Scout|XMM|Scouts} on a pilgrimage."
+						},
+						{
+							"min": 8,
+							"max": 8,
+							"result": "The party stumbles on the corpses of {@b {@dice 1d4}} unfortunate travelers. The desiccated corpses rise as {@creature Mummy|XMM|Mummies} when night falls."
+						},
+						{
+							"min": 9,
+							"max": 9,
+							"result": "The party spots the crest of a {@creature Bulette|XMM} as the creature hunts for prey."
+						},
+						{
+							"min": 10,
+							"max": 10,
+							"result": "An oasis surrounded by detailed sculptures has a masked attendant who's a {@creature Medusa|XMM}."
+						},
+						{
+							"min": 11,
+							"max": 11,
+							"result": "The party spots a temple to a deity such as Chauntea, Ilmater, or Selûne. Long abandoned, it's protected by a {@creature Guardian Naga|XMM}."
+						},
+						{
+							"min": 12,
+							"max": 12,
+							"result": "A Cult of the Dragon expedition including a {@creature Mage|XMM}, a {@creature Death Cultist|XMM}, and {@b {@dice 2d4}} {@creature Cultist|XMM|Cultists} are traveling to a far-off {@creature Ancient Blue Dragon|XMM} who wants to become a {@creature dracolich|XMM}."
+						},
+						{
+							"min": 13,
+							"max": 13,
+							"result": "A caravan bound for the nearest settlement wants to hire the party for protection."
+						},
+						{
+							"min": 14,
+							"max": 14,
+							"result": "{@dice 2d4} Kochar ({@creature Scout|XMM|Scouts}) make temporary camp. They are peaceful and exchange news."
+						},
+						{
+							"min": 15,
+							"max": 15,
+							"result": "Scattered bones hint at a hidden treasure vault\u2014it's home to a {@creature Sphinx of Secrets|XMM} that ambushes trespassers."
+						},
+						{
+							"min": 16,
+							"max": 16,
+							"result": "A wandering {@creature Archmage|XMM} seeks forgotten lore."
+						},
+						{
+							"min": 17,
+							"max": 17,
+							"result": "An {@creature Efreeti|XMM} and its attendants, an {@creature Elemental Cultist|XMM} and {@b {@dice 2d4}} {@creature Cultist|XMM|Cultists}, camp nearby."
+						},
+						{
+							"min": 18,
+							"max": 18,
+							"result": "The party wanders into the ruins of an ancient city swallowed by the desert. It is now the lair of an {@creature Ancient Blue Dragon|XMM}."
+						},
+						{
+							"min": 19,
+							"max": 19,
+							"result": "The exoskeleton of a long-dead purple worm has become a temporary shelter for {@b {@dice 2d6}} {@creature Commoner|XMM|Commoners}."
+						},
+						{
+							"min": 20,
+							"max": 20,
+							"result": "The city of {@book Miziltep|FRAiF|4|Miziltep} flies by in the distance."
+						}
+					]
+				},
+				{
+					"caption": "Calimport Encounters",
+					"page": 156,
+					"diceExpression": "1d20",
+					"table": [
+						{
+							"min": 1,
+							"max": 1,
+							"result": "Sultana Songal, in disguise as a simple scholar, asks the party for news from afar."
+						},
+						{
+							"min": 2,
+							"max": 2,
+							"result": "An {@creature Adult Gold Dragon|XMM} disguised as a charismatic aristocrat seeks its stolen hoard."
+						},
+						{
+							"min": 3,
+							"max": 3,
+							"result": "Four {@creature Priest Acolyte|XMM|Priest Acolytes}, led by a {@creature Priest|XMM}, carry the statue of a deity through the street."
+						},
+						{
+							"min": 4,
+							"max": 4,
+							"result": "A crew of {@b {@dice 2d6}} {@creature Pirate|XMM|Pirates} gets kicked out of a tavern and staggers drunkenly into the party."
+						},
+						{
+							"min": 5,
+							"max": 5,
+							"result": "A merchant offers exactly the magic item one of the party has been looking for."
+						},
+						{
+							"min": 6,
+							"max": 6,
+							"result": "Construction workers cry for help when the scaffolding around a nearby temple breaks, leaving them hanging above the ground."
+						},
+						{
+							"min": 7,
+							"max": 7,
+							"result": "An {@creature Archmage|XMM} accompanied by {@b {@dice 1d4}} {@creature Earth Elemental|XMM|Earth Elementals} rudely insists the party get out of the road and let them pass."
+						},
+						{
+							"min": 8,
+							"max": 8,
+							"result": "A {@creature Chasme|XMM} flies overhead, chased by Zeraphi on {@item Carpet of Flying|XDMG|Carpets of Flying}."
+						},
+						{
+							"min": 9,
+							"max": 9,
+							"result": "An {@creature Assassin|XMM} on a rooftop stalks a {@creature Noble|XMM}."
+						},
+						{
+							"min": 10,
+							"max": 10,
+							"result": "A portal to Sigil opens in the street, and an {@creature Empyrean|XMM} emerges."
+						},
+						{
+							"min": 11,
+							"max": 11,
+							"result": "A {@item Mechanical Wonder|FRAiF} (domestic) chases an escaped pet."
+						},
+						{
+							"min": 12,
+							"max": 12,
+							"result": "A {@creature Noble|XMM} recruits the adventurers for an urgent matter that requires great discretion."
+						},
+						{
+							"min": 13,
+							"max": 13,
+							"result": "A {@creature Commoner|XMM} hosts a con game in the street, challenging tourists to identify where they've hidden a (fake) jewel."
+						},
+						{
+							"min": 14,
+							"max": 14,
+							"result": "{@dice 2d4} Kochar ({@creature Scout|XMM|Scouts}) compete in an archery contest."
+						},
+						{
+							"min": 15,
+							"max": 15,
+							"result": "An angry genie emerges from a nearby shop. Everyone gives them a wide berth."
+						},
+						{
+							"min": 16,
+							"max": 16,
+							"result": "A {@item Mechanical Wonder|FRAiF} (flying) has lost its way and falls in the party's path."
+						},
+						{
+							"min": 17,
+							"max": 17,
+							"result": "A {@creature Mage|XMM} using a {@item Mechanical Wonder|FRAiF} (mobility) barters with a merchant for rare spell components."
+						},
+						{
+							"min": 18,
+							"max": 18,
+							"result": "A gnome engineer asks the party to field-test an experimental tunneling vehicle."
+						},
+						{
+							"min": 19,
+							"max": 19,
+							"result": "Deryan Kaya instructs six aspiring inventors on the latest {@item Mechanical Wonder|FRAiF|Mechanical Wonders}."
+						},
+						{
+							"min": 20,
+							"max": 20,
+							"result": "Sultana Songal, with guards and attendants, floats through the city in a magic litter."
+						}
+					]
+				},
+				{
+					"caption": "Cormanthor Encounters",
+					"page": 85,
+					"diceExpression": "1d20",
+					"table": [
+						{
+							"min": 1,
+							"max": 1,
+							"result": "A healing spring lies in a grove sacred to elven gods. A creature that drinks from the spring regains {@dice 1d8} Hit Points but can benefit from the spring only once a day."
+						},
+						{
+							"min": 2,
+							"max": 2,
+							"result": "An abandoned animal den provides shelter."
+						},
+						{
+							"min": 3,
+							"max": 3,
+							"result": "A pack of {@dice 2d4} {@creature Wolf|XMM|Wolves} follows the party, ambushing the characters when they are distracted."
+						},
+						{
+							"min": 4,
+							"max": 4,
+							"result": "{@dice 1d6} {@creature Goblin Warrior|XMM|Goblin Warriors} riding {@creature Worg|XMM|Worgs} hunt for easy prey."
+						},
+						{
+							"min": 5,
+							"max": 5,
+							"result": "A {@creature Dryad|XMM} observes the party. If the characters respect the forest, the dryad approaches."
+						},
+						{
+							"min": 6,
+							"max": 6,
+							"result": "Two {@creature Displacer Beast|XMM|Displacer Beasts} ambush the party."
+						},
+						{
+							"min": 7,
+							"max": 7,
+							"result": "{@dice 2d4} {@creature Gnoll Warrior|XMM|Gnoll Warriors} prowl a dilapidated cabin with hidden treasure inside."
+						},
+						{
+							"min": 8,
+							"max": 8,
+							"result": "An elf {@creature Scout Captain|XMM} and {@dice 2d4} {@creature Scout|XMM|Scouts} patrol the forest and observe the party from hiding."
+						},
+						{
+							"min": 9,
+							"max": 9,
+							"result": "A {@creature Shambling Mound|XMM} created by {@book Moander's|FRAiF|2|Moander, God of Rot} corruption fights any living thing it sees."
+						},
+						{
+							"min": 10,
+							"max": 10,
+							"result": "The characters enter the territory of a {@creature Primeval Owlbear|XMM}. If left alone, it ignores them."
+						},
+						{
+							"min": 11,
+							"max": 11,
+							"result": "{@dice 3d6} {@creature Skeleton|XMM|Skeletons} climb from their mass grave and begin combat."
+						},
+						{
+							"min": 12,
+							"max": 12,
+							"result": "A {@creature Mage|XMM} with two {@creature Warrior Veteran|XMM} bodyguards search ruins for treasure. If the party looks vulnerable, they initiate combat."
+						},
+						{
+							"min": 13,
+							"max": 13,
+							"result": "The party has stumbled into the hunting ground of a {@creature Young Green Dragon|XMM}."
+						},
+						{
+							"min": 14,
+							"max": 14,
+							"result": "Ancient crypts are now home to a {@creature Ghast Gravecaller|XMM} and {@dice 2d6} {@creature Ghoul|XMM|Ghouls}."
+						},
+						{
+							"min": 15,
+							"max": 15,
+							"result": "The party enters a rotten grove where a {@creature Spore of Moander|FRAiF} grows."
+						},
+						{
+							"min": 16,
+							"max": 16,
+							"result": "A {@creature Nycaloth|XMM} leads {@dice 2d4} {@creature Mezzoloth|XMM|Mezzoloths} on a hunt."
+						},
+						{
+							"min": 17,
+							"max": 17,
+							"result": "A {@creature Lich|XMM} and {@dice 2d4} {@creature Death Cultist|XMM|Death Cultists} search the ruins for lost magical secrets."
+						},
+						{
+							"min": 18,
+							"max": 18,
+							"result": "A Zhentarim {@creature Assassin|XMM} hides from the law."
+						},
+						{
+							"min": 19,
+							"max": 19,
+							"result": "A tree warped by magic and corruption has become a {@creature Gulthias Blight|XMM}."
+						},
+						{
+							"min": 20,
+							"max": 20,
+							"result": "An elf {@creature Archmage|XMM} and {@creature Questing Knight|XMM} are trying to recover a family heirloom."
+						}
+					]
+				},
+				{
+					"caption": "Sea of Moonshae Encounters",
+					"page": 186,
+					"diceExpression": "1d20",
+					"table": [
+						{
+							"min": 1,
+							"max": 1,
+							"result": "{@dice 2d4} {@creature Bullywug Warrior|XMM|Bullywug Warriors} try to climb up the side of the ship and loot it of valuables."
+						},
+						{
+							"min": 2,
+							"max": 2,
+							"result": "{@dice 1d4} {@creature Hunter Shark|XMM|Hunter Sharks} begin following the ship."
+						},
+						{
+							"min": 3,
+							"max": 3,
+							"result": "{@dice 1d6} {@creature Merfolk Skirmisher|XMM|Merfolk Skirmishers} investigate the ship."
+						},
+						{
+							"min": 4,
+							"max": 4,
+							"result": "A pod of {@dice 3d10} {@creature Killer Whale|XMM|Killer Whales} races the ship."
+						},
+						{
+							"min": 5,
+							"max": 5,
+							"result": "One of the characters spots a bottle bobbing in the sea not far from the ship. Inside is a message and a map (see \"{@book Message in a Bottle|FRAiF|5|Message in a Bottle}\" later in this chapter)."
+						},
+						{
+							"min": 6,
+							"max": 6,
+							"result": "A {@creature Noble|XMM} clings to a piece of driftwood."
+						},
+						{
+							"min": 7,
+							"max": 7,
+							"result": "A Ffolk merchant vessel bound for the Sword Coast hails the characters and offers to trade."
+						},
+						{
+							"min": 8,
+							"max": 8,
+							"result": "A Norlander whaling ship approaches to ask if anyone has seen whales nearby."
+						},
+						{
+							"min": 9,
+							"max": 9,
+							"result": "The ship enters an area of Rusted Sea (see \"Moonshaes Terrain\")."
+						},
+						{
+							"min": 10,
+							"max": 10,
+							"result": "{@dice 2d4} {@creature Sahuagin Warrior|XMM|Sahuagin Warriors} riding {@creature Reef Shark|XMM|Reef Sharks} spot the ship. They follow and try to sneak aboard."
+						},
+						{
+							"min": 11,
+							"max": 11,
+							"result": "A pack of {@dice 1d4} {@creature Plesiosaurus|XMM|Plesiosauruses} closes on the ship and tries to sink it."
+						},
+						{
+							"min": 12,
+							"max": 12,
+							"result": "The characters spot the wreckage of a trading vessel that hit a hidden sandbar (see \"{@book Wreck of the Silverhand|FRAiF|5|Wreck of the Silverhand}\" later in this chapter)."
+						},
+						{
+							"min": 13,
+							"max": 13,
+							"result": "A {@creature Giant Shark|XMM} ambushes the ship."
+						},
+						{
+							"min": 14,
+							"max": 14,
+							"result": "The characters spot an {@creature Archelon|XMM}. It ignores them unless attacked."
+						},
+						{
+							"min": 15,
+							"max": 15,
+							"result": "The ship passes an island where {@dice 1d6} {@creature Pirate|XMM|Pirates} led by a {@creature Pirate Captain|XMM} have been left behind after a mutiny. The pirates hail the characters and pretend to be stranded travelers."
+						},
+						{
+							"min": 16,
+							"max": 16,
+							"result": "A Norlander longship crewed by fifty {@creature Guard|XMM|Guards} armed with battleaxes and led by a {@creature Berserker Commander|XMM} searches for a ship to capture or a coastal settlement to raid."
+						},
+						{
+							"min": 17,
+							"max": 17,
+							"result": "{@dice 1d6} {@creature Frost Giant|XMM|Frost Giants} living on a passing island pelt the ship with stones."
+						},
+						{
+							"min": 18,
+							"max": 18,
+							"result": "A {@creature Storm Giant|XMM} strides along the sea floor on its way to Maelstrom."
+						},
+						{
+							"min": 19,
+							"max": 19,
+							"result": "A {@creature Dragon Turtle|XMM} sleeps half submerged as the ship passes. It might be mistaken for a small island."
+						},
+						{
+							"min": 20,
+							"max": 20,
+							"result": "The ship sails near the lair of a {@creature Kraken|XMM}."
+						}
+					]
+				},
+				{
+					"caption": "Ten-Towns Encounters",
+					"page": 123,
+					"diceExpression": "1d10",
+					"table": [
+						{
+							"min": 1,
+							"max": 1,
+							"result": "The characters stumble on bile lichen."
+						},
+						{
+							"min": 2,
+							"max": 2,
+							"result": "A follower of Seer Echomorne insists the characters come and hear their dooms."
+						},
+						{
+							"min": 3,
+							"max": 3,
+							"result": "Three {@creature Imp|XMM|Imps} from Caer-Dineval ambush the characters."
+						},
+						{
+							"min": 4,
+							"max": 4,
+							"result": "Two Zhentarim {@creature Tough|XMM|Toughs} try to intimidate the characters into giving up their gold and gear."
+						},
+						{
+							"min": 5,
+							"max": 5,
+							"result": "A bloodcursed {@creature Berserker|XMM} from {@book Dougan's Hole|FRAiF|3|Dougan's Hole} fights the characters."
+						},
+						{
+							"min": 6,
+							"max": 6,
+							"result": "The characters discover a ritually murdered corpse, sacrificed to Auril."
+						},
+						{
+							"min": 7,
+							"max": 7,
+							"result": "A {@creature Priest|XMM} of Tempus, drunk on honey mead, mistakes the characters for old enemies."
+						},
+						{
+							"min": 8,
+							"max": 8,
+							"result": "A character discovers a piece of chardalyn, through which Zlan whispers to them alone."
+						},
+						{
+							"min": 9,
+							"max": 9,
+							"result": "Twelve {@creature Frost Giant|XMM|Frost Giants} on {@creature Mammoth|XMM|Mammoths} approach the gates, demanding the party be sent out."
+						},
+						{
+							"min": 10,
+							"max": 10,
+							"result": "Mind flayers speak through the voices of every person in town, announcing that the Great Thawing is nearly complete."
+						}
+					]
+				},
+				{
+					"caption": "Wilderness Encounters",
+					"page": 123,
+					"diceExpression": "1d10",
+					"table": [
+						{
+							"min": 1,
+							"max": 1,
+							"result": "A pack of six {@creature Wolf|XMM|Wolves} hunts the characters."
+						},
+						{
+							"min": 2,
+							"max": 2,
+							"result": "The characters come across a Reghed camp."
+						},
+						{
+							"min": 3,
+							"max": 3,
+							"result": "Weird lights flicker at night from the ruins of a giant settlement buried in the snow."
+						},
+						{
+							"min": 4,
+							"max": 4,
+							"result": "An earthquake shakes the ground, and a new steam vent opens at the characters' feet."
+						},
+						{
+							"min": 5,
+							"max": 5,
+							"result": "A {@creature Remorhaz|XMM} begins combat with a dwarf's bones and armor stuck in its teeth."
+						},
+						{
+							"min": 6,
+							"max": 6,
+							"result": "An {@creature Elemental Cultist|XMM} stalks the characters, seeking to take away their light, heat, and food."
+						},
+						{
+							"min": 7,
+							"max": 7,
+							"result": "An {@creature Adult White Dragon|XMM} circles overhead."
+						},
+						{
+							"min": 8,
+							"max": 8,
+							"result": "Psychic emanations from deep under the ice trouble the character's sleep."
+						},
+						{
+							"min": 9,
+							"max": 9,
+							"result": "A group of {@dice 2d6} {@creature Tough|XMM|Toughs} from the {@book Reghed Glacier|FRAiF|3|Reghed Glacier} spots the characters and approaches."
+						},
+						{
+							"min": 10,
+							"max": 10,
+							"result": "A character falls through thin ice into a mind flayer colony that lies just below the surface."
 						}
 					]
 				}

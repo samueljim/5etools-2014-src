@@ -48,7 +48,9 @@
 		$rgb-source-PSI: #7b64b3;
 		$rgb-source-PSX: #cb3631;
 		$rgb-source-XMtS: #be3e8d;
+		$rgb-source-XPHB: #d98d2a;
 		$rgb-source-CaBoMP: #b35a89;
+		$rgb-source-RHW: #be242b;
 
 		// region Categories
 
@@ -228,8 +230,16 @@
 				@include mix-source-color($rgb-source-BMT);
 			}
 
+			&XPHB {
+				@include mix-source-color($rgb-source-XPHB);
+			}
+
 			&CaBoMP {
 				@include mix-source-color($rgb-source-CaBoMP);
+			}
+
+			&RHW {
+				@include mix-source-color($rgb-source-RHW);
 			}
 		}
 	}

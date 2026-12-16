@@ -93,7 +93,7 @@ export class EncounterBuilderCreatureGroupBase {
 	 */
 	getDisplayName () { throw new Error("Unimplemented!"); }
 
-	getQuantityNameInfo () {
+	getSortPriorityInfo () {
 		return {
 			count: this.getCount(),
 			name: this.getDisplayName(),
@@ -194,10 +194,9 @@ export class EncounterBuilderCreatureGroupEntityCreature extends EncounterBuilde
 
 	getDisplayName () { return this.entity.creature._displayName || this.entity.creature.name; }
 
-	// TODO(ENC) rename to `getSortPriorityInfo`
-	getQuantityNameInfo () {
+	getSortPriorityInfo () {
 		return {
-			...super.getQuantityNameInfo(),
+			...super.getSortPriorityInfo(),
 			isNamedCreature: !!this.entity.creature.isNamedCreature,
 			isNpc: !!this.entity.creature.isNpc,
 		};

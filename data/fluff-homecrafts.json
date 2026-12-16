@@ -4,7 +4,7 @@
 			"name": "Bag of Holding",
 			"source": "CaBoMP",
 			"entries": [
-				"One of the great challenges for any adventurer is paring down your {@item dungeoneer's pack|PHB} to the true essentials. Fifty feet of {@item Hempen Rope (50 feet)|PHB|rope}? {@item Caltrops (bag of 20)|PHB|Caltrops}? Climbing stakes? Whatever you choose to leave behind always seems to be the thing you wind up missing the most. (Yes, it is possible to crochet fifty feet of {@item Hempen Rope (50 feet)|PHB|rope} if needed, but you don't want to do it, especially while being chased by an {@creature owlbear}!)",
+				"One of the great challenges for any adventurer is paring down your {@item dungeoneer's pack|XPHB} to the true essentials. Fifty feet of {@item rope|XPHB}? {@item Caltrops|XPHB}? Climbing stakes? Whatever you choose to leave behind always seems to be the thing you wind up missing the most. (Yes, it is possible to crochet fifty feet of {@item rope|XPHB} if needed, but you don't want to do it, especially while being chased by an {@creature owlbear}!)",
 				"No wonder the {@item bag of holding}, with its nearly infinite storage capacity and magical maximum weight, is so cherished by adventurers in every realm. With one of these enchanted carryalls, you can bring along solutions to the most unlikely problems and still have plenty of space for brand-new treasures!",
 				"While you'll need to find a skilled enchanter to unlock its endless capacity, this pattern will set you on the path to stitching your very own {@item bag of holding}. The stylish design offers plenty of space for your daily adventuring gear, with a sturdy strap for easy carrying. Just be sure to follow the pattern carefully, lest you accidentally wind up with an unwanted {@item bag of devouring} instead."
 			],
@@ -136,7 +136,7 @@
 			"name": "Bracers of Archery",
 			"source": "CaBoMP",
 			"entries": [
-				"One popular use of magic is allowing you to master a skill without devoting endless hours of practice and study to the effort. The {@item bracers of archery} are one example of this enchantment style, granting their wearer the instant ability to use both {@item longbow|PHB|long} and {@item shortbow|PHB|short bows} with the proficiency of someone who's been training since childhood. Indeed, each shot made while wearing them strikes with a little more force than usual, making them coveted by even trained archers.",
+				"One popular use of magic is allowing you to master a skill without devoting endless hours of practice and study to the effort. The {@item bracers of archery} are one example of this enchantment style, granting their wearer the instant ability to use both {@item longbow|XPHB|long} and {@item shortbow|XPHB|short bows} with the proficiency of someone who's been training since childhood. Indeed, each shot made while wearing them strikes with a little more force than usual, making them coveted by even trained archers.",
 				"That said, an even stronger magic comes from developing mastery of a skill through your own hard work and dedication. Knowledge that you've built inwardly will stay with you always.",
 				"This beginner's pattern will be a great step toward building your own skills with hook and stitch. The attractive design will develop your expertise with yarn-switching, while the laced closures makes the bracers adjustable for a range of sizes and functions."
 			],
@@ -417,7 +417,7 @@
 			"source": "CaBoMP",
 			"entries": [
 				"Proliferating in dark, confined spaces across the realms, these almost-translucent oozes remain a perennial problem for dungeon explorers. As if keeping your senses alert for every hint of a shadowed movement, odd smells, strange noises, hidden traps, and secret doors weren't enough, gelatinous cubes require you to watch out for faint wobbles in the air and suspiciously clean stonework. The only thing more irritating than trying to see one is failing and being engulfed by something that feels like lukewarm acidic butter. At least, before it begins to dissolve your socks and the skin underneath.",
-				"This plushie pattern will melt your heart, not your flesh. Its design incorporates several objects of the type that many gelatinous cubes carry around, such as bones and weapons. The size is just right to fit into a {@item dungeoneer's pack|PHB}, and the design's challenges will keep both mind and fingers alert during those midnight watches."
+				"This plushie pattern will melt your heart, not your flesh. Its design incorporates several objects of the type that many gelatinous cubes carry around, such as bones and weapons. The size is just right to fit into a {@item dungeoneer's pack|XPHB}, and the design's challenges will keep both mind and fingers alert during those midnight watches."
 			],
 			"images": [
 				{
@@ -477,7 +477,7 @@
 			"source": "CaBoMP",
 			"entries": [
 				"In an ideal realm, this magical item would be utterly useless, because you'd never have a day when missiles were being hurled at you. Unfortunately, dodging missiles is a regrettably common activity for many adventurers. Every job comes with its professional hazards.",
-				"Luckily, {@item gloves of missile snaring} help with deflecting a wide range of {@item arrow|PHB|arrows}, {@item Crossbow Bolt|PHB|crossbow bolts}, {@item spear|PHB|spears}, {@item javelin|PHB|javelins}, and other thrown weapons. Occasionally, they'll even let you catch the weapon in question, giving you a chance to either add it to your stash or throw it back in the direction it came from.",
+				"Luckily, {@item gloves of missile snaring} help with deflecting a wide range of {@item arrow|XPHB|arrows}, {@item bolt|XPHB|crossbow bolts}, {@item spear|XPHB|spears}, {@item javelin|XPHB|javelins}, and other thrown weapons. Occasionally, they'll even let you catch the weapon in question, giving you a chance to either add it to your stash or throw it back in the direction it came from.",
 				"This pattern's distinctive spiderweb design will encourage your opponents to think twice before launching pointy objects in your direction, and the warm weave will help keep your hands nimble enough to react quickly whenever danger comes your way."
 			],
 			"images": [
@@ -885,7 +885,7 @@
 			"name": "Quiver of Ehlonna",
 			"source": "CaBoMP",
 			"entries": [
-				"As the Goddess of Greyhawk's woodlands and forests, {@deity Ehlonna|Greyhawk|PHB} holds a special appeal for any {@class ranger}, especially those who have studied at Stalwart Pines or wandered the paths of Celadon Forest. The {@item quiver of Ehlonna} is a blessing to any archer, for it holds a sizable inventory of arrows, bolts, and other ranged weapons within its small, light frame.",
+				"As the Goddess of Greyhawk's woodlands and forests, {@deity Ehlonna|Greyhawk|XDMG} holds a special appeal for any {@class ranger}, especially those who have studied at Stalwart Pines or wandered the paths of Celadon Forest. The {@item quiver of Ehlonna} is a blessing to any archer, for it holds a sizable inventory of arrows, bolts, and other ranged weapons within its small, light frame.",
 				"This pattern will empower you with a different, but no less vital, container, ensuring that you are never without easy hydration on your daily quests. This quiver is 9 inches (23 cm) high and 6 inches (15 cm) wide, holding a refillable water bottle of similar size or any comparable beverage container. Its solid bottom prevents slippage, while the intricate patterning is sure to catch the eye of fellow adventurers."
 			],
 			"images": [

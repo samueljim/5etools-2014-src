@@ -200,6 +200,17 @@ export class SourceFilter extends Filter {
 			),
 			null,
 			new ContextUtil.Action(
+				`Select 5e/2014 Sources`,
+				(evt) => this._doSetPinsClassic({isAdditive: evt.shiftKey, isIntersection: EventUtil.isAltOptionKey(evt), isExclusive: EventUtil.isCtrlMetaKey(evt)}),
+				{title: `Select sources published from 2014 to 2024. ${this.constructor._TITLE_CONTEXT_SOURCE_SET}`},
+			),
+			new ContextUtil.Action(
+				`Select 5.5e/2024 Sources`,
+				(evt) => this._doSetPinsOne({isAdditive: evt.shiftKey, isIntersection: EventUtil.isAltOptionKey(evt), isExclusive: EventUtil.isCtrlMetaKey(evt)}),
+				{title: `Select sources published from 2024 onwards. ${this.constructor._TITLE_CONTEXT_SOURCE_SET}`},
+			),
+			null,
+			new ContextUtil.Action(
 				`Select "Vanilla" Sources`,
 				(evt) => this._doSetPinsVanilla({isAdditive: evt.shiftKey, isIntersection: EventUtil.isAltOptionKey(evt), isExclusive: EventUtil.isCtrlMetaKey(evt)}),
 				{title: `Select a baseline set of sources suitable for any campaign. ${this.constructor._TITLE_CONTEXT_SOURCE_SET}`},
@@ -326,6 +337,14 @@ export class SourceFilter extends Filter {
 		this._doSetPins({...opts, fnIsMatch: k => SourceUtil.getFilterGroup(k) === SourceUtil.FILTER_GROUP_HOMEBREW});
 	}
 
+	_doSetPinsClassic (opts) {
+		this._doSetPins({...opts, fnIsMatch: k => SourceUtil.isClassicSource(k)});
+	}
+
+	_doSetPinsOne (opts) {
+		this._doSetPins({...opts, fnIsMatch: k => !SourceUtil.isClassicSource(k)});
+	}
+
 	_doSetPinsVanilla (opts) {
 		this._doSetPins({...opts, fnIsMatch: k => Parser.SOURCES_VANILLA.has(k)});
 	}
@@ -335,7 +354,7 @@ export class SourceFilter extends Filter {
 	}
 
 	_doSetPinsSrd (opts) {
-		SourceFilter._SRD_SOURCES = SourceFilter._SRD_SOURCES || new Set([Parser.SRC_PHB, Parser.SRC_MM, Parser.SRC_DMG]);
+		SourceFilter._SRD_SOURCES = SourceFilter._SRD_SOURCES || new Set([Parser.SRC_PHB, Parser.SRC_MM, Parser.SRC_DMG, Parser.SRC_XPHB, Parser.SRC_XDMG, Parser.SRC_XMM]);
 
 		this._doSetPins({...opts, fnIsMatch: k => SourceFilter._SRD_SOURCES.has(k)});
 
@@ -357,7 +376,7 @@ export class SourceFilter extends Filter {
 	}
 
 	_doSetPinsBasicRules (opts) {
-		SourceFilter._BASIC_RULES_SOURCES = SourceFilter._BASIC_RULES_SOURCES || new Set([Parser.SRC_PHB, Parser.SRC_MM, Parser.SRC_DMG]);
+		SourceFilter._BASIC_RULES_SOURCES = SourceFilter._BASIC_RULES_SOURCES || new Set([Parser.SRC_PHB, Parser.SRC_MM, Parser.SRC_DMG, Parser.SRC_XPHB, Parser.SRC_XDMG, Parser.SRC_XMM]);
 
 		this._doSetPins({...opts, fnIsMatch: k => SourceFilter._BASIC_RULES_SOURCES.has(k)});
 

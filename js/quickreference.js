@@ -30,7 +30,7 @@ async function onJsonLoad (data) {
 	BookUtil.isDefaultExpandedContents = true;
 	BookUtil.bookIndex = reference;
 	BookUtil.referenceId = "bookref-quick";
-	BookUtil.typeTitle = "Quick Reference";
+	BookUtil.typeTitle = "Quick Reference (5e/2014)";
 	await BookUtil.pInit();
 
 	window.onhashchange = BookUtil.booksHashChange.bind(BookUtil);

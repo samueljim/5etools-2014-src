@@ -1,8 +1,8 @@
 import {StatGenUiRenderLevelOneEntityBase} from "./statgen-ui-comp-levelone-entitybase.js";
 
 export class StatGenUiRenderLevelOneRace extends StatGenUiRenderLevelOneEntityBase {
-	_title = "Race";
-	_titleShort = "Race";
+	_title = "Species";
+	_titleShort = "Species";
 	_propIxEntity = "common_ixRace";
 	_propIxAbilityScoreSet = "common_ixAbilityScoreSetRace";
 	_propData = "_races";
@@ -35,16 +35,19 @@ export class StatGenUiRenderLevelOneRace extends StatGenUiRenderLevelOneEntityBa
 
 	_bindAdditionalHooks_hkIxEntity (hkIxEntity) {
 		this._parent._addHookBase("common_isTashas", hkIxEntity);
+		this._parent._addHookBase("common_isAllowTashasRules", hkIxEntity);
 	}
 
 	_bindAdditionalHooks_hkSetValuesSelAbilitySet (hkSetValuesSelAbilitySet) {
 		this._parent._addHookBase("common_isTashas", hkSetValuesSelAbilitySet);
+		this._parent._addHookBase("common_isAllowTashasRules", hkSetValuesSelAbilitySet);
 	}
 
 	_getHrPreviewMeta () {
 		const out = super._getHrPreviewMeta();
 		const {hkPreview} = out;
 		this._parent._addHookBase("common_isShowTashasRules", hkPreview);
+		this._parent._addHookBase("common_isAllowTashasRules", hkPreview);
 		return out;
 	}
 
@@ -86,6 +89,7 @@ export class StatGenUiRenderLevelOneRace extends StatGenUiRenderLevelOneEntityBa
 			dispTashas.vee.toggle(this._parent._state.common_isShowTashasRules && this._parent._state.common_isAllowTashasRules);
 		};
 		this._parent._addHookBase("common_isShowTashasRules", hkIsShowTashas);
+		this._parent._addHookBase("common_isAllowTashasRules", hkIsShowTashas);
 		hkIsShowTashas();
 
 		return {

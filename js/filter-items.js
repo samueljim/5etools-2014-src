@@ -293,7 +293,7 @@ class PageFilterItems extends PageFilterEquipment {
 						case "background": out.push(`Background: ${val.split("|")[0].toTitleCase()}`); break;
 						case "languageProficiency": out.push(`Language Proficiency: ${val.toTitleCase()}`); break;
 						case "skillProficiency": out.push(`Skill Proficiency: ${val.toTitleCase()}`); break;
-						case "race": out.push(`Race: ${val.split("|")[0].toTitleCase()}`); break;
+						case "race": out.push(`Species: ${val.split("|")[0].toTitleCase()}`); break;
 						case "creatureType": out.push(`Creature Type: ${val.toTitleCase()}`); break;
 						case "size": out.push(`Size: ${Parser.sizeAbvToFull(val)}`.toTitleCase()); break;
 						case "class": out.push(`Class: ${val.split("|")[0].toTitleCase()}`); break;
@@ -437,8 +437,33 @@ class PageFilterItems extends PageFilterEquipment {
 		}
 	}
 
+	static _CLASS_FEATURE_EFA_ARTIFICER_REPLICATE_MAGIC_ITEM = "replicate magic item|artificer|efa|2|efa";
+
 	static _mutateForFilters_classFeatures (item) {
 		item._fClassFeatures = item.classFeatures ? [...item.classFeatures] : null;
+
+		if (item._fClassFeatures?.includes(this._CLASS_FEATURE_EFA_ARTIFICER_REPLICATE_MAGIC_ITEM)) return;
+		if (item.curse) return;
+		switch (item.rarity) {
+			case "common": {
+				if (
+					item.type
+					&& [
+						Parser.ITM_TYP_ABV__POTION,
+						Parser.ITM_TYP_ABV__SCROLL,
+					]
+						.includes(DataUtil.itemType.unpackUid(item.type).abbreviation)
+				) return;
+				(item._fClassFeatures ||= []).push(this._CLASS_FEATURE_EFA_ARTIFICER_REPLICATE_MAGIC_ITEM);
+				break;
+			}
+			case "uncommon":
+			case "rare": {
+				if (!item.wondrous) return;
+				(item._fClassFeatures ||= []).push(this._CLASS_FEATURE_EFA_ARTIFICER_REPLICATE_MAGIC_ITEM);
+				break;
+			}
+		}
 	}
 
 	addToFilters (item, isExcluded) {

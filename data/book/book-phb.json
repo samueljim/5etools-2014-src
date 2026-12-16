@@ -582,7 +582,14 @@
 													"15",
 													"9"
 												]
-											]
+											],
+											"data": {
+												"genTables": {
+													"reprintedAs": [
+														"Ability Score Point Costs|XPHB"
+													]
+												}
+											}
 										},
 										{
 											"type": "table",
@@ -650,7 +657,14 @@
 													"30",
 													"+10"
 												]
-											]
+											],
+											"data": {
+												"genTables": {
+													"reprintedAs": [
+														"Ability Modifiers|XPHB"
+													]
+												}
+											}
 										}
 									]
 								}
@@ -908,7 +922,14 @@
 											"20",
 											"+6"
 										]
-									]
+									],
+									"data": {
+										"genTables": {
+											"reprintedAs": [
+												"Level Advancement; Character Advancement|XPHB"
+											]
+										}
+									}
 								}
 							],
 							"data": {
@@ -1300,7 +1321,14 @@
 									"Intelligence & Wisdom",
 									"Daggers, darts, slings, quarterstaffs, light crossbows"
 								]
-							]
+							],
+							"data": {
+								"genTables": {
+									"reprintedAs": [
+										"Choose a Class; Class Overview|XPHB"
+									]
+								}
+							}
 						},
 						{
 							"type": "statblock",
@@ -1669,7 +1697,14 @@
 													"Orcs",
 													"Dwarvish"
 												]
-											]
+											],
+											"data": {
+												"genTables": {
+													"reprintedAs": [
+														"Choose Languages; Standard Languages|XPHB"
+													]
+												}
+											}
 										},
 										{
 											"type": "image",
@@ -1737,7 +1772,14 @@
 													"Underdark traders",
 													"Elvish"
 												]
-											]
+											],
+											"data": {
+												"genTables": {
+													"reprintedAs": [
+														"Choose Languages; Rare Languages|XPHB"
+													]
+												}
+											}
 										},
 										{
 											"type": "image",
@@ -2175,7 +2217,14 @@
 													"10",
 													"1"
 												]
-											]
+											],
+											"data": {
+												"genTables": {
+													"reprintedAs": [
+														"Coins; Coin Values|XPHB"
+													]
+												}
+											}
 										}
 									]
 								},
@@ -2456,7 +2505,14 @@
 												"6 lb."
 											]
 										}
-									]
+									],
+									"data": {
+										"genTables": {
+											"reprintedAs": [
+												"Armor|XPHB"
+											]
+										}
+									}
 								},
 								{
 									"type": "entries",
@@ -2756,7 +2812,14 @@
 													"1 action",
 													"1 action"
 												]
-											]
+											],
+											"data": {
+												"genTables": {
+													"reprintedAs": [
+														"Armor|XPHB"
+													]
+												}
+											}
 										}
 									]
 								}
@@ -3228,7 +3291,14 @@
 												"Special, thrown (range 5/15)"
 											]
 										}
-									]
+									],
+									"data": {
+										"genTables": {
+											"reprintedAs": [
+												"Weapons|XPHB"
+											]
+										}
+									}
 								},
 								{
 									"type": "entries",
@@ -4084,7 +4154,14 @@
 											"1 cp",
 											"1 lb."
 										]
-									]
+									],
+									"data": {
+										"genTables": {
+											"reprintedAs": [
+												"Adventuring Gear|XPHB"
+											]
+										}
+									}
 								},
 								{
 									"type": "entries",
@@ -5242,7 +5319,14 @@
 											"60 ft.",
 											"540 lb."
 										]
-									]
+									],
+									"data": {
+										"genTables": {
+											"reprintedAs": [
+												"Mounts and Vehicles; Mounts and Other Animals|XPHB"
+											]
+										}
+									}
 								},
 								{
 									"type": "table",
@@ -5351,7 +5435,14 @@
 											"35 gp",
 											"400 lb."
 										]
-									]
+									],
+									"data": {
+										"genTables": {
+											"reprintedAs": [
+												"Mounts and Vehicles; Tack, Harness, and Drawn Vehicles|XPHB"
+											]
+										}
+									}
 								},
 								{
 									"type": "table",
@@ -5399,7 +5490,14 @@
 											"25,000 gp",
 											"2½ mph"
 										]
-									]
+									],
+									"data": {
+										"genTables": {
+											"reprintedAs": [
+												"Large Vehicles; Airborne and Waterborne Vehicles|XPHB"
+											]
+										}
+									}
 								}
 							],
 							"data": {
@@ -5819,7 +5917,14 @@
 														"10 gp"
 													]
 												}
-											]
+											],
+											"data": {
+												"genTables": {
+													"reprintedAs": [
+														"Food, Drink, and Lodging|XPHB"
+													]
+												}
+											}
 										},
 										{
 											"type": "inset",
@@ -5918,7 +6023,15 @@
 													"Ship's passage",
 													"1 sp per mile"
 												]
-											]
+											],
+											"data": {
+												"genTables": {
+													"reprintedAs": [
+														"Travel|XPHB",
+														"Hirelings|XPHB"
+													]
+												}
+											}
 										}
 									]
 								},
@@ -6499,7 +6612,14 @@
 															1,
 															1
 														]
-													]
+													],
+													"data": {
+														"genTables": {
+															"reprintedAs": [
+																"Spellcasting; Multiclass Spellcaster: Spell Slots per Spell Level|XPHB"
+															]
+														}
+													}
 												}
 											]
 										},
@@ -6641,7 +6761,14 @@
 											"30",
 											"+10"
 										]
-									]
+									],
+									"data": {
+										"genTables": {
+											"reprintedAs": [
+												"Determine Ability Modifiers; Ability Scores and Modifiers|XPHB"
+											]
+										}
+									}
 								}
 							],
 							"data": {
@@ -6726,7 +6853,14 @@
 											"Nearly impossible",
 											"30"
 										]
-									]
+									],
+									"data": {
+										"genTables": {
+											"reprintedAs": [
+												"Typical Difficulty Classes|XPHB"
+											]
+										}
+									}
 								},
 								"To make an ability check, roll a d20 and add the relevant ability modifier.",
 								"As with other d20 rolls, apply bonuses and penalties, and compare the total to the DC. If the total equals or exceeds the DC, the ability check is a success\u2014the creature overcomes the challenge at hand. Otherwise, it's a failure, which means the character or monster makes no progress toward the objective or makes progress combined with a setback determined by the DM.",
@@ -6784,7 +6918,14 @@
 													"Charisma",
 													"{@skill Deception}, {@skill Intimidation}, {@skill Performance}, {@skill Persuasion}"
 												]
-											]
+											],
+											"data": {
+												"genTables": {
+													"reprintedAs": [
+														"Skill List; Skills|XPHB"
+													]
+												}
+											}
 										},
 										"Sometimes, the DM might ask for an ability check using a specific skill\u2014for example, \"Make a Wisdom ({@skill Perception}) check.\" At other times, a player might ask the DM if proficiency in a particular skill applies to a check. In either case, proficiency in a skill means an individual can add his or her proficiency bonus to ability checks that involve that skill. Without proficiency in the skill, the individual makes a normal ability check.",
 										"For example, if a character attempts to climb up a dangerous cliff, the Dungeon Master might ask for a Strength ({@skill Athletics}) check. If the character is proficient in {@skill Athletics}, the character's proficiency bonus is added to the Strength check. If the character lacks that proficiency, he or she just makes a Strength check.",
@@ -7578,7 +7719,14 @@
 															"18 miles",
 															"Able to use stealth"
 														]
-													]
+													],
+													"data": {
+														"genTables": {
+															"reprintedAs": [
+																"Travel Pace|XPHB"
+															]
+														}
+													}
 												}
 											],
 											"data": {
@@ -8471,7 +8619,14 @@
 													"Gargantuan",
 													"20 by 20 ft. or larger"
 												]
-											]
+											],
+											"data": {
+												"genTables": {
+													"reprintedAs": [
+														"Creature Size and Space|XPHB"
+													]
+												}
+											}
 										},
 										{
 											"type": "entries",
@@ -15414,7 +15569,14 @@
 													"Arcadia, the Peaceable Kingdoms of",
 													"LN, LG"
 												]
-											]
+											],
+											"data": {
+												"genTables": {
+													"reprintedAs": [
+														"The Outer Planes; Outer Planes|XPHB"
+													]
+												}
+											}
 										},
 										"The planes with some element of good in their nature are called the {@b Upper Planes.} Celestial creatures such as angels and pegasi dwell in the Upper Planes. Planes with some element of evil are the {@b Lower Planes.} Fiends such as demons, devils, and yugoloths dwell in the Lower Planes. A plane's alignment is its essence, and a character whose alignment doesn't match the plane's experiences a profound sense of dissonance there. When a good creature visits Elysium, for example, it feels in tune with the plane, but an evil creature feels out of tune and more than a little uncomfortable."
 									]
