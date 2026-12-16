@@ -86,6 +86,8 @@ class CharacterEditorPage {
 		// Initialize ACE editor using 5etools utility
 		this.ace = await EditorUtil.pInitEditor("jsoninput", {mode: "ace/mode/json"});
 
+		this._initSyncStatusBanner();
+
 		if (isEditMode) {
 			// Load character data if in edit mode
 			this.loadCharacterForEdit();
@@ -8241,6 +8243,83 @@ class CharacterEditorPage {
 		return null;
 	}
 
+	/**
+	 * Persistent banner showing offline state and unsynced changes.
+	 */
+	_initSyncStatusBanner () {
+		const el = document.getElementById("char-sync-status");
+		if (!el || typeof CharacterManager === "undefined" || !CharacterManager.addConnectivityListener) return;
+
+		const render = ({offline, pending, event, summary}) => {
+			el.classList.remove("alert-warning", "alert-info", "alert-success", "alert-danger");
+			const pendingText = pending ? ` ${pending} character change${pending === 1 ? "" : "s"} waiting to sync.` : "";
+
+			if (offline) {
+				el.classList.add("alert-warning");
+				el.textContent = `You're offline. You can keep editing, and saves are kept on this device and synced automatically when you reconnect.${pendingText}`;
+				el.classList.remove("ve-hidden");
+				return;
+			}
+
+			if (event === "synced" && summary && (summary.synced || summary.conflicts || summary.failed || summary.authRequired)) {
+				const needsAttention = summary.failed || summary.authRequired;
+				el.classList.add(needsAttention ? "alert-danger" : "alert-success");
+				el.textContent = summary.authRequired
+					? `Back online, but your session has expired. Log in again to sync your offline changes.${pendingText}`
+					: needsAttention
+						? "Back online. Some offline changes were rejected by the server; check the browser console for details."
+						: summary.conflicts
+							? "Back online. Offline changes synced; a character changed elsewhere kept its newer version."
+							: "Back online. Your offline changes have been synced.";
+				el.classList.remove("ve-hidden");
+				this._refreshEditorAfterSync();
+				if (!needsAttention) {
+					clearTimeout(this._syncBannerTimeout);
+					this._syncBannerTimeout = setTimeout(() => el.classList.add("ve-hidden"), 6000);
+				}
+				return;
+			}
+
+			if (pending) {
+				el.classList.add("alert-info");
+				el.textContent = `Syncing…${pendingText}`;
+				el.classList.remove("ve-hidden");
+				return;
+			}
+
+			if (event !== "synced") el.classList.add("ve-hidden");
+		};
+
+		CharacterManager.addConnectivityListener(render);
+		render({...CharacterManager.getConnectivityState(), event: "init"});
+		// Verify straight away rather than waiting for a failed save
+		CharacterManager.pCheckConnectivity?.();
+	}
+
+	/**
+	 * After an offline save syncs, the server may assign the canonical id/timestamp (or return a
+	 * newer version on conflict). Pull that into the editor if the user hasn't changed anything since.
+	 */
+	_refreshEditorAfterSync () {
+		try {
+			if (!currentCharacterData?.name) return;
+			const id = currentCharacterData.id || CharacterManager._generateCompositeId(currentCharacterData.name, currentCharacterData.source);
+			const fresh = CharacterManager.getCharacterById?.(id);
+			if (!fresh || fresh._isLocallyModified) return;
+
+			const editorText = this.ace.getValue();
+			const lastSavedText = JSON.stringify(currentCharacterData, null, 2);
+			if (editorText !== lastSavedText) return; // user has unsaved edits — leave them alone
+
+			updateCurrentCharacterData(fresh);
+			currentCharacterId = fresh.id || currentCharacterId;
+			localStorage.setItem("editingCharacter", JSON.stringify(fresh));
+			this._safeSetAceValue(JSON.stringify(fresh, null, 2));
+		} catch (e) {
+			console.warn("Failed to refresh editor after sync:", e);
+		}
+	}
+
 	async saveCharacter () {
 		try {
 			const jsonText = this.ace.getValue();
@@ -8278,35 +8357,71 @@ class CharacterEditorPage {
 			}
 
 			// Use CharacterManager for all save operations
-			const success = await CharacterManager.saveCharacter(characterData, !!isEditMode);
-
-			if (success) {
-				const warningSuffix = validationResults.warnings?.length
-					? `\nWarnings:\n${validationResults.warnings.map(it => `• ${it}`).join("\n")}`
-					: "";
-
-				// Sync editor state with canonical server ID / timestamps from save
-				updateCurrentCharacterData(characterData);
-				currentCharacterId = characterData.id || currentCharacterId;
-				isEditMode = true;
-				localStorage.setItem("editingCharacter", JSON.stringify(characterData));
-				this._safeSetAceValue(JSON.stringify(characterData, null, 2));
-				this.updateButtonVisibility();
-
-				document.getElementById("message").textContent = `Character saved successfully${warningSuffix}`;
-
-				// Ask if user wants to view the character on the characters page
-				setTimeout(() => {
-					if (confirm("Character saved successfully! Would you like to view it on the characters page?")) {
-						const characterAnchor = this.generateCharacterAnchor(characterData.name, characterData.source, characterData.id);
-						window.location.href = `characters.html${characterAnchor}`;
-					}
-				}, 1000);
-			} else {
-				throw new Error("Failed to save character via CharacterManager");
+			const messageEl = document.getElementById("message");
+			const saveBtn = document.getElementById("saveCharacter");
+			if (saveBtn) saveBtn.disabled = true;
+			messageEl.textContent = "Saving…";
+			messageEl.style.color = "";
+			let result;
+			try {
+				result = await CharacterManager.pSaveCharacterWithStatus(characterData, !!isEditMode);
+			} finally {
+				if (saveBtn) saveBtn.disabled = false;
 			}
-			document.getElementById("message").style.color = validationResults.warnings?.length ? "orange" : "green";
-			document.getElementById("message").style.whiteSpace = "pre-line";
+
+			const warningSuffix = validationResults.warnings?.length
+				? `\nWarnings:\n${validationResults.warnings.map(it => `• ${it}`).join("\n")}`
+				: "";
+			messageEl.style.whiteSpace = "pre-line";
+
+			switch (result.status) {
+				case "saved":
+				case "queued": {
+					// Sync editor state with canonical server ID / timestamps from save
+					updateCurrentCharacterData(characterData);
+					currentCharacterId = characterData.id || currentCharacterId;
+					isEditMode = true;
+					localStorage.setItem("editingCharacter", JSON.stringify(characterData));
+					this._safeSetAceValue(JSON.stringify(characterData, null, 2));
+					this.updateButtonVisibility();
+
+					if (result.status === "queued") {
+						messageEl.textContent = `Saved on this device. You're offline, so it'll sync automatically when you reconnect.${warningSuffix}`;
+						messageEl.style.color = "orange";
+						break;
+					}
+
+					messageEl.textContent = `Character saved successfully${warningSuffix}`;
+					messageEl.style.color = validationResults.warnings?.length ? "orange" : "green";
+
+					// Ask if user wants to view the character on the characters page
+					setTimeout(() => {
+						if (confirm("Character saved successfully! Would you like to view it on the characters page?")) {
+							const characterAnchor = this.generateCharacterAnchor(characterData.name, characterData.source, characterData.id);
+							window.location.href = `characters.html${characterAnchor}`;
+						}
+					}, 1000);
+					break;
+				}
+
+				case "conflict": {
+					// Server had a newer version; it has been adopted locally. Show it, but keep the user's attempt recoverable.
+					const serverChar = result.character;
+					if (serverChar) {
+						localStorage.setItem("characterEditor_lastUnsavedAttempt", jsonText);
+						updateCurrentCharacterData(serverChar);
+						currentCharacterId = serverChar.id || currentCharacterId;
+						localStorage.setItem("editingCharacter", JSON.stringify(serverChar));
+						this._safeSetAceValue(JSON.stringify(serverChar, null, 2));
+					}
+					messageEl.textContent = `${result.message}\nYour attempted changes were not saved${serverChar ? " (a copy is in localStorage under \"characterEditor_lastUnsavedAttempt\")" : ""}. Re-apply them and save again.`;
+					messageEl.style.color = "orange";
+					break;
+				}
+
+				default:
+					throw new Error(result.message || "Failed to save character");
+			}
 		} catch (e) {
 			console.error("Save error:", e);
 			let errorMessage = `Save Error: ${e.message}`;
@@ -8837,10 +8952,12 @@ class CharacterEditorPage {
 			document.getElementById("message").textContent = "Deleting character...";
 			document.getElementById("message").style.color = "orange";
 
+			const wasOffline = CharacterManager.isOffline?.();
 			const isDeleted = await CharacterManager.pDeleteCharacter(characterId, currentCharacterData);
 			if (!isDeleted) {
 				throw new Error("Failed to delete character via CharacterManager");
 			}
+			const isQueued = wasOffline || CharacterManager.isOffline?.();
 
 			// Clear local editor state
 			currentCharacterData = null;
@@ -8849,11 +8966,13 @@ class CharacterEditorPage {
 			localStorage.removeItem("editingCharacter");
 			localStorage.removeItem("characterDataLastUpdated");
 
-			document.getElementById("message").textContent = `Character "${characterName}" deleted successfully. Redirecting...`;
-			document.getElementById("message").style.color = "green";
+			document.getElementById("message").textContent = isQueued
+				? `Character "${characterName}" deleted on this device. You're offline, so it'll be removed from the server when you reconnect. Redirecting...`
+				: `Character "${characterName}" deleted successfully. Redirecting...`;
+			document.getElementById("message").style.color = isQueued ? "orange" : "green";
 
 			// Leave the editor — the character no longer exists
-			window.location.href = "characters.html";
+			setTimeout(() => { window.location.href = "characters.html"; }, isQueued ? 3000 : 0);
 		} catch (error) {
 			console.error("Delete error:", error);
 			document.getElementById("message").textContent = `Delete Error: ${error.message}`;

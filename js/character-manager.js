@@ -903,13 +903,12 @@ class CharacterP2P {
 			return;
 		}
 
-		if (this._reconnectAttempts >= this._maxReconnectAttempts) {
-			console.error("CharacterP2P: Max reconnection attempts reached");
-			return;
-		}
-
-		this._reconnectAttempts++;
-		const delay = Math.min(1000 * Math.pow(2, this._reconnectAttempts), 30000);
+		// Never give up permanently: after the fast attempts, keep retrying slowly so realtime
+		// sync recovers from long outages without a page reload (CharacterManager also kicks
+		// us immediately when it detects the server is reachable again).
+		const isSlowRetry = this._reconnectAttempts >= this._maxReconnectAttempts;
+		if (!isSlowRetry) this._reconnectAttempts++;
+		const delay = isSlowRetry ? 60000 : Math.min(1000 * Math.pow(2, this._reconnectAttempts), 30000);
 
 		this._reconnectTimer = setTimeout(() => {
 			this._reconnectTimer = null;
@@ -1245,7 +1244,7 @@ class CharacterManager {
 			// Remove from localStorage
 			const stored = this._loadFromLocalStorage();
 			const filtered = stored.filter(c => c && c.id !== characterId);
-			this._saveToLocalStorage(filtered);
+			this._saveToLocalStorage(filtered, {replace: true});
 
 			// Remove from summary cache
 			const { summaries } = this._loadSummariesFromCache();
@@ -1268,6 +1267,20 @@ class CharacterManager {
 	// Version tracking and offline sync
 	static _offlineQueue = []; // Queue for changes made while offline
 	static _OFFLINE_QUEUE_KEY = "VeTool_CharacterManager_OfflineQueue";
+	static _queueProcessing = false;
+	static _SAVE_TIMEOUT_MS = 20000;
+	static _OFFLINE_SAVE_MESSAGE = "You're offline. Your changes are saved on this device and will sync automatically when you reconnect.";
+
+	// Connectivity: `navigator.onLine` only reports whether a network interface exists, so it stays
+	// true on flaky wifi, captive portals, QUIC/proxy failures etc. We additionally track whether
+	// the sync server was actually reachable on the last attempt.
+	static _serverUnreachable = false;
+	static _connectivityListeners = new Set();
+	static _probeTimer = null;
+	static _probeDelayMs = 5000;
+	static _PROBE_DELAY_MIN_MS = 5000;
+	static _PROBE_DELAY_MAX_MS = 60000;
+	static _offlineToastShown = false;
 	static _listFetchInProgress = false; // Prevent concurrent forced list fetches
 	static _suppressBackgroundChecksUntil = 0; // Timestamp to suppress background staleness checks
 	static _conflictResolver = null; // Function to handle conflicts
@@ -1280,7 +1293,11 @@ class CharacterManager {
 	static _toTimestampMs (value) {
 		if (value == null || value === "") return 0;
 		if (typeof value === "number" && Number.isFinite(value)) return value;
-		const parsed = Date.parse(String(value));
+		let str = String(value);
+		// SQLite CURRENT_TIMESTAMP ("2026-12-16 01:00:00") is UTC but has no zone marker, and
+		// Date.parse treats it as *local* time — skewing conflict resolution by the UTC offset.
+		if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(str)) str = `${str.replace(" ", "T")}Z`;
+		const parsed = Date.parse(str);
 		return Number.isFinite(parsed) ? parsed : 0;
 	}
 
@@ -1406,17 +1423,12 @@ class CharacterManager {
 
 			if (preferred && ids.has(preferred)) return preferred;
 
-			const nameLc = (characterData?.name || "").toLowerCase();
-			if (nameLc) {
-				const nameMatch = (blobs || []).find(b => {
-					const blobName = (b.character_name || b.name || "").toLowerCase();
-					return blobName === nameLc;
-				});
+			// Only consider our own characters. The list is public, so matching across all
+			// users would target someone else's character (server 403s), and a loose prefix
+			// match could overwrite a different character of ours (e.g. "Sam" → "samwise_sam").
+			if (characterData?.name) {
+				const nameMatch = (blobs || []).find(b => b?.id && this._isOwnBlob(b, characterData) && this._blobMatchesName(b, characterData.name));
 				if (nameMatch?.id) return nameMatch.id;
-
-				const nameSlug = nameLc.replace(/[^a-z0-9_-]/g, "");
-				const prefixMatch = (blobs || []).find(b => String(b.id || "").toLowerCase().startsWith(nameSlug));
-				if (prefixMatch?.id) return prefixMatch.id;
 			}
 
 			if (composite && ids.has(composite)) return composite;
@@ -1425,6 +1437,28 @@ class CharacterManager {
 		}
 
 		return preferred || composite || null;
+	}
+
+	/** Whether a server list entry belongs to the current user (or the character's own source). */
+	static _isOwnBlob (blob, characterData = null) {
+		const owner = String(blob?.owner || "").toLowerCase();
+		if (!owner) return false;
+		let username = "";
+		try {
+			username = String(JSON.parse(localStorage.getItem("currentUser") || "{}")?.username || "").toLowerCase();
+		} catch (e) { /* ignore */ }
+		const source = String(characterData?.source || "").toLowerCase();
+		return (!!username && owner === username) || (!!source && owner === source);
+	}
+
+	/** Exact match on character name, or on the server's generated ID format (`name-slug-<userId>`). */
+	static _blobMatchesName (blob, name) {
+		const nameLc = String(name || "").toLowerCase();
+		if (!nameLc) return false;
+		if (String(blob.character_name || blob.name || "").toLowerCase() === nameLc) return true;
+		// Mirrors ID generation in cloudflare-worker/character-api.js handleCharacterSave
+		const serverSlug = nameLc.replace(/[^a-z0-9\s]/g, "").replace(/\s+/g, "-").substring(0, 50);
+		return !!serverSlug && new RegExp(`^${serverSlug.replace(/[-]/g, "\\-")}-[^-]+$`).test(String(blob.id || "").toLowerCase());
 	}
 
 	static getInstance () {
@@ -1483,7 +1517,7 @@ class CharacterManager {
 		try {
 			const stored = this._loadFromLocalStorage();
 			const filtered = stored.filter(c => c && c.id !== characterId);
-			this._saveToLocalStorage(filtered);
+			this._saveToLocalStorage(filtered, {replace: true});
 		} catch (e) {
 			console.warn(`CharacterManager: Error removing ${characterId} from localStorage:`, e);
 		}
@@ -1531,11 +1565,21 @@ class CharacterManager {
 	 * Save characters to localStorage cache
 	 * @param {Array} characters - Characters to cache
 	 */
-	static _saveToLocalStorage (characters) {
+	/**
+	 * @param {Array} characters
+	 * @param {Object} [opts]
+	 * @param {boolean} [opts.replace] - Write exactly `characters` (use for removals, where the caller
+	 *   passes the full stored list minus deleted entries). Default merges, which can never remove.
+	 */
+	static _saveToLocalStorage (characters, opts = {}) {
 		try {
+			const incoming = Array.isArray(characters) ? characters : [];
+			if (opts.replace) {
+				localStorage.setItem(this._STORAGE_KEY, JSON.stringify(incoming.filter(c => c && c.id)));
+				return;
+			}
 			// Be defensive: merge incoming characters with any existing stored characters
 			// to avoid accidental overwrites when callers pass partial lists.
-			const incoming = Array.isArray(characters) ? characters : [];
 			const existing = this._loadFromLocalStorage();
 			const map = new Map();
 			for (const c of existing) {
@@ -1754,7 +1798,7 @@ class CharacterManager {
 					const updatedLocalStorage = localStorageCharacters.filter(char =>
 						!char || !char.id || !charactersToDelete.includes(char.id),
 					);
-					this._saveToLocalStorage(updatedLocalStorage);
+					this._saveToLocalStorage(updatedLocalStorage, {replace: true});
 
 					// Remove from in-memory caches
 					for (const charId of charactersToDelete) {
@@ -2021,7 +2065,7 @@ class CharacterManager {
 			let url = `${API_BASE_URL}/characters/list`;
 			if (sources && sources.length > 0) {
 				const sourcesParam = sources.map(s => `sources=${encodeURIComponent(s)}`).join("&");
-				url += `&${sourcesParam}`;
+				url += `?${sourcesParam}`;
 			}
 
 			// Add timestamp for cache busting when forcing refresh
@@ -2039,7 +2083,9 @@ class CharacterManager {
 					"Pragma": "no-cache",
 					"Expires": "0",
 				},
+				signal: this._getTimeoutSignal(this._SAVE_TIMEOUT_MS),
 			});
+			this._markReachable();
 
 			if (!response.ok) {
 				throw new Error(`Failed to fetch character metadata: ${response.statusText}`);
@@ -2078,6 +2124,7 @@ class CharacterManager {
 			return blobs;
 		} catch (e) {
 			console.warn("CharacterManager: Error fetching blob list metadata:", e);
+			if (this._isNetworkError(e)) this._markUnreachable();
 			// Fall back to localStorage if API is not available
 			return this._getLocalStorageBlobList(sources);
 		}
@@ -2115,6 +2162,8 @@ class CharacterManager {
 			// user doesn't lose in-progress work when a server list fetch occurs.
 			const toRemove = (local || []).filter(c => {
 				if (!c || !c.id) return false;
+				// Never purge a character with unsynced offline changes (e.g. created offline)
+				if (this.hasPendingSync(c)) return false;
 				// Consider present if either the raw server IDs or normalized variants contain this id
 				const presentOnServer = serverIds.has(c.id) || serverIdsNorm.has(c.id);
 				if (presentOnServer) return false;
@@ -2782,64 +2831,161 @@ class CharacterManager {
 	 * @param {Object} data - Character data or operation details
 	 */
 	static _addToOfflineQueue (operation, data) {
+		// Re-read first: another tab may have queued items since we loaded
+		this._loadOfflineQueue();
+
+		const key = this._getQueueKey(data);
+		const existingIx = key ? this._offlineQueue.findIndex(it => this._getQueueKey(it.data) === key) : -1;
+		const existing = existingIx >= 0 ? this._offlineQueue[existingIx] : null;
+
 		const queueItem = {
 			id: Date.now() + Math.random(), // Simple unique ID
-			operation,
+			// Keep "create" if the character was first created offline; a later delete always wins
+			operation: operation !== "delete" && existing?.operation === "create" ? "create" : operation,
 			data: { ...data },
 			timestamp: Date.now(),
 		};
 
-		this._offlineQueue.push(queueItem);
+		// One entry per character: the latest state is all that needs syncing
+		if (existingIx >= 0) this._offlineQueue.splice(existingIx, 1, queueItem);
+		else this._offlineQueue.push(queueItem);
 
-		// Persist to localStorage
+		this._persistOfflineQueue();
+	}
+
+	static _getQueueKey (data) {
+		if (!data) return null;
+		if (data.name) return this._generateCompositeId(data.name, data.source);
+		return data.id || data.characterId || null;
+	}
+
+	static _removeFromOfflineQueue (data) {
+		this._loadOfflineQueue();
+		const key = this._getQueueKey(data);
+		if (!key) return;
+		const before = this._offlineQueue.length;
+		this._offlineQueue = this._offlineQueue.filter(it => this._getQueueKey(it.data) !== key);
+		if (this._offlineQueue.length !== before) this._persistOfflineQueue();
+	}
+
+	static _persistOfflineQueue () {
 		try {
-			localStorage.setItem(this._OFFLINE_QUEUE_KEY, JSON.stringify(this._offlineQueue));
+			if (this._offlineQueue.length) localStorage.setItem(this._OFFLINE_QUEUE_KEY, JSON.stringify(this._offlineQueue));
+			else localStorage.removeItem(this._OFFLINE_QUEUE_KEY);
 		} catch (e) {
 			console.warn("CharacterManager: Failed to persist offline queue:", e);
 		}
+		this._emitConnectivity("queue");
+	}
+
+	/** @returns {number} Number of characters with changes waiting to sync */
+	static getPendingSyncCount () {
+		return this._offlineQueue.length;
+	}
+
+	/** @returns {boolean} Whether a character has unsynced offline changes */
+	static hasPendingSync (characterData) {
+		const key = this._getQueueKey(characterData);
+		if (!key) return false;
+		// In-memory queue is kept current by our own writes and the cross-tab `storage` listener
+		return this._offlineQueue.some(it => this._getQueueKey(it.data) === key);
 	}
 
 	/**
 	 * Process offline queue when coming back online
+	 * @returns {Promise<{synced: number, pending: number, conflicts: number, failed: number, authRequired: boolean}>}
 	 */
 	static async _processOfflineQueue () {
-		if (this._offlineQueue.length === 0) return;
+		const summary = {synced: 0, pending: 0, conflicts: 0, failed: 0, authRequired: false};
+		if (this._queueProcessing) return summary;
 
-		console.log(`CharacterManager: Processing ${this._offlineQueue.length} offline operations`);
+		this._loadOfflineQueue();
+		if (this._offlineQueue.length === 0) return summary;
 
-		const failures = [];
+		this._queueProcessing = true;
+		try {
+			const items = [...this._offlineQueue];
+			console.log(`CharacterManager: Processing ${items.length} offline operations`);
 
-		for (const item of this._offlineQueue) {
-			try {
-				switch (item.operation) {
-					case "create":
-					case "update":
-						await this.saveCharacter(item.data, item.operation === "update");
+			const keep = [];
+			let stop = false;
+
+			for (const item of items) {
+				if (stop) {
+					keep.push(item);
+					continue;
+				}
+
+				let result;
+				try {
+					switch (item.operation) {
+						case "create":
+						case "update": {
+							// If the character was edited again after queuing (e.g. quick HP edits), sync the newest copy
+							const local = this._getCachedCharacterById(item.data?.id);
+							const data = local?._isLocallyModified && (local._lastModified || 0) > (item.data?._lastModified || 0)
+								? local
+								: item.data;
+							const res = await this.pSaveCharacterWithStatus(data, item.operation === "update", {fromQueue: true});
+							result = res.status;
+							break;
+						}
+						case "quickedit": {
+							const local = this._getCachedCharacterById(item.data?.id);
+							const data = local && (local._lastModified || 0) >= (item.data?._lastModified || 0) ? local : item.data;
+							result = await this._saveQuickEditToServer(data, {fromQueue: true});
+							break;
+						}
+						case "delete": {
+							const ok = await this.pDeleteCharacter(item.data?.id || item.data?.characterId, item.data, {fromQueue: true});
+							result = ok === true ? "saved" : ok === "network" ? "network" : "error";
+							break;
+						}
+						default:
+							console.warn("Unknown offline operation:", item.operation);
+							result = "error";
+					}
+				} catch (e) {
+					console.warn(`CharacterManager: Failed to process offline operation ${item.id}:`, e);
+					result = "network";
+				}
+
+				switch (result) {
+					case "saved": summary.synced++; break;
+					case "conflict": summary.conflicts++; break;
+					case "network":
+						// Server unreachable again — keep this and everything after it for next time
+						keep.push(item);
+						stop = true;
 						break;
-					case "delete":
-						await this.pDeleteCharacter(item.data?.id || item.data?.characterId, item.data);
+					case "auth":
+						// Keep until the user logs in again; don't lose their offline work
+						keep.push(item);
+						summary.authRequired = true;
 						break;
 					default:
-						console.warn("Unknown offline operation:", item.operation);
+						// Permanent failure (validation/permission) — retrying won't help
+						console.error("CharacterManager: Dropping offline operation that the server rejected:", item);
+						summary.failed++;
 				}
-			} catch (e) {
-				console.warn(`CharacterManager: Failed to process offline operation ${item.id}:`, e);
-				failures.push(item);
 			}
-		}
 
-		// Keep failed operations for retry
-		this._offlineQueue = failures;
-		try {
-			localStorage.setItem(this._OFFLINE_QUEUE_KEY, JSON.stringify(this._offlineQueue));
-		} catch (e) {
-			console.warn("CharacterManager: Failed to update offline queue:", e);
-		}
+			// Merge with anything queued while we were processing (e.g. another save happened mid-sync)
+			this._loadOfflineQueue();
+			const processedIds = new Set(items.map(it => it.id));
+			const addedDuringSync = this._offlineQueue.filter(it => !processedIds.has(it.id));
+			const addedKeys = new Set(addedDuringSync.map(it => this._getQueueKey(it.data)));
+			this._offlineQueue = [...keep.filter(it => !addedKeys.has(this._getQueueKey(it.data))), ...addedDuringSync];
+			this._persistOfflineQueue();
 
-		if (failures.length === 0) {
-			console.log("CharacterManager: All offline operations processed successfully");
-		} else {
-			console.warn(`CharacterManager: ${failures.length} operations failed, will retry later`);
+			summary.pending = this._offlineQueue.length;
+			if (summary.pending === 0) console.log("CharacterManager: All offline operations processed");
+			else console.warn(`CharacterManager: ${summary.pending} offline operation(s) still pending`);
+
+			this._notifySyncResult(summary);
+			return summary;
+		} finally {
+			this._queueProcessing = false;
 		}
 	}
 
@@ -2865,9 +3011,7 @@ class CharacterManager {
 	static _loadOfflineQueue () {
 		try {
 			const stored = localStorage.getItem(this._OFFLINE_QUEUE_KEY);
-			if (stored) {
-				this._offlineQueue = JSON.parse(stored) || [];
-			}
+			this._offlineQueue = stored ? (JSON.parse(stored) || []) : [];
 		} catch (e) {
 			console.warn("CharacterManager: Failed to load offline queue:", e);
 			this._offlineQueue = [];
@@ -2934,6 +3078,10 @@ class CharacterManager {
 			console.warn(`CharacterManager: Character ${characterId} not found for quick edit`);
 			return false;
 		}
+		if (!this.canEditCharacter(character)) {
+			console.warn(`CharacterManager: Quick edit refused — only the logged-in owner can edit ${character.name}`);
+			return false;
+		}
 
 		console.log(`CharacterManager: Quick edit for ${character.name}:`, {
 			characterId: characterId,
@@ -2970,11 +3118,6 @@ class CharacterManager {
 			this._charactersArray[arrayIndex]._isLocallyModified = true;
 		}
 
-		// Add to offline queue if we're offline
-		if (!navigator.onLine) {
-			this._addToOfflineQueue("update", character);
-		}
-
 		// Update DataLoader cache
 		this._updateDataLoaderCache();
 
@@ -3007,6 +3150,13 @@ class CharacterManager {
 	 * @param {Object} character - Character with updates
 	 */
 	static async _saveQuickEditToServer (character, opts = {}) {
+		if (this.isOffline()) {
+			if (opts.fromQueue) return "network";
+			this._addToOfflineQueue("quickedit", character);
+			this._notifyOfflineSaveOnce();
+			return "queued";
+		}
+
 		try {
 			console.log(`CharacterManager: Saving quick edit to server for ${character.name}`);
 
@@ -3019,7 +3169,9 @@ class CharacterManager {
 			}
 
 			if (!sessionToken) {
-				console.log("No session token available - attempting anonymous quick edit save");
+				// The server only accepts edits from the logged-in owner
+				console.warn("CharacterManager: Not logged in — quick edit kept locally only");
+				return "auth";
 			}
 
 			const apiUrl = `${API_BASE_URL}/characters/save`;
@@ -3048,14 +3200,16 @@ class CharacterManager {
 
 			const headers = {
 				"Content-Type": "application/json",
+				"X-Session-Token": sessionToken,
 			};
-			if (sessionToken) headers["X-Session-Token"] = sessionToken;
 
 			const response = await fetch(apiUrl, {
 				method: "POST",
 				headers,
 				body: JSON.stringify(requestBody),
+				signal: this._getTimeoutSignal(this._SAVE_TIMEOUT_MS),
 			});
+			this._markReachable();
 
 			if (response.status === 409) {
 				const conflict = await response.json().catch(() => ({}));
@@ -3064,7 +3218,7 @@ class CharacterManager {
 				const localTs = this._getLocalEffectiveTs(character);
 				if (!opts.isConflictRetry && localTs > serverTs && conflict.updatedAt) {
 					character._serverUpdatedAt = conflict.updatedAt;
-					return this._saveQuickEditToServer(character, { isConflictRetry: true });
+					return this._saveQuickEditToServer(character, {...opts, isConflictRetry: true});
 				}
 				if (conflict.characterData) {
 					conflict.characterData.id = character.id;
@@ -3072,7 +3226,8 @@ class CharacterManager {
 					this._applyServerTimestamp(conflict.characterData, conflict.updatedAt);
 					this._applyResolvedCharacter(conflict.characterData, true);
 				}
-				return;
+				if (!opts.fromQueue) this._removeFromOfflineQueue(character);
+				return "conflict";
 			}
 
 			if (!response.ok) {
@@ -3090,9 +3245,20 @@ class CharacterManager {
 			}
 			this._updateLocalStorageCache(character);
 			character._localVersion = undefined;
+			if (!opts.fromQueue) this._removeFromOfflineQueue(character);
+			return "saved";
 		} catch (error) {
-			console.error(`CharacterManager: Error saving quick edit to server:`, error);
 			// Don't throw - we want quick edits to work even if server save fails
+			if (this._isNetworkError(error)) {
+				console.warn(`CharacterManager: Server unreachable for quick edit; queued for sync:`, error);
+				this._markUnreachable();
+				if (opts.fromQueue) return "network";
+				this._addToOfflineQueue("quickedit", character);
+				this._notifyOfflineSaveOnce();
+				return "queued";
+			}
+			console.error(`CharacterManager: Error saving quick edit to server:`, error);
+			return "error";
 		}
 	}
 
@@ -3248,7 +3414,7 @@ class CharacterManager {
 		try {
 			const stored = this._loadFromLocalStorage() || [];
 			const filtered = stored.filter(c => c && c.id !== id);
-			if (filtered.length !== stored.length) this._saveToLocalStorage(filtered);
+			if (filtered.length !== stored.length) this._saveToLocalStorage(filtered, {replace: true});
 		} catch (e) { /* ignore */ }
 
 		try {
@@ -3526,24 +3692,51 @@ class CharacterManager {
 	 * @returns {Promise<boolean>} Success status
 	 */
 	static async saveCharacter (characterData, isEdit = false, opts = {}) {
+		const result = await this.pSaveCharacterWithStatus(characterData, isEdit, opts);
+		// "queued" counts as success: the change is persisted on this device and will sync on reconnect
+		return result.status === "saved" || result.status === "queued";
+	}
+
+	/**
+	 * Save a character and report what actually happened.
+	 * @param {Object} characterData
+	 * @param {boolean} isEdit
+	 * @param {Object} [opts]
+	 * @param {boolean} [opts.isConflictRetry] - Internal: already retried after 409
+	 * @param {boolean} [opts.fromQueue] - Internal: replaying the offline queue (never re-queue)
+	 * @returns {Promise<{status: "saved"|"queued"|"conflict"|"auth"|"network"|"error", message?: string, character?: Object}>}
+	 *   - saved: persisted on the server
+	 *   - queued: offline; persisted on this device and queued for sync
+	 *   - conflict: server had a newer version, which has been adopted locally (`character`)
+	 *   - auth: not logged in / session expired
+	 *   - network: (fromQueue only) server unreachable, item should stay queued
+	 *   - error: validation/permission/server error
+	 */
+	static async pSaveCharacterWithStatus (characterData, isEdit = false, opts = {}) {
 		if (!characterData || !characterData.source) {
 			console.warn("CharacterManager: Cannot save character without source");
-			return false;
+			return {status: "error", message: "Character has no source."};
 		}
 
 		if (!this.canEditCharacter(characterData)) {
 			console.warn("CharacterManager: No permission to edit character from source:", characterData.source);
-			return false;
+			return {status: "error", message: "You don't have permission to edit this character. Log in as its owner."};
+		}
+
+		const sessionToken = localStorage.getItem("sessionToken");
+		if (!sessionToken) {
+			console.error("CharacterManager: No session token found");
+			return {status: "auth", message: "You're not logged in. Log in to save characters."};
+		}
+
+		// Known offline: don't wait on a doomed request
+		if (this.isOffline()) {
+			if (opts.fromQueue) return {status: "network", message: "Offline"};
+			this._saveLocallyForLater(characterData, isEdit);
+			return {status: "queued", message: this._OFFLINE_SAVE_MESSAGE};
 		}
 
 		try {
-			// Get session token for authentication
-			const sessionToken = localStorage.getItem("sessionToken");
-			if (!sessionToken) {
-				console.error("CharacterManager: No session token found");
-				return false;
-			}
-
 			// Resolve canonical server ID so we UPDATE instead of duplicate-INSERT
 			const previousId = characterData.id || null;
 			const characterId = await this._resolveCanonicalCharacterId(characterData, previousId);
@@ -3562,7 +3755,11 @@ class CharacterManager {
 					characterId: characterId,
 					baseUpdatedAt: baseUpdatedAt,
 				}),
+				signal: this._getTimeoutSignal(this._SAVE_TIMEOUT_MS),
 			});
+
+			// Any HTTP response means the server is reachable
+			this._markReachable();
 
 			if (response.ok) {
 				const saveResult = await response.json();
@@ -3623,7 +3820,14 @@ class CharacterManager {
 				// Broadcast change to other tabs
 				this._broadcastSync("CHARACTER_UPDATED", { character: characterData });
 
-				return true;
+				// A direct save supersedes any queued offline copy of this character
+				if (!opts.fromQueue) this._removeFromOfflineQueue(characterData);
+
+				return {status: "saved", character: characterData};
+			}
+
+			if (response.status === 401) {
+				return {status: "auth", message: "Your session has expired. Log in again to save."};
 			}
 
 			if (response.status === 409) {
@@ -3638,7 +3842,7 @@ class CharacterManager {
 				if (!opts.isConflictRetry && characterData._isLocallyModified !== false && localTs > serverTs) {
 					// Local is newer — retry once using server's current updatedAt as base
 					characterData._serverUpdatedAt = serverUpdatedAt;
-					return this.saveCharacter(characterData, true, { isConflictRetry: true });
+					return this.pSaveCharacterWithStatus(characterData, true, {...opts, isConflictRetry: true});
 				}
 
 				// Server is newer (or retry already attempted) — adopt server copy
@@ -3649,22 +3853,55 @@ class CharacterManager {
 					this._applyResolvedCharacter(serverChar, true);
 					this._broadcastSync("CHARACTER_UPDATED", { character: serverChar });
 				}
-				return false;
+				if (!opts.fromQueue) this._removeFromOfflineQueue(characterData);
+				return {
+					status: "conflict",
+					message: "This character was changed elsewhere more recently. The newer version has been loaded.",
+					character: serverChar || null,
+				};
 			}
 
 			const error = await response.json().catch(() => ({}));
 			console.error("CharacterManager: Server error saving character:", error);
-			return false;
+			return {status: "error", message: error.error || `Server error (${response.status})`};
 		} catch (error) {
-			console.error("CharacterManager: Error saving character:", error);
-			// Queue for later if offline
-			if (!navigator.onLine) {
-				characterData._isLocallyModified = true;
-				characterData._lastModified = characterData._lastModified || Date.now();
-				this._addToOfflineQueue(isEdit ? "update" : "create", characterData);
+			if (!this._isNetworkError(error)) {
+				console.error("CharacterManager: Error saving character:", error);
+				return {status: "error", message: error.message || String(error)};
 			}
-			return false;
+
+			// Network failure. Note `navigator.onLine` is often still true here (flaky
+			// wifi, QUIC/proxy errors, captive portals), so don't rely on it.
+			console.warn("CharacterManager: Server unreachable while saving; keeping change offline:", error);
+			this._markUnreachable();
+			if (opts.fromQueue) return {status: "network", message: "Offline"};
+			this._saveLocallyForLater(characterData, isEdit);
+			return {status: "queued", message: this._OFFLINE_SAVE_MESSAGE};
 		}
+	}
+
+	/**
+	 * Persist a character on this device and queue it for server sync.
+	 */
+	static _saveLocallyForLater (characterData, isEdit) {
+		const now = Date.now();
+		if (!characterData.id) characterData.id = this._generateCompositeId(characterData.name, characterData.source);
+		characterData._isLocallyModified = true;
+		characterData._lastModified = now;
+		characterData._localVersion = now;
+
+		this.addOrUpdateCharacter(characterData, false);
+
+		// addOrUpdate may dedupe/purge `_CHARACTER_EDIT_DATA`; restore so inline edits keep working
+		if (!globalThis._CHARACTER_EDIT_DATA) globalThis._CHARACTER_EDIT_DATA = {};
+		globalThis._CHARACTER_EDIT_DATA[characterData.id] = characterData;
+
+		this._updateLocalStorageCache(characterData);
+		this._addCharacterToSummariesCache(characterData);
+		this._addToOfflineQueue(isEdit ? "update" : "create", characterData);
+		this._broadcastSync("CHARACTER_UPDATED", { character: characterData });
+
+		this._notifyOfflineSaveOnce();
 	}
 
 	/**
@@ -3673,7 +3910,7 @@ class CharacterManager {
 	 * @param {Object} [characterHint] - Optional character object from the editor when not in memory
 	 * @returns {Promise<boolean>} Success status
 	 */
-	static async pDeleteCharacter (characterId, characterHint = null) {
+	static async pDeleteCharacter (characterId, characterHint = null, opts = {}) {
 		const sessionToken = localStorage.getItem("sessionToken");
 		if (!sessionToken) {
 			console.error("CharacterManager: No session token found");
@@ -3753,11 +3990,10 @@ class CharacterManager {
 			const nameLc = (character?.name || "").toLowerCase();
 			for (const blob of (blobs || [])) {
 				if (!blob?.id) continue;
-				const blobName = (blob.character_name || blob.name || "").toLowerCase();
-				const nameSlug = nameLc.replace(/[^a-z0-9_-]/g, "");
-				const isNameMatch = nameLc && blobName === nameLc;
-				const isIdPrefixMatch = nameSlug && String(blob.id).toLowerCase().startsWith(nameSlug);
-				if (isNameMatch || isIdPrefixMatch) {
+				// Only our own characters, and only an exact name/ID-format match — a prefix
+				// match would also delete e.g. "Samwise" when deleting "Sam"
+				if (!this._isOwnBlob(blob, character)) continue;
+				if (nameLc && this._blobMatchesName(blob, character.name)) {
 					pushId(blob.id);
 					if (!matchedServerIds.includes(blob.id)) matchedServerIds.push(blob.id);
 				}
@@ -3773,9 +4009,11 @@ class CharacterManager {
 
 		let serverDeleted = false;
 		let lastError = null;
+		let networkFailed = this.isOffline();
 		const resolvedIds = []; // ok or already-absent
 
 		for (const id of candidateIds) {
+			if (networkFailed) break;
 			try {
 				const response = await fetch(`${API_BASE_URL}/characters/delete?id=${encodeURIComponent(id)}`, {
 					method: "DELETE",
@@ -3783,7 +4021,9 @@ class CharacterManager {
 						"Content-Type": "application/json",
 						"X-Session-Token": sessionToken,
 					},
+					signal: this._getTimeoutSignal(this._SAVE_TIMEOUT_MS),
 				});
+				this._markReachable();
 
 				if (response.ok) {
 					serverDeleted = true;
@@ -3802,8 +4042,23 @@ class CharacterManager {
 				console.error("CharacterManager: Server error deleting character:", id, error);
 			} catch (error) {
 				lastError = error;
+				if (this._isNetworkError(error)) {
+					this._markUnreachable();
+					networkFailed = true;
+					break;
+				}
 				console.error("CharacterManager: Error deleting character:", id, error);
 			}
+		}
+
+		if (networkFailed) {
+			if (opts.fromQueue) return "network";
+			// Offline: hide it locally now (tombstone stops reconcile resurrecting it) and delete on reconnect
+			console.warn("CharacterManager: Offline — queuing delete for", characterId);
+			const hint = character || characterHint || {id: characterId};
+			this._markTombstone(hint.name, hint.source, characterId);
+			this._addToOfflineQueue("delete", {id: characterId, name: hint.name, source: hint.source, characterId});
+			this._notifyOfflineSaveOnce();
 		}
 
 		// Purge every local copy we know about (by all candidate ids + name/source)
@@ -3818,6 +4073,8 @@ class CharacterManager {
 		this.invalidateBlobListCache();
 		this._clearSummariesCache();
 		this._notifyListeners();
+
+		if (networkFailed) return true;
 
 		if (serverDeleted || matchedServerIds.every(id => resolvedIds.includes(id)) || matchedServerIds.length === 0) {
 			this._markTombstone(character?.name, character?.source, characterId);
@@ -4141,7 +4398,7 @@ class CharacterManager {
 			console.log("CharacterManager: Reconcile already in progress");
 			return;
 		}
-		if (!navigator.onLine) {
+		if (this.isOffline()) {
 			console.log("CharacterManager: Skipping reconcile while offline");
 			return;
 		}
@@ -4149,10 +4406,21 @@ class CharacterManager {
 		this._reconcileInProgress = true;
 		try {
 			console.log("CharacterManager: Reconciling with server...");
+
+			// Push offline changes first, so the server list below already reflects them
+			// (otherwise offline creations look like stale local-only characters).
+			await this._processOfflineQueue();
+			if (this.isOffline()) return;
+
 			this.invalidateBlobListCache();
 			this._clearSummariesCache();
 
 			const blobs = await this._getBlobList(null, true);
+			// If the fetch failed, _getBlobList falls back to the local list — never treat that as server truth
+			if (this.isOffline()) {
+				console.warn("CharacterManager: Lost connection during reconcile; will retry on reconnect");
+				return;
+			}
 			const serverIds = new Set((blobs || []).map(b => b.id).filter(Boolean));
 
 			for (const blob of (blobs || [])) {
@@ -4193,6 +4461,7 @@ class CharacterManager {
 					this._removeCharacterFromCache(local.id);
 					continue;
 				}
+				if (this.hasPendingSync(local)) continue; // still queued (e.g. rejected for auth) — keep it
 				if (!serverIds.has(local.id) && local._isLocallyModified) {
 					console.log(`CharacterManager: Pushing orphan local character ${local.id}`);
 					await this.saveCharacter(local, false);
@@ -4202,7 +4471,6 @@ class CharacterManager {
 				}
 			}
 
-			await this._processOfflineQueue();
 			this._notifyListeners();
 			console.log("CharacterManager: Reconcile complete");
 		} catch (e) {
@@ -4212,20 +4480,209 @@ class CharacterManager {
 		}
 	}
 
+	/* -------------------------------------------- Connectivity -------------------------------------------- */
+
+	/** @returns {boolean} True if the browser is offline or the sync server was unreachable on the last attempt */
+	static isOffline () {
+		return (typeof navigator !== "undefined" && navigator.onLine === false) || this._serverUnreachable;
+	}
+
 	/**
-	 * Wire online event to drain offline queue and reconcile once.
+	 * Subscribe to connectivity/sync changes.
+	 * @param {(state: {offline: boolean, pending: number, event: string, summary?: Object}) => void} fn
+	 * @returns {() => void} unsubscribe
+	 */
+	static addConnectivityListener (fn) {
+		this._connectivityListeners.add(fn);
+		return () => this._connectivityListeners.delete(fn);
+	}
+
+	static getConnectivityState () {
+		return {offline: this.isOffline(), pending: this.getPendingSyncCount()};
+	}
+
+	static _emitConnectivity (event, extra = {}) {
+		const state = {offline: this.isOffline(), pending: this._offlineQueue.length, event, ...extra};
+		for (const fn of this._connectivityListeners) {
+			try {
+				fn(state);
+			} catch (e) {
+				console.warn("CharacterManager: Connectivity listener failed:", e);
+			}
+		}
+	}
+
+	static _isNetworkError (e) {
+		// fetch() rejects with TypeError on DNS/TLS/QUIC/connection failures; Abort/Timeout from our timeout signal
+		return e instanceof TypeError || e?.name === "AbortError" || e?.name === "TimeoutError" || e?.name === "NetworkError";
+	}
+
+	static _getTimeoutSignal (ms) {
+		try {
+			return typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined;
+		} catch (e) {
+			return undefined;
+		}
+	}
+
+	static _markUnreachable () {
+		const wasOffline = this.isOffline();
+		this._serverUnreachable = true;
+		this._scheduleProbe();
+		if (!wasOffline) {
+			console.warn("CharacterManager: Sync server unreachable — working offline");
+			this._emitConnectivity("offline");
+		}
+	}
+
+	static _markReachable () {
+		if (!this._serverUnreachable) return;
+		this._serverUnreachable = false;
+		this._probeDelayMs = this._PROBE_DELAY_MIN_MS;
+		if (this._probeTimer) {
+			clearTimeout(this._probeTimer);
+			this._probeTimer = null;
+		}
+		console.log("CharacterManager: Sync server reachable again");
+		this._onBackOnline();
+	}
+
+	static _onBackOnline () {
+		this._offlineToastShown = false;
+		this._emitConnectivity("online");
+
+		// Restart real-time sync (it gives up after a few attempts while offline)
+		try {
+			if (typeof CharacterP2P !== "undefined" && CharacterP2P._connectionState !== "connected") {
+				CharacterP2P._reconnectAttempts = 0;
+				if (CharacterP2P._reconnectTimer) {
+					clearTimeout(CharacterP2P._reconnectTimer);
+					CharacterP2P._reconnectTimer = null;
+				}
+				CharacterP2P.init();
+			}
+		} catch (e) {
+			console.warn("CharacterManager: Failed to restart realtime sync:", e);
+		}
+
+		// Reconcile drains the offline queue first, then pulls server changes
+		this.reconcileWithServer().catch(err => {
+			console.warn("CharacterManager: Online reconcile failed:", err);
+		});
+	}
+
+	static _scheduleProbe () {
+		if (this._probeTimer || typeof window === "undefined") return;
+		this._probeTimer = setTimeout(async () => {
+			this._probeTimer = null;
+			await this._probeServer();
+			if (this._serverUnreachable) {
+				this._probeDelayMs = Math.min(this._probeDelayMs * 2, this._PROBE_DELAY_MAX_MS);
+				this._scheduleProbe();
+			}
+		}, this._probeDelayMs);
+	}
+
+	/** Cheap reachability check. `no-cors` resolves on any HTTP response, so CORS/status don't matter. */
+	static async _probeServer () {
+		if (typeof navigator !== "undefined" && navigator.onLine === false) return false;
+		try {
+			await fetch(`${API_BASE_URL}/characters/list?probe=${Date.now()}`, {
+				method: "HEAD",
+				mode: "no-cors",
+				cache: "no-store",
+				signal: this._getTimeoutSignal(8000),
+			});
+			this._markReachable();
+			return true;
+		} catch (e) {
+			return false;
+		}
+	}
+
+	/** Ask for an immediate reachability check (e.g. when the tab regains focus). */
+	static pCheckConnectivity () {
+		if (!this.isOffline()) return Promise.resolve(true);
+		return this._probeServer();
+	}
+
+	static _toast (content, type = "info") {
+		try {
+			if (typeof JqueryUtil !== "undefined" && JqueryUtil.doToast) JqueryUtil.doToast({content, type});
+		} catch (e) { /* toast is best-effort */ }
+	}
+
+	/** Toast once per offline period, the first time a change is kept offline. */
+	static _notifyOfflineSaveOnce () {
+		if (this._offlineToastShown) return;
+		this._offlineToastShown = true;
+		this._toast(this._OFFLINE_SAVE_MESSAGE, "warning");
+	}
+
+	static _notifySyncResult (summary) {
+		this._emitConnectivity("synced", {summary});
+		const parts = [];
+		if (summary.synced) parts.push(`${summary.synced} offline change${summary.synced === 1 ? "" : "s"} synced`);
+		if (summary.conflicts) parts.push(`${summary.conflicts} character${summary.conflicts === 1 ? " was" : "s were"} changed elsewhere; the newer version was kept`);
+		if (summary.failed) parts.push(`${summary.failed} change${summary.failed === 1 ? " was" : "s were"} rejected by the server (see console)`);
+		if (summary.authRequired) parts.push("log in again to sync your remaining offline changes");
+		if (!parts.length) return;
+		const type = summary.failed || summary.authRequired ? "danger" : summary.conflicts ? "warning" : "success";
+		this._toast(`Back online: ${parts.join("; ")}.`, type);
+	}
+
+	/**
+	 * Wire connectivity events to drain the offline queue and reconcile.
 	 */
 	static _initOnlineSync () {
 		if (this._onlineListenerSet) return;
 		this._onlineListenerSet = true;
 		try {
+			this._loadOfflineQueue();
+			if (typeof window === "undefined") return;
+
 			window.addEventListener("online", () => {
-				console.log("CharacterManager: Back online — reconciling");
-				this.reconcileWithServer().catch(err => {
-					console.warn("CharacterManager: Online reconcile failed:", err);
+				console.log("CharacterManager: Browser back online — checking server");
+				this._probeDelayMs = this._PROBE_DELAY_MIN_MS;
+				// The OS often reports "online" before routing works; verify, and keep probing if not
+				const wasFlagged = this._serverUnreachable;
+				this._probeServer().then(ok => {
+					if (ok) {
+						// If the server was flagged, _markReachable already ran _onBackOnline
+						if (!wasFlagged) this._onBackOnline();
+					} else {
+						this._serverUnreachable = true;
+						this._scheduleProbe();
+					}
 				});
 			});
-			this._loadOfflineQueue();
+
+			window.addEventListener("offline", () => {
+				console.warn("CharacterManager: Browser offline");
+				this._emitConnectivity("offline");
+			});
+
+			// Tabs left in the background miss timers; re-check when the user comes back
+			const recheck = () => {
+				if (document.visibilityState !== "hidden" && this.isOffline()) this._probeServer();
+			};
+			document.addEventListener("visibilitychange", recheck);
+			window.addEventListener("focus", recheck);
+
+			// Other tabs changing the queue (e.g. one tab synced it) should update our UI
+			window.addEventListener("storage", (evt) => {
+				if (evt.key !== this._OFFLINE_QUEUE_KEY) return;
+				this._loadOfflineQueue();
+				this._emitConnectivity("queue");
+			});
+
+			// Changes left over from a previous offline session: sync them shortly after load
+			if (this._offlineQueue.length) {
+				setTimeout(() => {
+					if (this.isOffline()) return this._scheduleProbe();
+					this._processOfflineQueue().catch(err => console.warn("CharacterManager: Startup queue sync failed:", err));
+				}, 1500);
+			}
 		} catch (e) {
 			console.warn("CharacterManager: Failed to init online sync:", e);
 		}
