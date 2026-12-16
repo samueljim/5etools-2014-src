@@ -30,6 +30,7 @@ class _PageGeneratorDmscreen extends PageGeneratorGeneric {
 
 	_pageTitle = "DM Screen";
 	_navbarDescription = "Build a personalised DM screen.";
+	_navbarIsHideHeader = true; // Fork: more room for the screen
 
 	_isFontAwesome = true;
 	_stylesheets = [
@@ -44,6 +45,7 @@ class _PageGeneratorDmscreen extends PageGeneratorGeneric {
 	_scriptsUtilsAdditional = [
 		"utils-list.js",
 		"utils-p2p.js",
+		"character-tag-autocomplete.js", // Fork: @character tag autocomplete in DM screen notes
 	];
 
 	_scriptsModules = [

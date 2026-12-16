@@ -14,6 +14,8 @@ export class PageGeneratorBase {
 	_navbarDescription;
 	_navbarDescriptionHtml;
 	_navbarPageTitleStyleAdditional;
+	/** Fork: omit the page header (title/subtitle) above the navbar. */
+	_navbarIsHideHeader = false;
 	_isFontAwesome = false;
 	_stylesheets;
 
@@ -61,6 +63,7 @@ export class PageGeneratorBase {
 			navbarDescription: this._navbarDescription,
 			navbarDescriptionHtml: this._navbarDescriptionHtml,
 			navbarPageTitleStyleAdditional: this._navbarPageTitleStyleAdditional,
+			navbarIsHideHeader: this._navbarIsHideHeader,
 			isFontAwesome: this._isFontAwesome,
 			stylesheets: this._stylesheets,
 		};
