@@ -19,29 +19,30 @@ class CharCreationOptionsSublistManager extends SublistManager {
 	pGetSublistItem (it, hash) {
 		const cellsText = [it.name, it._fOptionType];
 
-		const ele = ee`<div class="ve-lst__row ve-lst__row--sublist ve-flex-col">
+		const ele = veT`<div class="ve-lst__row ve-lst__row--sublist ve-flex-col">
 			<a href="#${hash}" class="ve-lst__row-border ve-lst__row-inner">
 				${this.constructor._getRowCellsHtml({values: cellsText})}
 			</a>
 		</div>`
-			.onn("contextmenu", evt => this._handleSublistItemContextMenu(evt, listItem))
-			.onn("click", evt => this._listSub.doSelect(listItem, evt));
+			.vee.onn("contextmenu", evt => this._handleSublistItemContextMenu(evt, listItem))
+			.vee.onn("click", evt => this._listSub.doSelect(listItem, evt));
 
-		const listItem = new ListItem(
-			hash,
+		const listItem = new ListItem({
+			id: hash,
 			ele,
-			it.name,
-			{
-				hash,
+			name: it.name,
+			values: {
 				source: Parser.sourceJsonToAbv(it.source),
-				page: it.page,
+				...ListItem.getCommonValues(it),
 				type: it._fOptionType,
 			},
-			{
+			data: {
+				hash,
+				page: it.page,
 				entity: it,
 				mdRow: [...cellsText],
 			},
-		);
+		});
 		return listItem;
 	}
 }
@@ -66,44 +67,42 @@ class CharCreationOptionsPage extends ListPage {
 		});
 	}
 
-	getListItem (it, itI, isExcluded) {
+	getListItem (it, itI, isExcluded, hash) {
 		this._pageFilter.mutateAndAddToFilters(it, isExcluded);
 
-		const eleLi = document.createElement("div");
-		eleLi.className = `ve-lst__row ve-flex-col ${isExcluded ? "ve-lst__row--blocklisted" : ""}`;
-
-		const hash = UrlUtil.autoEncodeHash(it);
 		const source = Parser.sourceJsonToAbv(it.source);
 
-		eleLi.innerHTML = `<a href="#${hash}" class="ve-lst__row-border ve-lst__row-inner">
-			<span class="ve-col-5 ve-text-center ve-pl-0 ve-pr-1">${it._fOptionType}</span>
-			<span class="ve-bold ve-col-5 ve-px-1">${it.name}</span>
-			<span class="ve-col-2 ve-text-center ${Parser.sourceJsonToSourceClassname(it.source)}" title="${Parser.sourceJsonToFull(it.source)} ve-pl-1 ve-pr-0">${source}</span>
-		</a>`;
+		const fnGetEle = () => this._getListItemEle({
+			listItem,
+			isExcluded,
+			html: `<a href="#${hash}" class="ve-lst__row-border ve-lst__row-inner">
+				<span class="ve-col-5 ve-text-center ve-pl-0 ve-pr-1">${it._fOptionType}</span>
+				<span class="ve-bold ve-col-5 ve-px-1">${it.name}</span>
+				<span class="ve-col-2 ve-text-center ve-pl-1 ve-pr-0 ${Parser.sourceJsonToSourceClassname(it.source)}" title="${Parser.sourceJsonToFull(it.source)}">${source}</span>
+			</a>`,
+		});
 
-		const listItem = new ListItem(
-			itI,
-			eleLi,
-			it.name,
-			{
-				hash,
+		const listItem = new ListItem({
+			id: itI,
+			fnGetEle,
+			name: it.name,
+			values: {
 				source,
-				page: it.page,
+				...ListItem.getCommonValues(it),
 				type: it._fOptionType,
 			},
-			{
+			data: {
+				hash,
+				page: it.page,
 				isExcluded,
 			},
-		);
-
-		eleLi.addEventListener("click", (evt) => this._list.doSelect(listItem, evt));
-		eleLi.addEventListener("contextmenu", (evt) => this._openContextMenu(evt, this._list, listItem));
+		});
 
 		return listItem;
 	}
 
 	_renderStats_doBuildStatsTab ({ent}) {
-		this._pgContent.empty().appends(RenderCharCreationOptions.getRenderedCharCreationOption(ent));
+		this._pgContent.vee.empty().vee.appends(RenderCharCreationOptions.getRenderedCharCreationOption(ent));
 	}
 }
 

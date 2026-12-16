@@ -10,9 +10,9 @@ class IndexPage {
 	}
 
 	static _pOnLoad_initElements () {
-		es(`#current_year`).txt((new Date()).getFullYear());
+		veEs(`#current_year`).vee.txt((new Date()).getFullYear());
 
-		es(`#version_number`).txt(VERSION_NUMBER).attr("href", `https://github.com/5etools-mirror-3/5etools-2014-src/releases/latest`);
+		veEs(`#version_number`).vee.txt(VERSION_NUMBER).vee.attr("href", `https://github.com/5etools-mirror-3/5etools-2014-src/releases/latest`);
 	}
 
 	static async _pOnLoad_pAddHashChangeListener () {

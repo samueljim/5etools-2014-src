@@ -893,7 +893,7 @@ Renderer.dice = {
 		const tgt = ele.next(`[data-rd-is-autodice-result="true"]`);
 		const curTxt = tgt.txt();
 		tgt.txt(rollResult);
-		JqueryUtil.showCopiedEffect(tgt, curTxt, true);
+		JqueryUtil.showCopiedEffect(tgt, {text: curTxt, isBubble: true});
 	},
 
 	async _pRollerClick_pGetResult ({parent = null, ele, entry, modRollMeta, rolledBy, additionalData}) {
@@ -1233,6 +1233,10 @@ Renderer.dice = {
 
 			const result = tree.evl(meta);
 			const fullHtml = (meta.html || []).join("");
+			const formula = tree.toString();
+			const fullText = (meta.text || []).join("")
+				.replace(/\s+/g, " ")
+				.trim();
 			const allMax = meta.allMax && meta.allMax.length && !(meta.allMax.filter(it => !it).length);
 			const allMin = meta.allMin && meta.allMin.length && !(meta.allMin.filter(it => !it).length);
 
@@ -1249,11 +1253,18 @@ Renderer.dice = {
 				? `<span class="roll ${isThreshSuccess && isColorSuccess ? "roll-max" : !isThreshSuccess && isColorFail ? "roll-min" : ""}">${isThreshSuccess ? Renderer.get().render(tree.chanceSuccessText || "Success!") : Renderer.get().render(tree.chanceFailureText || "Failure")}</span>`
 				: `<span class="roll ${allMax ? "roll-max" : allMin ? "roll-min" : ""}">${result}</span>`;
 
-			const title = `${rolledBy.name ? `${rolledBy.name} \u2014 ` : ""}${lbl ? `${lbl}: ` : ""}${tree}`;
+			const ptTitle = [
+				rolledBy.name,
+				lbl,
+				formula,
+				fullText,
+			]
+				.filter(Boolean)
+				.join(" \u2014 ");
 
 			const message = opts.fnGetMessage ? opts.fnGetMessage(result) : null;
 			ExtensionUtil.doSendRoll({
-				dice: tree.toString(),
+				dice: formula,
 				result,
 				rolledBy: rolledBy.name,
 				label: [lbl, message].filter(Boolean).join(" \u2013 "),
@@ -1263,15 +1274,17 @@ Renderer.dice = {
 				const btnCopyToInput = ee`<button title="Copy to Input" class="ve-btn ve-btn-default ve-btn-xs ve-btn-copy-roll"><span class="glyphicon glyphicon-pencil"></span></button>`
 					.onn("click", () => {
 						Renderer.dice._iptRoll
-							.val(tree.toString().replace(/s+/g, ""))
+							.val(formula.replace(/\s+/g, ""))
 							.focuse();
 					});
 
-				ee`<div class="out-roll-item" title="${title}">
+				ee`<div class="out-roll-item" title="${ptTitle.qq()}">
 					<div>
 						${lbl ? `<span class="roll-label">${lbl}: </span>` : ""}
 						${totalPart}
 						${ptTarget}
+						<span class="ve-muted ve-italic ve-small">${formula.qq()}</span>
+						\u21d2
 						<span class="all-rolls ve-muted">${fullHtml}</span>
 						${message ? `<span class="message">${message}</span>` : ""}
 					</div>
@@ -2246,7 +2259,7 @@ Renderer.dice.parsed = {
 					do {
 						lastLen = vals.length;
 
-						const [toExplode] = toExplodeNext.partition(roll => !roll.isExploded && fnPartition(roll.val, modNum));
+						const [toExplode] = toExplodeNext.segregate(roll => !roll.isExploded && fnPartition(roll.val, modNum));
 						toExplode.forEach(roll => roll.isExploded = true);
 
 						const nuVals = opts.fnGetExplosions(toExplode);
@@ -2615,7 +2628,7 @@ Renderer.dice.parsed = {
 				const faces = facesSym[fnName]();
 				if (Math.round(faces) !== faces) throw new Error(`Dice face count (${faces}) was not an integer!`);
 
-				const isLast = view.length === 0 || (view.length === 1 && view.last().isDiceModifierGroup);
+				const isLast = view.length === 0 || (view.length === 1 && view.at(-1).isDiceModifierGroup);
 				tmp = this._invoke_handlePart(fnName, meta, view, tmp, faces, isLast);
 			}
 

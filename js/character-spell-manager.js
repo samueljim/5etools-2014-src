@@ -846,11 +846,11 @@ function createCharacterSpellManager () {
 				}
 			});
 
-			const listItem = new ListItem(
-				spI,
-				eleLi, // Raw DOM element for List.js
-				spell.name,
-				{
+			const listItem = new ListItem({
+				id: spI,
+				ele: eleLi,
+				name: spell.name,
+				values: {
 					hash,
 					source,
 					page: spell.page,
@@ -861,11 +861,13 @@ function createCharacterSpellManager () {
 					normalisedTime: spell._normalisedTime,
 					normalisedRange: spell._normalisedRange,
 				},
-				{
+				data: {
+					hash,
+					page: spell.page,
 					isExcluded,
 					entity: spell,
 				},
-			);
+			});
 
 			return listItem;
 		}

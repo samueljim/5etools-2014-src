@@ -42,11 +42,20 @@ class AreaTagger {
 
 				if (obj.id) return obj;
 
-				if (obj.type === "image" && (obj.mapRegions || obj.imageType === "map")) obj.id = this._getNewTag();
+				if (obj.type === "wrapper") {
+					obj.id = this._getNewTag();
+					return obj;
+				}
+
+				if (obj.type === "image" && (obj.mapRegions || obj.imageType === "map")) {
+					obj.id = this._getNewTag();
+					return obj;
+				}
 
 				if (obj.type === "list" && obj._isAddIds) {
 					obj.items.forEach(itm => itm.id ||= this._getNewTag());
 					delete obj._isAddIds;
+					return obj;
 				}
 
 				return obj;
@@ -74,6 +83,7 @@ getCliJsonFiles(
 		dirs: params.dir,
 		files: params.file,
 		convertedBy: params.convertedBy,
+		author: params.author,
 		filter: params.filter,
 		fnMutDefaultSelection: ({files}) => {
 			[
@@ -101,14 +111,12 @@ getCliJsonFiles(
 
 		console.log(`\tTagging "${path}"...`);
 
-		if (json.data) {
-			new AreaTagger(json).run();
-		} else {
-			(json.adventureData || [])
-				.forEach(corpus => new AreaTagger(corpus).run());
-			(json.bookData || [])
-				.forEach(corpus => new AreaTagger(corpus).run());
-		}
+		["adventureData", "bookData"]
+			.forEach(prop => {
+				const data = json[prop];
+				if (!data?.length) return;
+				data.forEach(corpus => new AreaTagger(corpus).run());
+			});
 
 		writeJsonSync(path, json, {isClean: true});
 

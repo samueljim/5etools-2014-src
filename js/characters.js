@@ -59,21 +59,22 @@ class CharactersPage extends ListPageMultiSource {
 			<span class="ve-col-1 ${Parser.sourceJsonToSourceClassname(character.source || "")} ve-pr-0" title="${Parser.sourceJsonToFull(character.source || "")}">${source}</span>
 		</a>`;
 
-		const listItem = new ListItem(
-			chI,
-			eleLi,
-			character.name,
-			{
+		const listItem = new ListItem({
+			id: chI,
+			ele: eleLi,
+			name: character.name,
+			values: {
 				hash,
 				source,
 				race: raceText,
 				class: classText,
 				level: level,
 			},
-			{
+			data: {
+				hash,
 				entity: character,
 			},
-		);
+		});
 
 		eleLi.addEventListener("click", (evt) => this._list.doSelect(listItem, evt));
 		eleLi.addEventListener("contextmenu", (evt) => this._openContextMenu(evt, this._list, listItem));

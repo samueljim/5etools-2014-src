@@ -19,7 +19,7 @@ export class DamageInflictTagger extends DamageTagger {
 				str.replace(/(?:{@damage [^}]+}|\d+) (\w+)((?:, \w+)*)(,? or \w+)? damage/ig, (...m) => {
 					if (m[1]) this._addDamageTypeToSet(tags, m[1], options);
 					if (m[2]) m[2].split(",").map(it => it.trim()).filter(Boolean).forEach(str => this._addDamageTypeToSet(tags, str, options));
-					if (m[3]) this._addDamageTypeToSet(tags, m[3].split(" ").last(), options);
+					if (m[3]) this._addDamageTypeToSet(tags, m[3].split(" ").at(-1), options);
 				});
 			},
 		});
@@ -40,10 +40,10 @@ class DamageResVulnImmuneTagger extends DamageTagger {
 		MiscUtil.getWalker({isNoModification: true, keyBlocklist: MiscUtil.GENERIC_WALKER_ENTRIES_KEY_BLOCKLIST}).walk([sp.entries, sp.entriesHigherLevel], {
 			string: str => {
 				Renderer.stripTags(str).replace(this._RE, (...m) => {
-					const {ptBase, ptList, ptConj} = m.last();
+					const {ptBase, ptList, ptConj} = m.at(-1);
 					if (ptBase) this._addDamageTypeToSet(tags, ptBase, options);
 					if (ptList) ptList.split(",").map(it => it.trim()).filter(Boolean).forEach(str => this._addDamageTypeToSet(tags, str, options));
-					if (ptConj) this._addDamageTypeToSet(tags, ptConj.split(" ").last(), options);
+					if (ptConj) this._addDamageTypeToSet(tags, ptConj.split(" ").at(-1), options);
 				});
 			},
 		});
@@ -107,6 +107,25 @@ export class MiscTagsTagger {
 		if (/you can see/ig.test(stripped)) this._addTag({tags, tag: "SGT", options});
 	}
 
+	static _mutTags_BO ({tags, stripped, options}) {
+		if (/\bobjects?\b[^.!?]*\bstarts? (?:burning|to burn)\b/i.test(stripped)) return this._addTag({tags, tag: "BO", options});
+
+		if (/\bignites?[^.!?]*\bflammable objects?\b/i.test(stripped)) return this._addTag({tags, tag: "BO", options});
+		if (/\bflammable objects?[^.!?]*\bignites?\b/i.test(stripped)) return this._addTag({tags, tag: "BO", options});
+
+		if (/\b(?:you|embers?)\b[^.!?]*\blight\b[^.!?]*\b(?:candles?|torches?|lamps?|campfires?)\b/i.test(stripped)) return this._addTag({tags, tag: "BO", options});
+	}
+
+	static _mutTags_WLT ({tags, stripped, options}) {
+		if (new RegExp(`\\bwilling (?:creature|${Parser.MON_TYPES_STANDARD.join("|")})s?\\b|\\bcreatures? (?:[^.!?]+ )?that (?:is|are) willing\\b`, "i").test(stripped)) this._addTag({tags, tag: "WLT", options});
+	}
+
+	static _mutTags_ALT ({tags, stripped, options}) {
+		if (/(?<!\bto )\byou and your allies\b/i.test(stripped)) return this._addTag({tags, tag: "ALT", options});
+		if (/\b(?:friendly|nonhostile) creatures?\b/i.test(stripped)) return this._addTag({tags, tag: "ALT", options});
+		if (new RegExp(`\\b(?:creature|${Parser.MON_TYPES_STANDARD.join("|")})s? (?:you touch )?that (?:is|are) friendly to you\\b(?! are fighting)`, "i").test(stripped)) return this._addTag({tags, tag: "ALT", options});
+	}
+
 	static tryRun (sp, options) {
 		const tags = new Set(sp.miscTags || []);
 
@@ -123,6 +142,9 @@ export class MiscTagsTagger {
 					if (/temporary hit points/ig.test(stripped)) this._addTag({tags, tag: "THP", options});
 					if (/you summon/ig.test(stripped) || /creature shares your initiative count/ig.test(stripped)) this._addTag({tags, tag: "SMN", options});
 					this._mutTags_SGT({tags, str, stripped, options});
+					this._mutTags_BO({tags, stripped, options});
+					this._mutTags_WLT({tags, stripped, options});
+					this._mutTags_ALT({tags, stripped, options});
 					if (/you (?:can then )?teleport/i.test(stripped) || /instantly (?:transports you|teleport)/i.test(stripped) || /enters(?:[^.]+)portal instantly/i.test(stripped) || /entering the portal exits from the other portal/i.test(stripped)) this._addTag({tags, tag: "TP", options});
 
 					if ((stripped.includes("bonus") || stripped.includes("penalty")) && stripped.includes("AC")) this._addTag({tags, tag: "MAC", options});
@@ -139,6 +161,7 @@ export class MiscTagsTagger {
 					}
 
 					if (/\bbonus action\b/i.test(stripped)) this._addTag({tags, tag: "UBA", options});
+					if (/\b(use your action|you (?:can )?take a [^.!?]+ action|as a [^.!?]+ action,? you|as an action,? you|you can dismiss this (spell|effect) as an action|as your action)\b/i.test(stripped)) this._addTag({tags, tag: "UA", options});
 
 					if (
 						/\b(?:lightly|heavily) obscured\b/i.test(stripped)
@@ -196,8 +219,8 @@ export class MiscTagsTagger {
 					const stripped = Renderer.stripTags(str);
 
 					if (
-						new RegExp(`you can (?:target|affect) [^.]+ additional (?:creature|${Parser.MON_TYPES.join("|")}) for each spell slot level`, "ig").test(stripped)
-						|| new RegExp(`you can (?:target|affect) [^.]+ additional [^.]*(?:creature|${Parser.MON_TYPES.join("|")}) for each slot level above`, "ig").test(stripped)
+						new RegExp(`you can (?:target|affect) [^.]+ additional (?:creature|${Parser.MON_TYPES_STANDARD.join("|")}) for each spell slot level`, "ig").test(stripped)
+						|| new RegExp(`you can (?:target|affect) [^.]+ additional [^.]*(?:creature|${Parser.MON_TYPES_STANDARD.join("|")}) for each slot level above`, "ig").test(stripped)
 					) this._addTag({tags, tag: "SCT", options});
 				},
 			},
@@ -476,7 +499,7 @@ export class AffectedCreatureTypeTagger {
 			...(sp.affectsCreatureType || []),
 			...setAffected,
 		]);
-		if (!setAffectedOut.size) Parser.MON_TYPES.forEach(it => setAffectedOut.add(it));
+		if (!setAffectedOut.size) Parser.MON_TYPES_STANDARD.forEach(it => setAffectedOut.add(it));
 
 		sp.affectsCreatureType = [...setAffectedOut.difference(setNotAffected)].sort(SortUtil.ascSortLower);
 		if (!sp.affectsCreatureType.length) delete sp.affectsCreatureType;
@@ -488,4 +511,4 @@ export class AffectedCreatureTypeTagger {
 		return "";
 	}
 }
-AffectedCreatureTypeTagger._RE_TYPES = new RegExp(`\\b(${[...Parser.MON_TYPES, ...Object.values(Parser.MON_TYPE_TO_PLURAL)].map(it => it.escapeRegexp()).join("|")})\\b`, "gi");
+AffectedCreatureTypeTagger._RE_TYPES = new RegExp(`\\b(${Parser.MON_TYPES_STANDARD.flatMap(it => [it, Parser.monTypeToPlural(it)]).map(RegExp.escape).join("|")})\\b`, "gi");

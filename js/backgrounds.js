@@ -21,29 +21,30 @@ class BackgroundSublistManager extends SublistManager {
 		const {summary: skills} = Renderer.generic.getSkillSummary({skillProfs: it.skillProficiencies || [], isShort: true});
 		const cellsText = [name, skills];
 
-		const ele = ee`<div class="ve-lst__row ve-lst__row--sublist ve-flex-col">
+		const ele = veT`<div class="ve-lst__row ve-lst__row--sublist ve-flex-col">
 			<a href="#${hash}" class="ve-lst__row-border ve-lst__row-inner">
 				${this.constructor._getRowCellsHtml({values: cellsText})}
 			</a>
 		</div>`
-			.onn("contextmenu", evt => this._handleSublistItemContextMenu(evt, listItem))
-			.onn("click", evt => this._listSub.doSelect(listItem, evt));
+			.vee.onn("contextmenu", evt => this._handleSublistItemContextMenu(evt, listItem))
+			.vee.onn("click", evt => this._listSub.doSelect(listItem, evt));
 
-		const listItem = new ListItem(
-			hash,
+		const listItem = new ListItem({
+			id: hash,
 			ele,
 			name,
-			{
-				hash,
+			values: {
 				source: Parser.sourceJsonToAbv(it.source),
-				page: it.page,
+				...ListItem.getCommonValues(it),
 				skills,
 			},
-			{
+			data: {
+				hash,
+				page: it.page,
 				entity: it,
 				mdRow: [...cellsText],
 			},
-		);
+		});
 		return listItem;
 	}
 }
@@ -68,45 +69,43 @@ class BackgroundPage extends ListPage {
 		});
 	}
 
-	getListItem (bg, bgI, isExcluded) {
+	getListItem (bg, bgI, isExcluded, hash) {
 		this._pageFilter.mutateAndAddToFilters(bg, isExcluded);
 
-		const eleLi = document.createElement("div");
-		eleLi.className = `ve-lst__row ve-flex-col ${isExcluded ? "ve-lst__row--blocklisted" : ""}`;
-
 		const name = bg.name.replace("Variant ", "");
-		const hash = UrlUtil.autoEncodeHash(bg);
 		const source = Parser.sourceJsonToAbv(bg.source);
 
-		eleLi.innerHTML = `<a href="#${hash}" class="ve-lst__row-border ve-lst__row-inner">
-			<span class="ve-bold ve-col-4 ve-pl-0 ve-pr-1">${name}</span>
-			<span class="ve-col-6 ve-px-1">${bg._skillDisplay}</span>
+		const fnGetEle = () => this._getListItemEle({
+			listItem,
+			isExcluded,
+			html: `<a href="#${hash}" class="ve-lst__row-border ve-lst__row-inner">
+				<span class="ve-bold ve-col-4 ve-pl-0 ve-pr-1">${name}</span>
+				<span class="ve-col-6 ve-px-1">${bg._skillDisplay}</span>
 			<span class="ve-col-2 ve-text-center ${Parser.sourceJsonToSourceClassname(bg.source)} ve-pl-1 ve-pr-0" title="${Parser.sourceJsonToFull(bg.source)}">${source}</span>
-		</a>`;
+		</a>`,
+		});
 
-		const listItem = new ListItem(
-			bgI,
-			eleLi,
+		const listItem = new ListItem({
+			id: bgI,
+			fnGetEle,
 			name,
-			{
-				hash,
+			values: {
 				source,
-				page: bg.page,
+				...ListItem.getCommonValues(bg),
 				skills: bg._skillDisplay,
 			},
-			{
+			data: {
+				hash,
+				page: bg.page,
 				isExcluded,
 			},
-		);
-
-		eleLi.addEventListener("click", (evt) => this._list.doSelect(listItem, evt));
-		eleLi.addEventListener("contextmenu", (evt) => this._openContextMenu(evt, this._list, listItem));
+		});
 
 		return listItem;
 	}
 
 	_renderStats_doBuildStatsTab ({ent}) {
-		this._pgContent.empty().appends(RenderBackgrounds.getRenderedBackground(ent));
+		this._pgContent.vee.empty().vee.appends(RenderBackgrounds.getRenderedBackground(ent));
 	}
 }
 

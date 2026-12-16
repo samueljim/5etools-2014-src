@@ -1,17 +1,8 @@
 import {ActionTag, DiceConvert, SenseTag, SkillTag, TagCondition, TaggerUtils} from "./converterutils-tags.js";
+import {ConverterConst} from "./converterutils-const.js";
 import {VetoolsConfig} from "../utils-config/utils-config-config.js";
-import {ConverterTaggerInitializable} from "./converterutils-taggerbase.js";
-import {WALKER_CONVERTER, WALKER_CONVERTER_KEY_BLOCKLIST} from "./converterutils-walker.js";
-
-const LAST_KEY_ALLOWLIST = new Set([
-	"entries",
-	"entry",
-	"items",
-	"entriesHigherLevel",
-	"rows",
-	"row",
-	"fluff",
-]);
+import {ConverterTaggerInitializable} from "./converterutils-tagger-base.js";
+import {mutWalkTaggableEntries, WALKER_CONVERTER, WALKER_CONVERTER_KEY_BLOCKLIST} from "./converterutils-walker.js";
 
 export class TagJsons {
 	static async pInit ({spells}) {
@@ -32,45 +23,48 @@ export class TagJsons {
 	 * @param {boolean} isOptimistic
 	 * @param {?Array<object>} creaturesToTag
 	 * @param {"classic" | null} styleHint
+	 * @param {?ConverterStringBlocklist} blocklistNames
+	 * @param {?Set<Function>} blocklistClazzTaggers
 	 */
-	static mutTagObject (json, {keySet = null, isOptimistic = true, creaturesToTag = null, styleHint = null} = {}) {
-		TagJsons.OPTIMISTIC = isOptimistic;
+	static mutTagObject (json, {keySet = null, isOptimistic = true, creaturesToTag = null, styleHint = null, blocklistNames = null, blocklistClazzTaggers = null} = {}) {
 		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
 
-		const fnCreatureTagSpecific = CreatureTag.getFnTryRunSpecific(creaturesToTag);
+		const optsShared = {styleHint, isOptimistic, blocklistNames};
 
-		Object.keys(json)
-			.forEach(k => {
-				if (keySet != null && !keySet.has(k)) return;
+		const taggerMetas = [
+			{ClazzTagger: TagCondition},
+			{ClazzTagger: SkillTag, isStrict: true},
+			// spells > senses, as "casts Darkvision" should reference the spell
+			{ClazzTagger: SpellTag},
+			{ClazzTagger: SenseTag},
+			// items > actions, as "Hide Armor" can be mis-tagged as "Hide"
+			{ClazzTagger: ItemTag},
+			{ClazzTagger: ActionTag, isStrict: true},
+			{ClazzTagger: TableTag},
+			{ClazzTagger: TrapTag},
+			{ClazzTagger: HazardTag},
+			{ClazzTagger: ChanceTag},
+			{ClazzTagger: QuickrefTag},
+			{ClazzTagger: DiceConvert},
+			{ClazzTagger: FeatTag},
+			{ClazzTagger: AdventureBookTag},
+		]
+			.filter(({ClazzTagger}) => !blocklistClazzTaggers?.has(ClazzTagger));
 
-				json[k] = WALKER_CONVERTER.walk(
-					{_: json[k]},
-					{
-						object: (obj, lastKey) => {
-							if (lastKey != null && !LAST_KEY_ALLOWLIST.has(lastKey)) return obj;
+		const fnCreatureTagSpecific = blocklistClazzTaggers?.has(CreatureTag) ? null : CreatureTag.getFnTryRunSpecific(creaturesToTag);
 
-							obj = TagCondition.tryRun(obj, {styleHint});
-							obj = SkillTag.tryRunStrictCapsWords(obj, {styleHint});
-							obj = SenseTag.tryRun(obj, {styleHint});
-							obj = SpellTag.tryRun(obj, {styleHint});
-							obj = ItemTag.tryRun(obj, {styleHint});
-							obj = ActionTag.tryRunStrictCapsWords(obj, {styleHint});
-							obj = TableTag.tryRun(obj, {styleHint});
-							obj = TrapTag.tryRun(obj, {styleHint});
-							obj = HazardTag.tryRun(obj, {styleHint});
-							obj = ChanceTag.tryRun(obj, {styleHint});
-							obj = QuickrefTag.tryRun(obj, {styleHint});
-							obj = DiceConvert.getTaggedEntry(obj, {styleHint});
-							obj = FeatTag.tryRun(obj, {styleHint});
-							obj = AdventureBookTag.tryRun(obj, {styleHint});
+		mutWalkTaggableEntries(json, {
+			keySet,
+			fnTag: obj => {
+				for (const {ClazzTagger, isStrict} of taggerMetas) {
+					obj = ClazzTagger[isStrict ? "tryRunStrictCapsWords" : "tryRun"](obj, optsShared);
+				}
 
-							if (fnCreatureTagSpecific) obj = fnCreatureTagSpecific(obj);
+				if (fnCreatureTagSpecific) obj = fnCreatureTagSpecific(obj);
 
-							return obj;
-						},
-					},
-				)._;
-			});
+				return obj;
+			},
+		});
 	}
 
 	/**
@@ -78,33 +72,36 @@ export class TagJsons {
 	 * @param {?Set<string>} keySet
 	 * @param {boolean} isOptimistic
 	 * @param {"classic" | null} styleHint
+	 * @param {?ConverterStringBlocklist} blocklistNames
+	 * @param {?Set<Function>} blocklistClazzTaggers
 	 */
-	static mutTagObjectStrictCapsWords (json, {keySet = null, isOptimistic = false, styleHint = null} = {}) {
+	static mutTagObjectStrictCapsWords (json, {keySet = null, isOptimistic = false, styleHint = null, blocklistNames = null, blocklistClazzTaggers = null} = {}) {
 		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
 
-		Object.keys(json)
-			.forEach(k => {
-				if (keySet != null && !keySet.has(k)) return;
+		const optsShared = {styleHint, isOptimistic, blocklistNames};
 
-				json[k] = WALKER_CONVERTER.walk(
-					{_: json[k]},
-					{
-						object: (obj, lastKey) => {
-							if (lastKey != null && !LAST_KEY_ALLOWLIST.has(lastKey)) return obj;
+		const taggerMetas = [
+			{ClazzTagger: SkillTag},
+			{ClazzTagger: ItemTag},
+			{ClazzTagger: ActionTag},
+			{ClazzTagger: SpellTag, isPreOnly: true},
+		]
+			.filter(({ClazzTagger}) => !blocklistClazzTaggers?.has(ClazzTagger));
 
-							// TODO(Future)
+		mutWalkTaggableEntries(json, {
+			keySet,
+			fnTag: obj => {
+				for (const {ClazzTagger} of taggerMetas) obj = ClazzTagger.tryRunPreStrictCapsWords(obj, optsShared);
+				for (const {ClazzTagger, isPreOnly} of taggerMetas) {
+					if (isPreOnly) continue;
+					obj = ClazzTagger.tryRunStrictCapsWords(obj, optsShared);
+				}
 
-							return obj;
-						},
-					},
-				)._;
-			});
+				return obj;
+			},
+		});
 	}
 }
-
-TagJsons.OPTIMISTIC = true;
-
-TagJsons._BLOCKLIST_FILE_PREFIXES = null;
 
 export class SpellTag extends ConverterTaggerInitializable {
 	static _SPELL_NAMES = {};
@@ -125,19 +122,23 @@ export class SpellTag extends ConverterTaggerInitializable {
 		spells
 			.forEach(sp => this._SPELL_NAMES[sp.name.toLowerCase()] = {name: sp.name, source: sp.source});
 
-		const spellNamesFiltered = Object.keys(this._SPELL_NAMES)
-			.filter(n => !this._NON_STANDARD.has(n));
+		const ptSpellNames = Object.keys(this._SPELL_NAMES)
+			.filter(n => !this._NON_STANDARD.has(n))
+			.sort((a, b) => b.length - a.length)
+			.map(RegExp.escape)
+			.join("|");
+		this._SPELL_NAME_REGEX = new RegExp(`\\b(${ptSpellNames})\\b`, "gi");
+		this._SPELL_NAME_REGEX_SPELL = new RegExp(`\\b(${ptSpellNames}) (spell|cantrip)`, "gi");
+		this._SPELL_NAME_REGEX_AND = new RegExp(`\\b(${ptSpellNames}) (and {@spell)`, "gi");
 
-		this._SPELL_NAME_REGEX = new RegExp(`\\b(${spellNamesFiltered.map(it => it.escapeRegexp()).join("|")})\\b`, "gi");
-		this._SPELL_NAME_REGEX_SPELL = new RegExp(`\\b(${spellNamesFiltered.map(it => it.escapeRegexp()).join("|")}) (spell|cantrip)`, "gi");
-		this._SPELL_NAME_REGEX_AND = new RegExp(`\\b(${spellNamesFiltered.map(it => it.escapeRegexp()).join("|")}) (and {@spell)`, "gi");
-		this._SPELL_NAME_REGEX_CAST = new RegExp(`(?<prefix>casts?(?: the(?: spell)?)? )(?<spell>${spellNamesFiltered.map(it => it.escapeRegexp()).join("|")})\\b`, "gi");
+		const ptSpellNamesList = `(?:${ptSpellNames})\\b(?:(?:,? (?:and|or) |, )(?:${ptSpellNames})\\b)*`;
+		this._SPELL_NAME_REGEX_CAST = new RegExp(`\\b(?<prefix>casts?(?: the(?: spell)?)? )(?<spells>${ptSpellNamesList})`, "gi");
 	}
 
-	static _tryRun (ent, {styleHint = null, blocklistNames = null} = {}) {
+	static _getWalkedStringEnt ({ent, styleHint, blocklistNames, fnTag}) {
 		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
 
-		if (blocklistNames) blocklistNames = blocklistNames.getWithBlocklistIgnore([ent.name]);
+		if (blocklistNames && ent.name) blocklistNames = blocklistNames.getWithBlocklistIgnore([ent.name]);
 
 		return WALKER_CONVERTER.walk(
 			ent,
@@ -151,7 +152,7 @@ export class SpellTag extends ConverterTaggerInitializable {
 						0,
 						str,
 						{
-							fnTag: (strMod) => this._fnTag({strMod, styleHint, blocklistNames}),
+							fnTag: (strMod) => fnTag({strMod, styleHint, blocklistNames}),
 						},
 					);
 					return ptrStack._;
@@ -165,11 +166,30 @@ export class SpellTag extends ConverterTaggerInitializable {
 		return this._SPELL_NAMES[name];
 	}
 
-	static _fnTag ({strMod, styleHint, blocklistNames}) {
-		if (TagJsons.OPTIMISTIC) {
+	static _fnTagSpellNames ({strMod, styleHint, blocklistNames}) {
+		return strMod.replace(this._SPELL_NAME_REGEX, (full, name) => {
+			const spellMeta = this._getSpellMeta({name, styleHint});
+			if (!spellMeta) return full;
+			if (blocklistNames?.isBlocked(spellMeta.name)) return full;
+			return `{@spell ${name}${spellMeta.source !== Parser.SRC_PHB ? `|${spellMeta.source}` : ""}}`;
+		});
+	}
+
+	static _fnTagExplicitCasts ({strMod, styleHint, blocklistNames}) {
+		return strMod.replace(this._SPELL_NAME_REGEX_CAST, (...m) => {
+			const {prefix, spells} = m.at(-1);
+			return `${prefix}${this._fnTagSpellNames({strMod: spells, styleHint, blocklistNames})}`;
+		});
+	}
+
+	/* -------------------------------------------- */
+
+	static _fnTag ({strMod, styleHint, blocklistNames, isOptimistic}) {
+		if (isOptimistic) {
 			strMod = strMod
 				.replace(this._SPELL_NAME_REGEX_SPELL, (...m) => {
 					const spellMeta = this._SPELL_NAMES[m[1].toLowerCase()];
+					if (!spellMeta) return m[0];
 					if (blocklistNames?.isBlocked(spellMeta.name)) return m[0];
 					return `{@spell ${m[1]}${spellMeta.source !== Parser.SRC_PHB ? `|${spellMeta.source}` : ""}} ${m[2]}`;
 				});
@@ -179,47 +199,57 @@ export class SpellTag extends ConverterTaggerInitializable {
 		strMod = strMod
 			.replace(/\b(antimagic field|dispel magic)\b/gi, (...m) => {
 				const spellMeta = this._SPELL_NAMES[m[1].toLowerCase()];
+				if (!spellMeta) return m[0];
 				if (blocklistNames?.isBlocked(spellMeta.name)) return m[0];
 				return `{@spell ${m[1]}${spellMeta.source !== Parser.SRC_PHB ? `|${spellMeta.source}` : ""}}`;
 			});
 
-		strMod = strMod
-			.replace(this._SPELL_NAME_REGEX_CAST, (...m) => {
-				const spellMeta = this._SPELL_NAMES[m.last().spell.toLowerCase()];
-				if (blocklistNames?.isBlocked(spellMeta.name)) return m[0];
-				return `${m.last().prefix}{@spell ${m.last().spell}${spellMeta.source !== Parser.SRC_PHB ? `|${spellMeta.source}` : ""}}`;
-			});
+		strMod = this._fnTagExplicitCasts({strMod, styleHint, blocklistNames});
 
-		return strMod
+		strMod = strMod
 			.replace(this._SPELL_NAME_REGEX_AND, (...m) => {
 				const spellMeta = this._SPELL_NAMES[m[1].toLowerCase()];
+				if (!spellMeta) return m[0];
 				if (blocklistNames?.isBlocked(spellMeta.name)) return m[0];
 				return `{@spell ${m[1]}${spellMeta.source !== Parser.SRC_PHB ? `|${spellMeta.source}` : ""}} ${m[2]}`;
 			})
-			.replace(/(spells(?:|[^.!?:{]*): )([^.!?]+)/gi, (...mOuter) => {
-				const spellPart = mOuter[2].replace(this._SPELL_NAME_REGEX, (...m) => {
-					const spellMeta = this._getSpellMeta({name: m[1], styleHint});
-					if (!spellMeta) return m[0];
-					if (blocklistNames?.isBlocked(spellMeta.name)) return m[0];
-					return `{@spell ${m[1]}${spellMeta.source !== Parser.SRC_PHB ? `|${spellMeta.source}` : ""}}`;
-				});
-				return `${mOuter[1]}${spellPart}`;
-			})
-			.replace(this._SPELL_NAME_REGEX_CAST, (...m) => {
-				const spellMeta = this._SPELL_NAMES[m.last().spell.toLowerCase()];
-				if (blocklistNames?.isBlocked(spellMeta.name)) return m[0];
-				return `${m.last().prefix}{@spell ${m.last().spell}${spellMeta.source !== Parser.SRC_PHB ? `|${spellMeta.source}` : ""}}`;
+			.replace(/(?<prefix>spells(?:|[^.!?:{]*): )(?<spells>[^.!?]+)/gi, (...m) => {
+				const {prefix, spells} = m.at(-1);
+				return `${prefix}${this._fnTagSpellNames({strMod: spells, styleHint, blocklistNames})}`;
 			})
 		;
+		return this._fnTagExplicitCasts({strMod, styleHint, blocklistNames});
+	}
+
+	static _tryRun (ent, {styleHint = null, blocklistNames = null, isOptimistic = true} = {}) {
+		return this._getWalkedStringEnt({
+			ent,
+			styleHint,
+			blocklistNames,
+			fnTag: opts => this._fnTag({...opts, isOptimistic}),
+		});
+	}
+
+	/* -------------------------------------------- */
+
+	static _tryRunPreStrictCapsWords (ent, {styleHint = null, blocklistNames = null} = {}) {
+		return this._getWalkedStringEnt({
+			ent,
+			styleHint,
+			blocklistNames,
+			fnTag: this._fnTagExplicitCasts.bind(this),
+		});
 	}
 }
 
 export class ItemTag extends ConverterTaggerInitializable {
+	static _DAMAGE_TYPE_SEPARATOR_PATTERN = /(?:,\s+(?:(?:and|or)\s+)?|\s+(?:and|or)\s+)/.source;
+	static _RE_DAMAGE_TYPE_SUFFIX = new RegExp(`^(?:${this._DAMAGE_TYPE_SEPARATOR_PATTERN}${ConverterConst.STR_RE_DAMAGE_TYPE}\\b)*\\s+damage\\b`, "i");
+	static _RE_DAMAGE_TYPE_LIST_PREFIX = new RegExp(`\\bdamage (?:of a type|types?)\\b[^.!?:]*:\\s*(?:${ConverterConst.STR_RE_DAMAGE_TYPE}\\b${this._DAMAGE_TYPE_SEPARATOR_PATTERN})*$`, "i");
 	static _WALKER = MiscUtil.getWalker({
 		keyBlocklist: new Set([
 			...WALKER_CONVERTER_KEY_BLOCKLIST,
 			"packContents", // Avoid tagging item pack contents
-			"items", // Avoid tagging item group item lists
 		]),
 	});
 
@@ -235,9 +265,11 @@ export class ItemTag extends ConverterTaggerInitializable {
 
 	static _ITEM_NAMES__CLASSIC = {};
 	static _ITEM_PROPERTY_NAMES__CLASSIC = {};
-	static _ITEM_NAMES_REGEX_TOOLS__CLASSIC = null;
 	static ITEM_NAMES_REGEX_OTHER__CLASSIC = null;
 	static _ITEM_NAMES_REGEX_EQUIPMENT__CLASSIC = null;
+	static _ITEM_NAMES_REGEX_STRICT__CLASSIC = null;
+	static _ITEM_NAMES_GEMSTONE__CLASSIC = {};
+	static _ITEM_NAMES_REGEX_GEMSTONE__CLASSIC = null;
 	static _ITEM_PROPERTY_REGEX__CLASSIC = null;
 
 	static async _pInit_classic ({standardItems, standardProperties}) {
@@ -246,9 +278,11 @@ export class ItemTag extends ConverterTaggerInitializable {
 			standardProperties,
 			lookupItemNames: this._ITEM_NAMES__CLASSIC,
 			lookupItemPropertyNames: this._ITEM_PROPERTY_NAMES__CLASSIC,
-			propItemNamesRegexTools: "_ITEM_NAMES_REGEX_TOOLS__CLASSIC",
 			propItemNamesRegexOther: "ITEM_NAMES_REGEX_OTHER__CLASSIC",
 			propItemNamesRegexEquipment: "_ITEM_NAMES_REGEX_EQUIPMENT__CLASSIC",
+			propItemNamesRegexStrict: "_ITEM_NAMES_REGEX_STRICT__CLASSIC",
+			lookupItemNamesGemstone: this._ITEM_NAMES_GEMSTONE__CLASSIC,
+			propItemNamesRegexGemstone: "_ITEM_NAMES_REGEX_GEMSTONE__CLASSIC",
 			propItemPropertyNamesRegex: "_ITEM_PROPERTY_REGEX__CLASSIC",
 			srcPhb: Parser.SRC_PHB,
 		});
@@ -276,10 +310,11 @@ export class ItemTag extends ConverterTaggerInitializable {
 			standardProperties,
 			lookupItemNames,
 			lookupItemPropertyNames,
-			propItemNamesRegexTools,
 			propItemNamesRegexOther,
 			propItemNamesRegexEquipment,
 			propItemNamesRegexStrict,
+			lookupItemNamesGemstone,
+			propItemNamesRegexGemstone,
 			propItemPropertyNamesRegex,
 			srcPhb,
 		},
@@ -292,7 +327,6 @@ export class ItemTag extends ConverterTaggerInitializable {
 			lookupItemNames[tool.name.toLowerCase()] = {name: tool.name, source: tool.source};
 		});
 
-		if (tools.length) this[propItemNamesRegexTools] = new RegExp(`\\b(${tools.map(it => it.name.escapeRegexp()).join("|")})\\b`, "gi");
 		// endregion
 
 		// region Other items
@@ -301,12 +335,14 @@ export class ItemTag extends ConverterTaggerInitializable {
 				if (it.type && this._TOOL_TYPES.has(DataUtil.itemType.unpackUid(it.type).abbreviation)) return false;
 				// Disallow specific items
 				if (it.name === "Wave" && [Parser.SRC_DMG].includes(it.source)) return false;
-				// Allow all non-specific-variant DMG items
-				if (it.source === Parser.SRC_DMG && !Renderer.item.isMundane(it) && it._category !== "Specific Variant") return true;
+				// Allow all non-mundane DMG items
+				if (it.source === Parser.SRC_DMG && !Renderer.item.isMundane(it)) return true;
 				// Allow "sufficiently complex name" items
 				if (it.name.split(" ").length > 2) return true;
 				// Allow basic weapons
 				if (it.weaponCategory && Renderer.item.isMundane(it)) return true;
+				// Allow specific variants, as generally longer "basic weapon" names
+				if (it._category === "Specific Variant") return true;
 				return false;
 			})
 			.sort((itemA, itemB) => {
@@ -323,22 +359,45 @@ export class ItemTag extends ConverterTaggerInitializable {
 			lookupItemNames[it.name.toLowerCase()] = {name: it.name, source: it.source};
 		});
 
-		if (otherItems.length) this[propItemNamesRegexOther] = new RegExp(`\\b(${otherItems.map(it => it.name.escapeRegexp()).join("|")})\\b`, "gi");
+		// Match tools and other items together, so a tool cannot end up part of a longer item name/tag
+		const itemNames = [...tools, ...otherItems].map(it => it.name);
+		if (itemNames.length) this[propItemNamesRegexOther] = TaggerUtils.getNameRegex(itemNames, {flags: "gi"});
 		// endregion
 
 		// region Basic equipment
 		// (Has some overlap with others)
 		const itemsEquipment = standardItems
 			.filter(itm => itm.source === srcPhb && (!itm.type || !this._NON_EQUIPMENT_TYPES.has(DataUtil.itemType.unpackUid(itm.type).abbreviation)));
-		if (itemsEquipment.length) this[propItemNamesRegexEquipment] = new RegExp(`\\b(${itemsEquipment.map(it => it.name.escapeRegexp()).join("|")})\\b`, "gi");
+		if (itemsEquipment.length) this[propItemNamesRegexEquipment] = TaggerUtils.getNameRegex(itemsEquipment.map(it => it.name), {flags: "gi"});
 		itemsEquipment.forEach(itm => lookupItemNames[itm.name.toLowerCase()] = {name: itm.name, source: itm.source});
 		// endregion
 
 		// region Strict naming
 		if (propItemNamesRegexStrict) {
-			this[propItemNamesRegexStrict] = new RegExp(`^(${standardItems.map(it => it.name.escapeRegexp()).join("|")})$`, "gi");
-			standardItems.forEach(itm => lookupItemNames[itm.name.toLowerCase()] = {name: itm.name, source: itm.source});
+			this[propItemNamesRegexStrict] = new RegExp(`^(${standardItems.map(it => RegExp.escape(it.name)).join("|")})$`, "gi");
+
+			standardItems.forEach(itm => {
+				const key = itm.name.toLowerCase();
+				// Prevent e.g. SCAG "Musical Instrument" overriding PHB
+				if (lookupItemNames[key]?.source === srcPhb) return;
+				lookupItemNames[key] = {name: itm.name, source: itm.source};
+			});
 		}
+		// endregion
+
+		// region Gemstones
+		const gemstones = standardItems
+			.filter(it => it.type && DataUtil.itemType.unpackUid(it.type).abbreviation === Parser.ITM_TYP_ABV__TREASURE_GEMSTONE);
+		const gemstoneNames = gemstones
+			.flatMap(it => {
+				const namePlural = it.name.toPlural();
+				lookupItemNamesGemstone[it.name.toLowerCase()] = {name: it.name, source: it.source, valueGp: it.value / 100, isPlural: false};
+				lookupItemNamesGemstone[namePlural.toLowerCase()] = {name: it.name, source: it.source, valueGp: it.value / 100, isPlural: true};
+				return [it.name, namePlural];
+			})
+			.sort((nameA, nameB) => nameB.length - nameA.length || SortUtil.ascSortLower(nameA, nameB));
+
+		if (gemstoneNames.length) this[propItemNamesRegexGemstone] = new RegExp(`\\b(?<itemName>${gemstoneNames.map(RegExp.escape).join("|")})\\b(?: (?<itemSuffix>gemstones?|gems?|stones?|crystals?))?(?=(?: \\((?:worth [^.!?]*?)?(?<valueParens>[\\d,]+)\\+? gp|[^.!?]*?\\bworth\\b[^.!?]*?(?<value>[\\d,]+)\\+? gp))`, "gi");
 		// endregion
 
 		// region Item properties
@@ -347,7 +406,7 @@ export class ItemTag extends ConverterTaggerInitializable {
 			lookupItemPropertyNames[name.toLowerCase()] = {abbreviation: ent.abbreviation, source: ent.source};
 		});
 
-		if (standardProperties.length) this[propItemPropertyNamesRegex] = new RegExp(`(?<=the )(?<propertyName>${standardProperties.map(ent => Renderer.item.getPropertyName(ent).escapeRegexp()).join("|")})(?= property)`, "gi");
+		if (standardProperties.length) this[propItemPropertyNamesRegex] = new RegExp(`(?<=the )(?<propertyName>${standardProperties.map(ent => RegExp.escape(Renderer.item.getPropertyName(ent))).join("|")})(?= property)`, "gi");
 		// endregion
 	}
 
@@ -358,7 +417,9 @@ export class ItemTag extends ConverterTaggerInitializable {
 	 * @param {"classic" | null} styleHint
 	 */
 	static _tryRun (ent, {styleHint = null} = {}) {
-		return this._WALKER.walk(
+		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
+
+		const entTagged = this._WALKER.walk(
 			ent,
 			{
 				string: (str) => {
@@ -393,17 +454,31 @@ export class ItemTag extends ConverterTaggerInitializable {
 				},
 			},
 		);
+
+		return this._WALKER.walk(
+			entTagged,
+			{
+				string: (str) => {
+					const ptrStack = {_: ""};
+
+					TaggerUtils.walkerStringHandler(
+						["@item"],
+						ptrStack,
+						0,
+						0,
+						str,
+						{
+							fnTag: this._fnTag_classic_gemstones.bind(this),
+						},
+					);
+
+					return ptrStack._;
+				},
+			},
+		);
 	}
 
 	static _fnTag_classic (strMod) {
-		if (this._ITEM_NAMES_REGEX_TOOLS__CLASSIC != null) {
-			strMod = strMod
-				.replace(this._ITEM_NAMES_REGEX_TOOLS__CLASSIC, (...m) => {
-					const itemMeta = this._ITEM_NAMES__CLASSIC[m[1].toLowerCase()];
-					return `{@item ${m[1]}${itemMeta.source !== Parser.SRC_DMG ? `|${itemMeta.source}` : ""}}`;
-				});
-		}
-
 		if (this.ITEM_NAMES_REGEX_OTHER__CLASSIC != null) {
 			strMod = strMod
 				.replace(this.ITEM_NAMES_REGEX_OTHER__CLASSIC, (...m) => {
@@ -413,6 +488,33 @@ export class ItemTag extends ConverterTaggerInitializable {
 		}
 
 		return strMod;
+	}
+
+	static _fnTag_gemstones ({strMod, itemNamesRegex, itemNames}) {
+		if (itemNamesRegex == null) return strMod;
+
+		return strMod
+			.replace(itemNamesRegex, (...m) => {
+				const {itemName, valueParens, value} = m.at(-1);
+
+				const itemMeta = itemNames[itemName.toLowerCase()];
+				const valueGp = Number((valueParens || value).replace(/,/g, ""));
+				if (valueGp !== itemMeta.valueGp) return m[0];
+
+				const ptUid = m[0].toLowerCase() === itemMeta.name.toLowerCase()
+					? DataUtil.proxy.getUidPacked("item", {name: m[0], source: itemMeta.source}, "item", {isMaintainCase: true})
+					: DataUtil.proxy.getUidPacked("item", {name: itemMeta.name, source: itemMeta.source}, "item", {isMaintainCase: true, displayName: m[0]});
+
+				return `{@item ${ptUid}}`;
+			});
+	}
+
+	static _fnTag_classic_gemstones (strMod) {
+		return this._fnTag_gemstones({
+			strMod,
+			itemNamesRegex: this._ITEM_NAMES_REGEX_GEMSTONE__CLASSIC,
+			itemNames: this._ITEM_NAMES_GEMSTONE__CLASSIC,
+		});
 	}
 
 	static _fnTag_classic_properties (strMod) {
@@ -463,6 +565,43 @@ export class ItemTag extends ConverterTaggerInitializable {
 				return `{@item ${m[1]}${itemMeta.source !== Parser.SRC_DMG ? `|${itemMeta.source}` : ""}}`;
 			})
 		;
+	}
+
+	/* -------------------------------------------- */
+
+	static _tryRunStrictCapsWords (ent) {
+		return WALKER_CONVERTER.walk(
+			ent,
+			{
+				string: (str) => {
+					const ptrStack = {_: ""};
+					TaggerUtils.walkerStringHandlerStrictCapsWords(
+						["@item"],
+						ptrStack,
+						str,
+						{
+							fnTag: (strMod, context) => this._fnTagStrict({strMod, context}),
+						},
+					);
+					return ptrStack._;
+				},
+			},
+		);
+	}
+
+	static _fnTagStrict ({strMod, context}) {
+		if (
+			Parser.DMG_TYPES.includes(strMod.toLowerCase())
+			&& (
+				this._RE_DAMAGE_TYPE_SUFFIX.test(context.str.slice(context.ixStart + strMod.length))
+				|| this._RE_DAMAGE_TYPE_LIST_PREFIX.test(context.str.slice(0, context.ixStart))
+			)
+		) return strMod;
+
+		return strMod.replace(this._ITEM_NAMES_REGEX_STRICT__CLASSIC, (...m) => {
+			const itemMeta = this._ITEM_NAMES__CLASSIC[m[1].toLowerCase()];
+			return `{@item ${m[1]}|${itemMeta.source}}`;
+		});
 	}
 }
 
@@ -580,7 +719,7 @@ export class CreatureTag extends ConverterTaggerInitializable {
 		});
 		const res = Object.entries(bySource)
 			.mergeMap(([source, names]) => {
-				const re = new RegExp(`\\b(${names.map(it => it.escapeRegexp()).join("|")})\\b`, "gi");
+				const re = new RegExp(`\\b(${names.map(RegExp.escape).join("|")})\\b`, "gi");
 				return {[source]: re};
 			});
 		// endregion
@@ -805,20 +944,18 @@ export class AdventureBookTag extends ConverterTaggerInitializable {
 				propRes: "_ADVENTURE_RES",
 				propData: "adventure",
 				tag: "adventure",
-				contentsUrl: `${Renderer.get().baseUrl}data/adventures.json`,
 			},
 			{
 				propRes: "_BOOK_RES",
 				propData: "book",
 				tag: "book",
-				contentsUrl: `${Renderer.get().baseUrl}data/books.json`,
 			},
 		]) {
-			const contents = await DataUtil.loadJSON(meta.contentsUrl);
+			const contents = await DataUtil[meta.propData].loadJSON();
 
 			this[meta.propRes] = contents[meta.propData]
 				.map(({name, id}) => {
-					const re = new RegExp(`\\b${name.escapeRegexp()}\\b`, "g");
+					const re = new RegExp(`\\b${RegExp.escape(name)}\\b`, "g");
 					return str => str.replace(re, (...m) => `{@${meta.tag} ${m[0]}|${id}}`);
 				});
 		}
