@@ -88,9 +88,12 @@ class CharacterEditorPage {
 
 		this._initSyncStatusBanner();
 
+		this._initAdvancedJsonToggle();
+
 		if (isEditMode) {
 			// Load character data if in edit mode
-			this.loadCharacterForEdit();
+			await this.loadCharacterForEdit();
+			if (urlParams.get("levelup") === "1") this._pOpenLevelUp();
 		} else {
 			// Check for wizard mode (level=0&source=<source>)
 			const level = urlParams.get("level");
@@ -1722,6 +1725,83 @@ class CharacterEditorPage {
 
 	// Class data loading methods for high-level character enhancement
 	/**
+	 * The raw JSON editor is an advanced option: by default the sheet uses the full width.
+	 */
+	_initAdvancedJsonToggle () {
+		const cb = document.getElementById("ce-toggle-json");
+		const cols = document.getElementById("ce-columns");
+		if (!cb || !cols) return;
+		const KEY = "VeTool_CharacterEditor_ShowJson";
+		const apply = (show) => {
+			cols.classList.toggle("ce--simple", !show);
+			cb.checked = show;
+			document.getElementById("saveCharacter")?.classList.toggle("ve-hidden", !show);
+			if (show) setTimeout(() => this.ace?.resize?.(), 0);
+		};
+		apply(localStorage.getItem(KEY) === "1");
+		cb.addEventListener("change", () => {
+			localStorage.setItem(KEY, cb.checked ? "1" : "0");
+			apply(cb.checked);
+		});
+	}
+
+	/**
+	 * Open the guided level-up flow (js/character-builder/cb-levelup.js) for the character in the editor.
+	 * @returns {Promise<boolean>} false if unavailable (caller falls back to the legacy level-up)
+	 */
+	async _pOpenLevelUp () {
+		for (let i = 0; i < 100 && !globalThis.CharacterLevelUpApp; i++) await new Promise(r => setTimeout(r, 50));
+		if (!globalThis.CharacterLevelUpApp) return false;
+		let character;
+		try {
+			character = JSON.parse(this.ace.getValue());
+		} catch (e) {
+			JqueryUtil.doToast({type: "danger", content: "The character data isn't valid JSON, so it can't be levelled up."});
+			return true;
+		}
+		if (!character?.class?.length) return false;
+
+		const root = document.getElementById("cb-root");
+		const hideBuilder = () => {
+			root.classList.add("ve-hidden");
+			root.innerHTML = "";
+			document.getElementById("ce-columns")?.classList.remove("ve-hidden");
+			document.getElementById("ce-toolbar")?.classList.remove("ve-hidden");
+		};
+		document.getElementById("ce-columns")?.classList.add("ve-hidden");
+		document.getElementById("ce-toolbar")?.classList.add("ve-hidden");
+		root.classList.remove("ve-hidden");
+		window.scrollTo(0, 0);
+
+		const app = new globalThis.CharacterLevelUpApp({
+			root,
+			character,
+			onCancel: hideBuilder,
+			onSave: async (updated) => {
+				if (!CharacterManager.canEditCharacter(updated)) {
+					JqueryUtil.doToast({type: "danger", content: "Sign in as this character's owner to save."});
+					return {ok: false};
+				}
+				const res = await CharacterManager.pSaveCharacterWithStatus(updated, true);
+				if (res.status !== "saved" && res.status !== "queued") {
+					JqueryUtil.doToast({type: "danger", content: res.message || "Couldn't save the level-up."});
+					return {ok: false};
+				}
+				updateCurrentCharacterData(updated);
+				localStorage.setItem("editingCharacter", JSON.stringify(updated));
+				this._safeSetAceValue(JSON.stringify(updated, null, 2));
+				hideBuilder();
+				this.renderCharacter();
+				const lvl = (updated.class || []).reduce((s, c) => s + (c.level || 0), 0);
+				JqueryUtil.doToast({type: res.status === "saved" ? "success" : "warning", content: res.status === "saved" ? `${updated.name} is now level ${lvl}!` : res.message});
+				return {ok: true};
+			},
+		});
+		await app.pMount();
+		return true;
+	}
+
+	/**
 	 * Mount the guided character builder (js/character-builder/cb-app.js) in place of the JSON editor.
 	 * @returns {Promise<boolean>} false if the builder isn't available (caller falls back to the legacy wizard)
 	 */
@@ -1735,6 +1815,7 @@ class CharacterEditorPage {
 		const user = UserAuthManager.getCurrentUser();
 		const owner = user?.username || source;
 		document.querySelector(".view-col-wrapper")?.classList.add("ve-hidden");
+		document.getElementById("ce-toolbar")?.classList.add("ve-hidden");
 		root.classList.remove("ve-hidden");
 
 		const app = new globalThis.CharacterBuilderApp({
@@ -8088,9 +8169,8 @@ class CharacterEditorPage {
 		const levelUpBtn = document.getElementById("levelUpCharacter");
 		if (levelUpBtn) {
 			console.log("✅ Level Up button found and event listener added");
-			levelUpBtn.addEventListener("click", () => {
-				console.log("🎯 Level Up button clicked!");
-				this.initiateLevelUp();
+			levelUpBtn.addEventListener("click", async () => {
+				if (!(await this._pOpenLevelUp())) this.initiateLevelUp();
 			});
 		} else {
 			console.log("❌ Level Up button not found in DOM");

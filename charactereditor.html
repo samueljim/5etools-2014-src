@@ -80,21 +80,21 @@
 	</nav>
 
 	<div id="cb-root" class="ve-hidden"></div>
-	<div class="view-col-wrapper">
+	<div class="ce-toolbar no-print" id="ce-toolbar">
+		<div id="char-sync-status" class="alert ve-hidden mb-2 py-2" role="status" aria-live="polite"></div>
+		<div class="ve-flex-v-center ve-flex-wrap" style="gap: 8px; margin-bottom: 10px;">
+			<span id="message" class="mr-auto"></span>
+			<button class="ve-btn ve-btn-primary ve-btn-sm" id="levelUpCharacter">⬆ Level up</button>
+			<button class="ve-btn ve-btn-info ve-btn-sm" id="editSpellsCharacter">Edit spells</button>
+			<button class="ve-btn ve-btn-success ve-btn-sm" id="saveCharacter">Save</button>
+			<button class="ve-btn ve-btn-danger ve-btn-sm" id="deleteCharacter">Delete</button>
+			<label class="ce-toolbar__advanced" title="Edit the raw character data (for advanced users)">
+				<input type="checkbox" id="ce-toggle-json"> Advanced: JSON
+			</label>
+		</div>
+	</div>
+	<div class="view-col-wrapper ce--simple" id="ce-columns">
 		<div class="view-col no-print" id="wrp-jsoninput">
-			<div id="char-sync-status" class="alert ve-hidden mb-2 py-2" role="status" aria-live="polite"></div>
-
-
-			<div class="ve-flex-h-right" style="align-items: center; margin-bottom: 10px;gap: 8px;">
-				<span id="message" class="mr-4"></span>
-				<!-- <button class="ve-btn ve-btn-default ve-btn-sm mr-2" id="charRender">Render</button> -->
-				<button class="ve-btn ve-btn-primary ve-btn-sm mr-2" id="levelUpCharacter">Level Up (VERY BETA WIP)</button>
-				<button class="ve-btn ve-btn-info ve-btn-sm mr-2" id="editSpellsCharacter">Edit Spells</button>
-				<button class="ve-btn ve-btn-success ve-btn-sm mr-2" id="saveCharacter">Save</button>
-				<button class="ve-btn ve-btn-danger ve-btn-sm mr-2" id="deleteCharacter">Delete</button>
-
-			</div>
-
 			<pre id="jsoninput" class="inputArea ace_editor"></pre>
 			<!-- Source Info Section -->
 			<div class="ve-flex-col mb-2 p-2" style="	border: 1px solid #dee2e6; border-radius: 4px;">
@@ -157,6 +157,7 @@
 <script type="text/javascript" defer src="js/character-builder/cb-rules.js"></script>
 <script type="text/javascript" defer src="js/charactereditor.js"></script>
 <script type="module" src="js/character-builder/cb-app.js"></script>
+<script type="module" src="js/character-builder/cb-levelup.js"></script>
 <script type="module" defer src="js/list2.js"></script>
 <script type="text/javascript" defer src="lib/elasticlunr.js"></script>
 

@@ -16,7 +16,7 @@ const R = () => globalThis.CbRules;
 
 /* ------------------------------------------------------------------ tiny DOM helper */
 
-function h (tag, attrs = {}, ...children) {
+export function h (tag, attrs = {}, ...children) {
 	const el = document.createElement(tag);
 	for (const [k, v] of Object.entries(attrs || {})) {
 		if (v == null || v === false) continue;
@@ -34,12 +34,12 @@ function h (tag, attrs = {}, ...children) {
 	return el;
 }
 
-const renderTags = (str) => Renderer.get().render(String(str ?? ""));
+export const renderTags = (str) => Renderer.get().render(String(str ?? ""));
 const htmlTags = (str) => h("span", {html: renderTags(str)});
-const uidOf = (ent) => ent ? `${ent.name}|${ent.source}`.toLowerCase() : null;
-const srcAbv = (src) => Parser.sourceJsonToAbv(src);
+export const uidOf = (ent) => ent ? `${ent.name}|${ent.source}`.toLowerCase() : null;
+export const srcAbv = (src) => Parser.sourceJsonToAbv(src);
 
-function renderStatsBlock (content) {
+export function renderStatsBlock (content) {
 	const tbl = h("table", {class: "ve-w-100 stats cb-stats"});
 	const tbody = h("tbody");
 	tbl.appendChild(tbody);
@@ -48,7 +48,7 @@ function renderStatsBlock (content) {
 	return tbl;
 }
 
-function renderEntriesBlock (name, entries) {
+export function renderEntriesBlock (name, entries) {
 	return renderStatsBlock(`<tr><td colspan="6">${Renderer.get().setFirstSection(true).render({type: "entries", name, entries: entries || []})}</td></tr>`);
 }
 
@@ -156,6 +156,10 @@ export class CharacterBuilderApp {
 	}
 
 	get _isModern () { return this._ruleset === "one"; }
+
+	get _title () { return "Create a character"; }
+
+	get _finishLabel () { return "Create character"; }
 
 	/* -------------------------------------------- mounting */
 
@@ -511,8 +515,8 @@ export class CharacterBuilderApp {
 		this._root.innerHTML = "";
 
 		const header = h("div", {class: "cb__header"},
-			h("div", {class: "cb__title"}, "Create a character"),
-			h("input", {
+			h("div", {class: "cb__title"}, this._title),
+			this._isNameEditable === false ? null : h("input", {
 				class: "form-control cb__name-input",
 				placeholder: "Character name",
 				value: this._state.name || "",
@@ -526,7 +530,7 @@ export class CharacterBuilderApp {
 
 		const rail = h("nav", {class: "cb__rail", "aria-label": "Steps"},
 			steps.map((s, i) => {
-				const err = s.id === "review" ? null : this._validate(s.id);
+				const err = i === steps.length - 1 ? null : this._validate(s.id);
 				const isDone = !err && i < ixStep;
 				return h("button", {
 					class: `cb__rail-step ${s.id === cur.id ? "cb__rail-step--active" : ""} ${isDone ? "cb__rail-step--done" : ""} ${err && i < ixStep ? "cb__rail-step--warn" : ""}`,
@@ -545,9 +549,9 @@ export class CharacterBuilderApp {
 		const err = this._validate(cur.id);
 		const footer = h("div", {class: "cb__footer"},
 			h("button", {class: "ve-btn ve-btn-default", disabled: ixStep === 0, onClick: () => this._goto(steps[ixStep - 1].id)}, "← Back"),
-			h("div", {class: "cb__footer-msg", role: "status"}, err && cur.id !== "review" ? err : ""),
-			cur.id === "review"
-				? h("button", {class: "ve-btn ve-btn-success cb__btn-finish", disabled: !!err, onClick: () => this._pFinish()}, "Create character")
+			h("div", {class: "cb__footer-msg", role: "status"}, err && ixStep !== steps.length - 1 ? err : ""),
+			ixStep === steps.length - 1
+				? h("button", {class: "ve-btn ve-btn-success cb__btn-finish", disabled: !!err, onClick: () => this._pFinish()}, this._finishLabel)
 				: h("button", {class: "ve-btn ve-btn-primary", disabled: !!err && !cur.optional, onClick: () => this._goto(steps[ixStep + 1].id)}, "Next →"),
 		);
 
@@ -555,7 +559,21 @@ export class CharacterBuilderApp {
 		this._root.appendChild(h("div", {class: "cb__body"}, rail, this._elMain, this._elSummary));
 		this._root.appendChild(footer);
 
-		this._elMain.appendChild(h("h2", {class: "cb__step-title"}, this._stepLabel(cur)));
+		this._elMain.appendChild(h("div", {class: "cb__step-head"},
+			h("h2", {class: "cb__step-title"}, this._stepLabel(cur)),
+			this._canAutoFill(cur.id) ? h("button", {
+				class: "cb__btn-auto",
+				title: "Fill any remaining choices on this step with recommended options. You can change them afterwards.",
+				onClick: async (e) => {
+					e.currentTarget.disabled = true;
+					try {
+						await this._pAutoFill(cur.id);
+					} finally {
+						this._render();
+					}
+				},
+			}, "✨ Choose for me") : null,
+		));
 		try {
 			this[`_renderStep_${cur.id}`](this._elMain);
 		} catch (e) {
@@ -751,6 +769,187 @@ export class CharacterBuilderApp {
 		return wrap;
 	}
 
+	/* -------------------------------------------- recommendations / choose for me */
+
+	_canAutoFill (stepId) {
+		return ["proficiencies", "features", "spells", "lu_choices", "lu_spells"].includes(stepId);
+	}
+
+	_applyRecommendedAbilities () {
+		const st = this._state;
+		const c = this.cls;
+		const patch = {};
+		if (st.abilityMethod === "pointbuy") patch.base = R().recommendPointBuy(c);
+		else if (st.abilityMethod === "manual") {
+			const asg = R().recommendStandardAssign(c);
+			patch.base = Object.fromEntries(Object.entries(asg).map(([ab, ix]) => [ab, R().STANDARD_ARRAY[ix]]));
+		} else if (st.abilityMethod === "roll" && st.rolled.length === 6) {
+			// Highest roll to the most important ability
+			const order = st.rolled.map((r, ix) => ({ix, total: r.total})).sort((a, b) => b.total - a.total);
+			patch.standardAssign = Object.fromEntries(R().getAbilityPriority(c).map((ab, i) => [ab, order[i].ix]));
+		} else {
+			patch.abilityMethod = "standard";
+			patch.standardAssign = R().recommendStandardAssign(c);
+		}
+		Object.assign(st, patch);
+		const base = this._getBaseScores();
+		if (!this._isModern) {
+			if (st.customOrigin) patch.customOriginPicks = R().recommendBonusPicks(this._getRaceBonusSet(), c, base);
+			else patch.raceAbilityPicks = R().recommendBonusPicks(this._getRaceBonusSet(), c, base);
+		} else {
+			patch.bgAbilityPicks = R().recommendBonusPicks(this._getBgBonusSet(), c, base);
+		}
+		this._set(patch);
+	}
+
+	_randomName () {
+		const first = ["Aria", "Bram", "Cael", "Dara", "Eryn", "Finn", "Gwen", "Halric", "Isolde", "Jorin", "Kael", "Lyra", "Mira", "Nolan", "Orrin", "Perrin", "Quill", "Rhea", "Soren", "Talia", "Ulric", "Vex", "Wren", "Ysolde", "Zara", "Thorin", "Elowen", "Garrick", "Seraphine", "Torvald"];
+		const last = ["Ashford", "Blackwood", "Brightwater", "Dawnstrider", "Emberfall", "Frostborn", "Greymantle", "Hollowell", "Ironfoot", "Lightbringer", "Moonwhisper", "Nightbreeze", "Oakheart", "Ravencrest", "Silverleaf", "Stonebrow", "Stormwind", "Thornfield", "Underhill", "Windwalker"];
+		const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+		return `${pick(first)} ${pick(last)}`;
+	}
+
+	/** Fill whatever is still unchosen on a step with sensible defaults. */
+	async _pAutoFill (stepId) {
+		const st = this._state;
+		const sc = this.scores;
+		if (stepId === "proficiencies") {
+			const picks = {...st.skillPicks};
+			const taken = new Set(this.skills);
+			for (const g of this._getSkillSources().groups) {
+				const cur = [...(picks[g.id] || [])];
+				for (const sk of R().rankSkills(g.from, sc, this.cls)) {
+					if (cur.length >= g.count) break;
+					if (!taken.has(sk)) { cur.push(sk); taken.add(sk); }
+				}
+				picks[g.id] = cur;
+			}
+			st.skillPicks = picks;
+			const langPref = ["Elvish", "Dwarvish", "Draconic", "Common Sign Language", "Giant", "Halfling", "Gnomish", "Goblin", "Orc", "Celestial", "Sylvan", "Infernal", "Abyssal", "Primordial", "Undercommon", "Deep Speech"];
+			const langs = {...st.languages};
+			const haveL = new Set(this.languages);
+			for (const g of this._getLanguageSources().groups) {
+				const cur = [...(langs[g.id] || [])];
+				for (const l of [...langPref, ...(g.from || [])].filter(l => (g.from || []).includes(l))) {
+					if (cur.length >= g.count) break;
+					if (!haveL.has(l) && !cur.includes(l)) { cur.push(l); haveL.add(l); }
+				}
+				langs[g.id] = cur;
+			}
+			const tools = {...st.tools};
+			for (const g of this._getToolSources().groups) {
+				const cur = [...(tools[g.id] || [])];
+				for (const t of g.from || []) { if (cur.length >= g.count) break; if (!cur.includes(t)) cur.push(t); }
+				tools[g.id] = cur;
+			}
+			const nExp = this._getExpertiseCount();
+			const expertise = [...st.expertise];
+			if (nExp) for (const sk of R().rankSkills(this.skills, sc, this.cls)) { if (expertise.length >= nExp) break; if (!expertise.includes(sk)) expertise.push(sk); }
+			this._set({skillPicks: picks, languages: langs, tools, expertise}, {rerender: false});
+			return;
+		}
+		if (stepId === "features" || stepId === "lu_choices") {
+			await this._pAutoFillFeatureChoices();
+			return;
+		}
+		if (stepId === "spells" || stepId === "lu_spells") await this._pAutoFillSpells();
+	}
+
+	async _pAutoFillFeatureChoices () {
+		const st = this._state;
+		const ctx = {level: this.target?.newLevel || 1, scores: this.scores, isSpellcaster: !!R().getCasterInfo(this.cls, this.subclass), armorProfs: this.cls?.startingProficiencies?.armor || []};
+		const coreFirst = (list) => [...list].sort((a, b) => Number(this._data.isCoreSource(b.source)) - Number(this._data.isCoreSource(a.source)) || a.name.localeCompare(b.name));
+		const patch = {optFeaturePicks: {...st.optFeaturePicks}, featPicks: {...st.featPicks}, featureOptionPicks: {...st.featureOptionPicks}, masteries: [...st.masteries]};
+		for (const ch of this._getFeatureChoicesSafe()) {
+			if (ch.kind === "subclass" && !st.subclass) {
+				const opts = coreFirst(this._getSubclassOptionsForAuto());
+				if (opts[0]) patch.subclass = uidOf(opts[0]);
+			} else if (ch.kind === "optionalfeature") {
+				const cur = [...(patch.optFeaturePicks[ch.id] || [])];
+				for (const of of coreFirst(this._data.getOptionalFeaturesByType(ch.featureType))) {
+					if (cur.length >= ch.count) break;
+					if (!this._optFeaturePrereqFail(of) && !cur.includes(uidOf(of))) cur.push(uidOf(of));
+				}
+				patch.optFeaturePicks[ch.id] = cur;
+			} else if (ch.kind === "feat") {
+				const cur = [...(patch.featPicks[ch.id] || [])];
+				const taken = new Set(Object.values(patch.featPicks).flat());
+				const items = ch.category ? this._data.getFeatsByCategory(ch.category) : this._data.feats.filter(f => !["EB", "FS"].includes(String(f.category).toUpperCase()));
+				const popular = ["Alert", "Tough", "Lucky", "Magic Initiate", "Skilled", "Healer", "Savage Attacker", "War Caster", "Great Weapon Master", "Sharpshooter", "Defense", "Archery", "Great Weapon Fighting", "Dueling", "Resilient", "Observant"];
+				const rank = (f) => { const i = popular.indexOf(f.name); return i < 0 ? 999 : i; };
+				const ranked = coreFirst(items).sort((a, b) => rank(a) - rank(b));
+				for (const f of ranked) {
+					if (cur.length >= ch.count) break;
+					if (R().checkFeatPrerequisites(f, ctx).ok && !cur.includes(uidOf(f)) && !taken.has(uidOf(f))) cur.push(uidOf(f));
+				}
+				patch.featPicks[ch.id] = cur;
+			} else if (ch.kind === "featureOption") {
+				const cur = [...(patch.featureOptionPicks[ch.id] || [])];
+				for (const o of ch.options) {
+					if (cur.length >= ch.count) break;
+					const [name] = String(o.classFeature || o.subclassFeature || o.optionalfeature || "").split("|");
+					const f = this._findClassFeatureByName(name);
+					if (f && !cur.includes(uidOf(f))) cur.push(uidOf(f));
+				}
+				patch.featureOptionPicks[ch.id] = cur;
+			} else if (ch.kind === "mastery") {
+				const items = await this._data.pGetItems();
+				const profs = (this.cls.startingProficiencies?.weapons || []).map(w => String(w).toLowerCase());
+				const pref = ["Longsword", "Greatsword", "Rapier", "Longbow", "Shortsword", "Battleaxe", "Warhammer", "Handaxe", "Javelin", "Greataxe", "Glaive", "Scimitar", "Light Crossbow", "Dagger", "Shortbow", "Quarterstaff", "Spear", "Mace"];
+				const avail = new Set(items.filter(it => it._isBaseItem && it.mastery?.length && it.weaponCategory && profs.some(p => p.startsWith(it.weaponCategory))).map(it => it.name));
+				for (const w of pref) { if (patch.masteries.length >= ch.count) break; if (avail.has(w) && !patch.masteries.includes(w)) patch.masteries.push(w); }
+			} else if (ch.kind === "expertise") {
+				const cur = [...st.expertise];
+				const have = this._character?.expertise || [];
+				for (const sk of R().rankSkills(this._character?.skillProficiencies || this.skills, this.scores, this.cls)) { if (cur.length >= ch.count) break; if (!cur.includes(sk) && !have.includes(sk)) cur.push(sk); }
+				patch.expertise = cur;
+			} else if (ch.kind === "mcskills") {
+				const have = new Set(this._character?.skillProficiencies || []);
+				patch.mcSkillPicks = R().rankSkills(ch.from.filter(sk => !have.has(sk)), this.scores, this.cls).slice(0, ch.count);
+			}
+		}
+		this._autoFillAsi?.(patch);
+		this._set(patch, {rerender: false});
+	}
+
+	_getSubclassOptionsForAuto () {
+		return this._data.getSubclassesFor(this.cls);
+	}
+
+	async _pAutoFillSpells () {
+		const st = this._state;
+		const n = this.spellCounts;
+		const c = this.cls;
+		if (!c) return;
+		const lvl = this.target?.newLevel || 1;
+		const maxLvl = Math.max(1, R().getMaxSpellLevel(c, lvl, this.subclass));
+		const known = this._existingSpellUids?.() || new Set();
+		const list = (await this._data.pGetClassSpells(c, maxLvl)).filter(sp => !known.has(uidOf(sp)));
+		const used = new Set(Object.values(st.spellPicks).flat());
+		const take = (pool, count, cur = []) => {
+			const out = [...cur];
+			for (const sp of R().rankSpells(pool)) {
+				if (out.length >= count) break;
+				if (!used.has(uidOf(sp))) { out.push(uidOf(sp)); used.add(uidOf(sp)); }
+			}
+			return out;
+		};
+		const picks = {...st.spellPicks};
+		picks.cantrips = take(list.filter(sp => sp.level === 0), n.cantrips, picks.cantrips || []);
+		if (n.spellbook) {
+			picks.spellbook = take(list.filter(sp => sp.level > 0), n.spellbook, picks.spellbook || []);
+			// New characters prepare from their spellbook
+			if (!this.target) picks.spells = (picks.spellbook || []).slice(0, n.spells);
+		} else {
+			picks.spells = take(list.filter(sp => sp.level > 0), n.spells, picks.spells || []);
+		}
+		for (const g of this._getExtraSpellGroups()) {
+			const pool = this._filterSpellsByChoose(await this._data.pGetSpells(), g.filter);
+			picks[g.id] = take(pool, g.count, picks[g.id] || []);
+		}
+		this._set({spellPicks: picks}, {rerender: false});
+	}
+
 	/* -------------------------------------------- step: species */
 
 	_renderStep_species (main) {
@@ -875,6 +1074,14 @@ export class CharacterBuilderApp {
 	_renderStep_abilities (main) {
 		const st = this._state;
 		main.appendChild(h("p", {class: "cb__lead"}, "Ability scores shape everything your character does. Highlighted abilities matter most for your class."));
+
+		if (this.cls) {
+			const prio = R().getAbilityPriority(this.cls).slice(0, 2).map(a => R().ABILITY_NAMES[a]);
+			main.appendChild(h("div", {class: "cb__recommend"},
+				h("div", {}, h("strong", {}, "Not sure what's best? "), `For a ${this.cls.name}, ${prio[0]} matters most, then ${prio[1]}.`),
+				h("button", {class: "cb__btn-auto", onClick: () => this._applyRecommendedAbilities()}, "✨ Use recommended scores"),
+			));
+		}
 
 		const methods = [
 			["standard", "Standard array", "15, 14, 13, 12, 10, 8 — balanced and quick"],
@@ -1430,8 +1637,9 @@ export class CharacterBuilderApp {
 	_renderStep_details (main) {
 		const st = this._state;
 		main.appendChild(h("p", {class: "cb__lead"}, "Bring your character to life. Only a name and alignment are required."));
-		main.appendChild(h("label", {class: "cb__field"}, h("span", {}, "Name"),
-			h("input", {class: "form-control", value: st.name, maxlength: 60, onInput: (e) => this._set({name: e.target.value}, {rerender: false})})));
+		main.appendChild(h("label", {class: "cb__field"},
+			h("span", {}, "Name", h("button", {class: "ve-btn ve-btn-default ve-btn-xs cb__suggest", type: "button", onClick: (e) => { e.preventDefault(); this._set({name: this._randomName()}); }}, "🎲 Random name")),
+			h("input", {class: "form-control", value: st.name, maxlength: 60, placeholder: "What are you called?", onInput: (e) => this._set({name: e.target.value}, {rerender: false})})));
 
 		main.appendChild(h("div", {class: "cb__field-label"}, "Alignment"));
 		main.appendChild(h("div", {class: "cb__align-grid"}, ALIGNMENTS.map(al => {
@@ -1506,13 +1714,29 @@ export class CharacterBuilderApp {
 
 	/* -------------------------------------------- build & save */
 
+	/** Resolve spell name refs ("command", "hellish rebuke|phb") to this edition's spell entities. */
+	async _pResolveSpellRefs (refs) {
+		if (!refs?.length) return [];
+		const spells = await this._data.pGetSpells();
+		return refs.map(ref => {
+			const [name, src] = String(ref).toLowerCase().split("|");
+			return spells.find(sp => sp.name.toLowerCase() === name && (!src || sp.source.toLowerCase() === src))
+				|| spells.find(sp => sp.name.toLowerCase() === name)
+				|| null;
+		}).filter(Boolean);
+	}
+
 	async _pBuildCharacter () {
 		const c = this.cls;
 		const sc = this.scores;
 		const {items, goldGp} = await this._pResolveEquipment();
 		const spellsAll = c ? await this._data.pGetSpells() : [];
 		const byUid = (uids) => (uids || []).map(u => spellsAll.find(sp => uidOf(sp) === u)).filter(Boolean);
-		const extra = this._getExtraSpellGroups().flatMap(g => byUid(this._state.spellPicks[g.id]));
+		const extra = [
+			...this._getExtraSpellGroups().flatMap(g => byUid(this._state.spellPicks[g.id])),
+			// Always-prepared/known spells from subclass (domain spells) and race (e.g. Thaumaturgy)
+			...await this._pResolveSpellRefs([...R().getFixedAdditionalSpells(this.subclass, 1), ...R().getFixedAdditionalSpells(this.race, 1)]),
+		];
 
 		const optPicks = Object.entries(this._state.featureOptionPicks).flatMap(([id, uids]) => {
 			const ch = this._getFeatureChoicesSafe().find(c => c.id === id);
@@ -1567,12 +1791,12 @@ export class CharacterBuilderApp {
 				this.clearDraft();
 			} else if (btn) {
 				btn.disabled = false;
-				btn.textContent = "Create character";
+				btn.textContent = this._finishLabel;
 			}
 		} catch (e) {
 			console.error(e);
-			JqueryUtil.doToast({type: "danger", content: `Couldn't create the character: ${e.message}`});
-			if (btn) { btn.disabled = false; btn.textContent = "Create character"; }
+			JqueryUtil.doToast({type: "danger", content: `Couldn't save the character: ${e.message}`});
+			if (btn) { btn.disabled = false; btn.textContent = this._finishLabel; }
 		}
 	}
 }

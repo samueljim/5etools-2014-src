@@ -555,6 +555,10 @@ class CharactersPage extends ListPageMultiSource {
 		// Check if user is authenticated and can edit this character
 		const canEdit = this._canEditCharacter(character);
 
+		const $levelUpBtn = $("#btn-levelup-character");
+		if (canEdit && (character.class || []).reduce((s, c) => s + (Number(c.level) || 0), 0) < 20) $levelUpBtn.show();
+		else $levelUpBtn.hide();
+
 		if (canEdit) {
 			// User has access, show edit button and hide login button
 			$editBtn.show();
@@ -653,6 +657,14 @@ window.addEventListener("load", () => {
 			// Navigate to character editor (data already stored in localStorage above)
 			window.location.href = "charactereditor.html?edit=true";
 		}
+	});
+
+	// Level up: open the editor straight into the guided level-up flow
+	$("#btn-levelup-character").click(() => {
+		const character = charactersPage._currentCharacter;
+		if (!character || !charactersPage._canEditCharacter(character)) return;
+		localStorage.setItem("editingCharacter", JSON.stringify(character));
+		window.location.href = "charactereditor.html?edit=true&levelup=1";
 	});
 
 	// Initialize Refresh Characters button

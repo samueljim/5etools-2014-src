@@ -515,6 +515,185 @@
 		return Math.max(1, base + mod(scores.con));
 	}
 
+	/* ------------------------------------------------------------------ recommendations ("choose for me") */
+
+	// Ability priority per class: primary first, Constitution early for survivability
+	const CLASS_ABILITY_PRIORITY = {
+		"Artificer": ["int", "con", "dex", "wis", "cha", "str"],
+		"Barbarian": ["str", "con", "dex", "wis", "cha", "int"],
+		"Bard": ["cha", "dex", "con", "wis", "int", "str"],
+		"Cleric": ["wis", "con", "str", "dex", "cha", "int"],
+		"Druid": ["wis", "con", "dex", "int", "cha", "str"],
+		"Fighter": ["str", "con", "dex", "wis", "cha", "int"],
+		"Monk": ["dex", "wis", "con", "str", "int", "cha"],
+		"Paladin": ["str", "cha", "con", "wis", "dex", "int"],
+		"Ranger": ["dex", "wis", "con", "str", "int", "cha"],
+		"Rogue": ["dex", "con", "int", "wis", "cha", "str"],
+		"Sorcerer": ["cha", "con", "dex", "wis", "int", "str"],
+		"Warlock": ["cha", "con", "dex", "wis", "int", "str"],
+		"Wizard": ["int", "con", "dex", "wis", "cha", "str"],
+	};
+
+	function getAbilityPriority (cls) {
+		if (!cls) return ["con", "dex", "str", "wis", "int", "cha"];
+		if (CLASS_ABILITY_PRIORITY[cls.name]) return CLASS_ABILITY_PRIORITY[cls.name];
+		const first = [
+			...(cls.primaryAbility || []).flatMap(o => Object.keys(o)),
+			cls.spellcastingAbility,
+		].filter(Boolean);
+		return [...new Set([...first, "con", "dex", "wis", "str", "int", "cha"])];
+	}
+
+	const RECOMMENDED_POINT_BUY = [15, 15, 13, 10, 10, 8]; // 27 points
+
+	/** Standard-array assignment (ability -> index into STANDARD_ARRAY) following the class priority. */
+	function recommendStandardAssign (cls) {
+		const out = {};
+		getAbilityPriority(cls).forEach((ab, i) => { out[ab] = i; });
+		return out;
+	}
+
+	function recommendPointBuy (cls) {
+		const out = {};
+		getAbilityPriority(cls).forEach((ab, i) => { out[ab] = RECOMMENDED_POINT_BUY[i]; });
+		return out;
+	}
+
+	/** Place flexible ability bonuses on the highest-priority abilities that won't exceed 20. */
+	function recommendBonusPicks (set, cls, baseScores = {}) {
+		if (!set) return [];
+		const priority = getAbilityPriority(cls);
+		const used = new Set(Object.keys(set.fixed || {}));
+		return set.choices.map(ch => {
+			const amounts = ch.weights ? [...ch.weights] : Array.from({length: ch.count}, () => ch.amount);
+			const picks = [];
+			for (const amt of amounts) {
+				const ab = priority.find(a => ch.from.includes(a) && !picks.includes(a) && !used.has(a) && (baseScores[a] || 8) + (set.fixed?.[a] || 0) + amt <= 20)
+					|| priority.find(a => ch.from.includes(a) && !picks.includes(a));
+				picks.push(ab || null);
+			}
+			picks.forEach(a => used.add(a));
+			return picks;
+		});
+	}
+
+	/** Rank skills by the character's modifier in their ability, class priority breaking ties. */
+	function rankSkills (skills, scores, cls) {
+		const prio = getAbilityPriority(cls);
+		const popular = ["perception", "stealth", "athletics", "insight", "persuasion", "arcana", "investigation", "acrobatics", "survival", "deception"];
+		return [...skills].sort((a, b) => {
+			const ma = mod(scores[SKILLS[a]]); const mb = mod(scores[SKILLS[b]]);
+			if (mb !== ma) return mb - ma;
+			const pa = prio.indexOf(SKILLS[a]); const pb = prio.indexOf(SKILLS[b]);
+			if (pa !== pb) return pa - pb;
+			return (popular.indexOf(a) + 100) % 100 - (popular.indexOf(b) + 100) % 100;
+		});
+	}
+
+	// Widely-used, generally strong picks — "choose for me" prefers these, then the rest alphabetically
+	const POPULAR_SPELLS = [
+		"Eldritch Blast", "Fire Bolt", "Toll the Dead", "Sacred Flame", "Guidance", "Mage Hand", "Minor Illusion", "Vicious Mockery", "Shillelagh", "Produce Flame",
+		"Ray of Frost", "Light", "Prestidigitation", "Mind Sliver", "Spare the Dying", "Thaumaturgy", "Druidcraft", "Message", "Mending", "Starry Wisp", "Sorcerous Burst",
+		"Shield", "Magic Missile", "Healing Word", "Cure Wounds", "Bless", "Guiding Bolt", "Sleep", "Faerie Fire", "Hex", "Hunter's Mark", "Find Familiar", "Mage Armor",
+		"Detect Magic", "Thunderwave", "Command", "Silvery Barbs", "Absorb Elements", "Entangle", "Goodberry", "Tasha's Hideous Laughter", "Dissonant Whispers",
+		"Protection from Evil and Good", "Burning Hands", "Charm Person", "Feather Fall", "Chromatic Orb", "Hellish Rebuke", "Armor of Agathys", "Divine Favor", "Shield of Faith",
+		"Misty Step", "Spiritual Weapon", "Hold Person", "Shatter", "Scorching Ray", "Invisibility", "Web", "Aid", "Lesser Restoration", "Pass without Trace", "Suggestion", "Mirror Image", "Moonbeam",
+		"Fireball", "Counterspell", "Spirit Guardians", "Hypnotic Pattern", "Haste", "Revivify", "Fly", "Lightning Bolt", "Hunger of Hadar", "Conjure Animals", "Mass Healing Word", "Dispel Magic",
+		"Polymorph", "Banishment", "Greater Invisibility", "Wall of Fire", "Dimension Door", "Guardian of Faith", "Sickening Radiance",
+		"Wall of Force", "Animate Objects", "Synaptic Static", "Hold Monster", "Cone of Cold", "Greater Restoration", "Mass Cure Wounds", "Raise Dead", "Steel Wind Strike",
+		"Disintegrate", "Heal", "Chain Lightning", "Mass Suggestion", "Forcecage", "Plane Shift", "Teleport", "Fire Storm", "Feeblemind", "Power Word Stun", "Maze", "Wish", "Meteor Swarm", "True Polymorph", "Mass Heal",
+	];
+
+	function rankSpells (spells) {
+		const ix = (sp) => { const i = POPULAR_SPELLS.indexOf(sp.name); return i < 0 ? 9999 : i; };
+		return [...spells].sort((a, b) => ix(a) - ix(b) || String(a.name).localeCompare(String(b.name)));
+	}
+
+	/**
+	 * Fixed (non-choice) spells an entity grants at exactly `level`, from `additionalSpells`
+	 * (domain/oath "prepared" spells, racial "known"/"innate" spells). "expanded" lists only widen the
+	 * spells you may choose from, so they're not included.
+	 * @returns {string[]} spell names, possibly "name|source"
+	 */
+	function getFixedAdditionalSpells (ent, level) {
+		const out = [];
+		const collect = (v) => {
+			if (typeof v === "string") out.push(v.split("#")[0]);
+			else if (Array.isArray(v)) v.forEach(collect);
+			else if (v && typeof v === "object" && !v.choose) Object.values(v).forEach(collect);
+		};
+		for (const blk of (ent?.additionalSpells || []).slice(0, 1)) {
+			for (const key of ["prepared", "known", "innate"]) {
+				const byLevel = blk[key];
+				if (!byLevel) continue;
+				for (const [lvl, v] of Object.entries(byLevel)) {
+					if (Number(String(lvl).replace(/\D/g, "")) === level) collect(v);
+				}
+			}
+		}
+		return [...new Set(out)];
+	}
+
+	/* ------------------------------------------------------------------ multiclassing & level-up */
+
+	// PHB/XPHB "Multiclass Spellcaster: Spell Slots per Spell Level" (identical in both editions)
+	const MULTICLASS_SLOTS = [
+		[2], [3], [4, 2], [4, 3], [4, 3, 2], [4, 3, 3], [4, 3, 3, 1], [4, 3, 3, 2], [4, 3, 3, 3, 1], [4, 3, 3, 3, 2],
+		[4, 3, 3, 3, 2, 1], [4, 3, 3, 3, 2, 1], [4, 3, 3, 3, 2, 1, 1], [4, 3, 3, 3, 2, 1, 1], [4, 3, 3, 3, 2, 1, 1, 1], [4, 3, 3, 3, 2, 1, 1, 1],
+		[4, 3, 3, 3, 2, 1, 1, 1, 1], [4, 3, 3, 3, 3, 1, 1, 1, 1], [4, 3, 3, 3, 3, 2, 1, 1, 1], [4, 3, 3, 3, 3, 2, 2, 1, 1],
+	];
+
+	/**
+	 * Combined caster level for multiclass spell slots.
+	 * @param entries [{cls, subclass, level}]
+	 * @param ruleset "classic" | "one" — 2024 half casters round up, 2014 round down; artificer always rounds up
+	 */
+	function getMulticlassCasterLevel (entries, ruleset) {
+		let total = 0;
+		for (const {cls, subclass, level} of entries) {
+			const prog = cls?.casterProgression || subclass?.casterProgression;
+			if (!prog || prog === "pact") continue;
+			if (prog === "full") total += level;
+			else if (prog === "artificer") total += Math.ceil(level / 2);
+			else if (prog === "1/2") total += ruleset === "one" ? Math.ceil(level / 2) : Math.floor(level / 2);
+			else if (prog === "1/3") total += Math.floor(level / 3);
+		}
+		return total;
+	}
+
+	/**
+	 * Spell slots for a (possibly multiclassed) character: [slots per level 1..9], plus pact slots separately.
+	 * Single-class characters use their own class table.
+	 */
+	function getCharacterSpellSlots (entries, ruleset) {
+		const casters = entries.filter(e => (e.cls?.casterProgression || e.subclass?.casterProgression) && (e.cls?.casterProgression || e.subclass?.casterProgression) !== "pact");
+		let slots = [];
+		if (casters.length === 1) slots = getSpellSlots(casters[0].cls, casters[0].level, casters[0].subclass);
+		else if (casters.length > 1) {
+			const lvl = getMulticlassCasterLevel(casters, ruleset);
+			slots = lvl > 0 ? [...MULTICLASS_SLOTS[Math.min(20, lvl) - 1]] : [];
+		}
+		const pactEntry = entries.find(e => (e.cls?.casterProgression || e.subclass?.casterProgression) === "pact");
+		const pact = pactEntry ? getPactSlots(pactEntry.cls, pactEntry.level) : null;
+		return {slots, pact};
+	}
+
+	function isAsiFeature (feature) {
+		return /^ability score improvement$/i.test(String(feature?.name || "").trim());
+	}
+
+	/** Proficiencies gained when multiclassing into `cls` (armor/weapons/tools/skill choices). */
+	function getMulticlassProficiencies (cls) {
+		const pg = cls?.multiclassing?.proficienciesGained || {};
+		const skills = (pg.skills || []).map(s => s.choose ? {from: s.choose.from || Object.keys(SKILLS), count: s.choose.count || 1} : null).filter(Boolean);
+		return {
+			armor: (pg.armor || []).map(a => typeof a === "object" ? a.proficiency : proficiencyText(a)).filter(Boolean),
+			weapons: (pg.weapons || []).map(proficiencyText).filter(Boolean),
+			tools: (pg.tools || []).map(proficiencyText).filter(Boolean),
+			skills,
+		};
+	}
+
 	global.CbRules = {
 		ABILITIES,
 		ABILITY_NAMES,
@@ -570,5 +749,17 @@
 		getHpBonusPerLevel,
 		proficiencyText,
 		GENERIC_RACE_ENTRIES,
+		MULTICLASS_SLOTS,
+		getMulticlassCasterLevel,
+		getCharacterSpellSlots,
+		isAsiFeature,
+		getMulticlassProficiencies,
+		getFixedAdditionalSpells,
+		getAbilityPriority,
+		recommendStandardAssign,
+		recommendPointBuy,
+		recommendBonusPicks,
+		rankSkills,
+		rankSpells,
 	};
 })(globalThis);

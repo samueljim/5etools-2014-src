@@ -1,20 +1,21 @@
 // Character builder (js/character-builder/cb-app.js). BEM block: `cb`.
 
 .cb {
-	--cb-bg: #f6f3ec;
-	--cb-panel: #ffffff;
-	--cb-panel-2: #faf7f0;
-	--cb-border: #ddd5c4;
-	--cb-text: #2a2622;
-	--cb-muted: #786f62;
-	--cb-accent: #a87a1c;
-	--cb-accent-strong: #8a5f0c;
-	--cb-accent-soft: rgba(168, 122, 28, 0.12);
+	--cb-bg: #fff;
+	--cb-panel: #fff;
+	--cb-panel-2: #fdf8ef;
+	--cb-border: #d9d2c5;
+	--cb-text: #222;
+	--cb-muted: #6b665e;
+	--cb-accent: #822000;
+	--cb-accent-strong: #822000;
+	--cb-accent-soft: rgba(130, 32, 0, 0.07);
+	--cb-input-bg: #fff;
 	--cb-ok: #2f7d4a;
-	--cb-warn: #b5651d;
+	--cb-warn: #a85a12;
 	--cb-danger: #b33a3a;
-	--cb-shadow: 0 1px 2px rgba(40, 30, 10, 0.08), 0 4px 14px rgba(40, 30, 10, 0.06);
-	--cb-radius: 10px;
+	--cb-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+	--cb-radius: 8px;
 
 	display: flex;
 	flex-direction: column;
@@ -55,28 +56,23 @@
 		display: flex;
 		align-items: center;
 		gap: 12px;
-		padding: 12px 18px;
-		background: linear-gradient(90deg, #2b2116, #3a2c1b 55%, #2b2116);
-		color: #f3e6c8;
+		padding: 10px 18px;
+		background: var(--cb-panel);
+		color: var(--cb-text);
 		border-bottom: 2px solid var(--cb-accent);
 	}
 
 	&__title {
-		font-family: var(--font-family-title, inherit);
-		font-size: 1.35rem;
-		letter-spacing: 0.02em;
+		font-variant: small-caps;
+		font-size: 1.45rem;
+		font-weight: 600;
+		color: var(--cb-accent);
 		white-space: nowrap;
 	}
 
 	&__name-input {
 		max-width: 320px;
-		background: rgba(255, 255, 255, 0.08) !important;
-		border: 1px solid rgba(243, 230, 200, 0.35) !important;
-		color: #fff !important;
-
-		&::placeholder {
-			color: rgba(243, 230, 200, 0.55);
-		}
+		font-weight: 600;
 	}
 
 	&__ruleset {
@@ -85,14 +81,10 @@
 		border-radius: 999px;
 		font-size: 0.8rem;
 		font-weight: 600;
-		background: rgba(243, 230, 200, 0.14);
-		border: 1px solid rgba(243, 230, 200, 0.35);
+		color: var(--cb-accent);
+		background: var(--cb-accent-soft);
+		border: 1px solid var(--cb-accent);
 		cursor: help;
-
-		&--one {
-			background: rgba(120, 180, 255, 0.18);
-			border-color: rgba(150, 200, 255, 0.5);
-		}
 	}
 
 	&__btn-cancel {
@@ -136,6 +128,7 @@
 		&--active {
 			background: var(--cb-accent-soft);
 			font-weight: 700;
+			color: var(--cb-accent-strong);
 			box-shadow: inset 3px 0 0 var(--cb-accent);
 		}
 
@@ -178,8 +171,46 @@
 
 	&__step-title {
 		margin: 0 0 4px;
-		font-family: var(--font-family-title, inherit);
-		font-size: 1.6rem;
+		font-variant: small-caps;
+		font-size: 1.7rem;
+		font-weight: 600;
+		color: var(--cb-accent);
+	}
+
+	&__step-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 12px;
+		flex-wrap: wrap;
+	}
+
+	&__btn-auto {
+		border: 1px solid var(--cb-accent);
+		background: var(--cb-accent-soft);
+		color: var(--cb-accent-strong);
+		border-radius: 999px;
+		padding: 5px 14px;
+		font-weight: 700;
+		font-size: 0.85rem;
+		cursor: pointer;
+
+		&:hover {
+			background: var(--cb-accent);
+			color: #fff;
+		}
+	}
+
+	&__recommend {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		flex-wrap: wrap;
+		margin: 0 0 14px;
+		padding: 10px 14px;
+		border: 1px dashed var(--cb-accent);
+		border-radius: var(--cb-radius);
+		background: var(--cb-accent-soft);
 	}
 
 	&__lead {
@@ -190,8 +221,10 @@
 
 	&__subhead {
 		margin: 22px 0 8px;
-		font-size: 1.05rem;
+		font-size: 1.1rem;
 		font-weight: 700;
+		font-variant: small-caps;
+		color: var(--cb-accent);
 	}
 
 	&__count {
@@ -361,7 +394,8 @@
 
 	&__detail-title {
 		margin: 0 0 8px;
-		font-family: var(--font-family-title, inherit);
+		font-variant: small-caps;
+		color: var(--cb-accent);
 	}
 
 	// ---------------------------------------------------------------- facts & progression
@@ -975,6 +1009,49 @@
 		background: transparent;
 	}
 
+	// Form controls follow the builder theme (bootstrap's defaults were unreadable in night mode)
+	.form-control,
+	input[type="text"],
+	input[type="number"],
+	input[type="search"],
+	select,
+	textarea {
+		background-color: var(--cb-input-bg) !important;
+		color: var(--cb-text) !important;
+		border: 1px solid var(--cb-border) !important;
+		border-radius: 6px;
+		box-shadow: none;
+
+		&::placeholder {
+			color: var(--cb-muted) !important;
+			opacity: 0.8;
+		}
+
+		&:focus {
+			border-color: var(--cb-accent) !important;
+			box-shadow: 0 0 0 3px var(--cb-accent-soft) !important;
+			outline: none;
+		}
+
+		&:disabled {
+			opacity: 0.6;
+		}
+	}
+
+	input[type="checkbox"] {
+		accent-color: var(--cb-accent);
+	}
+
+	select option {
+		background: var(--cb-input-bg);
+		color: var(--cb-text);
+	}
+
+	textarea {
+		padding: 8px 10px;
+		line-height: 1.45;
+	}
+
 	// ---------------------------------------------------------------- responsive
 	@media (max-width: 1200px) {
 		&__body {
@@ -1030,19 +1107,20 @@
 }
 
 .ve-night-mode .cb {
-	--cb-bg: #17140f;
-	--cb-panel: #211d17;
-	--cb-panel-2: #1b1813;
-	--cb-border: #3d352a;
-	--cb-text: #ece3d2;
-	--cb-muted: #a5998a;
-	--cb-accent: #d4a73c;
-	--cb-accent-strong: #e9c26a;
-	--cb-accent-soft: rgba(212, 167, 60, 0.16);
+	--cb-bg: #1c1c1c;
+	--cb-panel: #242424;
+	--cb-panel-2: #202020;
+	--cb-border: #444;
+	--cb-text: #ddd;
+	--cb-muted: #9a958d;
+	--cb-accent: #d29a38;
+	--cb-accent-strong: #e2b45c;
+	--cb-accent-soft: rgba(210, 154, 56, 0.13);
+	--cb-input-bg: #161616;
 	--cb-ok: #5fbf80;
 	--cb-warn: #e3a05a;
 	--cb-danger: #e06a6a;
-	--cb-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
+	--cb-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 @keyframes cb-spin {
@@ -1074,5 +1152,50 @@
 	&--on {
 		background: var(--cb-accent);
 		color: #fff;
+	}
+}
+
+.cb__cards--wide {
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	max-height: none;
+	margin-bottom: 10px;
+}
+
+.cb__highlights {
+	margin: 0 0 14px;
+	padding: 10px 14px 10px 30px;
+	background: var(--cb-accent-soft);
+	border-radius: var(--cb-radius);
+	font-weight: 600;
+}
+
+.cb__diff td:nth-child(3) {
+	font-weight: 700;
+}
+
+// Character editor page: toolbar above the columns; JSON editor hidden unless "Advanced" is on
+.ce-toolbar {
+	padding: 0 2px;
+}
+
+.ce-toolbar__advanced {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	margin: 0 0 0 6px;
+	font-size: 0.85rem;
+	color: #777;
+	cursor: pointer;
+}
+
+.ce--simple {
+	#wrp-jsoninput {
+		display: none !important;
+	}
+
+	#wrp-output {
+		flex: 1 1 100% !important;
+		max-width: 100% !important;
+		width: 100% !important;
 	}
 }
