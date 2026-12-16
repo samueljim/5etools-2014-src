@@ -322,6 +322,47 @@
 					"height": 1000
 				}
 			]
+		},
+		{
+			"name": "Cleric",
+			"source": "XPHB",
+			"entries": [
+				{
+					"type": "section",
+					"name": "Cleric",
+					"source": "XPHB",
+					"page": 68,
+					"entries": [
+						"Clerics draw power from the realms of the gods and harness it to work miracles. Blessed by a deity, a pantheon, or another immortal entity, a Cleric can reach out to the divine magic of the Outer Planes\u2014where gods dwell\u2014and channel it to bolster people and battle foes.",
+						"Because their power is a divine gift, Clerics typically associate themselves with temples dedicated to the deity or other immortal force that unlocked their magic. Harnessing divine magic doesn't rely on specific training, yet Clerics might learn prayers and rites that help them draw on power from the Outer Planes.",
+						"Not every member of a temple or shrine is a Cleric. Some priests are called to a simple life of temple service, carrying out their devotion through prayer and rituals, not through magic. Many mortals claim to speak for the gods, but few can marshal the power of those gods the way a Cleric can."
+					]
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Cleric.webp"
+					},
+					"width": 1700,
+					"height": 2177,
+					"title": "A Miraculous Priest of Divine Power",
+					"credit": "Michael Broussard"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/051-03-027.cleric-praying.webp"
+					},
+					"width": 1855,
+					"height": 1200,
+					"title": "A Cleric prays for the day's spells",
+					"credit": "Irina Nordsol"
+				}
+			]
 		}
 	],
 	"subclassFluff": [
@@ -556,6 +597,174 @@
 					},
 					"width": 800,
 					"height": 1072
+				}
+			]
+		},
+		{
+			"name": "Life Domain",
+			"shortName": "Life",
+			"source": "XPHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Life Cleric.webp"
+					},
+					"width": 850,
+					"height": 1838,
+					"title": "Life Domain Subclass",
+					"credit": "Tomas Duchek"
+				}
+			]
+		},
+		{
+			"name": "Light Domain",
+			"shortName": "Light",
+			"source": "XPHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Light Cleric.webp"
+					},
+					"width": 850,
+					"height": 2410,
+					"title": "Light Domain Subclass",
+					"credit": "Jodie Muir"
+				}
+			]
+		},
+		{
+			"name": "Trickery Domain",
+			"shortName": "Trickery",
+			"source": "XPHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Trickery Cleric.webp"
+					},
+					"width": 850,
+					"height": 2045,
+					"title": "Trickery Domain Subclass",
+					"credit": "Polar Engine"
+				}
+			]
+		},
+		{
+			"name": "War Domain",
+			"shortName": "War",
+			"source": "XPHB",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/War Cleric.webp"
+					},
+					"width": 905,
+					"height": 1440,
+					"title": "War Domain Subclass",
+					"credit": "Polar Engine"
+				}
+			]
+		},
+		{
+			"name": "Knowledge Domain",
+			"shortName": "Knowledge",
+			"source": "FRHoF",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/FRHoF/Knowledge Cleric.webp"
+					},
+					"width": 850,
+					"height": 2062,
+					"credit": "Marcela Medeiros"
+				}
+			]
+		},
+		{
+			"name": "Grave Domain",
+			"shortName": "Grave",
+			"source": "RHW",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/RHW/Grave Domain Cleric.webp"
+					},
+					"width": 850,
+					"height": 1393,
+					"title": "Grave Domain Cleric",
+					"credit": "Ignatius Budi"
+				}
+			]
+		},
+		{
+			"name": "Arcana Domain",
+			"shortName": "Arcana",
+			"source": "AU",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"entries": [
+				{
+					"type": "quote",
+					"entries": [
+						"Magic and the divine are naturally in harmony, like colors in a beautiful cosmic painting."
+					],
+					"by": "Alustriel"
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/AU/Arcana Domain Cleric.webp"
+					},
+					"width": 850,
+					"height": 1717,
+					"title": "Arcana Domain Cleric",
+					"credit": "Billy Christian"
+				}
+			]
+		},
+		{
+			"name": "Discipline Domain",
+			"shortName": "Discipline",
+			"source": "WoW",
+			"className": "Cleric",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/WoW/Discipline Domain Priest.webp"
+					},
+					"width": 850,
+					"height": 849,
+					"title": "Tyrande Whisperwind, a Night Elf Priest",
+					"credit": "Tooth Wu"
 				}
 			]
 		}

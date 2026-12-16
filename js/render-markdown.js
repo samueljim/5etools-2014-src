@@ -1164,7 +1164,8 @@ class _RenderCompactMarkdownBestiaryImplBase {
 	}
 
 	_getCommonMdParts_speedInitiative ({mon, renderer, opts}) {
-		return `>- **Speed** ${Parser.getSpeedString(mon)}`;
+		const initiativePart = this._style === "classic" ? "" : `\n>- **Initiative** ${Renderer.monster.getInitiativePart(mon, {isPlainText: true})}`;
+		return `>- **Speed** ${Parser.getSpeedString(mon)}${initiativePart}`;
 	}
 
 	_getCommonMdParts_abilityScores ({mon, renderer, opts}) {
@@ -1331,13 +1332,102 @@ ${mdPtPb}
 	}
 }
 
+class _RenderCompactMarkdownBestiaryImplOne extends _RenderCompactMarkdownBestiaryImplBase {
+	_style = "one";
+
+	/* -------------------------------------------- */
+
+	_getMdParts (
+		{
+			mon,
+			renderer,
+			opts,
+		},
+	) {
+		return {
+			mdPtImmunities: this._getMdParts_immunities({mon, renderer, opts}),
+			mdPtGear: this._getMdParts_gear({mon, renderer, opts}),
+		};
+	}
+
+	/* ----- */
+
+	_getMdParts_immunities ({mon, renderer, opts}) {
+		const pt = Renderer.monster.getImmunitiesCombinedPart(mon, {isPlainText: true});
+		if (!pt) return "";
+		return `\n>- **Immunities** ${pt}`;
+	}
+
+	_getMdParts_gear ({mon, renderer, opts}) {
+		const pt = Renderer.monster.getGearPart(mon, {renderer});
+		if (!pt) return "";
+		return `\n>- **Gear** ${pt}`;
+	}
+
+	/* -------------------------------------------- */
+
+	_getCompactRenderedString ({mon, renderer, opts}) {
+		const {
+			mdPtName,
+			mdPtSizeTypeAlignment,
+			mdPtAc,
+			mdPtHpResource,
+			mdPtSpeedInitiative,
+			mdPtAbilityScores,
+			mdPtSave,
+			mdPtSkill,
+			mdPtTool,
+			mdPtDamVuln,
+			mdPtDamRes,
+			mdPtSense,
+			mdPtLanguage,
+			mdPtCr,
+			mdPtPb,
+			mdPtBreakable,
+		} = this._getCommonMdParts({
+			mon,
+			renderer,
+			opts,
+		});
+
+		const {
+			mdPtImmunities,
+			mdPtGear,
+		} = this._getMdParts({
+			mon,
+			renderer,
+			opts,
+		});
+		const ptUnbreakable = `___
+${mdPtName}
+${mdPtSizeTypeAlignment}
+>___
+${mdPtAc}
+${mdPtHpResource}
+${mdPtSpeedInitiative}
+>___
+${mdPtAbilityScores}
+>___${mdPtSave}${mdPtSkill}${mdPtTool}${mdPtDamVuln}${mdPtDamRes}${mdPtImmunities}${mdPtGear}${mdPtSense}${mdPtLanguage}
+${mdPtCr}
+${mdPtPb}
+>___`;
+
+		return {
+			ptUnbreakable,
+			ptBreakable: mdPtBreakable,
+		};
+	}
+}
+
 RendererMarkdown.monster = class {
 	static _RENDER_CLASSIC = new _RenderCompactMarkdownBestiaryImplClassic();
+	static _RENDER_ONE = new _RenderCompactMarkdownBestiaryImplOne();
 
 	static getCompactRenderedString (mon, opts = {}) {
 		const styleHint = VetoolsConfig.get("styleSwitcher", "style");
 		switch (styleHint) {
 			case "classic": return this._RENDER_CLASSIC.getCompactRenderedString(mon, opts);
+			case "one": return this._RENDER_ONE.getCompactRenderedString(mon, opts);
 			default: throw new Error(`Unhandled style "${styleHint}"!`);
 		}
 	}
@@ -2382,6 +2472,23 @@ RendererMarkdown.deck = class {
 		};
 
 		return RendererMarkdown.generic.getCompactRenderedString(entDeck, opts);
+	}
+};
+
+RendererMarkdown.facility = class {
+	static getCompactRenderedString (ent, opts = {}) {
+		const entriesMeta = Renderer.facility.getFacilityRenderableEntriesMeta(ent);
+
+		const out = [
+			`## ${ent.name}`,
+			entriesMeta.entryLevel ? RendererMarkdown.get().render(entriesMeta.entryLevel) : null,
+			...entriesMeta.entriesDescription
+				.map(entry => RendererMarkdown.get().render(entry)),
+		]
+			.filter(Boolean)
+			.join("\n\n");
+
+		return RendererMarkdown.utils.getNormalizedNewlines(out);
 	}
 };
 

@@ -4,7 +4,7 @@ import "../../../js/utils-dataloader.js";
 import "../../../js/utils-config.js";
 import "../../../js/render.js";
 import "../../../js/render-dice.js";
-import {ItemTag, TagJsons} from "../../../js/converter/converterutils-entries.js";
+import {CoreRuleTag, ItemTag, TagJsons} from "../../../js/converter/converterutils-entries.js";
 import {ActionTag, TagCondition} from "../../../js/converter/converterutils-tags.js";
 import {loadSpells, setUp, teardown} from "../../../node/util-tag-jsons.js";
 
@@ -49,6 +49,11 @@ describe("Tagging flow", () => {
 
 // TODO(Future) factor out with `TagCondition`
 describe("TagCondition: Context matching", () => {
+	it("Avoids over-tagging in strict mode", () => {
+		expect(TagCondition.tryRunStrictCapsWords("Prone to trouble; Invisible Stalkers; it is Prone.", {styleHint: "one"}))
+			.toBe("Prone to trouble; Invisible Stalkers; it is {@condition Prone|XPHB}.");
+	});
+
 	it.each([
 		["prone to trouble and petrified wood", "prone to trouble and petrified wood"],
 		["invisible stalker and poisoned food", "invisible stalker and poisoned food"],
@@ -66,8 +71,8 @@ describe("TagCondition: Context matching", () => {
 });
 
 // TODO(Future) factor out with `ActionTag`
-describe.each(["classic"])("ActionTag: Strict action tagging (styleHint=%s)", styleHint => {
-	const source = "";
+describe.each(["classic", "one"])("ActionTag: Strict action tagging (styleHint=%s)", styleHint => {
+	const source = styleHint === "one" ? "|XPHB" : "";
 
 	it("Tags using expected edition", () => {
 		expect(ActionTag.tryRunStrictCapsWords("take the Dash action", {styleHint})).toBe(`take the {@action Dash${source}} action`);
@@ -83,14 +88,59 @@ describe.each(["classic"])("ActionTag: Strict action tagging (styleHint=%s)", st
 	});
 });
 
+// TODO(Future) factor out with `CoreRuleTag`
+describe("CoreRuleTag: Name matching", () => {
+	it.each([
+		["Cone [Area of Effect]", "{@variantrule Cone [Area of Effect]|XPHB}"],
+
+		["Cone", "{@variantrule Cone [Area of Effect]|XPHB|Cone}"],
+
+		["Proficiency Bonus", "{@variantrule Proficiency|XPHB|Proficiency Bonus}"],
+		["Half Cover", "{@variantrule Cover|XPHB|Half Cover}"],
+
+		["Short or Long Rest", "{@variantrule Short Rest|XPHB|Short} or {@variantrule Long Rest|XPHB}"],
+		["Short or {@variantrule Long Rest|XPHB}", "{@variantrule Short Rest|XPHB|Short} or {@variantrule Long Rest|XPHB}"],
+		["Short or {@variantrule Long Rest|XPHB|Long Rest}", "{@variantrule Short Rest|XPHB|Short} or {@variantrule Long Rest|XPHB|Long Rest}"],
+		["Short Sword", "Short Sword"],
+
+		["Hit Point Die and Hit Point Dice", "{@variantrule Hit Point Dice|XPHB|Hit Point Die} and {@variantrule Hit Point Dice|XPHB}"],
+
+		["Death Saving Throws", "{@variantrule Death Saving Throw|XPHB|Death Saving Throws}"],
+
+		["D20 Tests", "{@variantrule D20 Test|XPHB|D20 Tests}"],
+		["D20 Testimony", "D20 Testimony"],
+
+		["Legendary Action and Flying Sword", "Legendary Action and Flying Sword"],
+		["Legendary {@variantrule Action|XPHB} and {@variantrule Flying|XPHB} Sword", "Legendary {@variantrule Action|XPHB} and {@variantrule Flying|XPHB} Sword"],
+	])("Correctly tags in standard mode (input=%s)", (input, expected) => {
+		expect(CoreRuleTag.tryRun(input, {styleHint: "one"})).toBe(expected);
+		expect(CoreRuleTag.tryRun(expected, {styleHint: "one"})).toBe(expected);
+	});
+
+	it.each([
+		["Half Cover and Proficiency Bonus", "{@variantrule Cover|XPHB|Half Cover} and {@variantrule Proficiency|XPHB|Proficiency Bonus}"],
+
+		["Short or {@variantrule Long Rest|XPHB}", "{@variantrule Short Rest|XPHB|Short} or {@variantrule Long Rest|XPHB}"],
+		["Short or {@variantrule Long Rest|XPHB|Long Rest}", "{@variantrule Short Rest|XPHB|Short} or {@variantrule Long Rest|XPHB|Long Rest}"],
+
+		["Legendary Action and Flying Sword", "Legendary Action and Flying Sword"],
+
+		["Cone [Area of Effect]", "{@variantrule Cone [Area of Effect]|XPHB}"],
+		["Cone", "{@variantrule Cone [Area of Effect]|XPHB|Cone}"],
+	])("Correctly tags in strict mode (input=%s)", (input, expected) => {
+		expect(CoreRuleTag.tryRunStrictCapsWords(input, {styleHint: "one"})).toBe(expected);
+		expect(CoreRuleTag.tryRunStrictCapsWords(expected, {styleHint: "one"})).toBe(expected);
+	});
+});
+
 // TODO(Future) factor out with `ItemTag`
-describe.each(["classic"])("ItemTag: Name matching (styleHint=%s)", styleHint => {
-	const source = "";
+describe.each(["classic", "one"])("ItemTag: Name matching (styleHint=%s)", styleHint => {
+	const source = styleHint === "one" ? "|XDMG" : "";
 
 	it.each([
 		"Horn of Valhalla, Brass",
 		"Instrument of the Bards, Cli Lyre",
-		"Armor of Vulnerability (Bludgeoning)",
+		styleHint === "one" ? "Half Plate Armor of Vulnerability (Bludgeoning)" : "Armor of Vulnerability (Bludgeoning)",
 		"+1 Battleaxe",
 	])("Tags complete item names once (input=%s)", input => {
 		const expected = `{@item ${input}${source}}`;
@@ -100,7 +150,7 @@ describe.each(["classic"])("ItemTag: Name matching (styleHint=%s)", styleHint =>
 	});
 
 	it("Tags tools", () => {
-		const sourceTool = "PHB";
+		const sourceTool = styleHint === "one" ? "XPHB" : "PHB";
 
 		expect(ItemTag.tryRun("Thieves' Tools and a Staff of Healing", {styleHint}))
 			.toBe(`{@item Thieves' Tools|${sourceTool}} and a {@item Staff of Healing${source}}`);

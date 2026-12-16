@@ -102,7 +102,7 @@ class _FileHandlerInit extends _FileHandlerBase {
 								const identifier = advancement.configuration?.identifier || Parser.stringToSlug(advancement.title);
 								if (!identifier) throw new Error(`Expected "ScaleValue" to include "configuration.identifier" or "title"!`);
 
-								const meta = MiscUtil.getOrSet(this._scaleValues, Parser.stringToSlug(ent.name), identifier, {cntUses: 0, sources: new Set()});
+								const meta = MiscUtil.getOrSet(this._scaleValues, ent.identifier || Parser.stringToSlug(ent.name), identifier, {cntUses: 0, sources: new Set()});
 								meta.sources.add(SourceUtil.getEntitySource(ent));
 							});
 					});
@@ -138,7 +138,7 @@ class TestFoundry {
 
 		foundryData.raceFeature.forEach(raceFeature => {
 			const uid = HASH_BUILDER(raceFeature);
-			if (!uidsRaceFeature.has(uid)) errors.push(`\tRace feature "${uid}" not found!`);
+			if (!uidsRaceFeature.has(uid)) errors.push(`\tSpecies feature "${uid}" not found!`);
 		});
 	}
 
@@ -181,20 +181,25 @@ class TestFoundry {
 				"@scale.order-domain.divine-strike",
 				"@scale.monk.die",
 			]),
-			[Parser.SRC_XGE]: new Set([
-				// Subclass; from the SRD
-				"@scale.monk.die",
-			]),
 		},
 
 		ignoresNeverUsed: {
-			[Parser.SRC_PHB]: new Set([
-				// Used in '24 version only
-				"@scale.battle-master.superiority",
-			]),
 			[Parser.SRC_TCE]: new Set([
 				"@scale.artificer.infusions",
 				"@scale.alchemist.elixir",
+			]),
+			[Parser.SRC_XPHB]: new Set([
+				// TODO(Future) utilize these
+				"@scale.druid.wild-shape",
+				"@scale.druid.known-forms",
+				"@scale.ranger.mark",
+
+				"@scale.arcane-trickster.max-prepared",
+				"@scale.eldritch-knight.cantrips",
+				"@scale.eldritch-knight.prepared",
+			]),
+			[Parser.SRC_RHW]: new Set([
+				"@scale.tokens-departed.max", // "Soul Trinkets"
 			]),
 		},
 	};

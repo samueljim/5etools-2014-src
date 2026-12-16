@@ -5813,6 +5813,7 @@
 			"source": "VGM",
 			"page": 139,
 			"referenceSources": [
+				"PSX",
 				"ToA",
 				"XMtS"
 			],
@@ -10038,6 +10039,7 @@
 			"source": "VGM",
 			"page": 140,
 			"referenceSources": [
+				"PSX",
 				"ToA"
 			],
 			"reprintedAs": [
@@ -18481,6 +18483,7 @@
 			"source": "VGM",
 			"page": 140,
 			"referenceSources": [
+				"PSX",
 				"ToA",
 				"XMtS"
 			],

@@ -569,6 +569,208 @@
 			"hasCardArt": false
 		},
 		{
+			"name": "Deck of Illusions",
+			"source": "XDMG",
+			"page": 249,
+			"srd52": true,
+			"cards": [
+				"Adult Red Dragon|Deck of Illusions|XDMG",
+				"Archmage|Deck of Illusions|XDMG",
+				"Assassin|Deck of Illusions|XDMG",
+				"Bandit Captain|Deck of Illusions|XDMG",
+				"Beholder|Deck of Illusions|XDMG",
+				"Berserker|Deck of Illusions|XDMG",
+				"Bugbear Warrior|Deck of Illusions|XDMG",
+				"Cloud Giant|Deck of Illusions|XDMG",
+				"Druid|Deck of Illusions|XDMG",
+				"Erinyes|Deck of Illusions|XDMG",
+				"Ettin|Deck of Illusions|XDMG",
+				"Fire Giant|Deck of Illusions|XDMG",
+				"Frost Giant|Deck of Illusions|XDMG",
+				"Gnoll Warrior|Deck of Illusions|XDMG",
+				"Goblin Warrior|Deck of Illusions|XDMG",
+				"Guardian Naga|Deck of Illusions|XDMG",
+				"Hill Giant|Deck of Illusions|XDMG",
+				"Hobgoblin Warrior|Deck of Illusions|XDMG",
+				"Incubus|Deck of Illusions|XDMG",
+				"Iron Golem|Deck of Illusions|XDMG",
+				"Knight|Deck of Illusions|XDMG",
+				"Kobold Warrior|Deck of Illusions|XDMG",
+				"Lich|Deck of Illusions|XDMG",
+				"Medusa|Deck of Illusions|XDMG",
+				"Night Hag|Deck of Illusions|XDMG",
+				"Ogre|Deck of Illusions|XDMG",
+				"Oni|Deck of Illusions|XDMG",
+				"Priest|Deck of Illusions|XDMG",
+				"Succubus|Deck of Illusions|XDMG",
+				"Troll|Deck of Illusions|XDMG",
+				"Warrior Veteran|Deck of Illusions|XDMG",
+				"Wyvern|Deck of Illusions|XDMG",
+				"The Card Drawer|Deck of Illusions|XDMG"
+			],
+			"back": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/back.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This box contains a set of cards. A full deck has 34 cards: 32 depicting specific creatures and two with a mirrored surface. A deck found as treasure is usually missing {@dice 1d20 - 1} cards.",
+				"The magic of the deck functions only if its cards are drawn at random. You can take a {@action Magic|XPHB} action to draw a card at random from the deck and throw it to the ground at a point within 30 feet of yourself. An illusion of a creature, determined by rolling on the Deck of Illusions table, forms over the thrown card and remains until dispelled. The illusory creature created by the card looks and behaves like a real creature of its kind, except that it can do no harm. While you are within 120 feet of the illusory creature and can see it, you can take a {@action Magic|XPHB} action to move it anywhere within 30 feet of its card.",
+				"Any physical interaction with the illusory creature reveals it to be false, because objects pass through it. A creature that takes a {@action Study|XPHB} action to visually inspect the illusory creature identifies it as an illusion with a successful {@dc 15} Intelligence ({@skill Investigation|XPHB}) check. The illusion lasts until its card is moved or the illusion is dispelled (using a {@spell Dispel Magic|XPHB} spell or a similar effect). When the illusion ends, the image on its card disappears, and that card can't be used again.",
+				{
+					"type": "table",
+					"caption": "Deck of Illusions",
+					"colLabels": [
+						"1d100",
+						"Illusion"
+					],
+					"colStyles": [
+						"col-2 text-center",
+						"col-10"
+					],
+					"rows": [
+						[
+							"01-03",
+							"{@creature Adult Red Dragon|XMM}"
+						],
+						[
+							"04-06",
+							"{@creature Archmage|XMM}"
+						],
+						[
+							"07-09",
+							"{@creature Assassin|XMM}"
+						],
+						[
+							"10-12",
+							"{@creature Bandit Captain|XMM}"
+						],
+						[
+							"13-15",
+							"{@creature Beholder|XMM}"
+						],
+						[
+							"16-18",
+							"{@creature Berserker|XMM}"
+						],
+						[
+							"19-21",
+							"{@creature Bugbear Warrior|XMM}"
+						],
+						[
+							"22-24",
+							"{@creature Cloud Giant|XMM}"
+						],
+						[
+							"25-27",
+							"{@creature Druid|XMM}"
+						],
+						[
+							"28-30",
+							"{@creature Erinyes|XMM}"
+						],
+						[
+							"31-33",
+							"{@creature Ettin|XMM}"
+						],
+						[
+							"34-36",
+							"{@creature Fire Giant|XMM}"
+						],
+						[
+							"37-39",
+							"{@creature Frost Giant|XMM}"
+						],
+						[
+							"40-42",
+							"{@creature Gnoll Warrior|XMM}"
+						],
+						[
+							"43-45",
+							"{@creature Goblin Warrior|XMM}"
+						],
+						[
+							"46-48",
+							"{@creature Guardian Naga|XMM}"
+						],
+						[
+							"49-51",
+							"{@creature Hill Giant|XMM}"
+						],
+						[
+							"52-54",
+							"{@creature Hobgoblin Warrior|XMM}"
+						],
+						[
+							"55-57",
+							"{@creature Incubus|XMM}"
+						],
+						[
+							"58-60",
+							"{@creature Iron Golem|XMM}"
+						],
+						[
+							"61-63",
+							"{@creature Knight|XMM}"
+						],
+						[
+							"64-66",
+							"{@creature Kobold Warrior|XMM}"
+						],
+						[
+							"67-69",
+							"{@creature Lich|XMM}"
+						],
+						[
+							"70-72",
+							"{@creature Medusa|XMM}"
+						],
+						[
+							"73-75",
+							"{@creature Night Hag|XMM}"
+						],
+						[
+							"76-78",
+							"{@creature Ogre|XMM}"
+						],
+						[
+							"79-81",
+							"{@creature Oni|XMM}"
+						],
+						[
+							"82-84",
+							"{@creature Priest|XMM}"
+						],
+						[
+							"85-87",
+							"{@creature Succubus|XMM}"
+						],
+						[
+							"88-90",
+							"{@creature Troll|XMM}"
+						],
+						[
+							"91-93",
+							"{@creature Warrior Veteran|XMM}"
+						],
+						[
+							"94-96",
+							"{@creature Wyvern|XMM}"
+						],
+						[
+							"97-00",
+							"The card drawer"
+						]
+					]
+				}
+			],
+			"hasCardArt": false
+		},
+		{
 			"name": "Deck of Many More Things",
 			"source": "BMT",
 			"page": 51,
@@ -1397,6 +1599,9 @@
 			"name": "Deck of Many Things",
 			"source": "BMT",
 			"page": 12,
+			"reprintedAs": [
+				"Deck of Many Things|XDMG"
+			],
 			"cards": [
 				"Fool|Deck of Many Things|BMT",
 				"Key|Deck of Many Things|BMT",
@@ -1443,6 +1648,10 @@
 			"source": "DMG",
 			"page": 162,
 			"srd": true,
+			"reprintedAs": [
+				"Deck of Many Things|BMT",
+				"Deck of Many Things|XDMG"
+			],
 			"cards": [
 				{
 					"uid": "Vizier|Deck of Many Things",
@@ -1788,8 +1997,220 @@
 			"hasCardArt": true
 		},
 		{
+			"name": "Deck of Many Things",
+			"source": "XDMG",
+			"page": 250,
+			"srd52": "Mysterious Deck",
+			"basicRules2024": true,
+			"cards": [
+				{
+					"uid": "Balance|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Comet|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Donjon|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Euryale|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Fates|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Flames|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				"Fool|Deck of Many Things|XDMG",
+				{
+					"uid": "Gem|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				"Jester|Deck of Many Things|XDMG",
+				{
+					"uid": "Key|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Knight|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Moon|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Puzzle|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Rogue|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Ruin|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Sage|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Skull|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Star|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Sun|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Talons|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Throne|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Void|Deck of Many Things|XDMG",
+					"replacement": true
+				}
+			],
+			"back": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/00-back.webp"
+				},
+				"width": 656,
+				"height": 1123,
+				"credit": "Hinchel Or"
+			},
+			"entries": [
+				"Usually found in a box or pouch, this deck contains a number of cards made of ivory or vellum. Most (75 percent) of these decks have thirteen cards, but some have twenty-two. Use the appropriate column of the Deck of Many Things table when randomly determining cards drawn from the deck.",
+				"Before you draw a card, you must declare how many cards you intend to draw and then draw them randomly. Any cards drawn in excess of this number have no effect. Otherwise, as soon as you draw a card from the deck, its magic takes effect. You must draw each card no more than 1 hour after the previous draw. If you fail to draw the chosen number, the remaining number of cards fly from the deck on their own and take effect all at once.",
+				"Once a card is drawn, it disappears. Unless the card is the Fool or Jester, the card reappears in the deck, making it possible to draw the same card twice. (Once the Fool or Jester has left the deck, reroll on the table if that card comes up again.)",
+				{
+					"type": "table",
+					"caption": "Deck of Many Things",
+					"colLabels": [
+						"1d100",
+						"Card"
+					],
+					"colStyles": [
+						"col-2 text-center",
+						"col-10"
+					],
+					"rows": [
+						[
+							"01-05",
+							"Balance"
+						],
+						[
+							"06-10",
+							"Comet"
+						],
+						[
+							"11-14",
+							"Donjon"
+						],
+						[
+							"15-18",
+							"Euryale"
+						],
+						[
+							"19-23",
+							"Fates"
+						],
+						[
+							"24-27",
+							"Flames"
+						],
+						[
+							"28-31",
+							"Fool"
+						],
+						[
+							"32-36",
+							"Gem"
+						],
+						[
+							"37-41",
+							"Jester"
+						],
+						[
+							"42-46",
+							"Key"
+						],
+						[
+							"47-51",
+							"Knight"
+						],
+						[
+							"52-56",
+							"Moon"
+						],
+						[
+							"57-60",
+							"Puzzle"
+						],
+						[
+							"61-64",
+							"Rogue"
+						],
+						[
+							"65-68",
+							"Ruin"
+						],
+						[
+							"69-73",
+							"Sage"
+						],
+						[
+							"74-77",
+							"Skull"
+						],
+						[
+							"78-82",
+							"Star"
+						],
+						[
+							"83-87",
+							"Sun"
+						],
+						[
+							"88-91",
+							"Talons"
+						],
+						[
+							"92-96",
+							"Throne"
+						],
+						[
+							"97-00",
+							"Void"
+						]
+					]
+				}
+			],
+			"hasCardArt": true
+		},
+		{
 			"name": "Deck of Many Things (13 Cards)",
 			"source": "DMG",
+			"reprintedAs": [
+				"Deck of Many Things (13 Cards)|XDMG"
+			],
 			"_copy": {
 				"name": "Deck of Many Things",
 				"source": "DMG",
@@ -1999,6 +2420,144 @@
 					"replacement": true
 				},
 				"Jester|Deck of Many Things"
+			]
+		},
+		{
+			"name": "Deck of Many Things (13 Cards)",
+			"source": "XDMG",
+			"_copy": {
+				"name": "Deck of Many Things",
+				"source": "XDMG",
+				"_mod": {
+					"entries": {
+						"mode": "replaceArr",
+						"replace": {
+							"index": 3
+						},
+						"items": {
+							"type": "table",
+							"caption": "Deck of Many Things",
+							"colStyles": [
+								"col-2 text-center",
+								"col-10"
+							],
+							"colLabels": [
+								"1d100",
+								"Card"
+							],
+							"rows": [
+								[
+									"01-08",
+									"Euryale"
+								],
+								[
+									"09-16",
+									"Flames"
+								],
+								[
+									"17-24",
+									"Jester"
+								],
+								[
+									"25-32",
+									"Key"
+								],
+								[
+									"33-40",
+									"Knight"
+								],
+								[
+									"41-48",
+									"Moon"
+								],
+								[
+									"49-56",
+									"Rogue"
+								],
+								[
+									"57-64",
+									"Ruin"
+								],
+								[
+									"65-72",
+									"Skull"
+								],
+								[
+									"73-80",
+									"Star"
+								],
+								[
+									"81-88",
+									"Sun"
+								],
+								[
+									"89-96",
+									"Throne"
+								],
+								[
+									"97-00",
+									"Void"
+								]
+							]
+						}
+					}
+				},
+				"_preserve": {
+					"page": true,
+					"srd52": true,
+					"basicRules2024": true
+				}
+			},
+			"cards": [
+				{
+					"uid": "Euryale|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Flames|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				"Jester|Deck of Many Things|XDMG",
+				{
+					"uid": "Key|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Knight|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Moon|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Rogue|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Ruin|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Skull|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Star|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Sun|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Throne|Deck of Many Things|XDMG",
+					"replacement": true
+				},
+				{
+					"uid": "Void|Deck of Many Things|XDMG",
+					"replacement": true
+				}
 			]
 		},
 		{
@@ -3224,6 +3783,9 @@
 			"name": "Tarokka Deck",
 			"source": "CoS",
 			"page": 243,
+			"reprintedAs": [
+				"Tarokka Deck|RHW"
+			],
 			"cards": [
 				"Artifact|Tarokka Deck|CoS",
 				"Beast|Tarokka Deck|CoS",
@@ -3506,6 +4068,757 @@
 							}
 						}
 					}
+				}
+			],
+			"hasCardArt": true
+		},
+		{
+			"name": "Tarokka Deck",
+			"source": "RHW",
+			"page": 284,
+			"cards": [
+				"Artifact|Tarokka Deck|RHW",
+				"Beast|Tarokka Deck|RHW",
+				"Broken One|Tarokka Deck|RHW",
+				"Darklord|Tarokka Deck|RHW",
+				"Donjon|Tarokka Deck|RHW",
+				"Ghost|Tarokka Deck|RHW",
+				"Executioner|Tarokka Deck|RHW",
+				"Horseman|Tarokka Deck|RHW",
+				"Innocent|Tarokka Deck|RHW",
+				"Marionette|Tarokka Deck|RHW",
+				"Mists|Tarokka Deck|RHW",
+				"Raven|Tarokka Deck|RHW",
+				"Seer|Tarokka Deck|RHW",
+				"Tempter|Tarokka Deck|RHW",
+				"Warrior|Tarokka Deck|RHW",
+				"Avenger|Tarokka Deck|RHW",
+				"Paladin|Tarokka Deck|RHW",
+				"Soldier|Tarokka Deck|RHW",
+				"Mercenary|Tarokka Deck|RHW",
+				"Myrmidon|Tarokka Deck|RHW",
+				"Berserker|Tarokka Deck|RHW",
+				"Hooded One|Tarokka Deck|RHW",
+				"Dictator|Tarokka Deck|RHW",
+				"Torturer|Tarokka Deck|RHW",
+				"Wizard|Tarokka Deck|RHW",
+				"Transmuter|Tarokka Deck|RHW",
+				"Diviner|Tarokka Deck|RHW",
+				"Enchanter|Tarokka Deck|RHW",
+				"Abjurer|Tarokka Deck|RHW",
+				"Elementalist|Tarokka Deck|RHW",
+				"Evoker|Tarokka Deck|RHW",
+				"Illusionist|Tarokka Deck|RHW",
+				"Necromancer|Tarokka Deck|RHW",
+				"Conjurer|Tarokka Deck|RHW",
+				"Rogue|Tarokka Deck|RHW",
+				"Swashbuckler|Tarokka Deck|RHW",
+				"Philanthropist|Tarokka Deck|RHW",
+				"Trader|Tarokka Deck|RHW",
+				"Merchant|Tarokka Deck|RHW",
+				"Guild Member|Tarokka Deck|RHW",
+				"Beggar|Tarokka Deck|RHW",
+				"Thief|Tarokka Deck|RHW",
+				"Tax Collector|Tarokka Deck|RHW",
+				"Miser|Tarokka Deck|RHW",
+				"Priest|Tarokka Deck|RHW",
+				"Monk|Tarokka Deck|RHW",
+				"Missionary|Tarokka Deck|RHW",
+				"Healer|Tarokka Deck|RHW",
+				"Shepherd|Tarokka Deck|RHW",
+				"Druid|Tarokka Deck|RHW",
+				"Anarchist|Tarokka Deck|RHW",
+				"Charlatan|Tarokka Deck|RHW",
+				"Bishop|Tarokka Deck|RHW",
+				"Traitor|Tarokka Deck|RHW"
+			],
+			"back": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/back.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Tarokka fortune-telling cards originated among Vistani, who created these cards to guide their travels. Since Vistani entered the Mists, their cards have spread and gained renown as tools for divining the future and charting paths between the Domains of Dread. Now, diviners across many lands seek glimpses of what's to come and answers to unknowable questions from the tarokka. Such diviners have a saying: \"No secret is safe from the tarokka.\"",
+				"The tarokka deck is a prop for creating mood-rich fortune-telling scenes in your adventures. It features prominently in the adventure {@adventure Curse of Strahd|CoS}, but you can use it to influence adventures of your own design as well.",
+				{
+					"type": "section",
+					"name": "Composition",
+					"entries": [
+						"A tarokka deck has fifty-four cards, each of which has its own name. Forty of them compose the common deck, which is divided into four suits: coins, glyphs, stars, and swords.",
+						"Each suit contains cards numbered one through nine, plus a tenth card called the master of that suit. One can refer to a card by its suit designation or by its name. For instance, the six of stars is also known as the evoker, and the master of coins is the rogue.",
+						"The remaining fourteen cards make up the high deck and symbolize powerful and enigmatic forces.",
+						"All cards in the tarokka deck and what they represent are detailed at the end of {@book the Tarokka Deck appendix|RHW|6}.",
+						{
+							"type": "entries",
+							"name": "High Deck",
+							"entries": [
+								"The cards that make up the high deck aren't considered one suit, although they all have a crown icon to mark their importance. Each card represents an important power. If one of these cards appears during a reading and contradicts the prediction of an earlier card, Vistani always assume this card takes precedence."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Common Deck",
+							"entries": [
+								"The four suits of the common deck are described below.",
+								{
+									"type": "entries",
+									"name": "Coins",
+									"entries": [
+										"The suit of coins symbolizes desire for personal and material gain. It also represents gluttony, lust, and obsession. On the side of good, this suit can suggest the accumulation of wealth to benefit a charity or a just cause. On the side of evil, it embodies the worst aspects of greed."
+									]
+								},
+								{
+									"type": "entries",
+									"name": "Glyphs",
+									"entries": [
+										"The suit of glyphs symbolizes faith, spirituality, and inner strength. It is the suit of priests and those who devote themselves to the service of a deity, a higher power, or a heightened philosophy. It symbolizes health and healing, as well as illness and disease. On the side of good, this suit represents willpower and dedication. On the side of evil, it signifies weakness of character, self-doubt, and betrayal of one's ideals or beliefs."
+									]
+								},
+								{
+									"type": "entries",
+									"name": "Stars",
+									"entries": [
+										"The suit of stars symbolizes the desire for personal power and control over things beyond mortal ken. It is the suit of mages, sages, and intellectuals. It also represents the triumph of magic, science, and reason over religion, mysticism, and superstition."
+									]
+								},
+								{
+									"type": "entries",
+									"name": "Swords",
+									"entries": [
+										"The suit of swords symbolizes aggression and violence. It is the suit of warriors, be they paladins, soldiers, or mercenaries. It also symbolizes the power of governments and leaders, whether noble or corrupt."
+									]
+								}
+							]
+						},
+						{
+							"type": "inset",
+							"name": "Prop Tarokka Decks",
+							"entries": [
+								"Tarokka decks for use in your game are available separately, with each card featuring imagery to aid you in creating portentous fortunes. If you don't have a tarokka deck, you can use a regular deck of playing cards instead. To do so, separate the numbered cards from the face cards and jokers, and treat them as two separate decks: the common deck (the numbered cards) and the high deck (the face cards and jokers).",
+								{
+									"type": "entries",
+									"name": "Common Deck",
+									"entries": [
+										"Each suit in a regular deck of playing cards corresponds to a suit in the tarokka deck.",
+										{
+											"type": "list",
+											"style": "list-no-bullets",
+											"columns": 2,
+											"items": [
+												"Hearts = Glyphs",
+												"Spades = Swords",
+												"Diamonds = Coins",
+												"Clubs = Stars"
+											]
+										},
+										"An ace represents a one in the tarokka deck, while a ten in a regular deck represents a master card in the tarokka deck."
+									]
+								},
+								{
+									"type": "entries",
+									"name": "High Deck",
+									"entries": [
+										"Each jack, queen, king, and joker corresponds to a card in the tarokka high deck.",
+										{
+											"type": "table",
+											"colLabels": [
+												"Playing Card",
+												"Tarokka Card"
+											],
+											"colStyles": [
+												"col-6",
+												"col-6"
+											],
+											"rows": [
+												[
+													"King of hearts",
+													"{@card Ghost|Tarokka Deck|RHW}"
+												],
+												[
+													"Queen of hearts",
+													"{@card Innocent|Tarokka Deck|RHW}"
+												],
+												[
+													"Jack of hearts",
+													"{@card Marionette|Tarokka Deck|RHW}"
+												],
+												[
+													"King of spades",
+													"{@card Darklord|Tarokka Deck|RHW}"
+												],
+												[
+													"Queen of spades",
+													"{@card Mists|Tarokka Deck|RHW}"
+												],
+												[
+													"Jack of spades",
+													"{@card Executioner|Tarokka Deck|RHW}"
+												],
+												[
+													"King of diamonds",
+													"{@card Broken One|Tarokka Deck|RHW}"
+												],
+												[
+													"Queen of diamonds",
+													"{@card Tempter|Tarokka Deck|RHW}"
+												],
+												[
+													"Jack of diamonds",
+													"{@card Beast|Tarokka Deck|RHW}"
+												],
+												[
+													"King of clubs",
+													"{@card Donjon|Tarokka Deck|RHW}"
+												],
+												[
+													"Queen of clubs",
+													"{@card Raven|Tarokka Deck|RHW}"
+												],
+												[
+													"Jack of clubs",
+													"{@card Seer|Tarokka Deck|RHW}"
+												],
+												[
+													"Joker 1",
+													"{@card Artifact|Tarokka Deck|RHW}"
+												],
+												[
+													"Joker 2",
+													"{@card Horseman|Tarokka Deck|RHW}"
+												]
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": "section",
+					"name": "Tarokka Readings",
+					"entries": [
+						"Tarokka decks aid fortune tellers in revealing information about specific individuals. The focus of a tarokka reading might be the individual having their fortune told or someone else. A fortune teller randomly selects or invites another to choose what tarokka card best represents the focus of the reading. To begin the tarokka reading, this card is laid face up in position 1 in the pattern below.",
+						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "book/RHW/263-23-003.tarokka-positions.webp"
+							},
+							"width": 1700,
+							"height": 1306
+						},
+						"The fortune teller then draws four additional cards, laying one face down in each of the other numbered positions in the pattern. These positions each represent something about the focus:",
+						{
+							"type": "list",
+							"style": "list-hang-notitle",
+							"items": [
+								{
+									"type": "item",
+									"name": "Position 1",
+									"entry": "The focus of the reading and the lens through which the other cards are interpreted"
+								},
+								{
+									"type": "item",
+									"name": "Position 2",
+									"entry": "The past, something that might or might not be apparent to those other than the focus"
+								},
+								{
+									"type": "item",
+									"name": "Position 3",
+									"entry": "What opposes the focus, whether literal opponents or obstructing fortunes"
+								},
+								{
+									"type": "item",
+									"name": "Position 4",
+									"entry": "The future, an omen of what's to come and a fate that might still be changed"
+								},
+								{
+									"type": "item",
+									"name": "Position 5",
+									"entry": "What aids the focus, whether literal allies or advantageous events"
+								}
+							]
+						},
+						"The reading proceeds with the fortune teller revealing the significance of each card's position and what the card represents, as guided by the descriptions later in entry. After a card is interpreted, the card in the next position is revealed. This continues until all five cards have been interpreted. The fortune teller might reveal more details (see the following section) or claim that the cards remain silent on certain points. The fortune teller and characters then might speculate about the reading's broader meanings. Once you're satisfied with what's revealed, the reading ends."
+					]
+				},
+				{
+					"type": "inset",
+					"name": "Tarokka and Random Tables",
+					"entries": [
+						"Here's how to use the tarokka deck\u2014or playing cards\u2014instead of a {@dice d10} to generate random results:",
+						{
+							"type": "list",
+							"style": "list-hang-notitle",
+							"items": [
+								{
+									"type": "item",
+									"name": "1: Remove the High Deck",
+									"entry": "Remove all high deck cards, leaving only cards numbered one through nine plus the master of the suit."
+								},
+								{
+									"type": "item",
+									"name": "2: Draw a Card",
+									"entry": "Ensure the deck is well shuffled, then draw from the top."
+								},
+								{
+									"type": "item",
+									"name": "3: Consult a Table",
+									"entry": "Reference the card's number to find your result on a table; in the tarokka deck, the master of a suit counts as a ten."
+								}
+							]
+						},
+						"When using the tarokka deck, you can let the card's suit add extra dimension to your results. The four of coins might encourage you to link that aspect of the {@book Darklord|RHW|4|Creating a Darklord} to wealth, while the four of swords could provide an interpretation rooted in violence."
+					]
+				},
+				{
+					"type": "section",
+					"name": "Tarokka Techniques",
+					"entries": [
+						"The tarokka deck is a prop for inspiring adventures and creating dramatic fortune-telling scenes. Through a mix of creative interpretation and card manipulation, a DM can influence what the tarokka reveals and the accuracy of its revelations. Consider the following techniques during tarokka readings.",
+						{
+							"type": "entries",
+							"name": "Stacking the Deck",
+							"entries": [
+								"You can use sleight of hand tricks to ensure tarokka cards appear where you desire during a reading. Select the desired cards before the tarokka reading and put them in the order you want to draw them so you can produce them effortlessly and place them in the desired positions. Cards might be stacked on the top of the deck or drawn from the bottom. Stacking the deck is useful for ensuring specific results or creating patterns that appear repeatedly between readings. Avoid letting players notice you're stacking the deck, as it undermines the mystery of that and future tarokka readings."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Dramatic Interpretations",
+							"entries": [
+								"When interpreting tarokka cards, you can elaborate on the card descriptions in this entry, reframing those details and adjusting them to better suit your adventure. Use these techniques to add onto and adjust the meanings of tarokka cards:",
+								{
+									"type": "list",
+									"style": "list-hang-notitle",
+									"items": [
+										{
+											"type": "item",
+											"name": "Broad Interpretation",
+											"entry": "Highlight broader card details, like the meanings of suits and the generalities they encompass, over card specifics."
+										},
+										{
+											"type": "item",
+											"name": "Card Imagery",
+											"entry": "Focus on specifics in a card's art, like the numbers of objects or the positions of figures, to suggest a deeper meaning."
+										},
+										{
+											"type": "item",
+											"name": "Contextual Meanings",
+											"entry": "Suggest that multiple cards of the same suit or in specific relation to one another have greater or lesser meaning."
+										},
+										{
+											"type": "item",
+											"name": "Diviner Experience",
+											"entry": "Reveal that a card arrangement has a specific meaning, or that the fortune teller has seen it in an ominous instance before."
+										},
+										{
+											"type": "item",
+											"name": "Foreshadowing",
+											"entry": "Highlight details that align with impending events of which only you are aware."
+										},
+										{
+											"type": "item",
+											"name": "Leading Questions",
+											"entry": "Have a fortune teller ask questions that lead characters to connect the reading with past events or their existing knowledge."
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Manipulating Fate",
+							"entries": [
+								"You control fate in your adventures. If you don't know what a tarokka card means during a reading, note that and fulfill its prophecy in the future. For example, if the four of glyphs appears in a reading, its imagery might appear later as a shepherd NPC, a hooked staff, a wandering sheep, four runes, or the like. You can then tell the players about the connection between the image and the reading.",
+								"Additionally, listen in on players' speculations about the meaning of tarokka readings, then use those suggestions to influence future revelations in your adventures.",
+								{
+									"type": "table",
+									"caption": "High Deck",
+									"colLabels": [
+										"Name",
+										"Meaning"
+									],
+									"colStyles": [
+										"col-2",
+										"col-10"
+									],
+									"rows": [
+										[
+											"{@card Artifact|Tarokka Deck|RHW}",
+											"The importance of some physical object that must be obtained, protected, or destroyed at all costs"
+										],
+										[
+											"{@card Beast|Tarokka Deck|RHW}",
+											"Great rage or passion; something bestial or malevolent hiding in plain sight or lurking just below the surface"
+										],
+										[
+											"{@card Broken One|Tarokka Deck|RHW}",
+											"Defeat, failure, and despair; the loss of something or someone important, without which one feels incomplete"
+										],
+										[
+											"{@card Darklord|Tarokka Deck|RHW}",
+											"A powerful evil individual; one whose goals have enormous and far-reaching consequences"
+										],
+										[
+											"{@card Donjon|Tarokka Deck|RHW}",
+											"Isolation and imprisonment; a prisoner of their own beliefs"
+										],
+										[
+											"{@card Ghost|Tarokka Deck|RHW}",
+											"The looming past; the return of an old enemy or the discovery of a secret buried long ago"
+										],
+										[
+											"{@card Executioner|Tarokka Deck|RHW}",
+											"The imminent death of one rightly or wrongly convicted of a crime; false accusations and unjust prosecution"
+										],
+										[
+											"{@card Horseman|Tarokka Deck|RHW}",
+											"Death; disastrous loss of wealth or property, a horrible defeat, or the end of a bloodline"
+										],
+										[
+											"{@card Innocent|Tarokka Deck|RHW}",
+											"A being of great importance whose life is in danger (who might be helpless or simply unaware of the peril)"
+										],
+										[
+											"{@card Marionette|Tarokka Deck|RHW}",
+											"The presence of a spy or a minion of some greater power; an encounter with a puppet or an underling"
+										],
+										[
+											"{@card Mists|Tarokka Deck|RHW}",
+											"Something unexpected or mysterious that can't be avoided; a great quest or journey that will try one's spirit"
+										],
+										[
+											"{@card Raven|Tarokka Deck|RHW}",
+											"A hidden source of information; a fortunate turn of events; a secret potential for good"
+										],
+										[
+											"{@card Seer|Tarokka Deck|RHW}",
+											"Inspiration and keen intellect; a future event, the outcome of which will hinge on a clever mind"
+										],
+										[
+											"{@card Tempter|Tarokka Deck|RHW}",
+											"One who has been compromised or led astray by temptation or foolishness; one who tempts others for evil ends"
+										]
+									]
+								},
+								{
+									"type": "table",
+									"caption": "Swords",
+									"colLabels": [
+										"Card",
+										"Name",
+										"Meaning"
+									],
+									"colStyles": [
+										"col-2",
+										"col-2",
+										"col-8"
+									],
+									"rows": [
+										[
+											"Master of swords",
+											"{@card Warrior|Tarokka Deck|RHW}",
+											"Strength and force personified; violence; those who use force to accomplish their goals"
+										],
+										[
+											"One of swords",
+											"{@card Avenger|Tarokka Deck|RHW}",
+											"Justice and revenge for great wrongs; those on a quest to rid the world of great evil"
+										],
+										[
+											"Two of swords",
+											"{@card Paladin|Tarokka Deck|RHW}",
+											"Just and noble warriors; those who live by a code of honor and integrity"
+										],
+										[
+											"Three of swords",
+											"{@card Soldier|Tarokka Deck|RHW}",
+											"War and sacrifice; the stamina to endure great hardship"
+										],
+										[
+											"Four of swords",
+											"{@card Mercenary|Tarokka Deck|RHW}",
+											"Inner strength and fortitude; those who fight for power or wealth"
+										],
+										[
+											"Five of swords",
+											"{@card Myrmidon|Tarokka Deck|RHW}",
+											"Great heroes; a sudden reversal of fate; the triumph of the underdog over a mighty enemy"
+										],
+										[
+											"Six of swords",
+											"{@card Berserker|Tarokka Deck|RHW}",
+											"The brutal and barbaric side of warfare; bloodlust; those with a bestial nature"
+										],
+										[
+											"Seven of swords",
+											"{@card Hooded One|Tarokka Deck|RHW}",
+											"Bigotry, intolerance, and xenophobia; a mysterious presence or newcomer"
+										],
+										[
+											"Eight of swords",
+											"{@card Dictator|Tarokka Deck|RHW}",
+											"All that is wrong with leadership; those who rule through fear and violence"
+										],
+										[
+											"Nine of swords",
+											"{@card Torturer|Tarokka Deck|RHW}",
+											"The coming of suffering or merciless cruelty; one who is irredeemably evil or sadistic"
+										]
+									]
+								},
+								{
+									"type": "table",
+									"caption": "Stars",
+									"colLabels": [
+										"Card",
+										"Name",
+										"Meaning"
+									],
+									"colStyles": [
+										"col-2",
+										"col-2",
+										"col-8"
+									],
+									"rows": [
+										[
+											"Master of stars",
+											"{@card Wizard|Tarokka Deck|RHW}",
+											"Mystery and riddles; the unknown; those who crave magical power and great knowledge"
+										],
+										[
+											"One of stars",
+											"{@card Transmuter|Tarokka Deck|RHW}",
+											"A new discovery; the coming of unexpected things; unforeseen consequences and chaos"
+										],
+										[
+											"Two of stars",
+											"{@card Diviner|Tarokka Deck|RHW}",
+											"The pursuit of knowledge tempered by wisdom; truth and honesty; sages and prophecy"
+										],
+										[
+											"Three of stars",
+											"{@card Enchanter|Tarokka Deck|RHW}",
+											"Inner turmoil that comes from confusion, fear of failure, or false information"
+										],
+										[
+											"Four of stars",
+											"{@card Abjurer|Tarokka Deck|RHW}",
+											"Those guided by logic and reasoning; warnings of an overlooked clue or piece of information"
+										],
+										[
+											"Five of stars",
+											"{@card Elementalist|Tarokka Deck|RHW}",
+											"The triumph of nature over civilization; natural disasters and bountiful harvests"
+										],
+										[
+											"Six of stars",
+											"{@card Evoker|Tarokka Deck|RHW}",
+											"Magical or supernatural power that can't be controlled; magic for destructive ends"
+										],
+										[
+											"Seven of stars",
+											"{@card Illusionist|Tarokka Deck|RHW}",
+											"Lies and deceit; grand conspiracies; secret societies; the presence of a dupe or a saboteur"
+										],
+										[
+											"Eight of stars",
+											"{@card Necromancer|Tarokka Deck|RHW}",
+											"Unnatural events and unhealthy obsessions; those who follow a destructive path"
+										],
+										[
+											"Nine of stars",
+											"{@card Conjurer|Tarokka Deck|RHW}",
+											"The coming of an unexpected supernatural threat; those who think of themselves as gods"
+										]
+									]
+								},
+								{
+									"type": "table",
+									"caption": "Coins",
+									"colLabels": [
+										"Card",
+										"Name",
+										"Meaning"
+									],
+									"colStyles": [
+										"col-2",
+										"col-2",
+										"col-8"
+									],
+									"rows": [
+										[
+											"Master of coins",
+											"{@card Rogue|Tarokka Deck|RHW}",
+											"Anyone for whom money is important; those who believe money is the key to their success"
+										],
+										[
+											"One of coins",
+											"{@card Swashbuckler|Tarokka Deck|RHW}",
+											"Those who like money yet give it up freely; likable rogues and rapscallions"
+										],
+										[
+											"Two of coins",
+											"{@card Philanthropist|Tarokka Deck|RHW}",
+											"Charity and giving on a grand scale; those who use wealth to fight evil and sickness"
+										],
+										[
+											"Three of coins",
+											"{@card Trader|Tarokka Deck|RHW}",
+											"Commerce; smuggling and black markets; fair and equitable trades"
+										],
+										[
+											"Four of coins",
+											"{@card Merchant|Tarokka Deck|RHW}",
+											"A rare commodity or business opportunity; deceitful or dangerous business transactions"
+										],
+										[
+											"Five of coins",
+											"{@card Guild Member|Tarokka Deck|RHW}",
+											"Like-minded individuals joined together in a common goal; pride in one's work"
+										],
+										[
+											"Six of coins",
+											"{@card Beggar|Tarokka Deck|RHW}",
+											"Sudden change in economic status or fortune"
+										],
+										[
+											"Seven of coins",
+											"{@card Thief|Tarokka Deck|RHW}",
+											"Those who steal or burgle; loss of property, beauty, innocence, friendship, or reputation"
+										],
+										[
+											"Eight of coins",
+											"{@card Tax Collector|Tarokka Deck|RHW}",
+											"Corruption; honesty in an otherwise corrupt government or organization"
+										],
+										[
+											"Nine of coins",
+											"{@card Miser|Tarokka Deck|RHW}",
+											"Hoarded wealth; those who are irreversibly unhappy or think money is meaningless"
+										]
+									]
+								},
+								{
+									"type": "table",
+									"caption": "Glyphs",
+									"colLabels": [
+										"Card",
+										"Name",
+										"Meaning"
+									],
+									"colStyles": [
+										"col-2",
+										"col-2",
+										"col-8"
+									],
+									"rows": [
+										[
+											"Master of glyphs",
+											"{@card Priest|Tarokka Deck|RHW}",
+											"Enlightenment; those who follow a deity, a system of values, or a higher purpose"
+										],
+										[
+											"One of glyphs",
+											"{@card Monk|Tarokka Deck|RHW}",
+											"Serenity; inner strength and self-reliance; supreme confidence bereft of arrogance"
+										],
+										[
+											"Two of glyphs",
+											"{@card Missionary|Tarokka Deck|RHW}",
+											"Those who spread wisdom to others; warnings of the spread of fear and ignorance"
+										],
+										[
+											"Three of glyphs",
+											"{@card Healer|Tarokka Deck|RHW}",
+											"Healing; a contagious illness, disease, or curse; those who practice the healing arts"
+										],
+										[
+											"Four of glyphs",
+											"{@card Shepherd|Tarokka Deck|RHW}",
+											"Those who protect others; one who bears a burden far too great to be shouldered alone"
+										],
+										[
+											"Five of glyphs",
+											"{@card Druid|Tarokka Deck|RHW}",
+											"The ambivalence and cruelty of nature and those who feel drawn to it; inner turmoil"
+										],
+										[
+											"Six of glyphs",
+											"{@card Anarchist|Tarokka Deck|RHW}",
+											"A fundamental change brought on by one whose beliefs are being put to the test"
+										],
+										[
+											"Seven of glyphs",
+											"{@card Charlatan|Tarokka Deck|RHW}",
+											"Liars; those who profess to believe one thing but actually believe another"
+										],
+										[
+											"Eight of glyphs",
+											"{@card Bishop|Tarokka Deck|RHW}",
+											"Strict adherence to a code or a belief; those who plot, plan, and scheme"
+										],
+										[
+											"Nine of glyphs",
+											"{@card Traitor|Tarokka Deck|RHW}",
+											"Betrayal by someone close and trusted; a weakening or loss of faith"
+										]
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"spreads": [
+				{
+					"name": "Tarokka Reading",
+					"source": "RHW",
+					"page": 263,
+					"entries": [
+						"A fortune teller reveals the significance of each card's position and what the card represents, interpreting the cards through the lens of the focus."
+					],
+					"seeAlsoBookHeader": [
+						"tarokka reading|rhw|6|tarokka readings"
+					],
+					"positions": [
+						{
+							"name": "Position 1",
+							"entries": [
+								"The focus of the reading and the lens through which the other cards are interpreted"
+							]
+						},
+						{
+							"name": "Position 2",
+							"entries": [
+								"The past, something that might or might not be apparent to those other than the focus"
+							]
+						},
+						{
+							"name": "Position 3",
+							"entries": [
+								"What opposes the focus, whether literal opponents or obstructing fortunes"
+							]
+						},
+						{
+							"name": "Position 4",
+							"entries": [
+								"The future, an omen of what's to come and a fate that might still be changed"
+							]
+						},
+						{
+							"name": "Position 5",
+							"entries": [
+								"What aids the focus, whether literal allies or advantageous events"
+							]
+						}
+					]
 				}
 			],
 			"hasCardArt": true
@@ -5294,6 +6607,632 @@
 				"width": 411,
 				"height": 561
 			}
+		},
+		{
+			"name": "Adult Red Dragon",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of an {@creature Adult Red Dragon|XMM}."
+			]
+		},
+		{
+			"name": "Archmage",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of an {@creature Archmage|XMM}."
+			]
+		},
+		{
+			"name": "Assassin",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of an {@creature Assassin|XMM}."
+			]
+		},
+		{
+			"name": "Bandit Captain",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Bandit Captain|XMM}."
+			]
+		},
+		{
+			"name": "Beholder",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Beholder|XMM}."
+			]
+		},
+		{
+			"name": "Berserker",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Berserker|XMM}."
+			]
+		},
+		{
+			"name": "Bugbear Warrior",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Bugbear Warrior|XMM}."
+			]
+		},
+		{
+			"name": "Cloud Giant",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Cloud Giant|XMM}."
+			]
+		},
+		{
+			"name": "Druid",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Druid|XMM}."
+			]
+		},
+		{
+			"name": "Erinyes",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of an {@creature Erinyes|XMM}."
+			]
+		},
+		{
+			"name": "Ettin",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of an {@creature Ettin|XMM}."
+			]
+		},
+		{
+			"name": "Fire Giant",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Fire Giant|XMM}."
+			]
+		},
+		{
+			"name": "Frost Giant",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Frost Giant|XMM}."
+			]
+		},
+		{
+			"name": "Gnoll Warrior",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Gnoll Warrior|XMM}."
+			]
+		},
+		{
+			"name": "Goblin Warrior",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Goblin Warrior|XMM}."
+			]
+		},
+		{
+			"name": "Guardian Naga",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Guardian Naga|XMM}."
+			]
+		},
+		{
+			"name": "Hill Giant",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Hill Giant|XMM}."
+			]
+		},
+		{
+			"name": "Hobgoblin Warrior",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Hobgoblin Warrior|XMM}."
+			]
+		},
+		{
+			"name": "Incubus",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of an {@creature Incubus|XMM}."
+			]
+		},
+		{
+			"name": "Iron Golem",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of an {@creature Iron Golem|XMM}."
+			]
+		},
+		{
+			"name": "Knight",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Knight|XMM}."
+			]
+		},
+		{
+			"name": "Kobold Warrior",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Kobold Warrior|XMM}."
+			]
+		},
+		{
+			"name": "Lich",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Lich|XMM}."
+			]
+		},
+		{
+			"name": "Medusa",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Medusa|XMM}."
+			]
+		},
+		{
+			"name": "Night Hag",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Night Hag|XMM}."
+			]
+		},
+		{
+			"name": "Ogre",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of an {@creature Ogre|XMM}."
+			]
+		},
+		{
+			"name": "Oni",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of an {@creature Oni|XMM}."
+			]
+		},
+		{
+			"name": "Priest",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Priest|XMM}."
+			]
+		},
+		{
+			"name": "Succubus",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Succubus|XMM}."
+			]
+		},
+		{
+			"name": "The Card Drawer",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of the card drawer."
+			]
+		},
+		{
+			"name": "Troll",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Troll|XMM}."
+			]
+		},
+		{
+			"name": "Warrior Veteran",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Warrior Veteran|XMM}."
+			]
+		},
+		{
+			"name": "Wyvern",
+			"source": "XDMG",
+			"set": "Deck of Illusions",
+			"page": 249,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/generic/unknown.webp"
+				},
+				"width": 411,
+				"height": 561
+			},
+			"entries": [
+				"This card creates an illusion of a {@creature Wyvern|XMM}."
+			]
 		},
 		{
 			"name": "Aberration",
@@ -15387,6 +17326,446 @@
 		},
 		{
 			"name": "Balance",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/03-balance.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Francesca Resta"
+			},
+			"entries": [
+				"You can increase one of your ability scores by 2, to a maximum of 22, provided you also decrease another one of your ability scores by 2. You can't decrease an ability that has a score of 5 or lower. Alternatively, you can choose not to adjust your ability scores, in which case this card has no effect."
+			]
+		},
+		{
+			"name": "Comet",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/12-comet.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Vallez Gax"
+			},
+			"entries": [
+				"The next time you enter combat against one or more {@variantrule Hostile [Attitude]|XPHB|Hostile} creatures, you can select one of them as your foe when you roll {@variantrule Initiative|XPHB}. If you reduce your foe to 0 {@variantrule Hit Points|XPHB} during that combat, you have {@variantrule Advantage|XPHB} on {@variantrule Death Saving Throw|XPHB|Death Saving Throws} for 1 year. If someone else reduces your chosen foe to 0 {@variantrule Hit Points|XPHB} or you don't choose a foe, this card has no effect."
+			]
+		},
+		{
+			"name": "Donjon",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/17-donjon.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Jim Zaccaria"
+			},
+			"entries": [
+				"You disappear and become entombed in a state of suspended animation in an extradimensional sphere. Everything you're wearing and carrying disappears with you except for Artifacts, which stay behind in the space you occupied when you disappeared. You remain imprisoned until you are found and removed from the sphere. You can't be located by any Divination magic, but a {@spell Wish|XPHB} spell can reveal the location of your prison. You draw no more cards."
+			]
+		},
+		{
+			"name": "Euryale",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/22-euryale.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Tinnel Lovitt"
+			},
+			"entries": [
+				"The card's medusa-like visage curses you. You take a -2 penalty to saving throws while cursed in this way. Only a god or the magic of the Fates card can end this curse."
+			]
+		},
+		{
+			"name": "Fates",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/08-fates.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Tinnel Lovitt"
+			},
+			"entries": [
+				"Reality's fabric unravels and spins anew, allowing you to avoid or erase one event as if it never happened. You can use the card's magic as soon as you draw the card or at any other time before you die."
+			]
+		},
+		{
+			"name": "Flames",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/20-flames.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Harry Conway"
+			},
+			"entries": [
+				"A powerful devil becomes your enemy. The devil seeks your ruin and torments you, savoring your suffering before attempting to slay you. This enmity lasts until either you or the devil dies."
+			]
+		},
+		{
+			"name": "Fool",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/01-fool.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Harry Conway"
+			},
+			"entries": [
+				"You have {@variantrule Disadvantage|XPHB} on {@variantrule D20 Test|XPHB|D20 Tests} for the next 72 hours. Draw another card; this draw doesn't count as one of your declared draws."
+			]
+		},
+		{
+			"name": "Gem",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/05-gem.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Tinnel Lovitt"
+			},
+			"entries": [
+				"Twenty-five pieces of jewelry worth 2,000 GP each or fifty gems worth 1,000 GP each appear at your feet."
+			]
+		},
+		{
+			"name": "Jester",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/14-jester.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Harry Conway"
+			},
+			"entries": [
+				"You have {@variantrule Advantage|XPHB} on {@variantrule D20 Test|XPHB|D20 Tests} for the next 72 hours, or you can draw two additional cards beyond your declared draws."
+			]
+		},
+		{
+			"name": "Key",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/02-key.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Tinnel Lovitt"
+			},
+			"entries": [
+				"A Rare or rarer magic weapon with which you are proficient appears on your person. The DM chooses the weapon."
+			]
+		},
+		{
+			"name": "Knight",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/09-knight.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Vallez Gax"
+			},
+			"entries": [
+				"You gain the service of a {@creature Knight|XMM}, who magically appears in an unoccupied space you choose within 30 feet of yourself. The knight has the same alignment as you and serves you loyally until death, believing the two of you have been drawn together by fate. Work with your DM to create a name and backstory for this NPC. The DM can use a different stat block to represent the knight, as desired."
+			]
+		},
+		{
+			"name": "Moon",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/11-moon.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Vallez Gax"
+			},
+			"entries": [
+				"You gain the ability to cast {@spell Wish|XPHB} {@dice 1d3} times."
+			]
+		},
+		{
+			"name": "Puzzle",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/04-puzzle.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Tinnel Lovitt"
+			},
+			"entries": [
+				"Permanently reduce your Intelligence or Wisdom by {@dice 1d4 + 1} (to a minimum score of 1). You can draw one additional card beyond your declared draws."
+			]
+		},
+		{
+			"name": "Rogue",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/06-rogue.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Harry Conway"
+			},
+			"entries": [
+				"An NPC of the DM's choice becomes {@variantrule Hostile [Attitude]|XPHB|Hostile} toward you. You don't know the identity of this NPC until they or someone else reveals it. Nothing less than a {@spell Wish|XPHB} spell or divine intervention can end the NPC's hostility toward you."
+			]
+		},
+		{
+			"name": "Ruin",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/16-ruin.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Andrea Sipl"
+			},
+			"entries": [
+				"All forms of wealth that you carry or own, other than magic items, are lost to you. Portable property vanishes. Businesses, buildings, and land you own are lost in a way that alters reality the least. If you have a Bastion (see the {@book Dungeon Master's Guide|XDMG|7}), it is destroyed by some calamity beyond your control. Any documentation that proves you should own something lost to this card also disappears."
+			]
+		},
+		{
+			"name": "Sage",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/07-sage.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Joanna Barnum"
+			},
+			"entries": [
+				"At any time you choose within one year of drawing this card, you can ask a question in meditation and mentally receive a truthful answer to that question."
+			]
+		},
+		{
+			"name": "Skull",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/19-skull.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Alex Dos Diaz"
+			},
+			"entries": [
+				"An {@creature Avatar of Death|XDMG} appears in an unoccupied space as close to you as possible. The avatar targets only you with its attacks, appearing as a ghostly skeleton clad in a tattered black robe and carrying a spectral scythe. The avatar disappears when it drops to 0 {@variantrule Hit Points|XPHB} or you die. If an ally of yours deals damage to the avatar, that ally summons another Avatar of Death. The new avatar appears in an unoccupied space as close to that ally as possible and targets only that ally with its attacks. You and your allies can each summon only one avatar as a consequence of this draw. A creature slain by an avatar can't be restored to life."
+			]
+		},
+		{
+			"name": "Star",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/13-star.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Vallez Gax"
+			},
+			"entries": [
+				"Increase one of your ability scores by 2, to a maximum of 24."
+			]
+		},
+		{
+			"name": "Sun",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/10-sun.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Vallez Gax"
+			},
+			"entries": [
+				"A magic item (chosen by the DM) appears on your person. In addition, you gain 10 {@variantrule Temporary Hit Points|XPHB} daily at dawn until you die."
+			]
+		},
+		{
+			"name": "Talons",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/21-talons.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Abigail Larson"
+			},
+			"entries": [
+				"Every magic item you wear or carry disintegrates. Artifacts in your possession vanish instead."
+			]
+		},
+		{
+			"name": "Throne",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/15-throne.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Andrea Sipl"
+			},
+			"entries": [
+				"You gain proficiency and {@variantrule Expertise|XPHB} in your choice of {@skill History|XPHB}, {@skill Insight|XPHB}, {@skill Intimidation|XPHB}, or {@skill Persuasion|XPHB}. In addition, you gain rightful ownership of a small keep somewhere in the world. However, the keep is currently home to one or more monsters, which must be cleared out before you can claim the keep as yours."
+			]
+		},
+		{
+			"name": "Void",
+			"source": "XDMG",
+			"set": "Deck of Many Things",
+			"page": 250,
+			"srd52": true,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/BMT/Deck of Many Things/18-void.webp"
+				},
+				"width": 850,
+				"height": 1552,
+				"credit": "Alex Dos Diaz"
+			},
+			"entries": [
+				"Your soul is drawn from your body and contained in an object in a place of the DM's choice. One or more powerful beings guard the place. While your soul is trapped in this way, your body is inert, ceases aging, and requires no food, air, or water. A {@spell Wish|XPHB} spell can't return your soul to your body, but the spell reveals the location of the object that holds your soul. You draw no more cards."
+			]
+		},
+		{
+			"name": "Balance",
 			"source": "LLK",
 			"set": "Deck of Several Things",
 			"page": 53,
@@ -22566,6 +24945,1076 @@
 			},
 			"entries": [
 				"Mystery and riddles; the unknown; those who crave magical power and great knowledge"
+			]
+		},
+		{
+			"name": "Abjurer",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Stars",
+			"value": 4,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Abjurer.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Those guided by logic and reasoning; warnings of an overlooked clue or piece of information."
+			]
+		},
+		{
+			"name": "Anarchist",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Glyphs",
+			"value": 6,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Anarchist.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"A fundamental change brought on by one whose beliefs are being put to the test."
+			]
+		},
+		{
+			"name": "Artifact",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 286,
+			"suit": "High Deck",
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Artifact.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"The importance of some physical object that must be obtained, protected, or destroyed at all costs."
+			]
+		},
+		{
+			"name": "Avenger",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Swords",
+			"value": 1,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Avenger.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Justice and revenge for great wrongs; those on a quest to rid the world of great evil."
+			]
+		},
+		{
+			"name": "Beast",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 286,
+			"suit": "High Deck",
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Beast.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Great rage or passion; something bestial or malevolent hiding in plain sight or lurking below the surface."
+			]
+		},
+		{
+			"name": "Beggar",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Coins",
+			"value": 6,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Beggar.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Sudden change in economic status or fortune."
+			]
+		},
+		{
+			"name": "Berserker",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Swords",
+			"value": 6,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Berserker.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"The brutal and barbaric side of warfare; bloodlust; those with a bestial nature."
+			]
+		},
+		{
+			"name": "Bishop",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Glyphs",
+			"value": 8,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Bishop.webp"
+				},
+				"width": 850,
+				"height": 1475
+			},
+			"entries": [
+				"Strict adherence to a code or a belief; those who plot, plan, and scheme."
+			]
+		},
+		{
+			"name": "Broken One",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 286,
+			"suit": "High Deck",
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Broken One.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Defeat, failure, and despair; the loss of something or someone important."
+			]
+		},
+		{
+			"name": "Charlatan",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Glyphs",
+			"value": 7,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Charlatan.webp"
+				},
+				"width": 850,
+				"height": 1475
+			},
+			"entries": [
+				"Liars; those who profess to believe one thing but actually believe another."
+			]
+		},
+		{
+			"name": "Conjurer",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Stars",
+			"value": 9,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Conjurer.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"The coming of an unexpected supernatural threat; those who think of themselves as gods."
+			]
+		},
+		{
+			"name": "Darklord",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 286,
+			"suit": "High Deck",
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Darklord.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"A powerful evil individual; one whose goals have enormous and far-reaching consequences."
+			]
+		},
+		{
+			"name": "Dictator",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Swords",
+			"value": 8,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Dictator.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"All that is wrong with leadership; those who rule through fear and violence."
+			]
+		},
+		{
+			"name": "Diviner",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Stars",
+			"value": 2,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Diviner.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"The pursuit of knowledge tempered by wisdom; truth and honesty; sages and prophecy."
+			]
+		},
+		{
+			"name": "Donjon",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 286,
+			"suit": "High Deck",
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Donjon.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Isolation and imprisonment; a prisoner of their own beliefs."
+			]
+		},
+		{
+			"name": "Druid",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Glyphs",
+			"value": 5,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Druid.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"The ambivalence and cruelty of nature and those who feel drawn to it; inner turmoil."
+			]
+		},
+		{
+			"name": "Elementalist",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Stars",
+			"value": 5,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Elementalist.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"The triumph of nature over civilization; natural disasters and bountiful harvests."
+			]
+		},
+		{
+			"name": "Enchanter",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Stars",
+			"value": 3,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Enchanter.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Inner turmoil that comes from confusion, fear of failure, or false information."
+			]
+		},
+		{
+			"name": "Evoker",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Stars",
+			"value": 6,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Evoker.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Magical or supernatural power that cannot be controlled; magic for destructive ends."
+			]
+		},
+		{
+			"name": "Executioner",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 286,
+			"suit": "High Deck",
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Executioner.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"The imminent death of one rightly or wrongly convicted of a crime; false accusations and unjust prosecution."
+			]
+		},
+		{
+			"name": "Ghost",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 286,
+			"suit": "High Deck",
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Ghost.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"The looming past; the return of an old enemy or the discovery of a secret buried long ago."
+			]
+		},
+		{
+			"name": "Guild Member",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Coins",
+			"value": 5,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Guild Member.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Like-minded individuals joined together in a common goal; pride in one's work."
+			]
+		},
+		{
+			"name": "Healer",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Glyphs",
+			"value": 3,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Healer.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Healing; a contagious illness, disease, or curse; those who practice the healing arts."
+			]
+		},
+		{
+			"name": "Hooded One",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Swords",
+			"value": 7,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Hooded One.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Bigotry, intolerance, and xenophobia; a mysterious presence or newcomer."
+			]
+		},
+		{
+			"name": "Horseman",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 286,
+			"suit": "High Deck",
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Horseman.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Death; disastrous loss of wealth or property, a horrible defeat, or the end of a bloodline."
+			]
+		},
+		{
+			"name": "Illusionist",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Stars",
+			"value": 7,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Illusionist.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Lies and deceit; grand conspiracies; secret societies; the presence of a dupe or saboteur."
+			]
+		},
+		{
+			"name": "Innocent",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 286,
+			"suit": "High Deck",
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Innocent.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"A being of great importance whose life is in danger, helpless, or unaware of the peril."
+			]
+		},
+		{
+			"name": "Marionette",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 286,
+			"suit": "High Deck",
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Marionette.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"The presence of a spy or a minion of some greater power; a puppet or an underling."
+			]
+		},
+		{
+			"name": "Mercenary",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Swords",
+			"value": 4,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Mercenary.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Inner strength and fortitude; those who fight for power or wealth."
+			]
+		},
+		{
+			"name": "Merchant",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Coins",
+			"value": 4,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Merchant.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"A rare commodity or business opportunity; deceitful or dangerous business transactions."
+			]
+		},
+		{
+			"name": "Miser",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Coins",
+			"value": 9,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Miser.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Hoarded wealth; those who are irreversibly unhappy or think money is meaningless."
+			]
+		},
+		{
+			"name": "Missionary",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Glyphs",
+			"value": 2,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Missionary.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Those who spread wisdom to others; warnings of the spread of fear and ignorance."
+			]
+		},
+		{
+			"name": "Mists",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 286,
+			"suit": "High Deck",
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Mists.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Something unexpected or mysterious that cannot be avoided; a great quest or journey that will try one's spirit."
+			]
+		},
+		{
+			"name": "Monk",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Glyphs",
+			"value": 1,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Monk.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Serenity; inner strength and self-reliance; supreme confidence bereft of arrogance."
+			]
+		},
+		{
+			"name": "Myrmidon",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Swords",
+			"value": 5,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Myrmidon.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Great heroes; a sudden reversal of fate; the triumph of the underdog over a mighty enemy."
+			]
+		},
+		{
+			"name": "Necromancer",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Stars",
+			"value": 8,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Necromancer.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Unnatural events and unhealthy obsessions; those who follow a destructive path."
+			]
+		},
+		{
+			"name": "Paladin",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Swords",
+			"value": 2,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Paladin.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Just and noble warriors; those who live by a code of honor and integrity."
+			]
+		},
+		{
+			"name": "Philanthropist",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Coins",
+			"value": 2,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Philanthropist.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Charity and giving on a grand scale; those who use wealth to fight evil and sickness."
+			]
+		},
+		{
+			"name": "Priest",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Glyphs",
+			"value": 10,
+			"valueName": "master",
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Priest.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Enlightenment; those who follow a deity, a system of values, or a higher purpose."
+			]
+		},
+		{
+			"name": "Raven",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 286,
+			"suit": "High Deck",
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Raven.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"A hidden source of information; a fortunate turn of events; a secret potential for good."
+			]
+		},
+		{
+			"name": "Rogue",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Coins",
+			"value": 10,
+			"valueName": "master",
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Rogue.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Anyone for whom money is important; those who believe money is the key to their success."
+			]
+		},
+		{
+			"name": "Seer",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 286,
+			"suit": "High Deck",
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Seer.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Inspiration and keen intellect; a future event whose outcome hinges on a clever mind."
+			]
+		},
+		{
+			"name": "Shepherd",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Glyphs",
+			"value": 4,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Shepherd.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Those who protect others; one who bears a burden far too great to be shouldered alone."
+			]
+		},
+		{
+			"name": "Soldier",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Swords",
+			"value": 3,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Soldier.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"War and sacrifice; the stamina to endure great hardship."
+			]
+		},
+		{
+			"name": "Swashbuckler",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Coins",
+			"value": 1,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Swashbuckler.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Those who like money yet give it up freely; likable rogues and rapscallions."
+			]
+		},
+		{
+			"name": "Tax Collector",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Coins",
+			"value": 8,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Tax Collector.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Corruption; honesty in an otherwise corrupt government or organization."
+			]
+		},
+		{
+			"name": "Tempter",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 286,
+			"suit": "High Deck",
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Tempter.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"One who has been compromised or led astray by temptation or foolishness; one who tempts others for evil ends."
+			]
+		},
+		{
+			"name": "Thief",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Coins",
+			"value": 7,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Thief.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Those who steal or burgle; loss of property, beauty, innocence, friendship, or reputation."
+			]
+		},
+		{
+			"name": "Torturer",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Swords",
+			"value": 9,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Torturer.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"The coming of suffering or merciless cruelty; one who is irredeemably evil or sadistic."
+			]
+		},
+		{
+			"name": "Trader",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Coins",
+			"value": 3,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Trader.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Commerce; smuggling and black markets; fair and equitable trades."
+			]
+		},
+		{
+			"name": "Traitor",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Glyphs",
+			"value": 9,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Traitor.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Betrayal by someone close and trusted; a weakening or loss of faith."
+			]
+		},
+		{
+			"name": "Transmuter",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Stars",
+			"value": 1,
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Transmuter.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"A new discovery; the coming of unexpected things; unforeseen consequences and chaos."
+			]
+		},
+		{
+			"name": "Warrior",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Swords",
+			"value": 10,
+			"valueName": "master",
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Warrior.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Strength and force personified; violence; those who use force to accomplish their goals."
+			]
+		},
+		{
+			"name": "Wizard",
+			"source": "RHW",
+			"set": "Tarokka Deck",
+			"page": 287,
+			"suit": "Stars",
+			"value": 10,
+			"valueName": "master",
+			"face": {
+				"type": "image",
+				"href": {
+					"type": "internal",
+					"path": "decks/RHW/Tarokka Deck/Wizard.webp"
+				},
+				"width": 850,
+				"height": 1476
+			},
+			"entries": [
+				"Mystery and riddles; the unknown; those who crave magical power and great knowledge."
 			]
 		},
 		{

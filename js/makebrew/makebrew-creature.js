@@ -3,6 +3,7 @@ import {BuilderUi} from "./makebrew-builderui.js";
 import {AttachedItemTag, CreatureSavingThrowTagger, DamageTypeTag, DragonAgeTag, LanguageTag, MiscTag, RechargeConvert, SenseFilterTag, SpellcastingTraitConvert, SpellcastingTypeTag, TagCreatureSubEntryInto, TagDc, TagHit, TagImmResVulnConditional, TraitActionTag} from "../converter/converterutils-creature.js";
 import {DiceConvert, TagCondition} from "../converter/converterutils-tags.js";
 import {RenderBestiary} from "../render-bestiary.js";
+import {SITE_STYLE__CLASSIC} from "../consts.js";
 
 /**
  * @abstract
@@ -470,22 +471,44 @@ export class CreatureBuilder extends BuilderBase {
 					const mDice = /^(?<count>\d+)d(?<face>\d+)\b/i.exec(item.dmg1);
 					if (!mDice) return null;
 
+					const name = `${item.name} (${Parser.sourceJsonToAbv(item.source)})`;
+
 					const itemTypeAbv = DataUtil.itemType.unpackUid(item.type).abbreviation;
 					const abil = itemTypeAbv === Parser.ITM_TYP_ABV__MELEE_WEAPON ? "str" : "dex";
+					const dmgAvg = Number(mDice.groups.count) * ((Number(mDice.groups.face) + 1) / 2);
+					const isFinesse = (item?.property || []).some(property => DataUtil.itemProperty.unpackUid(property?.uid || property).abbreviation === Parser.ITM_PROP_ABV__FINESSE);
+
+					if (SourceUtil.isClassicSource(item.source)) {
+						const ptAtk = `${itemTypeAbv === Parser.ITM_TYP_ABV__MELEE_WEAPON ? "m" : "r"}w${itemTypeAbv === Parser.ITM_TYP_ABV__MELEE_WEAPON && item.range ? `,rw` : ""}`;
+						const ptRange = item.range
+							? `${itemTypeAbv === Parser.ITM_TYP_ABV__MELEE_WEAPON ? `reach 5 ft. or ` : ""}range ${item.range} ft.`
+							: "reach 5 ft.";
+
+						return {
+							name,
+							_nameAction: item.name,
+							entries: [
+								`{@atk ${ptAtk}} {@hit <$to_hit__${abil}$>} to hit, ${ptRange}, one target. {@h}<$damage_avg__(size_mult*${dmgAvg})+${abil}$> ({@damage <$size_mult__${mDice.groups.count}$>d${mDice.groups.face}<$damage_mod__${abil}$>}) ${Parser.dmgTypeToFull(item.dmgType)} damage.`,
+							],
+							entriesFinesse: isFinesse ? [
+								`{@atk ${ptAtk}} {@hit <$to_hit__dex$>} to hit, ${ptRange}, one target. {@h}<$damage_avg__(size_mult*${dmgAvg})+dex$> ({@damage <$size_mult__${mDice.groups.count}$>d${mDice.groups.face}<$damage_mod__dex$>}) ${Parser.dmgTypeToFull(item.dmgType)} damage.`,
+							] : null,
+						};
+					}
+
 					const ptAtk = `${itemTypeAbv === Parser.ITM_TYP_ABV__MELEE_WEAPON ? "m" : "r"}w${itemTypeAbv === Parser.ITM_TYP_ABV__MELEE_WEAPON && item.range ? `,rw` : ""}`;
 					const ptRange = item.range
 						? `${itemTypeAbv === Parser.ITM_TYP_ABV__MELEE_WEAPON ? `reach 5 ft. or ` : ""}range ${item.range} ft.`
 						: "reach 5 ft.";
-					const dmgAvg = Number(mDice.groups.count) * ((Number(mDice.groups.face) + 1) / 2);
-					const isFinesse = (item?.property || []).some(property => DataUtil.itemProperty.unpackUid(property?.uid || property).abbreviation === Parser.ITM_PROP_ABV__FINESSE);
 
 					return {
-						name: item.name,
+						name,
+						_nameAction: item.name,
 						entries: [
-							`{@atk ${ptAtk}} {@hit <$to_hit__${abil}$>} to hit, ${ptRange}, one target. {@h}<$damage_avg__(size_mult*${dmgAvg})+${abil}$> ({@damage <$size_mult__${mDice.groups.count}$>d${mDice.groups.face}<$damage_mod__${abil}$>}) ${Parser.dmgTypeToFull(item.dmgType)} damage.`,
+							`{@atkr ${ptAtk}} {@hit <$to_hit__${abil}$>}, ${ptRange}. {@h}<$damage_avg__(size_mult*${dmgAvg})+${abil}$> ({@damage <$size_mult__${mDice.groups.count}$>d${mDice.groups.face}<$damage_mod__${abil}$>}) ${Parser.dmgTypeToFull(item.dmgType).toTitleCase()} damage.`,
 						],
 						entriesFinesse: isFinesse ? [
-							`{@atk ${ptAtk}} {@hit <$to_hit__dex$>} to hit, ${ptRange}, one target. {@h}<$damage_avg__(size_mult*${dmgAvg})+dex$> ({@damage <$size_mult__${mDice.groups.count}$>d${mDice.groups.face}<$damage_mod__dex$>}) ${Parser.dmgTypeToFull(item.dmgType)} damage.`,
+							`{@atkr ${ptAtk}} {@hit <$to_hit__dex$>}, ${ptRange}. {@h}<$damage_avg__(size_mult*${dmgAvg})+dex$> ({@damage <$size_mult__${mDice.groups.count}$>d${mDice.groups.face}<$damage_mod__${abil}$>}) ${Parser.dmgTypeToFull(item.dmgType).toTitleCase()} damage.`,
 						] : null,
 					};
 				})
@@ -2568,7 +2591,7 @@ export class CreatureBuilder extends BuilderBase {
 				cb();
 			});
 
-		const btnAuto = veT`<button class="ve-btn ve-btn-xs ve-btn-default ${this._meta.autoCalc.proficiency ? "ve-active" : ""}" title="Auto-calculate from Challenge Rating (DMG p. 274)"><span class="glyphicon glyphicon-refresh"></span></button>`
+		const btnAuto = veT`<button class="ve-btn ve-btn-xs ve-btn-default ${this._meta.autoCalc.proficiency ? "ve-active" : ""}" title="Auto-calculate from Challenge Rating (DMG'14 p. 274)"><span class="glyphicon glyphicon-refresh"></span></button>`
 			.vee.onn("click", () => {
 				if (this._meta.autoCalc.proficiency) {
 					this._meta.autoCalc.proficiency = false;
@@ -2905,7 +2928,7 @@ export class CreatureBuilder extends BuilderBase {
 
 		const btnAdd = veT`<button class="ve-btn ve-btn-xxs ve-btn-default ve-mr-2" title="Add Spell"><span class="glyphicon glyphicon-plus"></span></button>`
 			.vee.onn("click", async () => {
-				const options = {};
+				const options = {styleHint: this._meta.styleHint};
 
 				if (meta.level) options.level = meta.level;
 				if (meta.mode === "cantrip") options.level = 0;
@@ -3172,13 +3195,18 @@ export class CreatureBuilder extends BuilderBase {
 									const pb = this._getProfBonus();
 									const isDex = cbFinesse.vee.prop("checked") || (cbRanged.vee.prop("checked") && !cbMelee.vee.prop("checked"));
 									const abilMod = Parser.getAbilityModNumber(Renderer.monster.getSafeAbilityScore(this._state, isDex ? "dex" : "str", {defaultScore: 10}));
-									const [melee, ranged] = [cbMelee.vee.prop("checked") ? "mw" : false, cbRanged.vee.prop("checked") ? "rw" : false];
+									const isMelee = cbMelee.vee.prop("checked");
+									const isRanged = cbRanged.vee.prop("checked");
 
-									const ptAtk = `{@atk ${[melee ? "mw" : null, ranged ? "rw" : null].filter(Boolean).join(",")}}`;
-									const ptHit = `{@hit ${pb + abilMod}} to hit`;
+									const ptAtk = this._meta.styleHint === SITE_STYLE__CLASSIC
+										? `{@atk ${[isMelee ? "mw" : null, isRanged ? "rw" : null].filter(Boolean).join(",")}}`
+										: `{@atkr ${[isMelee ? "m" : null, isRanged ? "r" : null].filter(Boolean).join(",")}}`;
+									const ptHit = this._meta.styleHint === SITE_STYLE__CLASSIC
+										? `{@hit ${pb + abilMod}} to hit`
+										: `{@hit ${pb + abilMod}}`;
 									const ptRange = [
-										melee ? `reach ${UiUtil.strToInt(iptMeleeRange.vee.val(), 5, {fallbackOnNaN: 5})} ft.` : null,
-										ranged ? (() => {
+										isMelee ? `reach ${UiUtil.strToInt(iptMeleeRange.vee.val(), 5, {fallbackOnNaN: 5})} ft.` : null,
+										isRanged ? (() => {
 											const vShort = UiUtil.strToInt(iptRangedShort.vee.val(), null, {fallbackOnNaN: null});
 											const vLong = UiUtil.strToInt(iptRangedLong.vee.val(), null, {fallbackOnNaN: null});
 											if (!vShort && !vLong) return `unlimited range`;
@@ -3187,6 +3215,9 @@ export class CreatureBuilder extends BuilderBase {
 											return `range ${vShort}/${vLong} ft.`;
 										})() : null,
 									].filter(Boolean).join(" or ");
+									const ptTarget = this._meta.styleHint === SITE_STYLE__CLASSIC
+										? `, one target`
+										: "";
 
 									const getDamageDicePt = (iptNum, iptFaces, iptBonus, isSkipAbilMod) => {
 										const num = UiUtil.strToInt(iptNum.vee.val(), 1, {fallbackOnNaN: 1});
@@ -3195,7 +3226,13 @@ export class CreatureBuilder extends BuilderBase {
 										const totalBonus = (isSkipAbilMod ? 0 : abilMod) + bonusVal;
 										return `${Math.floor(num * ((faces + 1) / 2)) + (totalBonus || 0)} ({@damage ${num}d${faces}${totalBonus ? ` ${UiUtil.intToBonus(totalBonus).replace(/([-+])/g, "$1 ")}` : ``}})`;
 									};
-									const getDamageTypePt = (ipDamType) => ipDamType.vee.val().trim() ? ` ${ipDamType.vee.val().trim()}` : "";
+									const getDamageTypePt = (ipDamType) => {
+										const val = ipDamType.vee.val().trim();
+										if (!val) return "";
+										return this._meta.styleHint === SITE_STYLE__CLASSIC
+											? ` ${val}`
+											: ` ${val.toTitleCase()}`;
+									};
 									const ptDamage = [
 										cbMelee.vee.prop("checked") ? `${getDamageDicePt(iptMeleeDamDiceCount, iptMeleeDamDiceNum, iptMeleeDamBonus)}${getDamageTypePt(iptMeleeDamType)} damage${cbRanged.vee.prop("checked") ? ` in melee` : ""}` : null,
 										cbRanged.vee.prop("checked") ? `${getDamageDicePt(iptRangedDamDiceCount, iptRangedDamDiceNum, iptRangedDamBonus)}${getDamageTypePt(iptRangedDamType)} damage${cbMelee.vee.prop("checked") ? ` at range` : ""}` : null,
@@ -3206,7 +3243,7 @@ export class CreatureBuilder extends BuilderBase {
 									return {
 										name: iptName.vee.val().trim() || "Unarmed Strike",
 										entries: [
-											`${ptAtk} ${ptHit}, ${ptRange}, one target. {@h}${ptDamageFull}.`,
+											`${ptAtk} ${ptHit}, ${ptRange}${ptTarget}. {@h}${ptDamageFull}.`,
 										],
 									};
 								};
@@ -3317,6 +3354,10 @@ export class CreatureBuilder extends BuilderBase {
 										searchWidget.getWrpSearch().vee.detach();
 										if (!isDataEntered) return resolve(null);
 										const action = MiscUtil.copyFast(this._jsonCreatureActions[actionIndex]);
+
+										action.name = action._nameAction || action.name;
+										delete action._nameAction;
+
 										const isFinesse = action.entriesFinesse && this._state.dex > this._state.str;
 										action.entries = DataUtil.generic.variableResolver.resolve({
 											obj: isFinesse ? action.entriesFinesse : action.entries,

@@ -7,6 +7,7 @@ export class LootGenUiDataManager {
 
 		this._dataSpellsFiltered = [...spells];
 		this._dataItemsFiltered = [...items];
+		this._dataItemsFilteredLegacy = [...items];
 		this._dataGemsArtObjectsFiltered = null;
 	}
 
@@ -25,6 +26,7 @@ export class LootGenUiDataManager {
 	getDataGemsArtObjects () { return this._dataGemsArtObjects; }
 	getDataSpellsFiltered () { return this._dataSpellsFiltered; }
 	getDataItemsFiltered () { return this._dataItemsFiltered; }
+	getDataItemsFilteredLegacy () { return this._dataItemsFilteredLegacy; }
 	getDataGemsArtObjectsFiltered () { return this._dataGemsArtObjectsFiltered; }
 
 	getDataGemsFiltered () { return this._dataGemsArtObjectsFiltered.filter(it => it.__prop === "gems"); }
@@ -36,11 +38,16 @@ export class LootGenUiDataManager {
 
 	getDataItemsFilteredMatching (toMatch) {
 		if (!toMatch) return null;
-		return this.getDataItemsFiltered()
+		// Use "legacy" item set, as "tier" info no longer used
+		const dataItems = toMatch.tier
+			? this.getDataItemsFilteredLegacy()
+			: this.getDataItemsFiltered();
+		return dataItems
 			.filter(it => (!it.type || DataUtil.itemType.unpackUid(it.type).abbreviation !== Parser.ITM_TYP_ABV__GENERIC_VARIANT) && Object.entries(toMatch).every(([k, v]) => it[k] === v));
 	}
 
 	setDataSpellsFiltered (val) { return this._dataSpellsFiltered = val; }
 	setDataItemsFiltered (val) { return this._dataItemsFiltered = val; }
+	setDataItemsFilteredLegacy (val) { return this._dataItemsFilteredLegacy = val; }
 	setDataGemsArtObjectsFiltered (val) { return this._dataGemsArtObjectsFiltered = val; }
 }

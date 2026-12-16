@@ -39,6 +39,54 @@
 			]
 		},
 		{
+			"name": "Arcane Study Charm",
+			"source": "XDMG",
+			"page": 336,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"identify|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"After spending a {@variantrule Long Rest|XPHB} in your {@book Bastion|XDMG|7}, you gain a magical Charm (see \"{@book Supernatural Gifts|XDMG|2|Supernatural Gifts}\" in {@book chapter 3|XDMG|2}) that lasts for 7 days or until you use it. The Charm allows you to cast {@spell Identify|XPHB} without expending a spell slot or using Material components. You can't gain this Charm again while you still have it."
+			],
+			"seeAlsoFacility": [
+				"arcane study|xdmg"
+			]
+		},
+		{
+			"name": "Argent Dawn Charm",
+			"source": "WoW",
+			"page": 126,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"healing word|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"{@i Prerequisite: Renown 10+ with the Argent Dawn}",
+				"If you spend a {@variantrule Long Rest|XPHB} in Light's Hope Chapel or another Argent Dawn sanctuary, you gain a {@book Charm|XDMG|2|Charms} that lasts for 7 days or until you use it. The Charm allows you to cast {@spell Healing Word|XPHB} once."
+			]
+		},
+		{
 			"name": "Athreos's Devotee",
 			"source": "MOT",
 			"page": 37,
@@ -135,6 +183,51 @@
 			]
 		},
 		{
+			"name": "Blasphemous Charm",
+			"source": "RHW",
+			"page": 208,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"hunger of hadar|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"You can use this Charm as a {@action Magic|XPHB} action to cast {@spell Hunger of Hadar|XPHB} without requiring Material components. You can't gain this Charm again while you have it."
+			],
+			"seeAlsoFacility": [
+				"ancient altar|rhw"
+			]
+		},
+		{
+			"name": "Blessing of Argent Fortitude",
+			"source": "WoW",
+			"page": 126,
+			"type": "Blessing",
+			"entries": [
+				"{@i Prerequisite: Renown 25+ with the Argent Dawn}",
+				"You receive the Blessing of Argent Fortitude. This Blessing gives you Immunity to the {@condition Poisoned|XPHB} condition and Poison damage. You lose the Blessing if your Renown Score with the Argent Dawn falls below 25."
+			]
+		},
+		{
+			"name": "Blessing of Argent Will",
+			"source": "WoW",
+			"page": 126,
+			"type": "Blessing",
+			"entries": [
+				"{@i Prerequisite: Renown 3+ with the Argent Dawn}",
+				"You receive the Blessing of Argent Will. This {@book Blessing|XDMG|2|Blessings} gives you {@variantrule Advantage|XPHB} on saving throws to avoid or end the {@condition Charmed|XPHB} condition caused by a Fiend or Undead. You lose the Blessing if your Renown Score with the Argent Dawn falls below 3."
+			]
+		},
+		{
 			"name": "Blessing of Bloody Might",
 			"source": "BMT",
 			"page": 171,
@@ -164,6 +257,18 @@
 			"name": "Blessing of Health",
 			"source": "DMG",
 			"page": 228,
+			"reprintedAs": [
+				"Blessing of Health|XDMG"
+			],
+			"type": "Blessing",
+			"entries": [
+				"Your Constitution score increases by 2, up to a maximum of 22."
+			]
+		},
+		{
+			"name": "Blessing of Health",
+			"source": "XDMG",
+			"page": 98,
 			"type": "Blessing",
 			"entries": [
 				"Your Constitution score increases by 2, up to a maximum of 22."
@@ -190,18 +295,107 @@
 			"name": "Blessing of Magic Resistance",
 			"source": "DMG",
 			"page": 228,
+			"reprintedAs": [
+				"Blessing of Magic Resistance|XDMG"
+			],
 			"type": "Blessing",
 			"entries": [
 				"You have advantage on saving throws against spells and other magical effects."
 			]
 		},
 		{
+			"name": "Blessing of Magic Resistance",
+			"source": "XDMG",
+			"page": 98,
+			"type": "Blessing",
+			"entries": [
+				"You have {@variantrule Advantage|XPHB} on saving throws against spells and other magical effects."
+			]
+		},
+		{
 			"name": "Blessing of Protection",
 			"source": "DMG",
 			"page": 228,
+			"reprintedAs": [
+				"Blessing of Protection|XDMG"
+			],
 			"type": "Blessing",
 			"entries": [
 				"You gain a +1 bonus to AC and saving throws."
+			]
+		},
+		{
+			"name": "Blessing of Protection",
+			"source": "XDMG",
+			"page": 99,
+			"type": "Blessing",
+			"entries": [
+				"You gain a +1 bonus to AC and saving throws."
+			]
+		},
+		{
+			"name": "Blessing of the Aquatic Companion",
+			"source": "WoW",
+			"page": 105,
+			"type": "Blessing",
+			"entries": [
+				"While you have an aquatic companion whose Loyalty Score is 10 or higher, you have the Blessing of the Aquatic Companion, which gives you a Swim Speed equal to your Speed."
+			]
+		},
+		{
+			"name": "Blessing of the Beast Companion",
+			"source": "WoW",
+			"page": 105,
+			"type": "Blessing",
+			"entries": [
+				"While you have a beast companion whose Loyalty Score is 10 or higher, you have the Blessing of the Beast Companion, which gives you proficiency and {@variantrule Expertise|XPHB} in {@skill Animal Handling|XPHB} and {@skill Survival|XPHB}."
+			]
+		},
+		{
+			"name": "Blessing of the Dragonkin Companion",
+			"source": "WoW",
+			"page": 105,
+			"type": "Blessing",
+			"entries": [
+				"While you have a dragonkin companion whose Loyalty Score is 10 or higher, you have the Blessing of the Dragonkin Companion, which gives you {@variantrule Advantage|XPHB} on saving throws to avoid or end the {@condition Frightened|XPHB} condition."
+			]
+		},
+		{
+			"name": "Blessing of the Earthen Ring",
+			"source": "WoW",
+			"page": 127,
+			"type": "Blessing",
+			"entries": [
+				"{@i Prerequisite: Renown 25+ with the Earthen Ring}",
+				"You receive the Blessing of the Earthen Ring. The {@book Blessing|XDMG|2|Blessings} enables you to take a {@action Magic|XPHB} action to summon an {@creature Air Elemental|XMM}, an {@creature Earth Elemental|XMM}, a {@creature Fire Elemental|XMM}, or a {@creature Water Elemental|XMM}. The elemental appears in an unoccupied space you choose within 30 feet of yourself, obeys your commands, and takes its turn immediately after you on your Initiative count. The elemental disappears after 1 hour, when it dies, or when you dismiss it as a Bonus Action. You can't use this Blessing again until the next dawn. You lose the Blessing if your Renown Score with the Earthen Ring falls below 25."
+			]
+		},
+		{
+			"name": "Blessing of the Elemental Companion",
+			"source": "WoW",
+			"page": 105,
+			"type": "Blessing",
+			"entries": [
+				"While you have an elemental companion whose Loyalty Score is 10 or higher, you have the Blessing of the Elemental Companion, which gives you {@variantrule Advantage|XPHB} on saving throws to avoid or end the {@condition Exhaustion|XPHB} condition."
+			]
+		},
+		{
+			"name": "Blessing of the Farseer",
+			"source": "WoW",
+			"page": 127,
+			"type": "Blessing",
+			"entries": [
+				"{@i Prerequisite: Renown 50+ with the Earthen Ring}",
+				"You receive the Blessing of the Farseer. The Blessing gives you the benefits of a {@item Ring of Elemental Command|XDMG} linked to an Elemental Plane of your choice. When you finish a {@variantrule Long Rest|XPHB}, you can change the plane it's linked to. You lose the Blessing if your Renown Score with the Earthen Ring falls below 50."
+			]
+		},
+		{
+			"name": "Blessing of the Flying Companion",
+			"source": "WoW",
+			"page": 105,
+			"type": "Blessing",
+			"entries": [
+				"While you have a flying companion whose Loyalty Score is 10 or higher, you have the Blessing of the Flying Companion, which increases your Speed by 5 feet."
 			]
 		},
 		{
@@ -227,12 +421,87 @@
 			]
 		},
 		{
+			"name": "Blessing of the Humanoid Companion",
+			"source": "WoW",
+			"page": 105,
+			"type": "Blessing",
+			"entries": [
+				"While you have a humanoid companion whose Loyalty Score is 10 or higher, you have the Blessing of the Humanoid Companion, which gives you proficiency and {@variantrule Expertise|XPHB} in the {@skill Persuasion|XPHB} skill."
+			]
+		},
+		{
+			"name": "Blessing of the Lone Champion",
+			"source": "DrDe",
+			"page": 6,
+			"type": "Blessing",
+			"entries": [
+				"You gain the following benefits:",
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Heroic Inspiration",
+							"entry": "You gain {@variantrule Heroic Inspiration|XPHB} when you finish a {@variantrule Short Rest|XPHB|Short} or {@variantrule Long Rest|XPHB} and whenever the DM has you roll Initiative."
+						},
+						{
+							"type": "item",
+							"name": "Temporary Hit Points",
+							"entry": "You gain a number of {@variantrule Temporary Hit Points|XPHB} equal to 10 times your level when you gain this blessing and when you gain a level."
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Blessing of the Magic Companion",
+			"source": "WoW",
+			"page": 106,
+			"type": "Blessing",
+			"entries": [
+				"While you have a magic companion whose Loyalty Score is 10 or higher, you have the Blessing of the Magic Companion, which gives you proficiency and {@variantrule Expertise|XPHB} in the {@skill Arcana|XPHB} skill."
+			]
+		},
+		{
+			"name": "Blessing of the Mechanical Companion",
+			"source": "WoW",
+			"page": 106,
+			"type": "Blessing",
+			"entries": [
+				"While you have a mechanical companion whose Loyalty Score is 10 or higher, you have the Blessing of the Mechanical Companion, which allows you to roll {@dice 1d4} whenever you take Psychic damage and reduce the damage taken by the number rolled."
+			]
+		},
+		{
 			"name": "Blessing of the Morninglord",
 			"source": "IDRotF",
 			"page": 119,
 			"type": "Blessing",
 			"entries": [
 				"You gain 10 temporary hit points each day at dawn."
+			]
+		},
+		{
+			"name": "Blessing of the Proto-Whelp",
+			"source": "WoW",
+			"page": 131,
+			"type": "Blessing",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"daily": {
+								"1": [
+									"find familiar|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"{@i Prerequisite: Renown 10+ with the Valdrakken Accord}",
+				"You receive the Blessing of the Proto-Whelp. This {@book Blessing|XDMG|2|Blessings} allows you to cast {@spell Find Familiar|XPHB} with no Material components. When you cast the spell in this way, your familiar is a crimson proto-whelp ({@creature Pseudodragon|XMM}). Once you cast the spell in this way, you can't do so again until you finish a Long Rest. You lose the Blessing and your proto-whelp familiar vanishes if your Renown Score with the Valdrakken Accord falls below 10."
 			]
 		},
 		{
@@ -245,9 +514,58 @@
 			]
 		},
 		{
+			"name": "Blessing of the Undead Companion",
+			"source": "WoW",
+			"page": 106,
+			"type": "Blessing",
+			"entries": [
+				"While you have an undead companion whose Loyalty Score is 10 or higher, you have the Blessing of the Undead Companion, which gives you {@variantrule Advantage|XPHB} on {@variantrule Death Saving Throw|XPHB|Death Saving Throws}."
+			]
+		},
+		{
+			"name": "Blessing of the Wylderdrake",
+			"source": "WoW",
+			"page": 131,
+			"type": "Blessing",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"will": [
+								"find steed|xphb#4"
+							]
+						}
+					}
+				}
+			],
+			"entries": [
+				"{@i Prerequisite: Renown 25+ with the Valdrakken Accord}",
+				"You receive the Blessing of the Wylderdrake. This {@book Blessing|XDMG|2|Blessings} allows you to cast {@spell Find Steed|XPHB} (level 4 version). The {@creature Otherworldly Steed|XPHB} summoned by the spell is a cliffside wylderdrake, which has the Dragon type, deals Force damage with its Otherworldly Slam, and has the following trait instead of the Bonus Action options shown in the {@book Player's Handbook|XPHB}:",
+				{
+					"type": "entries",
+					"name": "Flyby",
+					"entries": [
+						"The steed doesn't provoke an {@action Opportunity Attack|XPHB} when it flies out of an enemy's reach."
+					]
+				}
+			]
+		},
+		{
 			"name": "Blessing of Understanding",
 			"source": "DMG",
 			"page": 228,
+			"reprintedAs": [
+				"Blessing of Understanding|XDMG"
+			],
+			"type": "Blessing",
+			"entries": [
+				"Your Wisdom score increases by 2, up to a maximum of 22."
+			]
+		},
+		{
+			"name": "Blessing of Understanding",
+			"source": "XDMG",
+			"page": 99,
 			"type": "Blessing",
 			"entries": [
 				"Your Wisdom score increases by 2, up to a maximum of 22."
@@ -274,33 +592,84 @@
 			"name": "Blessing of Valhalla",
 			"source": "DMG",
 			"page": 228,
+			"reprintedAs": [
+				"Blessing of Valhalla|XDMG"
+			],
 			"type": "Blessing",
 			"entries": [
 				"This blessing grants you the power to summon spirit warriors, as if you had blown a {@item horn of valhalla, silver||silver horn of Valhalla}. Once you use this blessing, you can't use it again until 7 days have passed."
 			]
 		},
 		{
+			"name": "Blessing of Valhalla",
+			"source": "WoW",
+			"page": 188,
+			"type": "Blessing",
+			"entries": [
+				"This Blessing functions as the {@reward Blessing of Valhalla|XDMG}, but it summons {@creature Ogre|XMM|Ogres} instead of {@creature Berserker|XMM|Berserkers}."
+			]
+		},
+		{
+			"name": "Blessing of Valhalla",
+			"source": "XDMG",
+			"page": 99,
+			"type": "Blessing",
+			"entries": [
+				"This Blessing grants you the power to summon spirit warriors, as if you are blowing a {@item Horn of Valhalla, Silver|XDMG|silver Horn of Valhalla}. Once you use this Blessing, you can't use it again until 7 days have passed."
+			]
+		},
+		{
 			"name": "Blessing of Weapon Enhancement",
 			"source": "DMG",
 			"page": 228,
+			"reprintedAs": [
+				"Blessing of Weapon Enhancement|XDMG"
+			],
 			"type": "Blessing",
 			"entries": [
 				"One nonmagical weapon in your possession becomes a +1 weapon whenever you wield it."
 			]
 		},
 		{
+			"name": "Blessing of Weapon Enhancement",
+			"source": "XDMG",
+			"page": 99,
+			"type": "Blessing",
+			"entries": [
+				"One nonmagical weapon in your possession becomes a {@item +1 Weapon|XDMG} while you wield it."
+			]
+		},
+		{
 			"name": "Blessing of Wound Closure",
 			"source": "DMG",
 			"page": 228,
+			"reprintedAs": [
+				"Blessing of Wound Closure|XDMG"
+			],
 			"type": "Blessing",
 			"entries": [
 				"This blessing grants you the benefits of a {@item periapt of wound closure}."
 			]
 		},
 		{
+			"name": "Blessing of Wound Closure",
+			"source": "XDMG",
+			"page": 99,
+			"type": "Blessing",
+			"entries": [
+				"This Blessing grants you the benefits of a {@item Periapt of Wound Closure|XDMG}."
+			]
+		},
+		{
 			"name": "Boon of Combat Prowess",
 			"source": "DMG",
 			"page": 232,
+			"reprintedAs": [
+				{
+					"uid": "Boon of Combat Prowess|XPHB",
+					"tag": "feat"
+				}
+			],
 			"type": "Boon",
 			"entries": [
 				"When you miss with a melee weapon attack, you can choose to hit instead. Once you use this boon, you can't use it again until you finish a short rest."
@@ -310,6 +679,12 @@
 			"name": "Boon of Dimensional Travel",
 			"source": "DMG",
 			"page": 232,
+			"reprintedAs": [
+				{
+					"uid": "Boon of Dimensional Travel|XPHB",
+					"tag": "feat"
+				}
+			],
 			"type": "Boon",
 			"additionalSpells": [
 				{
@@ -332,6 +707,12 @@
 			"name": "Boon of Fate",
 			"source": "DMG",
 			"page": 232,
+			"reprintedAs": [
+				{
+					"uid": "Boon of Fate|XPHB",
+					"tag": "feat"
+				}
+			],
 			"type": "Boon",
 			"entries": [
 				"When another creature that you can see within 60 feet of you makes an ability check, an attack roll, or a saving throw, you can roll a {@dice d10} and apply the result as a bonus or penalty to the roll. Once you use this boon, you can't use it again until you finish a short rest."
@@ -341,6 +722,12 @@
 			"name": "Boon of Fortitude",
 			"source": "DMG",
 			"page": 232,
+			"reprintedAs": [
+				{
+					"uid": "Boon of Fortitude|XPHB",
+					"tag": "feat"
+				}
+			],
 			"type": "Boon",
 			"entries": [
 				"Your hit point maximum increases by 40."
@@ -377,6 +764,12 @@
 			"name": "Boon of Irresistible Offense",
 			"source": "DMG",
 			"page": 232,
+			"reprintedAs": [
+				{
+					"uid": "Boon of Irresistible Offense|XPHB",
+					"tag": "feat"
+				}
+			],
 			"type": "Boon",
 			"entries": [
 				"You can bypass the damage resistances of any creature."
@@ -440,6 +833,12 @@
 			"name": "Boon of Recovery",
 			"source": "DMG",
 			"page": 232,
+			"reprintedAs": [
+				{
+					"uid": "Boon of Recovery|XPHB",
+					"tag": "feat"
+				}
+			],
 			"type": "Boon",
 			"entries": [
 				"You can use a bonus action to regain a number of hit points equal to half your hit point maximum. Once you use this boon, you can't use it again until you finish a long rest."
@@ -458,6 +857,12 @@
 			"name": "Boon of Skill Proficiency",
 			"source": "DMG",
 			"page": 232,
+			"reprintedAs": [
+				{
+					"uid": "Boon of Skill|XPHB",
+					"tag": "feat"
+				}
+			],
 			"type": "Boon",
 			"entries": [
 				"You gain proficiency in all skills."
@@ -467,6 +872,12 @@
 			"name": "Boon of Speed",
 			"source": "DMG",
 			"page": 232,
+			"reprintedAs": [
+				{
+					"uid": "Boon of Speed|XPHB",
+					"tag": "feat"
+				}
+			],
 			"type": "Boon",
 			"entries": [
 				"Your walking speed increases by 30 feet. In addition, you can use a bonus action to take the {@action Dash} or {@action Disengage} action. Once you do so, you can't do so again until you finish a short rest."
@@ -485,6 +896,12 @@
 			"name": "Boon of Spell Recall",
 			"source": "DMG",
 			"page": 232,
+			"reprintedAs": [
+				{
+					"uid": "Boon of Spell Recall|XPHB",
+					"tag": "feat"
+				}
+			],
 			"type": "Boon",
 			"entries": [
 				"You can cast any spell you know or have prepared without expending a spell slot. Once you do so, you can't use this boon again until you finish a long rest."
@@ -512,6 +929,12 @@
 			"name": "Boon of the Night Spirit",
 			"source": "DMG",
 			"page": 232,
+			"reprintedAs": [
+				{
+					"uid": "Boon of the Night Spirit|XPHB",
+					"tag": "feat"
+				}
+			],
 			"type": "Boon",
 			"entries": [
 				"While completely in an area of dim light or darkness, you can become {@condition invisible} as an action. You remain {@condition invisible} until you take an action or a reaction. "
@@ -548,6 +971,12 @@
 			"name": "Boon of Truesight",
 			"source": "DMG",
 			"page": 232,
+			"reprintedAs": [
+				{
+					"uid": "Boon of Truesight|XPHB",
+					"tag": "feat"
+				}
+			],
 			"type": "Boon",
 			"entries": [
 				"You have {@sense truesight} out to a range of 60 feet."
@@ -807,9 +1236,35 @@
 			]
 		},
 		{
+			"name": "Charm of An'she",
+			"source": "WoW",
+			"page": 125,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"3": [
+									"summon beast|xphb#3"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"{@i Prerequisite: Renown 25+ with Thunder Bluff}",
+				"You can request the Charm of An'she from the leaders of Thunder Bluff before you undertake a quest on their behalf. This {@book Charm|XDMG|2|Charms} allows you to cast {@spell Summon Beast|XPHB} (level 3 version). Once used three times, the Charm vanishes from you; it also vanishes if you complete or abandon the quest. Once you request a Charm, you can't do so again until your Renown Score with Thunder Bluff increases."
+			]
+		},
+		{
 			"name": "Charm of Animal Conjuring",
 			"source": "DMG",
 			"page": 228,
+			"reprintedAs": [
+				"Charm of Animal Conjuring|XDMG"
+			],
 			"type": "Charm",
 			"additionalSpells": [
 				{
@@ -826,6 +1281,78 @@
 			],
 			"entries": [
 				"This charm allows you to cast the {@spell conjure animals} spell (3rd-level version) as an action. Once used three times, the charm vanishes from you."
+			]
+		},
+		{
+			"name": "Charm of Animal Conjuring",
+			"source": "XDMG",
+			"page": 99,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"3": [
+									"conjure animals|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"This Charm allows you to cast {@spell Conjure Animals|XPHB}. Once used three times, the Charm vanishes from you."
+			]
+		},
+		{
+			"name": "Charm of Argonnessen",
+			"source": "EFA",
+			"page": 51,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"dragon's breath|xphb#4"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"While you have this Charm, you know {@language Draconic|XPHB}. You can expend the Charm to cast {@spell Dragon's Breath|XPHB} (level 4 version), targeting yourself only."
+			],
+			"seeAlsoFacility": [
+				"museum|efa"
+			]
+		},
+		{
+			"name": "Charm of Ashtakala",
+			"source": "EFA",
+			"page": 51,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"ray of sickness|xphb#4"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"While you have this Charm, you know {@language Abyssal|XPHB} and {@language Infernal|XPHB}. You can expend the Charm to cast {@spell Ray of Sickness|XPHB} (level 4 version)."
+			],
+			"seeAlsoFacility": [
+				"museum|efa"
 			]
 		},
 		{
@@ -858,6 +1385,15 @@
 			]
 		},
 		{
+			"name": "Charm of Clairvoyance",
+			"source": "WoW",
+			"page": 188,
+			"type": "Charm",
+			"entries": [
+				"This Charm functions as a {@item Potion of Clairvoyance|XDMG}."
+			]
+		},
+		{
 			"name": "Charm of Cold Resistance",
 			"source": "IDRotF",
 			"page": 283,
@@ -865,6 +1401,50 @@
 			"entries": [
 				"{@note This charm can be bestowed by a {@creature chwinga|ToA} living in Icewind Dale or other cold regions by using their Magical Gift action.}",
 				"This charm allows you to give yourself resistance to cold damage as an action. This benefit lasts for 24 hours, after which the charm vanishes from you."
+			]
+		},
+		{
+			"name": "Charm of Cozmioko's Glory",
+			"source": "DrDe",
+			"page": 192,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"wall of fire|xphb#7"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"This charm infuses you with the righteous vengeance of the brass dragon Cozmioko. You can use it as a {@action Magic|XPHB} action and choose one of the following effects:",
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Cozmioko's Fire",
+							"entry": "You cast the {@spell Wall of Fire|XPHB} spell (level 7 version, spell save {@dc 20}), requiring no spell components."
+						},
+						{
+							"type": "item",
+							"name": "Cozmioko's Light",
+							"entry": "You regain 28 ({@dice 8d6}) Hit Points."
+						},
+						{
+							"type": "item",
+							"name": "Cozmioko's Revenge",
+							"entry": "One Melee weapon you are holding is infused with supernatural might for 1 minute or until you aren't holding the weapon. Once per turn, when you hit a Dragon with this weapon, the Dragon takes an extra {@damage 3d6} damage of the weapon's type."
+						}
+					]
+				},
+				"Once you use the charm, it vanishes from you."
 			]
 		},
 		{
@@ -894,6 +1474,9 @@
 			"name": "Charm of Darkvision",
 			"source": "DMG",
 			"page": 228,
+			"reprintedAs": [
+				"Charm of Darkvision|XDMG"
+			],
 			"type": "Charm",
 			"additionalSpells": [
 				{
@@ -913,12 +1496,87 @@
 			]
 		},
 		{
+			"name": "Charm of Darkvision",
+			"source": "XDMG",
+			"page": 99,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"3": [
+									"darkvision|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"This Charm allows you to cast {@spell Darkvision|XPHB}. Once used three times, the Charm vanishes from you."
+			],
+			"seeAlsoFacility": [
+				"lighthouse|au",
+				"observatory|xdmg"
+			]
+		},
+		{
+			"name": "Charm of Dhakaan",
+			"source": "EFA",
+			"page": 51,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"staggering smite|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"While you have this Charm, you know the {@language Goblin|XPHB} language. You can expend the Charm to cast {@spell Staggering Smite|XPHB}."
+			],
+			"seeAlsoFacility": [
+				"museum|efa"
+			]
+		},
+		{
 			"name": "Charm of Diabolical Inspiration",
 			"source": "BGDIA",
 			"page": 215,
 			"type": "Charm",
 			"entries": [
 				"You grow a short, vestigial tail when you receive this charm unless you have a tail already. When you make an ability check, an attack roll, or a saving throw, you can use this charm to gain advantage on the roll. Once used nine times, the charm vanishes from you, as does your vestigial tail."
+			]
+		},
+		{
+			"name": "Charm of Draenor",
+			"source": "WoW",
+			"page": 128,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"conjure minor elementals|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"{@i Prerequisite: Renown 25+ with the Faction}",
+				"If you spend 7 days studying the relics in the Hall of Explorers in Ironforge or the Reliquary in Silvermoon City (or some other significant Explorers' League or Reliquary facility, at the DM's discretion) and then finish a {@variantrule Long Rest|XPHB} there, you gain a {@book Charm|XDMG|2|Charms} that lasts for 7 days or until you use it. You can't gain another Charm from this feature while you still have one.",
+				"While you have this Charm, you know Draenei and Orcish. You can expend the Charm to cast {@spell Conjure Minor Elementals|XPHB}."
 			]
 		},
 		{
@@ -944,6 +1602,31 @@
 			]
 		},
 		{
+			"name": "Charm of Electromancy",
+			"source": "RHW",
+			"page": 210,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"3": [
+									"telekinesis|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"This Charm has 3 charges. You can expend 1 charge from this Charm to cast the {@spell Telekinesis|XPHB} spell. Once all its charges are expended, the Charm vanishes from you."
+			],
+			"seeAlsoFacility": [
+				"lightning generator|rhw"
+			]
+		},
+		{
 			"name": "Charm of Euryale",
 			"source": "BMT",
 			"page": 62,
@@ -954,12 +1637,57 @@
 			]
 		},
 		{
+			"name": "Charm of Exorcism",
+			"source": "RHW",
+			"page": 211,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"dispel evil and good|xphb",
+									"remove curse|xphb"
+								]
+							}
+						}
+					},
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					}
+				}
+			],
+			"entries": [
+				"You can use the Charm as a {@action Magic|XPHB} action to cast {@spell Dispel Evil and Good|XPHB} or {@spell Remove Curse|XPHB} without requiring Material components. The Charm lasts for 7 days or until you use it. Intelligence, Wisdom, or Charisma is your spellcasting ability for the Charm's spells (choose each time you gain this Charm)."
+			],
+			"seeAlsoFacility": [
+				"spirit vault|rhw"
+			]
+		},
+		{
 			"name": "Charm of Feather Falling",
 			"source": "DMG",
 			"page": 228,
+			"reprintedAs": [
+				"Charm of Feather Falling|XDMG"
+			],
 			"type": "Charm",
 			"entries": [
 				"This charm grants you the benefits of a {@item ring of feather falling}. These benefits last for 10 days, after which the charm vanishes from you."
+			]
+		},
+		{
+			"name": "Charm of Feather Falling",
+			"source": "XDMG",
+			"page": 99,
+			"type": "Charm",
+			"entries": [
+				"This Charm grants you the benefits of a {@item Ring of Feather Falling|XDMG}. These benefits last for 10 days, after which the Charm vanishes from you."
 			]
 		},
 		{
@@ -997,9 +1725,24 @@
 			"name": "Charm of Heroism",
 			"source": "DMG",
 			"page": 228,
+			"reprintedAs": [
+				"Charm of Heroism|XDMG"
+			],
 			"type": "Charm",
 			"entries": [
 				"This charm allows you to give yourself the benefit of a {@item potion of heroism} as an action. Once you do so, the charm vanishes from you."
+			]
+		},
+		{
+			"name": "Charm of Heroism",
+			"source": "XDMG",
+			"page": 99,
+			"type": "Charm",
+			"entries": [
+				"This Charm allows you to give yourself the benefit of a {@item Potion of Heroism|XDMG} as a {@action Magic|XPHB} action. Once you do so, the Charm vanishes from you."
+			],
+			"seeAlsoFacility": [
+				"observatory|xdmg"
 			]
 		},
 		{
@@ -1035,6 +1778,18 @@
 			]
 		},
 		{
+			"name": "Charm of Khyber",
+			"source": "EFA",
+			"page": 51,
+			"type": "Charm",
+			"entries": [
+				"While you have this Charm, you have {@sense Darkvision|XPHB} with a range of 120 feet. You can expend the Charm to gain {@sense Truesight|XPHB} with a range of 60 feet for 1 minute."
+			],
+			"seeAlsoFacility": [
+				"museum|efa"
+			]
+		},
+		{
 			"name": "Charm of Lesser Conscription",
 			"source": "BGDIA",
 			"page": 215,
@@ -1066,6 +1821,39 @@
 			]
 		},
 		{
+			"name": "Charm of Malediction",
+			"source": "RHW",
+			"page": 211,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"hex|xphb#3",
+									"bestow curse|xphb"
+								]
+							}
+						}
+					},
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					}
+				}
+			],
+			"entries": [
+				"You can use the Charm as a {@action Magic|XPHB} action to cast {@spell Hex|XPHB} (level 3 version) or {@spell Bestow Curse|XPHB} without requiring Material components. The Charm lasts for 7 days or until you use it. Intelligence, Wisdom, or Charisma is your spellcasting ability for the Charm's spells (choose each time you gain this Charm)."
+			],
+			"seeAlsoFacility": [
+				"spirit vault|rhw"
+			]
+		},
+		{
 			"name": "Charm of Many Things",
 			"source": "BMT",
 			"page": 62,
@@ -1090,6 +1878,30 @@
 			"type": "Charm",
 			"entries": [
 				"When you drop to 0 hit points as a result of taking damage, you can choose to drop to 1 hit point instead. Once used nine times, the charm goes away."
+			]
+		},
+		{
+			"name": "Charm of Pandaria",
+			"source": "WoW",
+			"page": 128,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"gaseous form|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"{@i Prerequisite: Renown 25+ with the Faction}",
+				"If you spend 7 days studying the relics in the Hall of Explorers in Ironforge or the Reliquary in Silvermoon City (or some other significant Explorers' League or Reliquary facility, at the DM's discretion) and then finish a {@variantrule Long Rest|XPHB} there, you gain a {@book Charm|XDMG|2|Charms} that lasts for 7 days or until you use it. You can't gain another Charm from this feature while you still have one.",
+				"While you have this Charm, you know the Pandaren language. You can expend the Charm to cast {@spell Gaseous Form|XPHB}, targeting yourself. The effect lasts for 1 hour or until you end the effect as a Bonus Action."
 			]
 		},
 		{
@@ -1124,6 +1936,9 @@
 					"page": 228
 				}
 			],
+			"reprintedAs": [
+				"Charm of Restoration|XDMG"
+			],
 			"type": "Charm",
 			"additionalSpells": [
 				{
@@ -1143,6 +1958,32 @@
 			],
 			"entries": [
 				"This charm has 6 charges. You can use an action to expend some of its charges to cast one of the following spells: {@spell greater restoration} (4 charges) or {@spell lesser restoration} (2 charges). Once all its charges have been expended, the charm vanishes from you."
+			]
+		},
+		{
+			"name": "Charm of Restoration",
+			"source": "XDMG",
+			"page": 99,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1e": [
+									"greater restoration|xphb"
+								],
+								"3e": [
+									"lesser restoration|xphb"
+								]
+							}
+						}
+					},
+					"resourceName": "Charges"
+				}
+			],
+			"entries": [
+				"This Charm has 3 charges. You can expend some of its charges to cast one of the following spells: {@spell Greater Restoration|XPHB} (2 charges) or {@spell Lesser Restoration|XPHB} (1 charge). Once all its charges have been expended, the Charm vanishes from you."
 			]
 		},
 		{
@@ -1187,12 +2028,100 @@
 			]
 		},
 		{
+			"name": "Charm of Terror",
+			"source": "WoW",
+			"page": 123,
+			"type": "Charm",
+			"entries": [
+				"{@i Prerequisite: Renown 25+ with the Dark Talons}",
+				"You can request a {@book Charm|XDMG|2|Charms} from the leaders of the Dark Talons before you undertake a quest on their behalf. You receive the Charm of Terror, and it lasts until you use it three times or you complete or abandon the quest. You can take a {@action Magic|XPHB} action to release a wave of terror. Each creature of your choice within 30 feet of you must succeed on a {@dc 15} Wisdom saving throw or have the {@condition Frightened|XPHB} condition for 1 minute. While Frightened, a creature must spend its turns trying to move as far away from you as it can, and it can't make {@action opportunity attack|XPHB|Opportunity Attacks}. For its action, it can take only the {@action Dash|XPHB} action or an action to try to escape from an effect that prevents it from moving. If it has nowhere it can move, the creature can take the {@action Dodge|XPHB} action. At the end of each of its turns, a creature repeats the save, ending the effect on itself on a success.",
+				"Once you request this Charm, you can't do so again until your Renown Score with the Dark Talons increases."
+			]
+		},
+		{
 			"name": "Charm of the Adamant",
 			"source": "BGDIA",
 			"page": 215,
 			"type": "Charm",
 			"entries": [
 				"This charm has 9 charges. You can use an action to expend 1 charge from the charm to gain 30 temporary hit points. For the next hour, your eyes become voids of utter darkness, and you can't be {@condition charmed} or {@condition frightened}. Once all its charges have been expended, the charm vanishes from you."
+			]
+		},
+		{
+			"name": "Charm of the Banshee",
+			"source": "WoW",
+			"page": 125,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"3": [
+									"summon undead|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"{@i Prerequisite: Renown 25+ with Undercity}",
+				"You can request the Charm of the Banshee from the leaders of Undercity before you undertake a quest on their behalf. This {@book Charm|XDMG|2|Charms} allows you to cast {@spell Summon Undead|XPHB}. Once used three times, the Charm vanishes from you; it also vanishes if you complete or abandon the quest. Once you request a Charm, you can't do so again until your Renown Score with Undercity increases."
+			]
+		},
+		{
+			"name": "Charm of the Black Rose",
+			"source": "RHW",
+			"page": 161,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"dissonant whispers|xphb#5"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"You can expend this charm to gain one of the following effects:",
+				{
+					"type": "list",
+					"items": [
+						"You have {@variantrule Advantage|XPHB} on ability checks made to influence {@creature Lord Soth of Sithicus|RHW|Lord Soth's} attitude for 24 hours.",
+						"You cast {@spell Dissonant Whispers|XPHB} (level 5 version, spell save {@dc 17})."
+					]
+				},
+				"The Charm vanishes once you use either effect."
+			]
+		},
+		{
+			"name": "Charm of the Burning Legion",
+			"source": "WoW",
+			"page": 129,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"rain of fire|wow#4"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"{@i Prerequisite: Renown 25+ with the Faction}",
+				"If you spend 7 days studying the relics in the Hall of Explorers in Ironforge or the Reliquary in Silvermoon City (or some other significant Explorers' League or Reliquary facility, at the DM's discretion) and then finish a {@variantrule Long Rest|XPHB} there, you gain a {@book Charm|XDMG|2|Charms} that lasts for 7 days or until you use it. You can't gain another Charm from this feature while you still have one.",
+				"While you have this Charm, you know the Eredun language. You can expend the Charm to cast {@spell Rain of Fire|WoW} (level 4 version)."
 			]
 		},
 		{
@@ -1241,6 +2170,29 @@
 			],
 			"entries": [
 				"You can cast {@spell Otiluke's Resilient Sphere}, requiring no spell components and using your Intelligence, Wisdom, or Charisma as the spellcasting ability (your choice). Once used three times, the charm vanishes from you."
+			]
+		},
+		{
+			"name": "Charm of the Earthen Ring",
+			"source": "WoW",
+			"page": 127,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"3": [
+									"summon elemental|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"{@i Prerequisite: Renown 10+ with the Earthen Ring}",
+				"Additionally, if you spend a {@variantrule Long Rest|XPHB} in an Earthen Ring sanctuary, you gain the Charm of the Earthen Ring, which allows you to cast {@spell Summon Elemental|XPHB}. The {@book Charm|XDMG|2|Charms} vanishes from you once used three times, after 7 days, or if your Renown Score with the Earthen Ring falls below 10."
 			]
 		},
 		{
@@ -1345,6 +2297,30 @@
 			]
 		},
 		{
+			"name": "Charm of the Highborne",
+			"source": "WoW",
+			"page": 129,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"charm monster|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"{@i Prerequisite: Renown 25+ with the Faction}",
+				"If you spend 7 days studying the relics in the Hall of Explorers in Ironforge or the Reliquary in Silvermoon City (or some other significant Explorers' League or Reliquary facility, at the DM's discretion) and then finish a {@variantrule Long Rest|XPHB} there, you gain a {@book Charm|XDMG|2|Charms} that lasts for 7 days or until you use it. You can't gain another Charm from this feature while you still have one.",
+				"While you have this Charm, you know Thalassian. You can expend the Charm to cast {@spell Charm Monster|XPHB}."
+			]
+		},
+		{
 			"name": "Charm of the Ice Troll",
 			"source": "IDRotF",
 			"page": 283,
@@ -1436,6 +2412,30 @@
 			]
 		},
 		{
+			"name": "Charm of the Old Gods",
+			"source": "WoW",
+			"page": 129,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"summon aberration|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"{@i Prerequisite: Renown 25+ with the Faction}",
+				"If you spend 7 days studying the relics in the Hall of Explorers in Ironforge or the Reliquary in Silvermoon City (or some other significant Explorers' League or Reliquary facility, at the DM's discretion) and then finish a {@variantrule Long Rest|XPHB} there, you gain a {@book Charm|XDMG|2|Charms} that lasts for 7 days or until you use it. You can't gain another Charm from this feature while you still have one.",
+				"While you have this Charm, you know Shath'Yar. You can expend the Charm to cast {@spell Summon Aberration|XPHB}."
+			]
+		},
+		{
 			"name": "Charm of the Puzzle",
 			"source": "BMT",
 			"page": 62,
@@ -1514,9 +2514,21 @@
 			"name": "Charm of the Slayer",
 			"source": "DMG",
 			"page": 228,
+			"reprintedAs": [
+				"Charm of the Slayer|XDMG"
+			],
 			"type": "Charm",
 			"entries": [
 				"One sword in your possession becomes a {@item dragon slayer} or {@item giant slayer} (DM's choice) for the next 9 days. The charm then vanishes from you and the weapon returns to normal."
+			]
+		},
+		{
+			"name": "Charm of the Slayer",
+			"source": "XDMG",
+			"page": 99,
+			"type": "Charm",
+			"entries": [
+				"One weapon in your possession becomes a {@item Dragon Slayer|XDMG} or {@item Giant Slayer|XDMG} (DM's choice) for the next 9 days. The Charm then vanishes from you, and the weapon returns to normal."
 			]
 		},
 		{
@@ -1671,6 +2683,17 @@
 			]
 		},
 		{
+			"name": "Charm of the Titan-Forged",
+			"source": "WoW",
+			"page": 129,
+			"type": "Charm",
+			"entries": [
+				"{@i Prerequisite: Renown 25+ with the Faction}",
+				"If you spend 7 days studying the relics in the Hall of Explorers in Ironforge or the Reliquary in Silvermoon City (or some other significant Explorers' League or Reliquary facility, at the DM's discretion) and then finish a {@variantrule Long Rest|XPHB} there, you gain a {@book Charm|XDMG|2|Charms} that lasts for 7 days or until you use it. You can't gain another Charm from this feature while you still have one.",
+				"While you have this Charm, you know Titan. You can expend the Charm to gain Resistance to all damage for 1 minute as your flesh takes on a mineral appearance."
+			]
+		},
+		{
 			"name": "Charm of the Traveler's Haven",
 			"source": "IDRotF",
 			"page": 283,
@@ -1726,6 +2749,30 @@
 			]
 		},
 		{
+			"name": "Charm of the Zandalari",
+			"source": "WoW",
+			"page": 129,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"summon beast|xphb#4"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"{@i Prerequisite: Renown 25+ with the Faction}",
+				"If you spend 7 days studying the relics in the Hall of Explorers in Ironforge or the Reliquary in Silvermoon City (or some other significant Explorers' League or Reliquary facility, at the DM's discretion) and then finish a {@variantrule Long Rest|XPHB} there, you gain a {@book Charm|XDMG|2|Charms} that lasts for 7 days or until you use it. You can't gain another Charm from this feature while you still have one.",
+				"While you have this Charm, you know Zandali. You can expend the Charm to cast {@spell Summon Beast|XPHB} (level 4 version). The summoned {@creature Bestial Spirit|XPHB} resembles a loa."
+			]
+		},
+		{
 			"name": "Charm of Treasure Sense",
 			"source": "ToA",
 			"page": 167,
@@ -1760,9 +2807,24 @@
 			"name": "Charm of Vitality",
 			"source": "DMG",
 			"page": 228,
+			"reprintedAs": [
+				"Charm of Vitality|XDMG"
+			],
 			"type": "Charm",
 			"entries": [
 				"This charm allows you to give yourself the benefit of a {@item potion of vitality} as an action. Once you do so, the charm vanishes from you."
+			]
+		},
+		{
+			"name": "Charm of Vitality",
+			"source": "XDMG",
+			"page": 99,
+			"type": "Charm",
+			"entries": [
+				"This Charm allows you to give yourself the benefit of a {@item Potion of Vitality|XDMG} as a {@action Magic|XPHB} action. Once you do so, the Charm vanishes from you."
+			],
+			"seeAlsoFacility": [
+				"observatory|xdmg"
 			]
 		},
 		{
@@ -1785,6 +2847,18 @@
 			],
 			"entries": [
 				"The charm allows the character to cast the {@spell water breathing} spell, after which its magic fades."
+			]
+		},
+		{
+			"name": "Charm of Xen'drik",
+			"source": "EFA",
+			"page": 51,
+			"type": "Charm",
+			"entries": [
+				"While you have this Charm, you know the {@language Giant|XPHB} language. As a Bonus Action, you can expend the Charm to change your Strength score to 25 for 1 hour."
+			],
+			"seeAlsoFacility": [
+				"museum|efa"
 			]
 		},
 		{
@@ -1820,6 +2894,30 @@
 						]
 					}
 				}
+			]
+		},
+		{
+			"name": "Clockwerk Charm",
+			"source": "WoW",
+			"page": 122,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"summon construct|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"{@i Prerequisite: Renown 25+ with the Bilgewater Cartel}",
+				"You can request a Clockwerk Charm from the leaders of the Bilgewater Cartel before you undertake a quest on their behalf. This {@book Charm|XDMG|2|Charms} allows you to cast the {@spell Summon Construct|XPHB} spell (Metal only), which lasts for 1 hour and doesn't require {@status Concentration|XPHB}. The {@creature Construct Spirit|XPHB} appears as a mechanical goblin. When it drops to 0 Hit Points or the spell ends, the summoned spirit explodes in a 10-foot-radius {@variantrule Sphere [Area of Effect]|XPHB|Sphere} of fire. Creatures in the Sphere make a {@dc 13} Dexterity saving throw, taking {@damage 2d6} Fire damage on a failed save or half as much damage on a successful one.",
+				"The Charm lasts until you use it once or you complete or abandon the quest. Once you request this Charm, you can't do so again until your Renown Score with the Bilgewater Cartel increases."
 			]
 		},
 		{
@@ -1990,6 +3088,26 @@
 			"entries": [
 				"Zrin-Hala's gift is the power to create lightning. This dark gift allows its beneficiary to cast the {@spell lightning bolt} spell as an action. After it has been used three times, the dark gift vanishes.",
 				"As soon as this dark gift is received, one side of the beneficiary's face sags and loses all feeling."
+			]
+		},
+		{
+			"name": "Darkspear Tribe Charm",
+			"source": "WoW",
+			"page": 123,
+			"type": "Charm",
+			"entries": [
+				"{@i Prerequisite: Renown 10+ with the Darkspear Tribe}",
+				"During a Short Rest, you can make offerings to the loa revered by trolls to gain a Charm. When you finish the rest, make a {@dc 15} Intelligence ({@skill Religion|XPHB}) check. On a successful check, you gain a {@book Charm|XDMG|2|Charms} that allows you to gain the benefit of one of the following Potions as a Bonus Action (choose when you gain the Charm): {@item Potion of Animal Friendship|XDMG}, {@item Potion of Climbing|XDMG}, {@item Potion of Comprehension|XDMG}, {@item Potion of Fire Breath|XDMG}, {@item Potion of Hill Giant Strength|XDMG|Potion of Giant Strength} (hill), {@item Potion of Growth|XDMG}, {@item Potion of Greater Healing|XDMG|Potion of Healing} (greater), {@item Potion of Mana (Greater)|WoW|Potion of Mana} (greater), {@item Potion of Pugilism|XDMG}, {@item Potion of Resistance|XDMG} (your choice of damage type), or {@item Potion of Water Breathing|XDMG}.",
+				"The Charm vanishes from you after you use it, if you use this feature again, or if your Renown Score with the Darkspear tribe falls below 10. Once you receive a Charm in this way, you can't gain another until your Renown Score with the Darkspear tribe increases.",
+				{
+					"type": "entries",
+					"name": "Revered",
+					"entries": [
+						"{@i Prerequisite: Renown 25+ with the Darkspear Tribe}",
+						"When you request a Charm from the loa, you can choose from the following additional Potion effects for your Charm: {@item Potion of Clairvoyance|XDMG}, {@item Potion of Diminution|XDMG}, {@item Potion of Gaseous Form|XDMG}, {@item Potion of Fire Giant Strength|XDMG|Potion of Giant Strength} (fire), {@item Potion of Superior Healing|XDMG|Potion of Healing} (superior), {@item Potion of Mana (Superior)|WoW|Potion of Mana} (superior), {@item Potion of Heroism|XDMG}, {@item Potion of Invisibility|XDMG}, {@item Potion of Invulnerability|XDMG}, or {@item Potion of Mind Reading|XDMG}.",
+						"If you choose one of the options listed above, the Charm vanishes from you if your Renown Score with the Darkspear tribe falls below 25."
+					]
+				}
 			]
 		},
 		{
@@ -2588,6 +3706,14 @@
 			]
 		},
 		{
+			"name": "Hellscream's Warsong",
+			"source": "ICC",
+			"type": "Blessing",
+			"entries": [
+				"Whenever you roll damage, you can reroll any die that shows a 1 or 2 but must use the new roll. The Blessing lasts until Arthas is defeated."
+			]
+		},
+		{
 			"name": "I'jin",
 			"source": "ToA",
 			"page": 129,
@@ -3039,6 +4165,138 @@
 			]
 		},
 		{
+			"name": "Manifest Charm of Daanvi, the Perfect Order",
+			"source": "EFA",
+			"page": 50,
+			"type": "Charm",
+			"entries": [
+				"You can expend the Charm (no action required) to end the {@condition Blinded|XPHB}, {@condition Deafened|XPHB}, {@condition Paralyzed|XPHB}, or {@condition Poisoned|XPHB} condition on yourself."
+			],
+			"seeAlsoFacility": [
+				"manifest zone|efa"
+			]
+		},
+		{
+			"name": "Manifest Charm of Dolurrh, the Realm of the Dead",
+			"source": "EFA",
+			"page": 50,
+			"type": "Charm",
+			"entries": [
+				"When you use a spell slot to cast a spell from the Necromancy school, you can expend the Charm (no action required) to treat the spell as if it were cast using a spell slot 1 level above the slot expended."
+			],
+			"seeAlsoFacility": [
+				"manifest zone|efa"
+			]
+		},
+		{
+			"name": "Manifest Charm of Fernia, the Sea of Fire",
+			"source": "EFA",
+			"page": 50,
+			"type": "Charm",
+			"entries": [
+				"When you use a spell slot to cast a spell that deals Fire damage, you can expend the Charm (no action required) to treat the spell as if it were cast using a spell slot 1 level above the slot expended."
+			],
+			"seeAlsoFacility": [
+				"manifest zone|efa"
+			]
+		},
+		{
+			"name": "Manifest Charm of Irian, the Eternal Dawn",
+			"source": "EFA",
+			"page": 50,
+			"type": "Charm",
+			"entries": [
+				"When you use a spell slot to cast a spell that restores Hit Points or deals Radiant damage, you can expend the Charm (no action required) to treat the spell as if it were cast using a spell slot 1 level above the slot expended."
+			],
+			"seeAlsoFacility": [
+				"manifest zone|efa"
+			]
+		},
+		{
+			"name": "Manifest Charm of Lamannia, the Twilight Forest",
+			"source": "EFA",
+			"page": 50,
+			"type": "Charm",
+			"entries": [
+				"When you use a spell slot to cast a spell that conjures or summons a Beast, an Elemental, or a Fey (including {@spell Conjure Animals|XPHB}, {@spell Conjure Elemental|XPHB}, {@spell Conjure Fey|XPHB}, {@spell Conjure Minor Elementals|XPHB}, {@spell Conjure Woodland Beings|XPHB}, {@spell Find Steed|XPHB}, {@spell Summon Beast|XPHB}, {@spell Summon Elemental|XPHB}, or {@spell Summon Fey|XPHB}), you can expend the Charm (no action required) to treat the spell as if it were cast using a spell slot 1 level above the slot expended."
+			],
+			"seeAlsoFacility": [
+				"manifest zone|efa"
+			]
+		},
+		{
+			"name": "Manifest Charm of Mabar, the Endless Night",
+			"source": "EFA",
+			"page": 50,
+			"type": "Charm",
+			"entries": [
+				"When you use a spell slot to cast a spell that animates or summons an Undead (including {@spell Animate Dead|XPHB}, {@spell Create Undead|XPHB}, or {@spell Summon Undead|XPHB}), you can expend the Charm (no action required) to treat the spell as if it were cast using a spell slot 1 level above the slot expended."
+			],
+			"seeAlsoFacility": [
+				"manifest zone|efa"
+			]
+		},
+		{
+			"name": "Manifest Charm of Risia, the Plain of Ice",
+			"source": "EFA",
+			"page": 50,
+			"type": "Charm",
+			"entries": [
+				"When you use a spell slot to cast a spell that deals Cold damage, you can expend the Charm (no action required) to treat the spell as if it were cast using a spell slot 1 level above the slot expended."
+			],
+			"seeAlsoFacility": [
+				"manifest zone|efa"
+			]
+		},
+		{
+			"name": "Manifest Charm of Shavarath, the Battleground",
+			"source": "EFA",
+			"page": 50,
+			"type": "Charm",
+			"entries": [
+				"When you score a Critical Hit, you can expend the Charm (no action required) to deal an extra 10 damage of one of the types dealt by the attack."
+			],
+			"seeAlsoFacility": [
+				"manifest zone|efa"
+			]
+		},
+		{
+			"name": "Manifest Charm of Syrania, the Azure Sky",
+			"source": "EFA",
+			"page": 50,
+			"type": "Charm",
+			"entries": [
+				"You can expend the Charm as a Bonus Action to gain a Fly Speed equal to your Speed for 1 minute."
+			],
+			"seeAlsoFacility": [
+				"manifest zone|efa"
+			]
+		},
+		{
+			"name": "Manifest Charm of Thelanis, the Faerie Court",
+			"source": "EFA",
+			"page": 50,
+			"type": "Charm",
+			"entries": [
+				"When you cast a spell from the Enchantment or Illusion school, you can expend the Charm (no action required) to give one target of the spell Disadvantage on its saving throw against the spell."
+			],
+			"seeAlsoFacility": [
+				"manifest zone|efa"
+			]
+		},
+		{
+			"name": "Manifest Charm of Xoriat, the Realm of Delirium",
+			"source": "EFA",
+			"page": 50,
+			"type": "Charm",
+			"entries": [
+				"When you use a spell slot to cast a spell, you can expend the Charm (no action required) to roll on the {@table Wild Magic Surge|XPHB|Wild Magic Surge table} in the {@book Player's Handbook|XPHB}."
+			],
+			"seeAlsoFacility": [
+				"manifest zone|efa"
+			]
+		},
+		{
 			"name": "Moa",
 			"source": "ToA",
 			"page": 129,
@@ -3271,6 +4529,31 @@
 						}
 					]
 				}
+			]
+		},
+		{
+			"name": "Observatory Charm",
+			"source": "XDMG",
+			"page": 343,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"contact other plane|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"You can use your Observatory to peer into the far corners of {@book Wildspace|XDMG|5|Wildspace} and the {@book Astral Plane|XDMG|5|Astral Plane}. After spending a Long Rest in your Observatory, you gain a magical Charm (see \"{@book Supernatural Gifts|XDMG|2|Supernatural Gifts}\" in {@book chapter 3|XDMG|2}) that lasts for 7 days or until you use it. The Charm allows you to cast {@spell Contact Other Plane|XPHB} without expending a spell slot. You can't gain this Charm again while you still have it."
+			],
+			"seeAlsoFacility": [
+				"observatory|xdmg"
 			]
 		},
 		{
@@ -3523,6 +4806,81 @@
 			]
 		},
 		{
+			"name": "Reliquary Charm",
+			"source": "XDMG",
+			"page": 344,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"greater restoration|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"After spending a {@variantrule Long Rest|XPHB} in your {@book Bastion|XDMG|7}, you gain a magical Charm (see \"{@book Supernatural Gifts|XDMG|2|Supernatural Gifts}\" in {@book chapter 3|XDMG|2}) that lasts for 7 days or until you use it. The Charm allows you to cast {@spell Greater Restoration|XPHB} once without expending a spell slot or using Material components. You can't gain this Charm again while you still have it."
+			],
+			"seeAlsoFacility": [
+				"reliquary|xdmg"
+			]
+		},
+		{
+			"name": "Sanctuary Charm",
+			"source": "XDMG",
+			"page": 345,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"healing word|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"After spending a {@variantrule Long Rest|XPHB} in your {@book Bastion|XDMG|7}, you gain a magical Charm (see \"{@book Supernatural Gifts|XDMG|2|Supernatural Gifts}\" in {@book chapter 3|XDMG|2}) that lasts for 7 days or until you use it. The Charm allows you to cast {@spell Healing Word|XPHB} once without expending a spell slot. You can't gain this Charm again while you still have it."
+			],
+			"seeAlsoFacility": [
+				"sanctuary|xdmg"
+			]
+		},
+		{
+			"name": "Sanctum Charm",
+			"source": "XDMG",
+			"page": 346,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"heal|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"After spending a {@variantrule Long Rest|XPHB} in your {@book Bastion|XDMG|7}, you gain a magical Charm (see \"{@book Supernatural Gifts|XDMG|2|Supernatural Gifts}\" in {@book chapter 3|XDMG|2}) that lasts for 7 days or until you use it. The Charm allows you to cast {@spell Heal|XPHB} once without expending a spell slot. You can't gain this Charm again while you still have it."
+			],
+			"seeAlsoFacility": [
+				"sanctum|xdmg"
+			]
+		},
+		{
 			"name": "Scaled Toughness",
 			"source": "FTD",
 			"page": 28,
@@ -3600,6 +4958,26 @@
 			]
 		},
 		{
+			"name": "Sight of the Earth-Warder",
+			"source": "WoW",
+			"page": 119,
+			"type": "Blessing",
+			"entries": [
+				"{@i Prerequisite: Renown 10+ with the Obsidian Warders}",
+				"You receive the Sight of the Earth-Warder. This {@book Blessing|XDMG|2|Blessings} gives you {@variantrule Advantage|XPHB} on Initiative rolls and Wisdom ({@skill Perception|XPHB}) checks. You lose the Blessing if your Renown Score with the Obsidian Warders falls below 10."
+			]
+		},
+		{
+			"name": "Silvermoon City Charm",
+			"source": "WoW",
+			"page": 124,
+			"type": "Charm",
+			"entries": [
+				"{@i Prerequisite: Renown 25+ with Silvermoon City}",
+				"You can request a {@book Charm|XDMG|2|Charms} from the leaders of Silvermoon City before you undertake a quest on their behalf. You receive a Charm that duplicates the effect of one of the following Wands: {@item Wand of Binding|XDMG}, {@item Wand of Enemy Detection|XDMG}, {@item Wand of Fear|XDMG}, {@item Wand of Fireballs|XDMG}, {@item Wand of Lightning Bolts|XDMG}, {@item Wand of Magic Missiles|XDMG}, {@item Wand of Paralysis|XDMG}, {@item Wand of Polymorph|XDMG}, or {@item Wand of Web|XDMG}. The Charm doesn't regain charges. It vanishes from you if you spend all its charges, if you complete or abandon the quest, or if your Renown Score with Silvermoon City falls below 25. Once you request a Charm, you can't do so again until your Renown Score with Silvermoon City increases."
+			]
+		},
+		{
 			"name": "Simic Charm",
 			"source": "GGR",
 			"page": 174,
@@ -3669,6 +5047,24 @@
 						]
 					}
 				}
+			]
+		},
+		{
+			"name": "Strength of Wrynn",
+			"source": "ICC",
+			"type": "Blessing",
+			"entries": [
+				"Whenever you roll damage, you can reroll any die that shows a 1 or 2 but must use the new roll. The Blessing lasts until Arthas is defeated."
+			]
+		},
+		{
+			"name": "Strike of the Earth-Warder",
+			"source": "WoW",
+			"page": 122,
+			"type": "Blessing",
+			"entries": [
+				"{@i Prerequisite: Renown 10+ with the Dark Talons}",
+				"You receive the Strike of the Earth-Warder. This {@book Blessing|XDMG|2|Blessings} improves your Unarmed Strikes, giving you a +1 bonus to attack rolls and damage rolls made with them and increasing the saving throw DC of your {@variantrule Grappling|XPHB|Grapple} and {@variantrule Unarmed Strike|XPHB|Shove} options by 1. You lose the Blessing if your Renown Score with the Dark Talons falls below 10."
 			]
 		},
 		{
@@ -3780,6 +5176,31 @@
 			]
 		},
 		{
+			"name": "Traveling Snacks",
+			"source": "AU",
+			"page": 113,
+			"type": "Charm",
+			"additionalSpells": [
+				{
+					"innate": {
+						"_": {
+							"limited": {
+								"1": [
+									"goodberry|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"entries": [
+				"After spending a {@variantrule Long Rest|XPHB} in your Bastion, you gain a magical Charm that lasts for 7 days or until you use it. The Charm allows you to cast {@spell Goodberry|XPHB} once without expending a spell slot."
+			],
+			"seeAlsoFacility": [
+				"soup kitchen|au"
+			]
+		},
+		{
 			"name": "Unkh",
 			"source": "ToA",
 			"page": 129,
@@ -3830,6 +5251,16 @@
 			"type": "Charm",
 			"entries": [
 				"You gain 1 foot of height every hour and become proportionately heavier until you stand 21 feet tall and weigh 7,700 pounds. When you are 9 feet tall, your Strength becomes 19 unless it is already higher. For every 3 additional feet of height you gain, your Strength increases by 1, to a maximum of 23. Armor and clothing you are wearing and weapons you are carrying magically increase in size to match your growth. If you are the recipient of a {@spell greater restoration} spell or similar magic, this charm vanishes from you, and you immediately shrink back to normal size, along with any armor, clothing, and weapons in your possession."
+			]
+		},
+		{
+			"name": "Wildguard Blessing",
+			"source": "WoW",
+			"page": 127,
+			"type": "Blessing",
+			"entries": [
+				"{@i Prerequisite: Renown 25+ with the Cenarion Circle}",
+				"You receive the Wildguard Blessing. This {@book Blessing|XDMG|2|Blessings} gives you {@variantrule Advantage|XPHB} on saving throws against spells. You lose the Blessing if your Renown Score with the Cenarion Circle falls below 25."
 			]
 		},
 		{

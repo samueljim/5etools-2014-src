@@ -16,6 +16,9 @@
 					"page": 48
 				}
 			],
+			"reprintedAs": [
+				"Blinded|XPHB"
+			],
 			"entries": [
 				{
 					"type": "list",
@@ -26,6 +29,35 @@
 				}
 			],
 			"hasFluffImages": true
+		},
+		{
+			"name": "Blinded",
+			"source": "XPHB",
+			"page": 361,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"While you have the Blinded condition, you experience the following effects.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Can't See",
+							"entries": [
+								"You can't see and automatically fail any ability check that requires sight."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Attacks Affected",
+							"entries": [
+								"{@action Attack|XPHB} rolls against you have {@variantrule Advantage|XPHB}, and your attack rolls have {@variantrule Disadvantage|XPHB}."
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Charmed",
@@ -43,6 +75,9 @@
 					"page": 48
 				}
 			],
+			"reprintedAs": [
+				"Charmed|XPHB"
+			],
 			"entries": [
 				{
 					"type": "list",
@@ -53,6 +88,35 @@
 				}
 			],
 			"hasFluffImages": true
+		},
+		{
+			"name": "Charmed",
+			"source": "XPHB",
+			"page": 361,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"While you have the Charmed condition, you experience the following effects.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Can't Harm the Charmer",
+							"entries": [
+								"You can't attack the charmer or target the charmer with damaging abilities or {@variantrule Magical Effect|XPHB|magical effects}."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Social Advantage",
+							"entries": [
+								"The charmer has {@variantrule Advantage|XPHB} on any ability check to interact with you socially."
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Deafened",
@@ -70,6 +134,9 @@
 					"page": 48
 				}
 			],
+			"reprintedAs": [
+				"Deafened|XPHB"
+			],
 			"entries": [
 				{
 					"type": "list",
@@ -79,6 +146,28 @@
 				}
 			],
 			"hasFluffImages": true
+		},
+		{
+			"name": "Deafened",
+			"source": "XPHB",
+			"page": 365,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"While you have the Deafened condition, you experience the following effect.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Can't Hear",
+							"entries": [
+								"You can't hear and automatically fail any ability check that requires hearing."
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Exhaustion",
@@ -91,6 +180,9 @@
 					"source": "RMR",
 					"page": 62
 				}
+			],
+			"reprintedAs": [
+				"Exhaustion|XPHB"
 			],
 			"entries": [
 				"Some special abilities and environmental hazards, such as starvation and the long-term effects of freezing or scorching temperatures, can lead to a special condition called exhaustion. Exhaustion is measured in six levels. An effect can give a creature one or more levels of exhaustion, as specified in the effect's description.",
@@ -138,6 +230,49 @@
 			]
 		},
 		{
+			"name": "Exhaustion",
+			"source": "XPHB",
+			"page": 365,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"While you have the Exhaustion condition, you experience the following effects.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Exhaustion Levels",
+							"entries": [
+								"This condition is cumulative. Each time you receive it, you gain 1 Exhaustion level. You die if your Exhaustion level is 6."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "D20 Tests Affected",
+							"entries": [
+								"When you make a D20 Test, the roll is reduced by 2 times your Exhaustion level."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Speed Reduced",
+							"entries": [
+								"Your {@variantrule Speed|XPHB} is reduced by a number of feet equal to 5 times your Exhaustion level."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Removing Exhaustion Levels",
+							"entries": [
+								"Finishing a {@variantrule Long Rest|XPHB} removes 1 of your Exhaustion levels. When your Exhaustion level reaches 0, the condition ends."
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Frightened",
 			"source": "PHB",
 			"page": 290,
@@ -153,6 +288,9 @@
 					"page": 48
 				}
 			],
+			"reprintedAs": [
+				"Frightened|XPHB"
+			],
 			"entries": [
 				{
 					"type": "list",
@@ -163,6 +301,35 @@
 				}
 			],
 			"hasFluffImages": true
+		},
+		{
+			"name": "Frightened",
+			"source": "XPHB",
+			"page": 367,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"While you have the Frightened condition, you experience the following effects.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Ability Checks and Attacks Affected",
+							"entries": [
+								"You have {@variantrule Disadvantage|XPHB} on ability checks and attack rolls while the source of fear is within line of sight."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Can't Approach",
+							"entries": [
+								"You can't willingly move closer to the source of fear."
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Grappled",
@@ -180,6 +347,9 @@
 					"page": 48
 				}
 			],
+			"reprintedAs": [
+				"Grappled|XPHB"
+			],
 			"entries": [
 				{
 					"type": "list",
@@ -191,6 +361,42 @@
 				}
 			],
 			"hasFluffImages": true
+		},
+		{
+			"name": "Grappled",
+			"source": "XPHB",
+			"page": 367,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"While you have the Grappled condition, you experience the following effects.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Speed 0",
+							"entries": [
+								"Your {@variantrule Speed|XPHB} is 0 and can't increase."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Attacks Affected",
+							"entries": [
+								"You have {@variantrule Disadvantage|XPHB} on attack rolls against any target other than the grappler."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Movable",
+							"entries": [
+								"The grappler can drag or carry you when it moves, but every foot of movement costs it 1 extra foot unless you are Tiny or two or more sizes smaller than it."
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Incapacitated",
@@ -208,11 +414,57 @@
 					"page": 48
 				}
 			],
+			"reprintedAs": [
+				"Incapacitated|XPHB"
+			],
 			"entries": [
 				{
 					"type": "list",
 					"items": [
 						"An incapacitated creature can't take actions or reactions."
+					]
+				}
+			]
+		},
+		{
+			"name": "Incapacitated",
+			"source": "XPHB",
+			"page": 369,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"While you have the Incapacitated condition, you experience the following effects.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Inactive",
+							"entries": [
+								"You can't take any {@variantrule Action|XPHB|action}, {@variantrule Bonus Action|XPHB}, or {@variantrule Reaction|XPHB}."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "No Concentration",
+							"entries": [
+								"Your {@status Concentration|XPHB} is broken."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Speechless",
+							"entries": [
+								"You can't speak."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Surprised",
+							"entries": [
+								"If you're Incapacitated when you roll {@variantrule Initiative|XPHB}, you have {@variantrule Disadvantage|XPHB} on the roll."
+							]
+						}
 					]
 				}
 			]
@@ -233,6 +485,9 @@
 					"page": 48
 				}
 			],
+			"reprintedAs": [
+				"Invisible|XPHB"
+			],
 			"entries": [
 				{
 					"type": "list",
@@ -243,6 +498,42 @@
 				}
 			],
 			"hasFluffImages": true
+		},
+		{
+			"name": "Invisible",
+			"source": "XPHB",
+			"page": 370,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"While you have the Invisible condition, you experience the following effects.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Surprise",
+							"entries": [
+								"If you're Invisible when you roll {@variantrule Initiative|XPHB}, you have {@variantrule Advantage|XPHB} on the roll."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Concealed",
+							"entries": [
+								"You aren't affected by any effect that requires its target to be seen unless the effect's creator can somehow see you. Any equipment you are wearing or carrying is also concealed."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Attacks Affected",
+							"entries": [
+								"{@action Attack|XPHB} rolls against you have {@variantrule Disadvantage|XPHB}, and your attack rolls have {@variantrule Advantage|XPHB}. If a creature can somehow see you, you don't gain this benefit against that creature."
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Paralyzed",
@@ -260,6 +551,9 @@
 					"page": 48
 				}
 			],
+			"reprintedAs": [
+				"Paralyzed|XPHB"
+			],
 			"entries": [
 				{
 					"type": "list",
@@ -272,6 +566,56 @@
 				}
 			],
 			"hasFluffImages": true
+		},
+		{
+			"name": "Paralyzed",
+			"source": "XPHB",
+			"page": 371,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"While you have the Paralyzed condition, you experience the following effects.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Incapacitated",
+							"entries": [
+								"You have the {@condition Incapacitated|XPHB} condition."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Speed 0",
+							"entries": [
+								"Your {@variantrule Speed|XPHB} is 0 and can't increase."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Saving Throws Affected",
+							"entries": [
+								"You automatically fail Strength and Dexterity {@variantrule Saving Throw|XPHB|saving throws}."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Attacks Affected",
+							"entries": [
+								"{@action Attack|XPHB} rolls against you have {@variantrule Advantage|XPHB}."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Automatic Critical Hits",
+							"entries": [
+								"Any attack roll that hits you is a {@variantrule Critical Hit|XPHB} if the attacker is within 5 feet of you."
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Petrified",
@@ -289,6 +633,9 @@
 					"page": 48
 				}
 			],
+			"reprintedAs": [
+				"Petrified|XPHB"
+			],
 			"entries": [
 				{
 					"type": "list",
@@ -303,6 +650,70 @@
 				}
 			],
 			"hasFluffImages": true
+		},
+		{
+			"name": "Petrified",
+			"source": "XPHB",
+			"page": 372,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"While you have the Petrified condition, you experience the following effects.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Turned to Inanimate Substance",
+							"entries": [
+								"You are transformed, along with any nonmagical objects you are wearing and carrying, into a solid inanimate substance (usually stone). Your weight increases by a factor of ten, and you cease aging."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Incapacitated",
+							"entries": [
+								"You have the {@condition Incapacitated|XPHB} condition."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Speed 0",
+							"entries": [
+								"Your {@variantrule Speed|XPHB} is 0 and can't increase."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Attacks Affected",
+							"entries": [
+								"{@action Attack|XPHB} rolls against you have {@variantrule Advantage|XPHB}."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Saving Throws Affected",
+							"entries": [
+								"You automatically fail Strength and Dexterity {@variantrule Saving Throw|XPHB|saving throws}."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Resist Damage",
+							"entries": [
+								"You have {@variantrule Resistance|XPHB} to all damage."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Poison Immunity",
+							"entries": [
+								"You have {@variantrule Immunity|XPHB} to the {@condition Poisoned|XPHB} condition."
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Poisoned",
@@ -320,6 +731,9 @@
 					"page": 48
 				}
 			],
+			"reprintedAs": [
+				"Poisoned|XPHB"
+			],
 			"entries": [
 				{
 					"type": "list",
@@ -329,6 +743,28 @@
 				}
 			],
 			"hasFluffImages": true
+		},
+		{
+			"name": "Poisoned",
+			"source": "XPHB",
+			"page": 372,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"While you have the Poisoned condition, you experience the following effect.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Ability Checks and Attacks Affected",
+							"entries": [
+								"You have {@variantrule Disadvantage|XPHB} on attack rolls and ability checks."
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Prone",
@@ -346,6 +782,9 @@
 					"page": 48
 				}
 			],
+			"reprintedAs": [
+				"Prone|XPHB"
+			],
 			"entries": [
 				{
 					"type": "list",
@@ -357,6 +796,35 @@
 				}
 			],
 			"hasFluffImages": true
+		},
+		{
+			"name": "Prone",
+			"source": "XPHB",
+			"page": 372,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"While you have the Prone condition, you experience the following effects.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Restricted Movement",
+							"entries": [
+								"Your only movement options are to {@variantrule Crawling|XPHB|crawl} or to spend an amount of movement equal to half your {@variantrule Speed|XPHB} (round down) to right yourself and thereby end the condition. If your {@variantrule Speed|XPHB} is 0, you can't right yourself."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Attacks Affected",
+							"entries": [
+								"You have {@variantrule Disadvantage|XPHB} on attack rolls. An attack roll against you has {@variantrule Advantage|XPHB} if the attacker is within 5 feet of you. Otherwise, that attack roll has {@variantrule Disadvantage|XPHB}."
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Restrained",
@@ -374,6 +842,9 @@
 					"page": 48
 				}
 			],
+			"reprintedAs": [
+				"Restrained|XPHB"
+			],
 			"entries": [
 				{
 					"type": "list",
@@ -385,6 +856,42 @@
 				}
 			],
 			"hasFluffImages": true
+		},
+		{
+			"name": "Restrained",
+			"source": "XPHB",
+			"page": 373,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"While you have the Restrained condition, you experience the following effects.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Speed 0",
+							"entries": [
+								"Your {@variantrule Speed|XPHB} is 0 and can't increase."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Attacks Affected",
+							"entries": [
+								"{@action Attack|XPHB} rolls against you have {@variantrule Advantage|XPHB}, and your attack rolls have {@variantrule Disadvantage|XPHB}."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Saving Throws Affected",
+							"entries": [
+								"You have {@variantrule Disadvantage|XPHB} on Dexterity {@variantrule Saving Throw|XPHB|saving throws}."
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Stunned",
@@ -402,6 +909,9 @@
 					"page": 48
 				}
 			],
+			"reprintedAs": [
+				"Stunned|XPHB"
+			],
 			"entries": [
 				{
 					"type": "list",
@@ -413,6 +923,42 @@
 				}
 			],
 			"hasFluffImages": true
+		},
+		{
+			"name": "Stunned",
+			"source": "XPHB",
+			"page": 376,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"While you have the Stunned condition, you experience the following effects.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Incapacitated",
+							"entries": [
+								"You have the {@condition Incapacitated|XPHB} condition."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Saving Throws Affected",
+							"entries": [
+								"You automatically fail Strength and Dexterity {@variantrule Saving Throw|XPHB|saving throws}."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Attacks Affected",
+							"entries": [
+								"{@action Attack|XPHB} rolls against you have {@variantrule Advantage|XPHB}."
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Unconscious",
@@ -430,6 +976,9 @@
 					"page": 48
 				}
 			],
+			"reprintedAs": [
+				"Unconscious|XPHB"
+			],
 			"entries": [
 				{
 					"type": "list",
@@ -443,6 +992,63 @@
 				}
 			],
 			"hasFluffImages": true
+		},
+		{
+			"name": "Unconscious",
+			"source": "XPHB",
+			"page": 376,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"While you have the Unconscious condition, you experience the following effects.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Inert",
+							"entries": [
+								"You have the {@condition Incapacitated|XPHB} and {@condition Prone|XPHB} conditions, and you drop whatever you're holding. When this condition ends, you remain {@condition Prone|XPHB}."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Speed 0",
+							"entries": [
+								"Your {@variantrule Speed|XPHB} is 0 and can't increase."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Attacks Affected",
+							"entries": [
+								"{@action Attack|XPHB} rolls against you have {@variantrule Advantage|XPHB}."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Saving Throws Affected",
+							"entries": [
+								"You automatically fail Strength and Dexterity {@variantrule Saving Throw|XPHB|saving throws}."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Automatic Critical Hits",
+							"entries": [
+								"Any attack roll that hits you is a {@variantrule Critical Hit|XPHB} if the attacker is within 5 feet of you."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Unaware",
+							"entries": [
+								"You're unaware of your surroundings."
+							]
+						}
+					]
+				}
+			]
 		}
 	],
 	"disease": [
@@ -489,12 +1095,60 @@
 			"source": "DMG",
 			"page": 257,
 			"srd": true,
+			"reprintedAs": [
+				"Cackle Fever|XDMG"
+			],
 			"entries": [
 				"This disease targets humanoids, although gnomes are strangely immune. While in the grips of this disease, victims frequently succumb to fits of mad laughter, giving the disease its common name and its morbid nickname: \"the shrieks.\"",
 				"Symptoms manifest {@dice 1d4} hours after infection and include fever and disorientation. The infected creature gains one level of {@condition exhaustion} that can't be removed until the disease is cured.",
 				"Any event that causes the infected creature great stress\u2014including entering combat, taking damage, experiencing fear, or having a nightmare\u2014forces the creature to make a {@dc 13} Constitution saving throw.",
 				"On a failed save, the creature takes 5 ({@damage 1d10}) psychic damage and becomes {@condition incapacitated} with mad laughter for 1 minute. The creature can repeat the saving throw at the end of each of its turns, ending the mad laughter and the {@condition incapacitated} condition on a success. Any humanoid creature that starts its turn within 10 feet of an infected creature in the throes of mad laughter must succeed on a {@dc 10} Constitution saving throw or also become infected with the disease. Once a creature succeeds on this save, it is immune to the mad laughter of that particular infected creature for 24 hours.",
 				"At the end of each long rest, an infected creature can make a {@dc 13} Constitution saving throw. On a successful save, the DC for this save and for the save to avoid an attack of mad laughter drops by {@dice 1d6}. When the saving throw DC drops to 0, the creature recovers from the disease. A creature that fails three of these saving throws gains a randomly determined form of {@variantrule Madness|DMG|indefinite madness}."
+			]
+		},
+		{
+			"name": "Cackle Fever",
+			"source": "XDMG",
+			"page": 61,
+			"srd52": true,
+			"type": "Magical Contagion",
+			"entries": [
+				"Cheaply made potions and elixirs are sometimes tainted by Cackle Fever, which affects Humanoids only (gnomes are strangely immune). A creature suffers the following effects {@dice 1d4} days after infection:",
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Fever",
+							"entry": "The creature gains 1 {@condition Exhaustion|XPHB} level, which lasts until the contagion ends on the creature."
+						},
+						{
+							"type": "item",
+							"name": "Uncontrollable Laughter",
+							"entry": "While the creature has the {@condition Exhaustion|XPHB} condition, the creature makes a {@dc 13} Constitution saving throw each time it takes damage other than Psychic damage. On a failed save, the creature takes 5 ({@damage 1d10}) Psychic damage and has the {@condition Incapacitated|XPHB} condition as it laughs uncontrollably. At the end of each of its turns, the creature repeats the save, ending the effect on itself on a success. After 1 minute, it succeeds automatically."
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Fighting the Contagion",
+							"entries": [
+								"At the end of each Long Rest, an infected creature makes a {@dc 13} Constitution saving throw. After the creature succeeds on three of these saves, the contagion ends on it, and the creature is immune to Cackle Fever for 1 year."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Spreading the Contagion",
+							"entries": [
+								"Any Humanoid (other than a gnome) that starts its turn within a 10-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} originating from a creature infected with Cackle Fever must succeed on a {@dc 10} Constitution saving throw or also become infected with the contagion. On a successful save, the Humanoid can't catch the contagion from that particular infected creature for the next 24 hours."
+							]
+						}
+					]
+				}
 			]
 		},
 		{
@@ -545,12 +1199,95 @@
 			]
 		},
 		{
+			"name": "Lichen Plague",
+			"source": "FRAiF",
+			"page": 98,
+			"type": "Magical Contagion",
+			"entries": [
+				"A Beast, Giant, Humanoid, or Monstrosity that comes into contact with bile lichen spores is at risk of contracting a horrible disease as the lichen takes root on its body and grows into its brain. A creature suffers the following effects {@dice 1d4} days after infection:",
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Skinroot",
+							"entry": "The contagion first appears as a patch of green-yellow lichen no larger than 1 square inch on a random area of the body. When it finishes a Long Rest, the infected creature must succeed on a {@dc 14} Constitution saving throw or gain 1 Exhaustion level as the lichen spreads toward the creature's head. This Exhaustion level lasts until the contagion ends on the creature."
+						},
+						{
+							"type": "item",
+							"name": "Mindroot",
+							"entry": "A Humanoid that dies while infected with Lichen Plague rises immediately as a {@creature Zombie|XMM} under the DM's control."
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Fighting the Contagion",
+							"entries": [
+								"When it finishes a Long Rest, an infected creature makes a {@dc 14} Constitution saving throw. If the creature succeeds on three of these saving throws, the contagion ends on the creature and the creature is immune to Lichen Plague forever. The successful saves don't need to be consecutive."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Spreading the Contagion",
+							"entries": [
+								"Any Beast, Giant, Humanoid, or Monstrosity that makes skin contact with the lichen on an infected creature must succeed on a {@dc 14} Constitution saving throw or be infected with Lichen Plague. On a successful save, the creature can't catch Lichen Plague for the next 24 hours."
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Mindfire",
 			"source": "PHB",
 			"page": 227,
 			"entries": [
 				"The creature's mind becomes feverish. The creature has disadvantage on Intelligence checks and Intelligence saving throws, and the creature behaves as if under the effects of the {@spell confusion} spell during combat.",
 				"{@note This disease can be inflicted with the {@spell contagion|PHB} spell.}"
+			]
+		},
+		{
+			"name": "Mudpox",
+			"source": "FRAiF",
+			"page": 98,
+			"type": "Magical Contagion",
+			"entries": [
+				"Contact with dead oozes from the Underdark mixed with snowmelt and mud has been making people sick. Any Beast or Humanoid that touches mud contaminated by Mudpox must succeed on a {@dc 12} Constitution saving throw or become infected, suffering the following effect:",
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Disrupted Digestion",
+							"entry": "Daily at dawn, the creature must succeed on a {@dc 12} Constitution saving throw or vomit up the food it ate the previous day, gaining 1 Exhaustion level. If the creature succeeds on this saving throw three consecutive times, the contagion ends."
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Fighting the Contagion",
+							"entries": [
+								"A {@spell Heal|XPHB} or {@spell Lesser Restoration|XPHB} spell ends the contagion immediately."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Spreading the Contagion",
+							"entries": [
+								"Any Humanoid that makes skin contact with a creature infected with Mudpox must succeed on a {@dc 12} Constitution saving throw or also become infected with the contagion. If the creature succeeds on this save, it can't catch the contagion from that particular infected creature for the next 24 hours."
+							]
+						}
+					]
+				}
 			]
 		},
 		{
@@ -587,12 +1324,107 @@
 			"source": "DMG",
 			"page": 257,
 			"srd": true,
+			"reprintedAs": [
+				"Sewer Plague|XDMG"
+			],
 			"entries": [
 				"Sewer plague is a generic term for a broad category of illnesses that incubate in sewers, refuse heaps, and stagnant swamps, and which are sometimes transmitted by creatures that dwell in those areas, such as rats and otyughs.",
 				"When a humanoid creature is bitten by a creature that carries the disease, or when it comes into contact with filth or offal contaminated by the disease, the creature must succeed on a {@dc 11} Constitution saving throw or become infected.",
 				"It takes {@dice 1d4} days for sewer plague's symptoms to manifest in an infected creature. Symptoms include fatigue and cramps. The infected creature suffers one level of {@condition exhaustion}, and it regains only half the normal number of hit points from spending Hit Dice and no hit points from finishing a long rest.",
 				"At the end of each long rest, an infected creature must make a {@dc 11} Constitution saving throw. On a failed save, the character gains one level of {@condition exhaustion}.",
 				"On a successful save, the character's {@condition exhaustion} level decreases by one level. If a successful saving throw reduces the infected creature's level of {@condition exhaustion} below 1, the creature recovers from the disease."
+			]
+		},
+		{
+			"name": "Sewer Plague",
+			"source": "XDMG",
+			"page": 61,
+			"srd52": true,
+			"type": "Magical Contagion",
+			"entries": [
+				"Fouled potions and alchemical waste can give rise to Sewer Plague, which incubates in sewers and refuse heaps and is sometimes transmitted by creatures that dwell in such areas, including otyughs and rats. Any Humanoid that is wounded by a creature that carries the contagion or that comes into contact with contaminated filth or offal must succeed on a {@dc 11} Constitution saving throw or become infected with Sewer Plague. A creature suffers the following effects {@dice 1d4} days after infection:",
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Fatigue",
+							"entry": "The creature gains 1 {@condition Exhaustion|XPHB} level."
+						},
+						{
+							"type": "item",
+							"name": "Weakness",
+							"entry": "While the creature has any Exhaustion levels, it regains only half the normal number of Hit Points from spending Hit Point Dice."
+						},
+						{
+							"type": "item",
+							"name": "Restlessness",
+							"entry": "While the creature has any Exhaustion levels, finishing a Long Rest neither restores lost Hit Points nor reduces the creature's Exhaustion level."
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Fighting the Contagion",
+							"entries": [
+								"Daily at dawn, an infected creature makes a {@dc 11} Constitution saving throw. On a failed save, the creature gains 1 {@condition Exhaustion|XPHB} level as its fatigue worsens. On a successful save, the creature's Exhaustion level decreases by 1. If the creature's Exhaustion level is reduced to 0, the contagion ends on the creature."
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Shaking Plague",
+			"source": "FRAiF",
+			"page": 70,
+			"type": "Magical Contagion",
+			"entries": [
+				"Magical experiments gone awry gave rise to Shaking Plague, which affects Humanoids. A creature suffers the following effects {@dice 1d4} days after infection:",
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Fatigue",
+							"entry": "The creature gains 1 {@condition Exhaustion|XPHB} level. While the creature has any {@condition Exhaustion|XPHB} levels, finishing a {@variantrule Long Rest|XPHB} doesn't reduce the creature's {@condition Exhaustion|XPHB} level."
+						},
+						{
+							"type": "item",
+							"name": "Pus Boils",
+							"entry": "While the creature has any {@condition Exhaustion|XPHB} levels, its skin is covered in pus-filled boils."
+						},
+						{
+							"type": "item",
+							"name": "Shaking",
+							"entry": "While the creature has any {@condition Exhaustion|XPHB} levels, magic-dampening tremors afflict it. The creature has {@variantrule Disadvantage|XPHB} on Dexterity checks and saving throws, and whenever the creature casts a spell with a Somatic component, it must succeed on a {@dc 11} Constitution saving throw, or the spell dissipates with no effect and the action, {@variantrule Bonus Action|XPHB}, or {@variantrule Reaction|XPHB} used to cast it is wasted. If that spell was cast with a spell slot, that slot isn't expended."
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Fighting the Contagion",
+							"entries": [
+								"Daily at dawn, an infected creature makes a {@dc 11} Constitution saving throw. On a failed save, the creature gains 1 {@condition Exhaustion|XPHB} level as its fatigue worsens. On a successful save, the creature's {@condition Exhaustion|XPHB} level decreases by 1. If the creature's {@condition Exhaustion|XPHB} level is reduced to 0, the contagion ends on the creature."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Spreading the Contagion",
+							"entries": [
+								"Any Humanoid that makes skin contact with a creature infected with Shaking Plague must succeed on a {@dc 11} Constitution saving throw or also become infected with the contagion. On a successful save, the Humanoid can't catch the contagion from that particular infected creature for the next 24 hours."
+							]
+						}
+					]
+				}
 			]
 		},
 		{
@@ -611,10 +1443,42 @@
 			"source": "DMG",
 			"page": 257,
 			"srd": true,
+			"reprintedAs": [
+				"Sight Rot|XDMG"
+			],
 			"entries": [
 				"This painful infection causes bleeding from the eyes and eventually blinds the victim.",
 				"A beast or humanoid that drinks water tainted by sight rot must succeed on a {@dc 15} Constitution saving throw or become infected. One day after infection, the creature's vision starts to become blurry. The creature takes a -1 penalty to attack rolls and ability checks that rely on sight. At the end of each long rest after the symptoms appear, the penalty worsens by 1. When it reaches -5, the victim is {@condition blinded} until its sight is restored by magic such as {@spell lesser restoration} or {@spell heal}.",
 				"Sight rot can be cured using a rare flower called Eyebright, which grows in some swamps. Given an hour, a character who has proficiency with an {@item herbalism kit|phb} can turn the flower into one dose of ointment. Applied to the eyes before a long rest, one dose of it prevents the disease from worsening after that rest. After three doses, the ointment cures the disease entirely."
+			]
+		},
+		{
+			"name": "Sight Rot",
+			"source": "XDMG",
+			"page": 61,
+			"srd52": true,
+			"type": "Magical Contagion",
+			"entries": [
+				"Any Beast or Humanoid that drinks water tainted by Sight Rot must succeed on a {@dc 15} Constitution saving throw or have the {@condition Blinded|XPHB} condition until the contagion ends.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Fighting the Contagion",
+							"entries": [
+								"Magic such as a {@spell Heal|XPHB} or {@spell Lesser Restoration|XPHB} spell ends the contagion immediately. A character who is proficient with an {@item Herbalism Kit|XPHB} can use it to create one dose of nonmagical ointment, which takes 1 hour. When applied to the eyes of a creature suffering from Sight Rot, the ointment suppresses the contagion on that creature for 24 hours. If the contagion is suppressed in this way for a total of 72 hours (requiring three doses and applications of the ointment), the contagion ends on the creature."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Spreading the Contagion",
+							"entries": [
+								"Any Humanoid that makes skin contact with a creature infected with Sight Rot must succeed on a {@dc 15} Constitution saving throw or also become infected with the contagion. On a successful save, the Humanoid can't catch the contagion from that particular infected creature for the next 24 hours."
+							]
+						}
+					]
+				}
 			]
 		},
 		{
@@ -693,6 +1557,50 @@
 			]
 		},
 		{
+			"name": "The Rusting",
+			"source": "FRAiF",
+			"page": 165,
+			"type": "Magical Contagion",
+			"entries": [
+				"The Rusting manifests as a thin, iron coating that grows over a victim's body. When exposed to moisture, this iron skin corrodes into a rust-colored plaque. As the Rusting covers the victim, the victim eventually transforms into a type of creature known as a Rusted (see {@book chapter 9|FRAiF|9}).",
+				"Any creature that is wounded by a Rusted creature or spends 1 hour in an area where the Rusting has manifested makes a {@dc 10} Constitution saving throw. Constructs and Undead automatically succeed on this save. On a failed save, the creature is afflicted by the Rusting and suffers the following effects:",
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Curse",
+							"entry": "The creature gains 1 {@condition Exhaustion|XPHB} level and is cursed. While the creature is cursed, finishing a {@variantrule Long Rest|XPHB} doesn't reduce the creature's {@condition Exhaustion|XPHB} level."
+						},
+						{
+							"type": "item",
+							"name": "Plated Joints",
+							"entry": "The creature's {@variantrule Speed|XPHB} is reduced by 5 feet."
+						},
+						{
+							"type": "item",
+							"name": "Rusted Fate",
+							"entry": "When a cursed creature's {@condition Exhaustion|XPHB} level reaches 6, it doesn't die. Instead, the creature transforms into a Rusted version of its former self; its creature type becomes Construct, and it gains {@variantrule Immunity|XPHB} to Poison damage and the {@condition Exhaustion|XPHB}, {@condition Petrified|XPHB}, and {@condition Poisoned|XPHB} conditions. The curse then ends for that creature."
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Fighting the Contagion",
+							"entries": [
+								"Daily at dawn, an afflicted creature makes a {@dc 10} Constitution saving throw. On a failed save, the creature gains 1 {@condition Exhaustion|XPHB} level as more iron coats its skin. On a successful save, the creature's {@condition Exhaustion|XPHB} level decreases by 1. If the creature's {@condition Exhaustion|XPHB} level is reduced to 0, the contagion ends on the creature.",
+								"Removing the curse immediately ends the contagion for a creature."
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Throat Leeches",
 			"source": "ToA",
 			"page": 40,
@@ -704,11 +1612,24 @@
 	],
 	"status": [
 		{
+			"name": "Bloodied",
+			"source": "XPHB",
+			"page": 362,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"A creature is Bloodied while it has half its {@variantrule Hit Points|XPHB} or fewer remaining."
+			]
+		},
+		{
 			"name": "Concentration",
 			"source": "PHB",
 			"page": 203,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Concentration|XPHB"
+			],
 			"entries": [
 				"Some spells require you to maintain {@status concentration} in order to keep their magic active. If you lose {@status concentration}, such a spell ends.",
 				"If a spell must be maintained with {@status concentration}, that fact appears in its Duration entry, and the spell specifies how long you can concentrate on it. You can end {@status concentration} at any time (no action required).",
@@ -743,15 +1664,64 @@
 			]
 		},
 		{
+			"name": "Concentration",
+			"source": "XPHB",
+			"page": 363,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"Some spells and other effects require Concentration to remain active, as specified in their descriptions. If the effect's creator loses Concentration, the effect ends. If the effect has a maximum duration, the effect's description specifies how long the creator can concentrate on it: up to 1 minute, 1 hour, or some other duration. The creator can end Concentration at any time (no action required). The following factors break Concentration.",
+				{
+					"type": "entries",
+					"entries": [
+						{
+							"type": "entries",
+							"name": "Another Concentration Effect",
+							"entries": [
+								"You lose Concentration on an effect the moment you start casting a spell that requires Concentration or activate another effect that requires Concentration."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Damage",
+							"entries": [
+								"If you take damage, you must succeed on a Constitution {@variantrule Saving Throw|XPHB|saving throw} to maintain Concentration. The DC equals 10 or half the damage taken (round down), whichever number is higher, up to a maximum DC of 30."
+							]
+						},
+						{
+							"type": "entries",
+							"name": "Incapacitated or Dead",
+							"entries": [
+								"Your Concentration ends if you have the {@condition Incapacitated|XPHB} condition or you die."
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Surprised",
 			"source": "PHB",
 			"page": 189,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Surprised|XPHB"
+			],
 			"entries": [
 				"A band of adventurers sneaks up on a bandit camp, springing from the trees to attack them. A {@creature gelatinous cube} glides down a dungeon passage, unnoticed by the adventurers until the cube engulfs one of them. In these situations, one side of the battle gains surprise over the other.",
 				"The DM determines who might be surprised. If neither side tries to be stealthy, they automatically notice each other. Otherwise, the DM compares the Dexterity ({@skill Stealth}) checks of anyone hiding with the passive Wisdom ({@skill Perception}) score of each creature on the opposing side. Any character or monster that doesn't notice a threat is {@status surprised} at the start of the encounter.",
 				"If you're surprised, you can't move or take an action on your first turn of the combat, and you can't take a reaction until that turn ends. A member of a group can be {@status surprised} even if the other members aren't."
+			]
+		},
+		{
+			"name": "Surprised",
+			"source": "XPHB",
+			"page": 376,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"If a creature is caught unawares by the start of combat, that creature is surprised, which causes it to have {@variantrule Disadvantage|XPHB} on its {@variantrule Initiative|XPHB} roll."
 			]
 		}
 	]

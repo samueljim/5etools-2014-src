@@ -9,8 +9,13 @@ class FeatsSublistManager extends SublistManager {
 				colStyle: "",
 			}),
 			new SublistCellTemplate({
+				name: "Category",
+				css: "ve-col-2 ve-px-1 ve-text-center",
+				colStyle: "",
+			}),
+			new SublistCellTemplate({
 				name: "Ability",
-				css: "ve-col-4 ve-px-1",
+				css: "ve-col-2 ve-px-1",
 				colStyle: "",
 			}),
 			new SublistCellTemplate({
@@ -22,7 +27,12 @@ class FeatsSublistManager extends SublistManager {
 	}
 
 	pGetSublistItem (it, hash) {
-		const cellsText = [it.name, it._slAbility, it._slPrereq];
+		const cellsText = [
+			it.name,
+			new SublistCell({title: it.category ? Parser.featCategoryToFull(it.category) : null, text: it.category || "\u2014"}),
+			it._slAbility,
+			it._slPrereq,
+		];
 
 		const ele = veT`<div class="ve-lst__row ve-lst__row--sublist ve-flex-col">
 			<a href="#${hash}" class="ve-lst__row-border ve-lst__row-inner">
@@ -38,6 +48,7 @@ class FeatsSublistManager extends SublistManager {
 			name: it.name,
 			values: {
 				...ListItem.getCommonValues(it),
+				category: it.category || "Other",
 				ability: it._slAbility,
 				prerequisite: it._slPrereq,
 			},
@@ -85,8 +96,9 @@ class FeatsPage extends ListPage {
 			isExcluded,
 			html: `<a href="#${hash}" class="ve-lst__row-border ve-lst__row-inner">
 				<span class="ve-col-0-3 ve-px-0 ve-flex-vh-center ve-lst__btn-toggle-expand ve-self-flex-stretch ve-no-select">[+]</span>
-				<span class="ve-bold ve-col-3-5 ve-px-1">${feat.name}</span>
-				<span class="ve-col-3-5 ve-px-1 ${feat._slAbility === VeCt.STR_NONE ? "ve-italic " : ""}">${feat._slAbility}</span>
+				<span class="ve-bold ve-col-3-2 ve-px-1">${feat.name}</span>
+				<span class="ve-col-1-3 ve-px-1 ve-text-center ${feat.category == null ? "ve-italic" : ""}" ${feat.category ? `title="${Parser.featCategoryToFull(feat.category).qq()}"` : ""}>${feat.category || "\u2014"}</span>
+				<span class="ve-col-2-5 ve-px-1 ${feat._slAbility === VeCt.STR_NONE ? "ve-italic " : ""}">${feat._slAbility}</span>
 				<span class="ve-col-3 ve-px-1 ${feat._slPrereq === VeCt.STR_NONE ? "ve-italic " : ""}">${feat._slPrereq}</span>
 				<span class="ve-col-1-7 ve-text-center ${Parser.sourceJsonToSourceClassname(feat.source)} ve-pl-1 ve-pr-0" title="${Parser.sourceJsonToFull(feat.source)}">${source}</span>
 			</a>
@@ -103,6 +115,7 @@ class FeatsPage extends ListPage {
 			values: {
 				source,
 				...ListItem.getCommonValues(feat),
+				category: feat.category || "Other",
 				ability: feat._slAbility,
 				prerequisite: feat._slPrereq,
 			},

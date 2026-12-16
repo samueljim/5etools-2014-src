@@ -203,6 +203,13 @@ class DataTypeLoaderCharoption extends DataTypeLoaderSingleSource {
 	_filename = "charcreationoptions.json";
 }
 
+class DataTypeLoaderBastion extends DataTypeLoaderSingleSource {
+	static PROPS = ["facility"];
+	static PAGE = UrlUtil.PG_BASTIONS;
+
+	_filename = "bastions.json";
+}
+
 class DataTypeLoaderTrapHazard extends DataTypeLoaderSingleSource {
 	static PROPS = ["trap", "hazard"];
 	static PAGE = UrlUtil.PG_TRAPS_HAZARDS;
@@ -355,6 +362,14 @@ class DataTypeLoaderCharoptionFluff extends DataTypeLoaderSingleSource {
 	static IS_FLUFF = true;
 
 	_filename = "fluff-charcreationoptions.json";
+}
+
+class DataTypeLoaderBastionFluff extends DataTypeLoaderSingleSource {
+	static PROPS = ["facilityFluff"];
+	static PAGE = UrlUtil.PG_BASTIONS;
+	static IS_FLUFF = true;
+
+	_filename = "fluff-bastions.json";
 }
 
 class DataTypeLoaderRecipeFluff extends DataTypeLoaderSingleSource {
@@ -1216,6 +1231,7 @@ export class DataLoader {
 		"language": UrlUtil.PG_LANGUAGES,
 		"recipe": UrlUtil.PG_RECIPES,
 		"crochetPattern": UrlUtil.PG_HOMECRAFTS,
+		"facility": UrlUtil.PG_BASTIONS,
 		"classFeature": UrlUtil.PG_CLASS_SUBCLASS_FEATURES,
 		"subclassFeature": UrlUtil.PG_CLASS_SUBCLASS_FEATURES,
 		"reference": UrlUtil.PG_QUICKREF,
@@ -1301,6 +1317,7 @@ export class DataLoader {
 		DataTypeLoaderOptionalfeature.register({fnRegister});
 		DataTypeLoaderReward.register({fnRegister});
 		DataTypeLoaderCharoption.register({fnRegister});
+		DataTypeLoaderBastion.register({fnRegister});
 
 		DataTypeLoaderTrapHazard.register({fnRegister});
 		DataTypeLoaderCultBoon.register({fnRegister});
@@ -1330,6 +1347,7 @@ export class DataLoader {
 		DataTypeLoaderVehicleFluff.register({fnRegister});
 		DataTypeLoaderObjectFluff.register({fnRegister});
 		DataTypeLoaderCharoptionFluff.register({fnRegister});
+		DataTypeLoaderBastionFluff.register({fnRegister});
 		DataTypeLoaderRecipeFluff.register({fnRegister});
 		DataTypeLoaderCrochetPatternFluff.register({fnRegister});
 

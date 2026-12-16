@@ -487,7 +487,7 @@
 				}
 			],
 			"seeAlsoItem": [
-				"bag of holding|dmg"
+				"bag of holding|xdmg"
 			],
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1559,7 +1559,7 @@
 				}
 			],
 			"seeAlsoCreature": [
-				"beholder|mm"
+				"beholder|xmm"
 			],
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -1876,7 +1876,7 @@
 				}
 			],
 			"seeAlsoItem": [
-				"bracers of archery|dmg"
+				"bracers of archery|xdmg"
 			],
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -4570,7 +4570,7 @@
 				}
 			],
 			"seeAlsoCreature": [
-				"displacer beast|mm"
+				"displacer beast|xmm"
 			],
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -5585,9 +5585,9 @@
 				}
 			],
 			"seeAlsoItem": [
-				"eye and hand of vecna|dmg",
-				"hand of vecna|dmg",
-				"eye of vecna|dmg"
+				"eye and hand of vecna|xdmg",
+				"hand of vecna|xdmg",
+				"eye of vecna|xdmg"
 			],
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -6378,7 +6378,7 @@
 				}
 			],
 			"seeAlsoCreature": [
-				"gelatinous cube|mm"
+				"gelatinous cube|xmm"
 			],
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -6706,7 +6706,7 @@
 				}
 			],
 			"seeAlsoItem": [
-				"gloves of missile snaring|dmg"
+				"gloves of missile snaring|xdmg"
 			],
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -7336,7 +7336,7 @@
 				}
 			],
 			"seeAlsoItem": [
-				"mantle of spell resistance|dmg"
+				"mantle of spell resistance|xdmg"
 			],
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -8220,7 +8220,7 @@
 				}
 			],
 			"seeAlsoCreature": [
-				"mimic|mm"
+				"mimic|xmm"
 			],
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -9227,7 +9227,7 @@
 				}
 			],
 			"seeAlsoCreature": [
-				"mind flayer|mm"
+				"mind flayer|xmm"
 			],
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -10926,7 +10926,7 @@
 				}
 			],
 			"seeAlsoCreature": [
-				"owlbear|mm"
+				"owlbear|xmm"
 			],
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -11618,7 +11618,7 @@
 				}
 			],
 			"seeAlsoCreature": [
-				"purple worm|mm"
+				"purple worm|xmm"
 			],
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -11884,7 +11884,7 @@
 				}
 			],
 			"seeAlsoItem": [
-				"quiver of ehlonna|dmg"
+				"quiver of ehlonna|xdmg"
 			],
 			"hasFluff": true,
 			"hasFluffImages": true
@@ -14511,7 +14511,7 @@
 				}
 			],
 			"seeAlsoCreature": [
-				"adult red dragon|mm"
+				"adult red dragon|xmm"
 			],
 			"hasFluff": true,
 			"hasFluffImages": true

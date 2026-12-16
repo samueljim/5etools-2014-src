@@ -14,6 +14,9 @@
 				"SKT",
 				"ToA"
 			],
+			"reprintedAs": [
+				"Aarakocra Skirmisher|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -126,6 +129,9 @@
 				"ToA",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Aboleth|XMM"
 			],
 			"size": [
 				"L"
@@ -310,6 +316,9 @@
 				"SKT",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Abominable Yeti|XMM"
+			],
 			"size": [
 				"H"
 			],
@@ -474,6 +483,9 @@
 				"ToR",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Priest Acolyte|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -597,6 +609,9 @@
 				"PotA",
 				"QftIS",
 				"RoT"
+			],
+			"reprintedAs": [
+				"Adult Black Dragon|XMM"
 			],
 			"size": [
 				"H"
@@ -876,6 +891,9 @@
 				"SatO",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Dracolich|XMM"
+			],
 			"size": [
 				"H"
 			],
@@ -1092,6 +1110,9 @@
 				"MOT",
 				"RoT",
 				"SKT"
+			],
+			"reprintedAs": [
+				"Adult Blue Dragon|XMM"
 			],
 			"size": [
 				"H"
@@ -1372,6 +1393,9 @@
 			"srd": true,
 			"referenceSources": [
 				"GoS"
+			],
+			"reprintedAs": [
+				"Adult Brass Dragon|XMM"
 			],
 			"size": [
 				"H"
@@ -1686,6 +1710,9 @@
 				"SDW",
 				"SKT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Adult Bronze Dragon|XMM"
 			],
 			"size": [
 				"H"
@@ -2004,6 +2031,9 @@
 				"SatO",
 				"ToFW"
 			],
+			"reprintedAs": [
+				"Adult Copper Dragon|XMM"
+			],
 			"size": [
 				"H"
 			],
@@ -2303,6 +2333,9 @@
 				"GoS",
 				"JttRC",
 				"WDH"
+			],
+			"reprintedAs": [
+				"Adult Gold Dragon|XMM"
 			],
 			"size": [
 				"H"
@@ -2624,6 +2657,9 @@
 				"GoS",
 				"RoT"
 			],
+			"reprintedAs": [
+				"Adult Green Dragon|XMM"
+			],
 			"size": [
 				"H"
 			],
@@ -2922,6 +2958,9 @@
 				"TftYP-AtG",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Adult Red Dragon|XMM"
+			],
 			"size": [
 				"H"
 			],
@@ -3203,6 +3242,9 @@
 				"GoS",
 				"SKT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Adult Silver Dragon|XMM"
 			],
 			"size": [
 				"H"
@@ -3515,6 +3557,9 @@
 				"SKT",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Adult White Dragon|XMM"
+			],
 			"size": [
 				"H"
 			],
@@ -3823,6 +3868,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Air Elemental|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -3961,6 +4009,9 @@
 				"WDH",
 				"XMtS"
 			],
+			"reprintedAs": [
+				"Allosaurus|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -4051,6 +4102,9 @@
 			"source": "MM",
 			"page": 87,
 			"srd": true,
+			"reprintedAs": [
+				"Ancient Black Dragon|XMM"
+			],
 			"size": [
 				"G"
 			],
@@ -4332,6 +4386,9 @@
 				"SKT",
 				"TCE"
 			],
+			"reprintedAs": [
+				"Ancient Blue Dragon|XMM"
+			],
 			"size": [
 				"G"
 			],
@@ -4612,6 +4669,9 @@
 			"referenceSources": [
 				"CRCotN",
 				"JttRC"
+			],
+			"reprintedAs": [
+				"Ancient Brass Dragon|XMM"
 			],
 			"size": [
 				"G"
@@ -4927,6 +4987,9 @@
 			"referenceSources": [
 				"GoS"
 			],
+			"reprintedAs": [
+				"Ancient Bronze Dragon|XMM"
+			],
 			"size": [
 				"G"
 			],
@@ -5241,6 +5304,9 @@
 			"referenceSources": [
 				"BGDIA"
 			],
+			"reprintedAs": [
+				"Ancient Copper Dragon|XMM"
+			],
 			"size": [
 				"G"
 			],
@@ -5545,6 +5611,9 @@
 			"srd": true,
 			"referenceSources": [
 				"SatO"
+			],
+			"reprintedAs": [
+				"Ancient Gold Dragon|XMM"
 			],
 			"size": [
 				"G"
@@ -5865,6 +5934,9 @@
 				"DIP",
 				"SKT"
 			],
+			"reprintedAs": [
+				"Ancient Green Dragon|XMM"
+			],
 			"size": [
 				"G"
 			],
@@ -6156,6 +6228,9 @@
 				"TCE",
 				"VEoR"
 			],
+			"reprintedAs": [
+				"Ancient Red Dragon|XMM"
+			],
 			"size": [
 				"G"
 			],
@@ -6435,6 +6510,9 @@
 			"srd": true,
 			"referenceSources": [
 				"SatO"
+			],
+			"reprintedAs": [
+				"Ancient Silver Dragon|XMM"
 			],
 			"size": [
 				"G"
@@ -6743,6 +6821,9 @@
 				"IDRotF",
 				"SKT"
 			],
+			"reprintedAs": [
+				"Ancient White Dragon|XMM"
+			],
 			"size": [
 				"G"
 			],
@@ -7029,6 +7110,9 @@
 				"EGW",
 				"MOT",
 				"SatO"
+			],
+			"reprintedAs": [
+				"Sphinx of Valor|XMM"
 			],
 			"size": [
 				"L"
@@ -7335,6 +7419,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Animated Armor|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -7451,6 +7538,9 @@
 				"SCC-HfMT",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Ankheg|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -7547,6 +7637,9 @@
 				"ToA",
 				"TTP"
 			],
+			"reprintedAs": [
+				"Ankylosaurus|XMM"
+			],
 			"size": [
 				"H"
 			],
@@ -7622,6 +7715,9 @@
 				"TftYP-AtG",
 				"ToA",
 				"WDH"
+			],
+			"reprintedAs": [
+				"Ape|XMM"
 			],
 			"size": [
 				"M"
@@ -7708,6 +7804,9 @@
 				"TCE",
 				"ToA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Arcanaloth|XMM"
 			],
 			"size": [
 				"M"
@@ -8022,6 +8121,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Archmage|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -8300,6 +8402,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Assassin|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -8453,6 +8558,9 @@
 				"WDMM",
 				"XMtS"
 			],
+			"reprintedAs": [
+				"Awakened Shrub|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -8545,6 +8653,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Awakened Tree|XMM"
+			],
 			"size": [
 				"H"
 			],
@@ -8635,6 +8746,9 @@
 				"TTP",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Axe Beak|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -8692,9 +8806,13 @@
 			"srd": true,
 			"referenceSources": [
 				"CoA",
+				"FRAiF",
 				"KftGV",
 				"PotA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Azer Sentinel|XMM"
 			],
 			"size": [
 				"M"
@@ -8811,6 +8929,9 @@
 				"TTP",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Baboon|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -8882,6 +9003,9 @@
 			"referenceSources": [
 				"QftIS",
 				"WBtW"
+			],
+			"reprintedAs": [
+				"Badger|XMM"
 			],
 			"size": [
 				"T"
@@ -8965,6 +9089,9 @@
 				"OotA",
 				"TCE",
 				"ToFW"
+			],
+			"reprintedAs": [
+				"Balor|XMM"
 			],
 			"size": [
 				"H"
@@ -9188,6 +9315,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Bandit|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -9324,6 +9454,9 @@
 				"ToR",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Bandit Captain|XMM"
 			],
 			"size": [
 				"M"
@@ -9468,6 +9601,9 @@
 				"TCE",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Banshee|XMM"
 			],
 			"size": [
 				"M"
@@ -9626,6 +9762,9 @@
 				"VEoR",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Barbed Devil|XMM"
 			],
 			"size": [
 				"M"
@@ -9809,6 +9948,9 @@
 				"VEoR",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Barlgura|XMM"
 			],
 			"size": [
 				"L"
@@ -10002,6 +10144,9 @@
 				"ToA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Basilisk|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -10097,6 +10242,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Bat|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -10185,6 +10333,9 @@
 				"ToA",
 				"VEoR",
 				"WDH"
+			],
+			"reprintedAs": [
+				"Bearded Devil|XMM"
 			],
 			"size": [
 				"M"
@@ -10370,6 +10521,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Behir|XMM"
+			],
 			"size": [
 				"H"
 			],
@@ -10517,6 +10671,9 @@
 				"ToFW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Beholder|XMM"
 			],
 			"size": [
 				"L"
@@ -10810,6 +10967,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Beholder Zombie|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -10983,6 +11143,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Berserker|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -11095,6 +11258,9 @@
 				"ToFW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Black Bear|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -11191,6 +11357,9 @@
 				"TftYP",
 				"TftYP-DiT",
 				"VEoR"
+			],
+			"reprintedAs": [
+				"Black Dragon Wyrmling|XMM"
 			],
 			"size": [
 				"M"
@@ -11407,6 +11576,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Black Pudding|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -11528,6 +11700,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Blink Dog|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -11626,6 +11801,9 @@
 				"SKT",
 				"TTP"
 			],
+			"reprintedAs": [
+				"Blood Hawk|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -11713,6 +11891,9 @@
 			"referenceSources": [
 				"DoSI",
 				"MOT"
+			],
+			"reprintedAs": [
+				"Blue Dragon Wyrmling|XMM"
 			],
 			"size": [
 				"M"
@@ -11914,6 +12095,9 @@
 				"SCC-TMM",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Blue Slaad|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -12065,6 +12249,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Boar|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -12161,6 +12348,9 @@
 				"SatO",
 				"ToA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Bone Devil|XMM"
 			],
 			"size": [
 				"L"
@@ -12354,6 +12544,9 @@
 				"ToA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Bone Naga|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -12495,6 +12688,9 @@
 				"ToA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Bone Naga|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -12635,6 +12831,9 @@
 			"srd": true,
 			"referenceSources": [
 				"OoW"
+			],
+			"reprintedAs": [
+				"Brass Dragon Wyrmling|XMM"
 			],
 			"size": [
 				"M"
@@ -12855,6 +13054,9 @@
 			"srd": true,
 			"referenceSources": [
 				"DoSI"
+			],
+			"reprintedAs": [
+				"Bronze Dragon Wyrmling|XMM"
 			],
 			"size": [
 				"M"
@@ -13093,6 +13295,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Brown Bear|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -13210,6 +13415,9 @@
 				"WBtW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Bugbear Warrior|XMM"
 			],
 			"size": [
 				"M"
@@ -13477,6 +13685,9 @@
 				"SKT",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Bulette|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -13578,6 +13789,9 @@
 				"US",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Bullywug Warrior|XMM"
 			],
 			"size": [
 				"M"
@@ -13714,6 +13928,9 @@
 				"KftGV",
 				"SKT",
 				"ToFW"
+			],
+			"reprintedAs": [
+				"Cambion|XMM"
 			],
 			"size": [
 				"M"
@@ -14020,6 +14237,9 @@
 				"GoS",
 				"QftIS"
 			],
+			"reprintedAs": [
+				"Camel|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -14086,6 +14306,9 @@
 				"TTP",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Carrion Crawler|XMM"
 			],
 			"size": [
 				"L"
@@ -14215,6 +14438,9 @@
 				"WBtW",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Cat|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -14292,6 +14518,9 @@
 				"TftYP",
 				"TftYP-AtG",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Polar Bear|XMM"
 			],
 			"size": [
 				"L"
@@ -14400,6 +14629,9 @@
 				"TftYP",
 				"TftYP-AtG",
 				"WBtW"
+			],
+			"reprintedAs": [
+				"Centaur Trooper|XMM"
 			],
 			"size": [
 				"L"
@@ -14518,6 +14750,9 @@
 				"CoA",
 				"PaBTSO",
 				"WDH"
+			],
+			"reprintedAs": [
+				"Chain Devil|XMM"
 			],
 			"size": [
 				"M"
@@ -14680,6 +14915,9 @@
 				"QftIS",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Chasme|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -14839,6 +15077,9 @@
 				"TftYP-AtG",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Chimera|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -14967,6 +15208,9 @@
 				"QftIS",
 				"RoT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Chuul|XMM"
 			],
 			"size": [
 				"L"
@@ -15108,6 +15352,9 @@
 				"TftYP-DiT",
 				"ToA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Clay Golem|XMM"
 			],
 			"size": [
 				"L"
@@ -15273,6 +15520,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Cloaker|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -15425,6 +15675,9 @@
 				"TftYP",
 				"TftYP-AtG",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Cloud Giant|XMM"
 			],
 			"size": [
 				"H"
@@ -15631,6 +15884,9 @@
 				"TftYP-DiT",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Cockatrice|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -15756,6 +16012,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Commoner|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -15845,6 +16104,9 @@
 				"ToA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Constrictor Snake|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -15922,6 +16184,9 @@
 			"source": "MM",
 			"page": 111,
 			"srd": true,
+			"reprintedAs": [
+				"Copper Dragon Wyrmling|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -16139,6 +16404,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Couatl|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -16330,6 +16598,9 @@
 				"TTP",
 				"VEoR"
 			],
+			"reprintedAs": [
+				"Crab|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -16425,6 +16696,9 @@
 				"SCC-ARiR",
 				"ToA",
 				"WDH"
+			],
+			"reprintedAs": [
+				"Crawling Claw|XMM"
 			],
 			"size": [
 				"T"
@@ -16528,6 +16802,9 @@
 				"ToA",
 				"US",
 				"WBtW"
+			],
+			"reprintedAs": [
+				"Crocodile|XMM"
 			],
 			"size": [
 				"L"
@@ -16644,6 +16921,9 @@
 				"WDH",
 				"WDMM",
 				"XMtS"
+			],
+			"reprintedAs": [
+				"Cultist Fanatic|XMM"
 			],
 			"size": [
 				"M"
@@ -16843,6 +17123,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Cultist|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -16958,6 +17241,9 @@
 				"VEoR",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Cyclops Sentry|XMM"
+			],
 			"size": [
 				"H"
 			],
@@ -17072,6 +17358,9 @@
 				"TCE",
 				"ToA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Dao|XMM"
 			],
 			"size": [
 				"L"
@@ -17332,6 +17621,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Darkmantle|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -17437,6 +17729,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Death Dog|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -17541,6 +17836,9 @@
 				"TCE",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Death Knight|XMM"
 			],
 			"size": [
 				"M"
@@ -17762,6 +18060,9 @@
 				"TCE",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Death Slaad|XMM"
 			],
 			"size": [
 				"M"
@@ -17985,6 +18286,9 @@
 				"SatO",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Death Tyrant|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -18207,6 +18511,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Scout|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -18370,6 +18677,9 @@
 				"DIP",
 				"HotDQ"
 			],
+			"reprintedAs": [
+				"Deer|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -18434,6 +18744,9 @@
 				"TftYP-ToH",
 				"ToFW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Demilich|XMM"
 			],
 			"size": [
 				"T"
@@ -18694,6 +19007,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Deva|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -18874,6 +19190,9 @@
 				"TftYP-TFoF",
 				"ToFW"
 			],
+			"reprintedAs": [
+				"Dire Wolf|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -18974,6 +19293,9 @@
 				"WBtW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Displacer Beast|XMM"
 			],
 			"size": [
 				"L"
@@ -19081,6 +19403,9 @@
 				"SatO",
 				"SCC-TMM",
 				"TCE"
+			],
+			"reprintedAs": [
+				"Djinni|XMM"
 			],
 			"size": [
 				"L"
@@ -19351,6 +19676,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Doppelganger|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -19481,6 +19809,9 @@
 				"SKT",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Draft Horse|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -19543,6 +19874,9 @@
 				"MOT",
 				"PotA",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Dragon Turtle|XMM"
 			],
 			"size": [
 				"G"
@@ -19693,6 +20027,9 @@
 				"SatO",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Dretch|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -19816,6 +20153,9 @@
 				"SatO",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Drider|XMM"
 			],
 			"size": [
 				"L"
@@ -20076,6 +20416,10 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Priest Acolyte|XMM",
+				"Drow of Lolth|FRAiF"
+			],
 			"size": [
 				"M"
 			],
@@ -20290,6 +20634,10 @@
 				"TftYP-AtG",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Gladiator|XMM",
+				"Drow Elite Warrior of Lolth|FRAiF"
 			],
 			"size": [
 				"M"
@@ -20537,6 +20885,10 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Bandit Deceiver|XMM",
+				"Drow Mage of Lolth|FRAiF"
+			],
 			"size": [
 				"M"
 			],
@@ -20754,6 +21106,10 @@
 				"TftYP",
 				"TftYP-AtG",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Fiend Cultist|XMM",
+				"Drow Priestess of Lolth|FRAiF"
 			],
 			"size": [
 				"M"
@@ -21054,6 +21410,9 @@
 				"WBtW",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Druid|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -21216,6 +21575,9 @@
 				"VEoR",
 				"WBtW",
 				"XMtS"
+			],
+			"reprintedAs": [
+				"Dryad|XMM"
 			],
 			"size": [
 				"M"
@@ -21387,6 +21749,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Spy|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -21525,6 +21890,9 @@
 				"QftIS",
 				"SCC-CK",
 				"ToFW"
+			],
+			"reprintedAs": [
+				"Modron Duodrone|XMM"
 			],
 			"size": [
 				"M"
@@ -21665,6 +22033,9 @@
 				"QftIS",
 				"SatO",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Dust Mephit|XMM"
 			],
 			"size": [
 				"S"
@@ -21819,6 +22190,9 @@
 				"DSotDQ",
 				"ToFW"
 			],
+			"reprintedAs": [
+				"Eagle|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -21910,6 +22284,9 @@
 				"VEoR",
 				"WDH",
 				"XMtS"
+			],
+			"reprintedAs": [
+				"Earth Elemental|XMM"
 			],
 			"size": [
 				"L"
@@ -22055,6 +22432,9 @@
 				"TftYP-ToH",
 				"TftYP-WPM",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Efreeti|XMM"
 			],
 			"size": [
 				"L"
@@ -22287,6 +22667,9 @@
 				"SatO",
 				"ToFW"
 			],
+			"reprintedAs": [
+				"Elephant|XMM"
+			],
 			"size": [
 				"H"
 			],
@@ -22376,6 +22759,9 @@
 				"SKT",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Elk|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -22464,6 +22850,9 @@
 				"TftYP-AtG",
 				"ToFW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Empyrean|XMM"
 			],
 			"size": [
 				"H"
@@ -22687,6 +23076,9 @@
 				"SatO",
 				"ToA",
 				"VEoR"
+			],
+			"reprintedAs": [
+				"Erinyes|XMM"
 			],
 			"size": [
 				"M"
@@ -22912,6 +23304,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Ettercap|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -23069,6 +23464,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Ettin|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -23183,6 +23581,9 @@
 			"name": "Faerie Dragon (Blue)",
 			"source": "MM",
 			"page": 133,
+			"reprintedAs": [
+				"Faerie Dragon Adult|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -23352,6 +23753,9 @@
 			"referenceSources": [
 				"ToA"
 			],
+			"reprintedAs": [
+				"Faerie Dragon Adult|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -23517,6 +23921,9 @@
 			"name": "Faerie Dragon (Indigo)",
 			"source": "MM",
 			"page": 133,
+			"reprintedAs": [
+				"Faerie Dragon Adult|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -23687,6 +24094,9 @@
 			"referenceSources": [
 				"CM"
 			],
+			"reprintedAs": [
+				"Faerie Dragon Youth|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -23844,6 +24254,9 @@
 				"CM",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Faerie Dragon Youth|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -24000,6 +24413,9 @@
 				"WBtW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Faerie Dragon Adult|XMM"
 			],
 			"size": [
 				"T"
@@ -24169,6 +24585,9 @@
 			"name": "Faerie Dragon (Yellow)",
 			"source": "MM",
 			"page": 133,
+			"reprintedAs": [
+				"Faerie Dragon Youth|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -24343,6 +24762,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Fire Elemental|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -24486,6 +24908,9 @@
 				"TftYP",
 				"TftYP-AtG",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Fire Giant|XMM"
 			],
 			"size": [
 				"H"
@@ -24634,6 +25059,9 @@
 				"TftYP-TSC",
 				"ToA"
 			],
+			"reprintedAs": [
+				"Salamander Fire Snake|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -24776,6 +25204,9 @@
 				"WBtW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Flameskull|XMM"
 			],
 			"size": [
 				"T"
@@ -24980,6 +25411,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Flesh Golem|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -25127,6 +25561,9 @@
 				"PaBTSO",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Flumph|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -25253,6 +25690,9 @@
 				"TTP",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Flying Snake|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -25356,6 +25796,9 @@
 				"VEoR",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Animated Flying Sword|XMM"
 			],
 			"size": [
 				"S"
@@ -25476,6 +25919,9 @@
 				"VEoR",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Fomorian|XMM"
 			],
 			"size": [
 				"H"
@@ -25598,6 +26044,9 @@
 				"ToA",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Frog|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -25678,6 +26127,9 @@
 				"TftYP",
 				"TftYP-AtG",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Frost Giant|XMM"
 			],
 			"size": [
 				"H"
@@ -25817,6 +26269,9 @@
 				"TCE",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Galeb Duhr|XMM"
 			],
 			"size": [
 				"M"
@@ -25968,6 +26423,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Gargoyle|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -26096,6 +26554,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Gas Spore Fungus|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -26213,6 +26674,9 @@
 				"TftYP-DiT",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Gelatinous Cube|XMM"
 			],
 			"size": [
 				"L"
@@ -26332,6 +26796,9 @@
 				"ToA",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Ghast|XMM"
 			],
 			"size": [
 				"M"
@@ -26492,6 +26959,9 @@
 				"VNotEE",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Ghost|XMM"
 			],
 			"size": [
 				"M"
@@ -26680,6 +27150,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Ghoul|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -26782,6 +27255,9 @@
 				"GoS",
 				"ToA"
 			],
+			"reprintedAs": [
+				"Giant Ape|XMM"
+			],
 			"size": [
 				"H"
 			],
@@ -26863,6 +27339,9 @@
 				"PaBTSO",
 				"QftIS",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Giant Badger|XMM"
 			],
 			"size": [
 				"M"
@@ -26964,6 +27443,9 @@
 				"WDMM",
 				"XMtS"
 			],
+			"reprintedAs": [
+				"Giant Bat|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -27051,6 +27533,9 @@
 				"SCC-HfMT",
 				"SKT",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Giant Boar|XMM"
 			],
 			"size": [
 				"L"
@@ -27149,6 +27634,9 @@
 				"WDMM",
 				"XMtS"
 			],
+			"reprintedAs": [
+				"Giant Centipede|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -27236,6 +27724,9 @@
 				"ToA",
 				"US",
 				"WBtW"
+			],
+			"reprintedAs": [
+				"Giant Constrictor Snake|XMM"
 			],
 			"size": [
 				"H"
@@ -27336,6 +27827,9 @@
 				"WDMM",
 				"XMtS"
 			],
+			"reprintedAs": [
+				"Giant Crab|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -27429,6 +27923,9 @@
 				"ToA",
 				"ToFW",
 				"XMtS"
+			],
+			"reprintedAs": [
+				"Giant Crocodile|XMM"
 			],
 			"size": [
 				"H"
@@ -27536,6 +28033,9 @@
 				"ToFW",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Giant Eagle|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -27640,6 +28140,9 @@
 			"referenceSources": [
 				"SCC-HfMT",
 				"SKT"
+			],
+			"reprintedAs": [
+				"Giant Elk|XMM"
 			],
 			"size": [
 				"H"
@@ -27752,6 +28255,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Giant Fire Beetle|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -27848,6 +28354,9 @@
 				"ToA",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Giant Frog|XMM"
 			],
 			"size": [
 				"M"
@@ -27956,6 +28465,9 @@
 				"SLW",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Giant Goat|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -28047,6 +28559,9 @@
 				"TftYP",
 				"TftYP-THSoT"
 			],
+			"reprintedAs": [
+				"Giant Hyena|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -28134,6 +28649,9 @@
 				"TTP",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Giant Lizard|XMM"
 			],
 			"size": [
 				"L"
@@ -28274,6 +28792,9 @@
 				"RoT",
 				"TCE"
 			],
+			"reprintedAs": [
+				"Giant Octopus|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -28387,6 +28908,9 @@
 				"IMR",
 				"SKT"
 			],
+			"reprintedAs": [
+				"Giant Owl|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -28499,6 +29023,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Giant Venomous Snake|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -28591,6 +29118,9 @@
 				"TftYP-TSC",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Giant Rat|XMM"
 			],
 			"size": [
 				"S"
@@ -28723,6 +29253,9 @@
 				"TftYP-WPM",
 				"ToA"
 			],
+			"reprintedAs": [
+				"Giant Scorpion|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -28814,6 +29347,9 @@
 			"referenceSources": [
 				"GoS",
 				"JttRC"
+			],
+			"reprintedAs": [
+				"Giant Seahorse|XMM"
 			],
 			"size": [
 				"L"
@@ -28914,6 +29450,9 @@
 				"ToA",
 				"VEoR",
 				"WDH"
+			],
+			"reprintedAs": [
+				"Giant Shark|XMM"
 			],
 			"size": [
 				"H"
@@ -29034,6 +29573,9 @@
 				"VEoR",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Giant Spider|XMM"
 			],
 			"size": [
 				"L"
@@ -29164,6 +29706,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Giant Toad|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -29271,6 +29816,9 @@
 				"PotA",
 				"SKT",
 				"WDH"
+			],
+			"reprintedAs": [
+				"Giant Vulture|XMM"
 			],
 			"size": [
 				"L"
@@ -29383,6 +29931,9 @@
 				"ToA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Giant Wasp|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -29453,6 +30004,9 @@
 				"QftIS",
 				"TftYP",
 				"TftYP-AtG"
+			],
+			"reprintedAs": [
+				"Giant Weasel|XMM"
 			],
 			"size": [
 				"M"
@@ -29542,6 +30096,9 @@
 				"TftYP-THSoT",
 				"ToA",
 				"WBtW"
+			],
+			"reprintedAs": [
+				"Giant Wolf Spider|XMM"
 			],
 			"size": [
 				"M"
@@ -29667,6 +30224,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Gibbering Mouther|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -29780,6 +30340,9 @@
 				"SatO",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Githyanki Knight|XMM"
 			],
 			"size": [
 				"M"
@@ -29907,6 +30470,9 @@
 				"SjA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Githyanki Warrior|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -30020,6 +30586,9 @@
 			"page": 161,
 			"referenceSources": [
 				"SatO"
+			],
+			"reprintedAs": [
+				"Githzerai Monk|XMM"
 			],
 			"size": [
 				"M"
@@ -30141,6 +30710,9 @@
 				"SatO",
 				"ToFW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Githzerai Zerth|XMM"
 			],
 			"size": [
 				"M"
@@ -30284,6 +30856,9 @@
 				"TftYP-ToH",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Glabrezu|XMM"
 			],
 			"size": [
 				"L"
@@ -30487,6 +31062,9 @@
 				"ToA",
 				"ToFW"
 			],
+			"reprintedAs": [
+				"Gladiator|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -30640,6 +31218,9 @@
 				"TftYP-DiT",
 				"ToFW"
 			],
+			"reprintedAs": [
+				"Gnoll Warrior|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -30759,6 +31340,9 @@
 				"OotA",
 				"SatO",
 				"ToFW"
+			],
+			"reprintedAs": [
+				"Gnoll Fang of Yeenoghu|XMM"
 			],
 			"size": [
 				"M"
@@ -30885,6 +31469,9 @@
 				"OotA",
 				"PotA",
 				"ToFW"
+			],
+			"reprintedAs": [
+				"Gnoll Pack Lord|XMM"
 			],
 			"size": [
 				"M"
@@ -31028,6 +31615,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Goat|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -31138,6 +31728,9 @@
 				"WBtW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Goblin Warrior|XMM"
 			],
 			"size": [
 				"S"
@@ -31266,6 +31859,9 @@
 				"ToA",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Goblin Boss|XMM"
 			],
 			"size": [
 				"S"
@@ -31398,6 +31994,9 @@
 			"srd": true,
 			"referenceSources": [
 				"BMT"
+			],
+			"reprintedAs": [
+				"Gold Dragon Wyrmling|XMM"
 			],
 			"size": [
 				"M"
@@ -31636,6 +32235,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Gorgon|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -31748,6 +32350,9 @@
 				"QftIS",
 				"SatO",
 				"VEoR"
+			],
+			"reprintedAs": [
+				"Goristro|XMM"
 			],
 			"size": [
 				"H"
@@ -31932,6 +32537,10 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Gray Ooze|XMM",
+				"Psychic Gray Ooze|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -32085,6 +32694,9 @@
 				"ToFW",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Gray Slaad|XMM"
 			],
 			"size": [
 				"M"
@@ -32303,6 +32915,9 @@
 			"referenceSources": [
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Green Dragon Wyrmling|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -32510,6 +33125,9 @@
 				"TCE",
 				"ToA",
 				"WBtW"
+			],
+			"reprintedAs": [
+				"Green Hag|XMM"
 			],
 			"size": [
 				"M"
@@ -32818,6 +33436,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Green Slaad|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -33035,6 +33656,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Grell|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -33162,6 +33786,9 @@
 				"TftYP-TFoF",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Grick|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -33281,6 +33908,9 @@
 				"PaBTSO",
 				"SCC-HfMT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Grick Ancient|XMM"
 			],
 			"size": [
 				"L"
@@ -33412,6 +34042,9 @@
 				"WDH",
 				"XMtS"
 			],
+			"reprintedAs": [
+				"Griffon|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -33514,6 +34147,9 @@
 				"PaBTSO",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Grimlock|XMM"
 			],
 			"size": [
 				"M"
@@ -33659,6 +34295,9 @@
 				"WDH",
 				"XMtS"
 			],
+			"reprintedAs": [
+				"Guard|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -33754,6 +34393,9 @@
 				"ToA",
 				"TTP",
 				"VEoR"
+			],
+			"reprintedAs": [
+				"Guardian Naga|XMM"
 			],
 			"size": [
 				"L"
@@ -33954,6 +34596,9 @@
 				"QftIS",
 				"TftYP",
 				"TftYP-WPM"
+			],
+			"reprintedAs": [
+				"Sphinx of Lore|XMM"
 			],
 			"size": [
 				"L"
@@ -34183,6 +34828,9 @@
 				"SKT",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Ogrillon Ogre|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -34285,6 +34933,9 @@
 				"IMR",
 				"RoT",
 				"SLW"
+			],
+			"reprintedAs": [
+				"Half-Dragon|XMM"
 			],
 			"size": [
 				"M"
@@ -34429,6 +35080,9 @@
 				"SKT",
 				"US"
 			],
+			"reprintedAs": [
+				"Harpy|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -34541,6 +35195,9 @@
 				"WBtW",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Hawk|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -34630,6 +35287,9 @@
 				"TftYP-AtG",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Hell Hound|XMM"
 			],
 			"size": [
 				"M"
@@ -34762,6 +35422,9 @@
 				"VEoR",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Helmed Horror|XMM"
 			],
 			"size": [
 				"M"
@@ -34909,6 +35572,9 @@
 				"VEoR",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Hezrou|XMM"
 			],
 			"size": [
 				"L"
@@ -35079,6 +35745,9 @@
 				"TftYP",
 				"TftYP-AtG"
 			],
+			"reprintedAs": [
+				"Hill Giant|XMM"
+			],
 			"size": [
 				"H"
 			],
@@ -35206,6 +35875,9 @@
 				"SKT",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Hippogriff|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -35314,6 +35986,9 @@
 				"US",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Hobgoblin Warrior|XMM"
 			],
 			"size": [
 				"M"
@@ -35429,6 +36104,9 @@
 				"PotA",
 				"SKT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Hobgoblin Captain|XMM"
 			],
 			"size": [
 				"M"
@@ -35557,6 +36235,9 @@
 				"SatO",
 				"SKT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Hobgoblin Warlord|XMM"
 			],
 			"size": [
 				"M"
@@ -35717,6 +36398,9 @@
 				"PaBTSO",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Homunculus|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -35819,6 +36503,9 @@
 				"TftYP",
 				"TftYP-DiT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Hook Horror|XMM"
 			],
 			"size": [
 				"L"
@@ -35932,6 +36619,9 @@
 				"SatO",
 				"ToA",
 				"VEoR"
+			],
+			"reprintedAs": [
+				"Horned Devil|XMM"
 			],
 			"size": [
 				"L"
@@ -36110,6 +36800,9 @@
 				"ToR",
 				"XMtS"
 			],
+			"reprintedAs": [
+				"Hunter Shark|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -36214,6 +36907,9 @@
 				"TftYP-AtG",
 				"ToA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Hydra|XMM"
 			],
 			"size": [
 				"H"
@@ -36333,6 +37029,9 @@
 				"OotA",
 				"PotA"
 			],
+			"reprintedAs": [
+				"Hyena|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -36412,6 +37111,9 @@
 				"TCE",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Ice Devil|XMM"
 			],
 			"size": [
 				"L"
@@ -36623,6 +37325,9 @@
 				"TftYP",
 				"TftYP-TSC"
 			],
+			"reprintedAs": [
+				"Ice Mephit|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -36791,6 +37496,9 @@
 				"ToFW",
 				"VEoR",
 				"WDH"
+			],
+			"reprintedAs": [
+				"Imp|XMM"
 			],
 			"size": [
 				"T"
@@ -36963,6 +37671,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Incubus|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -37124,6 +37835,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Intellect Devourer|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -37272,6 +37986,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Invisible Stalker|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -37413,6 +38130,9 @@
 				"SKT",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Iron Golem|XMM"
 			],
 			"size": [
 				"L"
@@ -37572,6 +38292,9 @@
 				"OoW",
 				"ToA"
 			],
+			"reprintedAs": [
+				"Jackal|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -37655,6 +38378,9 @@
 				"OoW",
 				"PotA",
 				"QftIS"
+			],
+			"reprintedAs": [
+				"Jackalwere|XMM"
 			],
 			"size": [
 				"M"
@@ -37800,6 +38526,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Kenku|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -37913,6 +38642,9 @@
 				"MOT",
 				"SKT",
 				"TTP"
+			],
+			"reprintedAs": [
+				"Killer Whale|XMM"
 			],
 			"size": [
 				"H"
@@ -38038,6 +38770,9 @@
 				"ToFW",
 				"WBtW",
 				"WDH"
+			],
+			"reprintedAs": [
+				"Knight|XMM"
 			],
 			"size": [
 				"M"
@@ -38183,6 +38918,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Kobold Warrior|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -38309,6 +39047,9 @@
 				"SKT",
 				"SLW",
 				"VEoR"
+			],
+			"reprintedAs": [
+				"Kraken|XMM"
 			],
 			"size": [
 				"G"
@@ -38533,6 +39274,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Kuo-toa|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -38686,6 +39430,9 @@
 				"PotA",
 				"RtG",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Kuo-toa Archpriest|XMM"
 			],
 			"size": [
 				"M"
@@ -38893,6 +39640,9 @@
 				"OotA",
 				"PotA"
 			],
+			"reprintedAs": [
+				"Kuo-toa Monitor|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -39035,6 +39785,9 @@
 				"PotA",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Kuo-toa Whip|XMM"
 			],
 			"size": [
 				"M"
@@ -39210,6 +39963,9 @@
 				"QftIS",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Lamia|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -39358,6 +40114,9 @@
 				"VEoR",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Lemure|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -39473,6 +40232,9 @@
 				"ToA",
 				"ToFW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Lich|XMM"
 			],
 			"size": [
 				"M"
@@ -39769,6 +40531,9 @@
 				"TftYP-AtG",
 				"ToA"
 			],
+			"reprintedAs": [
+				"Lion|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -39880,6 +40645,9 @@
 				"ToA",
 				"TTP"
 			],
+			"reprintedAs": [
+				"Lizard|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -39941,6 +40709,9 @@
 				"GoS",
 				"PotA",
 				"TCE"
+			],
+			"reprintedAs": [
+				"Lizardfolk Sovereign|XMM"
 			],
 			"size": [
 				"M"
@@ -40080,6 +40851,9 @@
 			"name": "Lizard Queen",
 			"source": "MM",
 			"page": 205,
+			"reprintedAs": [
+				"Lizardfolk Sovereign|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -40237,6 +41011,9 @@
 				"US",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Scout|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -40368,6 +41145,9 @@
 				"SCC-TMM",
 				"ToA",
 				"US"
+			],
+			"reprintedAs": [
+				"Lizardfolk Geomancer|XMM"
 			],
 			"size": [
 				"M"
@@ -40584,6 +41364,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Mage|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -40777,6 +41560,9 @@
 				"ToA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Magma Mephit|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -40940,6 +41726,9 @@
 				"ToA",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Magmin|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -41053,6 +41842,9 @@
 				"IDRotF",
 				"QftIS"
 			],
+			"reprintedAs": [
+				"Mammoth|XMM"
+			],
 			"size": [
 				"H"
 			],
@@ -41145,6 +41937,9 @@
 				"TftYP",
 				"TftYP-DiT",
 				"WBtW"
+			],
+			"reprintedAs": [
+				"Manes|XMM"
 			],
 			"size": [
 				"S"
@@ -41253,6 +42048,9 @@
 				"TftYP-WPM",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Manticore|XMM"
 			],
 			"size": [
 				"L"
@@ -41379,6 +42177,9 @@
 				"TCE",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Marid|XMM"
 			],
 			"size": [
 				"L"
@@ -41645,6 +42446,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Marilith|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -41846,6 +42650,9 @@
 				"US",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Mastiff|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -41937,6 +42744,9 @@
 				"SatO",
 				"ToA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Medusa|XMM"
 			],
 			"size": [
 				"M"
@@ -42072,6 +42882,9 @@
 				"WBtW",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Merfolk Skirmisher|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -42175,6 +42988,9 @@
 				"TftYP-DiT",
 				"WBtW",
 				"WDH"
+			],
+			"reprintedAs": [
+				"Merrow|XMM"
 			],
 			"size": [
 				"L"
@@ -42294,6 +43110,9 @@
 				"ToA",
 				"ToFW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Mezzoloth|XMM"
 			],
 			"size": [
 				"M"
@@ -42521,6 +43340,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Mimic|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -42667,6 +43489,9 @@
 				"ToFW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Mind Flayer|XMM"
 			],
 			"size": [
 				"M"
@@ -42831,6 +43656,9 @@
 				"LLK",
 				"SatO",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Mind Flayer Arcanist|XMM"
 			],
 			"size": [
 				"M"
@@ -43070,6 +43898,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Minotaur of Baphomet|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -43202,6 +44033,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Minotaur Skeleton|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -43326,6 +44160,9 @@
 				"SatO",
 				"ToA",
 				"ToFW"
+			],
+			"reprintedAs": [
+				"Modron Monodrone|XMM"
 			],
 			"size": [
 				"M"
@@ -43460,6 +44297,9 @@
 				"TTP",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Mud Mephit|XMM"
 			],
 			"size": [
 				"S"
@@ -43597,6 +44437,9 @@
 				"TTP",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Mule|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -43690,6 +44533,9 @@
 				"ToA",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Mummy|XMM"
 			],
 			"size": [
 				"M"
@@ -43828,6 +44674,9 @@
 				"TCE",
 				"TftYP-ToH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Mummy Lord|XMM"
 			],
 			"size": [
 				"M"
@@ -44115,6 +44964,9 @@
 				"OoW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Myconid Adult|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -44264,6 +45116,9 @@
 				"OotA",
 				"QftIS",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Myconid Sovereign|XMM"
 			],
 			"size": [
 				"L"
@@ -44436,6 +45291,9 @@
 				"OoW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Myconid Sprout|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -44532,6 +45390,9 @@
 				"ToA",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Nalfeshnee|XMM"
 			],
 			"size": [
 				"L"
@@ -44708,6 +45569,9 @@
 				"PSI",
 				"SCC-CK"
 			],
+			"reprintedAs": [
+				"Needle Blight|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -44816,6 +45680,9 @@
 				"ToA",
 				"ToFW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Night Hag|XMM"
 			],
 			"size": [
 				"M"
@@ -45168,6 +46035,9 @@
 				"SatO",
 				"VEoR"
 			],
+			"reprintedAs": [
+				"Nightmare|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -45304,6 +46174,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Noble|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -45416,6 +46289,9 @@
 				"ToFW",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Nothic|XMM"
 			],
 			"size": [
 				"M"
@@ -45542,6 +46418,9 @@
 				"ToA",
 				"ToFW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Nycaloth|XMM"
 			],
 			"size": [
 				"L"
@@ -45763,6 +46642,9 @@
 				"TftYP-ToH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Ochre Jelly|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -45875,6 +46757,9 @@
 				"SKT",
 				"TTP",
 				"WBtW"
+			],
+			"reprintedAs": [
+				"Octopus|XMM"
 			],
 			"size": [
 				"S"
@@ -46012,6 +46897,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Ogre|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -46124,6 +47012,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Ogre Zombie|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -46233,6 +47124,9 @@
 				"ToFW",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Oni|XMM"
 			],
 			"size": [
 				"L"
@@ -46422,6 +47316,9 @@
 				"ToA",
 				"US"
 			],
+			"reprintedAs": [
+				"Tough|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -46549,6 +47446,9 @@
 				"SKT",
 				"TftYP",
 				"TftYP-TFoF"
+			],
+			"reprintedAs": [
+				"Cultist Fanatic|XMM"
 			],
 			"size": [
 				"M"
@@ -46714,6 +47614,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Tough Boss|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -46864,6 +47767,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Berserker|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -47005,6 +47911,9 @@
 				"ToFW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Otyugh|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -47130,6 +48039,9 @@
 				"RoT",
 				"ToFW"
 			],
+			"reprintedAs": [
+				"Owl|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -47242,6 +48154,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Owlbear|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -47351,6 +48266,9 @@
 				"ToA",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Panther|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -47451,6 +48369,9 @@
 				"SatO",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Pegasus|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -47540,6 +48461,9 @@
 				"SatO",
 				"ToA",
 				"ToFW"
+			],
+			"reprintedAs": [
+				"Modron Pentadrone|XMM"
 			],
 			"size": [
 				"L"
@@ -47687,6 +48611,9 @@
 				"TftYP-DiT",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Peryton|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -47823,6 +48750,9 @@
 				"SDW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Phase Spider|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -47939,6 +48869,9 @@
 				"ToFW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Piercer|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -48038,6 +48971,9 @@
 				"ToFW",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Pit Fiend|XMM"
 			],
 			"size": [
 				"L"
@@ -48268,6 +49204,9 @@
 				"ToFW",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Pixie|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -48396,6 +49335,9 @@
 				"JttRC",
 				"SatO",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Planetar|XMM"
 			],
 			"size": [
 				"L"
@@ -48593,6 +49535,9 @@
 				"ToA",
 				"TTP"
 			],
+			"reprintedAs": [
+				"Plesiosaurus|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -48683,6 +49628,9 @@
 				"ToA",
 				"TTP"
 			],
+			"reprintedAs": [
+				"Venomous Snake|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -48765,6 +49713,9 @@
 				"TftYP-AtG",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Polar Bear|XMM"
 			],
 			"size": [
 				"L"
@@ -48866,6 +49817,9 @@
 				"QftIS",
 				"RtG",
 				"ToFW"
+			],
+			"reprintedAs": [
+				"Poltergeist|XMM"
 			],
 			"size": [
 				"M"
@@ -49014,6 +49968,9 @@
 				"SKT",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Pony|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -49106,6 +50063,9 @@
 				"WDH",
 				"WDMM",
 				"XMtS"
+			],
+			"reprintedAs": [
+				"Priest|XMM"
 			],
 			"size": [
 				"M"
@@ -49258,6 +50218,9 @@
 				"ToA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Pseudodragon|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -49409,6 +50372,9 @@
 				"TTP",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Pteranodon|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -49499,6 +50465,9 @@
 				"ToFW",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Purple Worm|XMM"
 			],
 			"size": [
 				"G"
@@ -49624,6 +50593,9 @@
 				"ToA",
 				"ToFW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Modron Quadrone|XMM"
 			],
 			"size": [
 				"M"
@@ -49766,6 +50738,9 @@
 				"PaBTSO",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Quaggoth|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -49875,6 +50850,9 @@
 				"OotA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Myconid Spore Servant|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -49962,6 +50940,9 @@
 			"referenceSources": [
 				"IDRotF",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Quaggoth Thonot|XMM"
 			],
 			"size": [
 				"M"
@@ -50118,6 +51099,9 @@
 				"VEoR",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Quasit|XMM"
 			],
 			"size": [
 				"T"
@@ -50286,6 +51270,9 @@
 				"ToFW",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Piranha|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -50375,6 +51362,9 @@
 				"VEoR",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Rakshasa|XMM"
 			],
 			"size": [
 				"M"
@@ -50547,6 +51537,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Rat|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -50631,6 +51624,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Raven|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -50712,6 +51708,9 @@
 				"DSotDQ",
 				"OotA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Red Dragon Wyrmling|XMM"
 			],
 			"size": [
 				"M"
@@ -50910,6 +51909,9 @@
 				"ToFW",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Red Slaad|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -51060,6 +52062,9 @@
 				"ToR",
 				"TTP"
 			],
+			"reprintedAs": [
+				"Reef Shark|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -51159,6 +52164,9 @@
 				"TftYP",
 				"TftYP-AtG",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Remorhaz|XMM"
 			],
 			"size": [
 				"H"
@@ -51275,6 +52283,9 @@
 				"SatO",
 				"ToA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Revenant|XMM"
 			],
 			"size": [
 				"M"
@@ -51444,6 +52455,9 @@
 				"ToFW",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Rhinoceros|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -51534,6 +52548,9 @@
 				"WDH",
 				"XMtS"
 			],
+			"reprintedAs": [
+				"Riding Horse|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -51602,6 +52619,9 @@
 				"SKT",
 				"VEoR",
 				"WBtW"
+			],
+			"reprintedAs": [
+				"Roc|XMM"
 			],
 			"size": [
 				"G"
@@ -51725,6 +52745,9 @@
 				"TftYP-THSoT",
 				"ToFW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Roper|XMM"
 			],
 			"size": [
 				"L"
@@ -51872,6 +52895,9 @@
 				"WBtW",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Animated Rug of Smothering|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -51985,6 +53011,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Rust Monster|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -52087,6 +53116,9 @@
 				"SatO",
 				"ToFW"
 			],
+			"reprintedAs": [
+				"Saber-Toothed Tiger|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -52180,12 +53212,16 @@
 				"BGDIA",
 				"DIP",
 				"EGW",
+				"FRAiF",
 				"GoS",
 				"SatO",
 				"SDW",
 				"TftYP",
 				"TftYP-DiT",
 				"ToR"
+			],
+			"reprintedAs": [
+				"Sahuagin Warrior|XMM"
 			],
 			"size": [
 				"M"
@@ -52324,6 +53360,9 @@
 				"TftYP",
 				"TftYP-DiT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Sahuagin Baron|XMM"
 			],
 			"size": [
 				"L"
@@ -52467,6 +53506,9 @@
 				"SDW",
 				"TftYP",
 				"TftYP-DiT"
+			],
+			"reprintedAs": [
+				"Sahuagin Priest|XMM"
 			],
 			"size": [
 				"M"
@@ -52653,6 +53695,9 @@
 				"TftYP-AtG",
 				"ToA"
 			],
+			"reprintedAs": [
+				"Salamander|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -52797,6 +53842,9 @@
 				"SKT",
 				"ToFW",
 				"WBtW"
+			],
+			"reprintedAs": [
+				"Satyr|XMM"
 			],
 			"size": [
 				"M"
@@ -52963,6 +54011,9 @@
 				"ToA",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Scarecrow|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -53095,6 +54146,9 @@
 				"TTP",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Scorpion|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -53200,6 +54254,9 @@
 				"WBtW",
 				"WDMM",
 				"XMtS"
+			],
+			"reprintedAs": [
+				"Scout|XMM"
 			],
 			"size": [
 				"M"
@@ -53335,6 +54392,9 @@
 				"ToA",
 				"TTP",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Sea Hag|XMM"
 			],
 			"size": [
 				"M"
@@ -53609,6 +54669,9 @@
 			"page": 337,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Seahorse|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -53688,6 +54751,9 @@
 				"WBtW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Shadow|XMM"
 			],
 			"size": [
 				"M"
@@ -53832,6 +54898,9 @@
 				"ToA",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Shadow Demon|XMM"
 			],
 			"size": [
 				"M"
@@ -53992,6 +55061,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Shambling Mound|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -54132,6 +55204,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Shield Guardian|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -54267,6 +55342,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Shrieker Fungus|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -54344,6 +55422,9 @@
 			"referenceSources": [
 				"IDRotF",
 				"SKT"
+			],
+			"reprintedAs": [
+				"Silver Dragon Wyrmling|XMM"
 			],
 			"size": [
 				"M"
@@ -54593,6 +55674,9 @@
 				"WDMM",
 				"XMtS"
 			],
+			"reprintedAs": [
+				"Skeleton|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -54700,6 +55784,9 @@
 				"SatO",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Slaad Tadpole|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -54795,6 +55882,9 @@
 				"ToA",
 				"ToFW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Smoke Mephit|XMM"
 			],
 			"size": [
 				"S"
@@ -54949,6 +56039,9 @@
 				"SatO",
 				"TftYP-ToH",
 				"TftYP-TSC"
+			],
+			"reprintedAs": [
+				"Solar|XMM"
 			],
 			"size": [
 				"L"
@@ -55195,6 +56288,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Spectator|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -55382,6 +56478,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Specter|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -55521,6 +56620,9 @@
 				"TTP",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Spider|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -55618,6 +56720,9 @@
 				"PSI",
 				"ToA",
 				"WDH"
+			],
+			"reprintedAs": [
+				"Spined Devil|XMM"
 			],
 			"size": [
 				"S"
@@ -55782,6 +56887,9 @@
 				"TftYP-DiT",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Spirit Naga|XMM"
 			],
 			"size": [
 				"L"
@@ -55972,6 +57080,9 @@
 				"UtHftLH",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Sprite|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -56117,6 +57228,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Spy|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -56241,6 +57355,9 @@
 				"TftYP-TSC",
 				"ToA",
 				"ToFW"
+			],
+			"reprintedAs": [
+				"Steam Mephit|XMM"
 			],
 			"size": [
 				"S"
@@ -56404,6 +57521,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Stirge|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -56490,6 +57610,9 @@
 				"TftYP-AtG",
 				"TftYP-DiT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Stone Giant|XMM"
 			],
 			"size": [
 				"H"
@@ -56680,6 +57803,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Stone Golem|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -56821,6 +57947,9 @@
 				"SKT",
 				"TftYP",
 				"TftYP-AtG"
+			],
+			"reprintedAs": [
+				"Storm Giant|XMM"
 			],
 			"size": [
 				"H"
@@ -57029,6 +58158,9 @@
 				"TftYP-TFoF",
 				"ToA"
 			],
+			"reprintedAs": [
+				"Succubus|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -57201,6 +58333,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Swarm of Bats|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -57307,6 +58442,9 @@
 			"source": "MM",
 			"page": 338,
 			"srd": true,
+			"reprintedAs": [
+				"Swarm of Insects|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -57409,6 +58547,9 @@
 				"OotA",
 				"ToA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Swarm of Insects|XMM"
 			],
 			"size": [
 				"M"
@@ -57521,6 +58662,9 @@
 				"ToA",
 				"US",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Swarm of Insects|XMM"
 			],
 			"size": [
 				"M"
@@ -57640,6 +58784,9 @@
 				"US",
 				"VEoR"
 			],
+			"reprintedAs": [
+				"Swarm of Venomous Snakes|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -57749,6 +58896,9 @@
 				"ToA",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Swarm of Piranhas|XMM"
 			],
 			"size": [
 				"M"
@@ -57867,6 +59017,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Swarm of Rats|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -57977,6 +59130,9 @@
 				"TCE",
 				"US"
 			],
+			"reprintedAs": [
+				"Swarm of Ravens|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -58078,6 +59234,9 @@
 				"SKT",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Swarm of Insects|XMM"
 			],
 			"size": [
 				"M"
@@ -58204,6 +59363,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Swarm of Insects|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -58305,6 +59467,9 @@
 				"LoX",
 				"MOT",
 				"TCE"
+			],
+			"reprintedAs": [
+				"Tarrasque|XMM"
 			],
 			"size": [
 				"G"
@@ -58513,6 +59678,9 @@
 				"JttRC",
 				"LoX",
 				"QftIS"
+			],
+			"reprintedAs": [
+				"Thri-kreen Marauder|XMM"
 			],
 			"size": [
 				"M"
@@ -58774,6 +59942,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Tough|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -58897,6 +60068,9 @@
 				"ToA",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Tiger|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -59017,6 +60191,9 @@
 				"VEoR",
 				"WBtW",
 				"WDH"
+			],
+			"reprintedAs": [
+				"Treant|XMM"
 			],
 			"size": [
 				"H"
@@ -59152,6 +60329,9 @@
 				"ToR",
 				"TTP"
 			],
+			"reprintedAs": [
+				"Warrior Infantry|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -59256,6 +60436,9 @@
 				"ToA",
 				"ToFW"
 			],
+			"reprintedAs": [
+				"Triceratops|XMM"
+			],
 			"size": [
 				"H"
 			],
@@ -59346,6 +60529,9 @@
 				"OotA",
 				"OoW",
 				"QftIS"
+			],
+			"reprintedAs": [
+				"Modron Tridrone|XMM"
 			],
 			"size": [
 				"M"
@@ -59494,6 +60680,9 @@
 				"TftYP-ToH",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Troglodyte|XMM"
 			],
 			"size": [
 				"M"
@@ -59656,6 +60845,9 @@
 				"ToA",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Troll|XMM"
 			],
 			"size": [
 				"L"
@@ -59938,6 +61130,9 @@
 				"TftYP-TSC",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Twig Blight|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -60049,6 +61244,9 @@
 				"SatO",
 				"ToA"
 			],
+			"reprintedAs": [
+				"Tyrannosaurus Rex|XMM"
+			],
 			"size": [
 				"H"
 			],
@@ -60137,6 +61335,9 @@
 				"EGW",
 				"JttRC",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Ultroloth|XMM"
 			],
 			"size": [
 				"M"
@@ -60382,6 +61583,9 @@
 				"SatO",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Umber Hulk|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -60507,6 +61711,9 @@
 				"TCE",
 				"VEoR",
 				"WBtW"
+			],
+			"reprintedAs": [
+				"Unicorn|XMM"
 			],
 			"size": [
 				"L"
@@ -60728,6 +61935,9 @@
 				"ToFW",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Vampire|XMM"
 			],
 			"size": [
 				"M"
@@ -60982,6 +62192,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Vampire Spawn|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -61146,6 +62359,9 @@
 			"page": 298,
 			"referenceSources": [
 				"RoT"
+			],
+			"reprintedAs": [
+				"Vampire|XMM"
 			],
 			"size": [
 				"M"
@@ -61453,6 +62669,9 @@
 			"name": "Vampire Warrior",
 			"source": "MM",
 			"page": 298,
+			"reprintedAs": [
+				"Vampire|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -61750,6 +62969,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Warrior Veteran|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -61869,6 +63091,9 @@
 				"GoS",
 				"PSI",
 				"US"
+			],
+			"reprintedAs": [
+				"Vine Blight|XMM"
 			],
 			"size": [
 				"M"
@@ -61991,6 +63216,9 @@
 				"PotA",
 				"SCC-CK"
 			],
+			"reprintedAs": [
+				"Violet Fungus|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -62097,6 +63325,9 @@
 				"VEoR",
 				"WDMM",
 				"XMtS"
+			],
+			"reprintedAs": [
+				"Vrock|XMM"
 			],
 			"size": [
 				"L"
@@ -62273,6 +63504,9 @@
 				"ToA",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Vulture|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -62362,6 +63596,9 @@
 				"SKT",
 				"ToA",
 				"UtHftLH"
+			],
+			"reprintedAs": [
+				"Warhorse|XMM"
 			],
 			"size": [
 				"L"
@@ -62581,6 +63818,9 @@
 				"OoW",
 				"SKT"
 			],
+			"reprintedAs": [
+				"Warhorse Skeleton|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -62676,6 +63916,9 @@
 				"TCE",
 				"TTP",
 				"VEoR"
+			],
+			"reprintedAs": [
+				"Water Elemental|XMM"
 			],
 			"size": [
 				"L"
@@ -62839,6 +64082,9 @@
 				"VNotEE",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Water Weird|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -62959,6 +64205,9 @@
 				"QftIS",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Weasel|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -63033,6 +64282,9 @@
 				"FS",
 				"GoS",
 				"KftGV"
+			],
+			"reprintedAs": [
+				"Werebear|XMM"
 			],
 			"size": [
 				"M"
@@ -63203,6 +64455,9 @@
 				"PotA",
 				"TCE",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Wereboar|XMM"
 			],
 			"size": [
 				"M"
@@ -63383,6 +64638,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Wererat|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -63543,6 +64801,9 @@
 				"ToA",
 				"ToFW",
 				"TTP"
+			],
+			"reprintedAs": [
+				"Weretiger|XMM"
 			],
 			"size": [
 				"M"
@@ -63735,6 +64996,9 @@
 				"VEoR",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Werewolf|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -63900,6 +65164,9 @@
 				"IDRotF",
 				"SKT",
 				"TftYP-TSC"
+			],
+			"reprintedAs": [
+				"White Dragon Wyrmling|XMM"
 			],
 			"size": [
 				"M"
@@ -64123,6 +65390,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Wight|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -64295,6 +65565,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Will-o'-Wisp|XMM"
+			],
 			"size": [
 				"T"
 			],
@@ -64448,6 +65721,9 @@
 				"OotA",
 				"ToA"
 			],
+			"reprintedAs": [
+				"Winged Kobold|XMM"
+			],
 			"size": [
 				"S"
 			],
@@ -64570,6 +65846,9 @@
 				"TftYP",
 				"TftYP-AtG",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Winter Wolf|XMM"
 			],
 			"size": [
 				"L"
@@ -64715,6 +65994,9 @@
 				"TCE",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Wolf|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -64815,6 +66097,9 @@
 				"SCC-CK",
 				"SKT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Worg|XMM"
 			],
 			"size": [
 				"L"
@@ -64945,6 +66230,9 @@
 				"ToA",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Wraith|XMM"
 			],
 			"size": [
 				"M"
@@ -65093,6 +66381,9 @@
 				"ToFW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Wyvern|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -65202,6 +66493,9 @@
 				"SatO",
 				"TTP",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Xorn|XMM"
 			],
 			"size": [
 				"M"
@@ -65341,6 +66635,9 @@
 				"TftYP-DiT",
 				"ToFW"
 			],
+			"reprintedAs": [
+				"Yeti|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -65474,6 +66771,9 @@
 				"PaBTSO",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Yochlol|XMM"
 			],
 			"size": [
 				"M"
@@ -65702,6 +67002,9 @@
 				"TftYP",
 				"TftYP-TFoF"
 			],
+			"reprintedAs": [
+				"Young Black Dragon|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -65925,6 +67228,9 @@
 				"RoT",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Young Blue Dragon|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -66137,6 +67443,9 @@
 			"srd": true,
 			"referenceSources": [
 				"SKT"
+			],
+			"reprintedAs": [
+				"Young Brass Dragon|XMM"
 			],
 			"size": [
 				"L"
@@ -66383,6 +67692,9 @@
 				"QftIS",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Young Bronze Dragon|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -66627,6 +67939,9 @@
 				"SatO",
 				"SKT"
 			],
+			"reprintedAs": [
+				"Young Copper Dragon|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -66856,6 +68171,9 @@
 			"source": "MM",
 			"page": 115,
 			"srd": true,
+			"reprintedAs": [
+				"Young Gold Dragon|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -67119,6 +68437,9 @@
 				"SKT",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Young Green Dragon|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -67357,6 +68678,9 @@
 				"ToA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Young Red Dragon|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -67568,6 +68892,9 @@
 				"AATM",
 				"CoA",
 				"QftIS"
+			],
+			"reprintedAs": [
+				"Shadow Dragon|XMM"
 			],
 			"size": [
 				"L"
@@ -67806,6 +69133,9 @@
 				"IDRotF",
 				"SKT"
 			],
+			"reprintedAs": [
+				"Young Remorhaz|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -67894,6 +69224,9 @@
 			"referenceSources": [
 				"DSotDQ",
 				"SKT"
+			],
+			"reprintedAs": [
+				"Young Silver Dragon|XMM"
 			],
 			"size": [
 				"L"
@@ -68136,6 +69469,9 @@
 				"TftYP-AtG",
 				"ToFW"
 			],
+			"reprintedAs": [
+				"Young White Dragon|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -68359,6 +69695,9 @@
 				"TTP",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Yuan-ti Abomination|XMM"
+			],
 			"size": [
 				"L"
 			],
@@ -68551,6 +69890,9 @@
 				"RoT",
 				"SKT",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Yuan-ti Malison (Type 1)|XMM"
 			],
 			"size": [
 				"M"
@@ -68746,6 +70088,9 @@
 				"SKT",
 				"ToA"
 			],
+			"reprintedAs": [
+				"Yuan-ti Malison (Type 2)|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -68921,6 +70266,9 @@
 				"SKT",
 				"TftYP-DiT",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Yuan-ti Malison (Type 3)|XMM"
 			],
 			"size": [
 				"M"
@@ -69135,6 +70483,9 @@
 				"TTP",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Yuan-ti Infiltrator|XMM"
+			],
 			"size": [
 				"M"
 			],
@@ -69330,6 +70681,9 @@
 				"VNotEE",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Zombie|XMM"
 			],
 			"size": [
 				"M"

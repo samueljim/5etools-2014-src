@@ -173,6 +173,7 @@ export class ConverterFeat extends ConverterFeatureBase {
 		EntryCoalesceEntryLists.mutCoalesce(state, "entries", {styleHint: options.styleHint});
 		this._doPostProcess_setPrerequisites(state, options);
 		if (state.entity.category === "G" && state.entity.name.startsWith("Boon") && state.entity.prerequisite?.some(it => it.level === 19)) state.entity.category = "EB";
+		TagJsons.mutTagObjectStrictCapsWords(state.entity, {keySet: new Set(["entries"]), styleHint: options.styleHint});
 		TagJsons.mutTagObject(state.entity, {keySet: new Set(["entries"]), isOptimistic: false, styleHint: options.styleHint});
 	}
 

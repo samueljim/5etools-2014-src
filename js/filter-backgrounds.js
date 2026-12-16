@@ -1,6 +1,10 @@
 "use strict";
 
 class PageFilterBackgrounds extends PageFilterBase {
+	static _TRAIT_DISPLAY_VALUES = {
+		"Armor Proficiency": "Armor Training",
+	};
+
 	constructor () {
 		super();
 
@@ -14,6 +18,7 @@ class PageFilterBackgrounds extends PageFilterBase {
 		this._languageFilter = FilterCommon.getLanguageProficienciesFilter();
 		this._otherBenefitsFilter = new Filter({
 			header: "Other Benefits",
+			displayFn: val => this.constructor._TRAIT_DISPLAY_VALUES[val] || val,
 		});
 		this._miscFilter = new Filter({
 			header: "Miscellaneous",
@@ -98,11 +103,11 @@ class PageFilterBackgrounds extends PageFilterBase {
 	async _pPopulateBoxOptions (opts) {
 		opts.filters = [
 			this._sourceFilter,
+			this._asiFilter,
 			this._prereqFilter,
 			this._skillFilter,
 			this._toolFilter,
 			this._languageFilter,
-			this._asiFilter,
 			this._otherBenefitsFilter,
 			this._miscFilter,
 			this._featsFilter,
@@ -113,11 +118,11 @@ class PageFilterBackgrounds extends PageFilterBase {
 		return this._filterBox.toDisplay(
 			values,
 			bg._fSources,
+			bg.ability,
 			bg._fPrereq,
 			bg._fSkills,
 			bg._fTools,
 			bg._fLangs,
-			bg.ability,
 			bg._fOtherBenefits,
 			bg._fMisc,
 			bg._fFeats,
@@ -146,8 +151,9 @@ class ModalFilterBackgrounds extends ModalFilterBase {
 
 	_getColumnHeaders () {
 		const btnMeta = [
-			{sort: "name", text: "Name", width: "4"},
-			{sort: "skills", text: "Skills", width: "6"},
+			{sort: "name", text: "Name", width: "3"},
+			{sort: "ability", text: "Ability", width: "4"},
+			{sort: "skills", text: "Skills", width: "4"},
 			{sort: "source", text: "Source", width: "1"},
 		];
 		return ModalFilterBase._getFilterColumnHeaders(btnMeta);
@@ -175,8 +181,9 @@ class ModalFilterBackgrounds extends ModalFilterBase {
 				<div class="ve-ui-list__btn-inline ve-px-2 ve-no-select" title="Toggle Preview (SHIFT to Toggle Info Preview)">[+]</div>
 			</div>
 
-			<div class="ve-col-4 ve-px-1 ${bg._versionBase_isVersion ? "ve-italic" : ""} ${this._getNameStyle()}">${bg._versionBase_isVersion ? `<span class="ve-px-3"></span>` : ""}${bg.name}</div>
-			<div class="ve-col-6 ve-px-1">${bg._skillDisplay}</div>
+			<div class="ve-col-3 ve-px-1 ${bg._versionBase_isVersion ? "ve-italic" : ""} ${this._getNameStyle()}">${bg._versionBase_isVersion ? `<span class="ve-px-3"></span>` : ""}${bg.name}</div>
+			<span class="ve-col-4 ve-px-1 ${bg._slAbility === VeCt.STR_NONE ? "ve-italic" : ""}">${bg._slAbility}</span>
+			<div class="ve-col-4 ve-px-1">${bg._skillDisplay}</div>
 			<div class="ve-col-1 ve-pl-1 ve-pr-0 ve-flex-h-center ${Parser.sourceJsonToSourceClassname(bg.source)}" title="${Parser.sourceJsonToFull(bg.source)}">${source}${Parser.sourceJsonToMarkerHtml(bg.source, {isList: true})}</div>
 		</div>`;
 
@@ -190,6 +197,7 @@ class ModalFilterBackgrounds extends ModalFilterBase {
 				source,
 				sourceJson: bg.source,
 				...ListItem.getCommonValues(bg),
+				ability: bg._slAbility,
 				skills: bg._skillDisplay,
 			},
 			data: {

@@ -549,10 +549,13 @@ export class EquipmentBreakdown {
 	static _getEquipmentType (str, {isStrict = false} = {}) {
 		switch (str.toLowerCase().trim()) {
 			case "artisan's tools":
+			case "artisan's tools|xphb":
 				return "toolArtisan";
 			case "gaming set":
+			case "gaming set|xphb":
 				return "setGaming";
 			case "musical instrument":
+			case "musical instrument|xphb":
 				return "instrumentMusical";
 
 			default: {
@@ -691,7 +694,7 @@ export class BackgroundSkillToolLanguageTag {
 				.map(ent => ent.trim())
 				.mergeMap(str => {
 					const reTag = /^{@skill (?<skill>[^}]+)}$/.exec(str);
-					if (reTag) return {[reTag.groups.skill.toLowerCase().trim()]: true};
+					if (reTag) return {[reTag.groups.skill.toLowerCase().trim().replace(/\|xphb$/, "")]: true};
 					throw new Error(`Couldn't find tag in ${str}`);
 				}),
 		];

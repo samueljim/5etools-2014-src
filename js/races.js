@@ -75,9 +75,9 @@ class RacesPage extends ListPage {
 			dataProps: ["race"],
 
 			bookViewOptions: {
-				nameSingular: "race",
-				namePlural: "races",
-				pageTitle: "Races Book View",
+				nameSingular: "species",
+				namePlural: "species",
+				pageTitle: "Species Book View",
 			},
 
 			isPreviewable: true,

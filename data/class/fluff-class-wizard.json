@@ -311,6 +311,69 @@
 					"height": 1000
 				}
 			]
+		},
+		{
+			"name": "Wizard",
+			"source": "XPHB",
+			"entries": [
+				{
+					"type": "section",
+					"name": "Wizard",
+					"source": "XPHB",
+					"page": 164,
+					"entries": [
+						"Wizards are defined by their exhaustive study of magic's inner workings. They cast spells of explosive fire, arcing lightning, subtle deception, and spectacular transformations. Their magic conjures monsters from other planes of existence, glimpses the future, or forms protective barriers. Their mightiest spells change one substance into another, call meteors from the sky, or open portals to other worlds.",
+						"Most Wizards share a scholarly approach to magic. They examine the theoretical underpinnings of magic, particularly the categorization of spells into schools of magic. Renowned Wizards such as Bigby, Tasha, Mordenkainen, and Yolande have built on their studies to invent iconic spells now used across the multiverse.",
+						"The closest a Wizard is likely to come to an ordinary life is working as a sage or lecturer. Other Wizards sell their services as advisers, serve in military forces, or pursue lives of crime or domination.",
+						"But the lure of knowledge calls even the most unadventurous Wizards from the safety of their libraries and laboratories and into crumbling ruins and lost cities. Most Wizards believe that their counterparts in ancient civilizations knew secrets of magic that have been lost to the ages, and discovering those secrets could unlock the path to a power greater than any magic available in the present age."
+					]
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Wizard.webp"
+					},
+					"width": 1700,
+					"height": 2259,
+					"title": "A Scholarly Magic-User of Arcane Power",
+					"credit": "Billy Christian"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/120-04-035.elf-queen-yolande.webp"
+					},
+					"width": 2037,
+					"height": 1440,
+					"title": "The elf queen Yolande awes a red dragon with her spell, Yolande's Regal Presence",
+					"credit": "April Prime"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/121-04-036.wizard-book.webp"
+					},
+					"width": 1934,
+					"height": 731,
+					"credit": "Jane Katsubo"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/122-04-037.wizard-leomund.webp"
+					},
+					"width": 2155,
+					"height": 1440,
+					"title": "The Wizard Leomund studies spellbooks to prepare his magic",
+					"credit": "Michele Giorgi"
+				}
+			]
 		}
 	],
 	"subclassFluff": [
@@ -410,6 +473,221 @@
 					},
 					"width": 800,
 					"height": 1353
+				}
+			]
+		},
+		{
+			"name": "Abjurer",
+			"shortName": "Abjurer",
+			"source": "XPHB",
+			"className": "Wizard",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Abjurer Wizard.webp"
+					},
+					"width": 1071,
+					"height": 1440,
+					"title": "Abjurer Subclass",
+					"credit": "Caroline Gariba"
+				}
+			]
+		},
+		{
+			"name": "Diviner",
+			"shortName": "Diviner",
+			"source": "XPHB",
+			"className": "Wizard",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Diviner Wizard.webp"
+					},
+					"width": 850,
+					"height": 1725,
+					"title": "Diviner Subclass",
+					"credit": "Jodie Muir"
+				}
+			]
+		},
+		{
+			"name": "Evoker",
+			"shortName": "Evoker",
+			"source": "XPHB",
+			"className": "Wizard",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Evoker Wizard.webp"
+					},
+					"width": 803,
+					"height": 1440,
+					"title": "Evoker Subclass",
+					"credit": "Caroline Gariba"
+				}
+			]
+		},
+		{
+			"name": "Illusionist",
+			"shortName": "Illusionist",
+			"source": "XPHB",
+			"className": "Wizard",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Illusionist Wizard.webp"
+					},
+					"width": 850,
+					"height": 2211,
+					"title": "Illusionist Subclass",
+					"credit": "Polar Engine"
+				}
+			]
+		},
+		{
+			"name": "Bladesinger",
+			"shortName": "Bladesinger",
+			"source": "FRHoF",
+			"className": "Wizard",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/FRHoF/Bladesinger Wizard.webp"
+					},
+					"width": 850,
+					"height": 2375,
+					"credit": "Erion Makuo"
+				}
+			]
+		},
+		{
+			"name": "Conjurer",
+			"shortName": "Conjurer",
+			"source": "AU",
+			"className": "Wizard",
+			"classSource": "XPHB",
+			"entries": [
+				{
+					"type": "quote",
+					"entries": [
+						"There is no concept of physical distance in the Weave. With enough magical power, you can travel anywhere in existence with merely a thought."
+					],
+					"by": "Alustriel"
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/AU/Conjurer Wizard.webp"
+					},
+					"width": 850,
+					"height": 2213,
+					"title": "Conjurer Wizard",
+					"credit": "Ignatius Budi"
+				}
+			]
+		},
+		{
+			"name": "Enchanter",
+			"shortName": "Enchanter",
+			"source": "AU",
+			"className": "Wizard",
+			"classSource": "XPHB",
+			"entries": [
+				{
+					"type": "quote",
+					"entries": [
+						"Minds can be molded like clay when magic is involved. Take care you don't abuse this power."
+					],
+					"by": "Alustriel"
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/AU/Enchanter Wizard.webp"
+					},
+					"width": 850,
+					"height": 2139,
+					"title": "Enchanter Wizard",
+					"credit": "Gaboleps"
+				}
+			]
+		},
+		{
+			"name": "Necromancer",
+			"shortName": "Necromancer",
+			"source": "AU",
+			"className": "Wizard",
+			"classSource": "XPHB",
+			"entries": [
+				{
+					"type": "quote",
+					"entries": [
+						"Life and death are interchangeable states of being to the most powerful mages."
+					],
+					"by": "Alustriel"
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/AU/Necromancer Wizard.webp"
+					},
+					"width": 850,
+					"height": 1955,
+					"title": "Necromancer Wizard",
+					"credit": "Jordan Kerbow"
+				}
+			]
+		},
+		{
+			"name": "Transmuter",
+			"shortName": "Transmuter",
+			"source": "AU",
+			"className": "Wizard",
+			"classSource": "XPHB",
+			"entries": [
+				{
+					"type": "quote",
+					"entries": [
+						"Commune with the Weave, and the limitations of your corporeal form will begin to fall away."
+					],
+					"by": "Alustriel"
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/AU/Transmuter Wizard.webp"
+					},
+					"width": 850,
+					"height": 2077,
+					"title": "Transmuter Wizard",
+					"credit": "Michele Giorgi"
 				}
 			]
 		}

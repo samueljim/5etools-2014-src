@@ -217,6 +217,9 @@
 			"name": "Aasimar",
 			"source": "DMG",
 			"page": 286,
+			"reprintedAs": [
+				"Aasimar|XPHB"
+			],
 			"size": [
 				"M"
 			],
@@ -321,6 +324,9 @@
 			"name": "Aasimar",
 			"source": "MPMM",
 			"page": 7,
+			"reprintedAs": [
+				"Aasimar|XPHB"
+			],
 			"lineage": "VRGR",
 			"size": [
 				"S",
@@ -490,7 +496,8 @@
 				}
 			],
 			"reprintedAs": [
-				"Aasimar|MPMM"
+				"Aasimar|MPMM",
+				"Aasimar|XPHB"
 			],
 			"size": [
 				"M"
@@ -584,6 +591,114 @@
 					"name": "Languages",
 					"entries": [
 						"You can speak, read, and write Common and Celestial."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Aasimar",
+			"source": "XPHB",
+			"page": 186,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"S",
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 60,
+			"resist": [
+				"necrotic",
+				"radiant"
+			],
+			"soundClip": {
+				"type": "internal",
+				"path": "races/aasimar.opus"
+			},
+			"additionalSpells": [
+				{
+					"ability": "cha",
+					"known": {
+						"1": [
+							"light|xphb#c"
+						]
+					}
+				}
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 4-7 feet tall) or Small (about 2-4 feet tall), chosen when you select this species"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Celestial Resistance",
+					"entries": [
+						"You have {@variantrule Resistance|XPHB} to Necrotic damage and Radiant damage."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Healing Hands",
+					"entries": [
+						"As a {@action Magic|XPHB} action, you touch a creature and roll a number of d4s equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}. The creature regains a number of {@variantrule Hit Points|XPHB} equal to the total rolled. Once you use this trait, you can't use it again until you finish a {@variantrule Long Rest|XPHB}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Light Bearer",
+					"entries": [
+						"You know the {@spell Light|XPHB} cantrip. Charisma is your spellcasting ability for it."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Celestial Revelation",
+					"entries": [
+						"When you reach character level 3, you can transform as a {@variantrule Bonus Action|XPHB} using one of the options below (choose the option each time you transform). The transformation lasts for 1 minute or until you end it (no action required). Once you transform, you can't do so again until you finish a {@variantrule Long Rest|XPHB}.",
+						"Once on each of your turns before the transformation ends, you can deal extra damage to one target when you deal damage to it with an attack or a spell. The extra damage equals your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and the extra damage's type is either Necrotic for Necrotic Shroud or Radiant for Heavenly Wings and Inner Radiance.",
+						"Here are the transformation options:",
+						{
+							"type": "list",
+							"style": "list-hang-notitle",
+							"items": [
+								{
+									"type": "item",
+									"name": "Heavenly Wings",
+									"entries": [
+										"Two spectral wings sprout from your back temporarily. Until the transformation ends, you have a {@variantrule Fly Speed|XPHB} equal to your {@variantrule Speed|XPHB}."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Inner Radiance",
+									"entries": [
+										"Searing light temporarily radiates from your eyes and mouth. For the duration, you shed {@variantrule Bright Light|XPHB} in a 10-foot radius and {@variantrule Dim Light|XPHB} for an additional 10 feet, and at the end of each of your turns, each creature within 10 feet of you takes Radiant damage equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Necrotic Shroud",
+									"entries": [
+										"Your eyes briefly become pools of darkness, and flightless wings sprout from your back temporarily. Creatures other than your allies within 10 feet of you must succeed on a Charisma saving throw ({@dc 8} plus your Charisma modifier and {@variantrule Proficiency|XPHB|Proficiency Bonus}) or have the {@condition Frightened|XPHB} condition until the end of your next turn."
+									]
+								}
+							]
+						}
 					]
 				}
 			],
@@ -1070,6 +1185,17 @@
 					]
 				}
 			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Boggart",
+			"source": "LFL",
+			"_copy": {
+				"name": "Goblin",
+				"source": "MPMM"
+			},
+			"lineage": null,
 			"hasFluff": true,
 			"hasFluffImages": true
 		},
@@ -1706,10 +1832,66 @@
 		},
 		{
 			"name": "Changeling",
+			"source": "EFA",
+			"page": 34,
+			"edition": "one",
+			"creatureTypes": [
+				"fey"
+			],
+			"size": [
+				"S",
+				"M"
+			],
+			"speed": 30,
+			"skillProficiencies": [
+				{
+					"choose": {
+						"from": [
+							"deception",
+							"insight",
+							"intimidation",
+							"performance",
+							"persuasion"
+						],
+						"count": 2
+					}
+				}
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 4-7 feet tall) or Small (about 2-4 feet tall), chosen when you select this species"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Changeling Instincts",
+					"entries": [
+						"Thanks to your connection to the fey realm, you gain proficiency in two of the following skills of your choice: {@skill Deception|XPHB}, {@skill Insight|XPHB}, {@skill Intimidation|XPHB}, {@skill Performance|XPHB}, or {@skill Persuasion|XPHB}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Shape-Shifter",
+					"entries": [
+						"As an action, you can shape-shift to change your appearance and your voice. You determine the specifics of the changes, including your coloration, hair length, and sex. You can also adjust your height and weight and can change your size between Medium and Small. You can make yourself appear as a member of another playable species, though none of your game statistics change. You can't duplicate the appearance of an individual you've never seen, and you must adopt a form that has the same basic arrangement of limbs that you have. This trait doesn't change your clothing and equipment.",
+						"While shape-shifted with this trait, you have {@variantrule Advantage|XPHB} on Charisma checks.",
+						"You stay in the new form until you take an action to revert to your true form."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Changeling",
 			"source": "ERLW",
 			"page": 17,
 			"reprintedAs": [
-				"Changeling|MPMM"
+				"Changeling|MPMM",
+				"Changeling|EFA"
 			],
 			"size": [
 				"M"
@@ -1811,6 +1993,9 @@
 			"name": "Changeling",
 			"source": "MPMM",
 			"page": 10,
+			"reprintedAs": [
+				"Changeling|EFA"
+			],
 			"lineage": "VRGR",
 			"creatureTypes": [
 				"fey"
@@ -2080,8 +2265,98 @@
 		},
 		{
 			"name": "Dhampir",
+			"source": "RHW",
+			"page": 28,
+			"otherSources": [
+				{
+					"source": "ABH",
+					"page": 7
+				}
+			],
+			"size": [
+				"S",
+				"M"
+			],
+			"speed": {
+				"walk": 35,
+				"climb": true
+			},
+			"darkvision": 60,
+			"traitTags": [
+				"Natural Weapon"
+			],
+			"resist": [
+				"necrotic"
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 4-7 feet tall) or Small (about 2-4 feet tall), chosen when you select this species"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Spider Climb",
+					"entries": [
+						"You have a {@variantrule Climb Speed|XPHB} equal to your {@variantrule Speed|XPHB}. When you reach character level 3, you can move up, down, and across vertical surfaces and along ceilings while leaving your hands free."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Trace of Undeath",
+					"entries": [
+						"You have {@variantrule Resistance|XPHB} to Necrotic damage."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Vampiric Bite",
+					"entries": [
+						"When you use your {@variantrule Unarmed Strike|XPHB} and deal damage, you can choose to bite with your fangs. You deal Piercing damage equal to {@damage 1d4} plus your Constitution modifier instead of the normal damage of an {@variantrule Unarmed Strike|XPHB}.",
+						"In addition, when you deal this damage to a creature that isn't a Construct or an Undead, you can empower yourself in one of the following ways:",
+						{
+							"type": "list",
+							"style": "list-hang-notitle",
+							"items": [
+								{
+									"type": "item",
+									"name": "Drain",
+									"entries": [
+										"You regain {@variantrule Hit Points|XPHB} equal to the Piercing damage dealt."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Strengthen",
+									"entries": [
+										"You gain a bonus to the next ability check or attack roll you make within the next minute; the bonus is equal to the Piercing damage dealt."
+									]
+								}
+							]
+						},
+						"You can empower yourself with this trait a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Dhampir",
 			"source": "VRGR",
 			"page": 16,
+			"reprintedAs": [
+				"Dhampir|RHW"
+			],
 			"lineage": "VRGR",
 			"size": [
 				"S",
@@ -2153,10 +2428,522 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Dracthyr",
+			"source": "WoW",
+			"page": 70,
+			"edition": "one",
+			"creatureTypes": [
+				"dragon"
+			],
+			"size": [
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 60,
+			"traitTags": [
+				"Natural Weapon"
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 7 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Gliding Wings",
+					"entries": [
+						"While you're in your natural form and don't have the {@condition Incapacitated|XPHB} condition, when you fall, you subtract up to 100 feet from the distance fallen when calculating the fall's damage, and you can move up to 2 feet horizontally for every 1 foot you descend."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Natural Weaponry",
+					"entries": [
+						"While you're in your natural form, your wings and tail are powerful weapons. As a {@variantrule Bonus Action|XPHB}, you can use your wings or tail to make an {@variantrule Unarmed Strike|XPHB} to Shove a creature."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Visage",
+					"entries": [
+						"As a {@action Magic|XPHB} action, you can shape-shift into a humanoid form called your visage, or back to your natural form. Your visage has a specific appearance that you choose when you select this species, including your coloration, height and weight, hair length, and sex. Changing shape with this trait doesn't change your clothing, equipment, or game statistics."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Draconic Flight",
+					"entries": [
+						"When you reach character level 5, you can use your natural form's wings to fly short distances. As a {@variantrule Bonus Action|XPHB}, you leap into the air and give yourself a {@variantrule Fly Speed|XPHB} equal to your {@variantrule Speed|XPHB} that lasts for 10 minutes. Once you use this trait, you can't use it again until you finish a {@variantrule Long Rest|XPHB}."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Draenei",
+			"source": "WoW",
+			"page": 72,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 60,
+			"resist": [
+				{
+					"choose": {
+						"from": [
+							"necrotic",
+							"poison",
+							"radiant",
+							"fire"
+						]
+					}
+				}
+			],
+			"additionalSpells": [
+				{
+					"name": "Draenei",
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": [
+							"spare the dying|xphb#c"
+						]
+					},
+					"prepared": {
+						"3": {
+							"daily": {
+								"1": [
+									"healing word|xphb"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"prayer of healing|xphb"
+								]
+							}
+						}
+					}
+				},
+				{
+					"name": "Krokul",
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": [
+							"poison spray|xphb#c"
+						]
+					},
+					"prepared": {
+						"3": {
+							"daily": {
+								"1": [
+									"ray of sickness|xphb"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"hold person|xphb"
+								]
+							}
+						}
+					}
+				},
+				{
+					"name": "Lightforged",
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": [
+							"sacred flame|xphb#c"
+						]
+					},
+					"prepared": {
+						"3": {
+							"daily": {
+								"1": [
+									"guiding bolt|xphb"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"aid|xphb"
+								]
+							}
+						}
+					}
+				},
+				{
+					"name": "Man'ari",
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": [
+							"fire bolt|xphb#c"
+						]
+					},
+					"prepared": {
+						"3": {
+							"daily": {
+								"1": [
+									"hellish rebuke|xphb"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"darkness|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (over 7 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Eredar Lineage",
+					"entries": [
+						"You are part of a lineage related to your ancestors' embrace of the Light\u2014or of the power of the Burning Legion. This lineage grants you supernatural abilities. Choose a lineage from the Eredar Lineages table: Draenei, Krokul, Lightforged, or Man'ari. You gain the level 1 benefit of that lineage.",
+						"When you reach character levels 3 and 5, you learn a higher-level spell, as shown on the table. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a {@variantrule Long Rest|XPHB}. You can also cast it using any spell slots you have of the appropriate level.",
+						"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose when you select the lineage).",
+						{
+							"type": "table",
+							"caption": "Eredar Lineages",
+							"colLabels": [
+								"Lineage",
+								"Level 1",
+								"Level 3",
+								"Level 5"
+							],
+							"colStyles": [
+								"col-2",
+								"col-6",
+								"col-2",
+								"col-2"
+							],
+							"rows": [
+								[
+									"Draenei",
+									"You have {@variantrule Resistance|XPHB} to Necrotic damage. You also know the {@spell Spare the Dying|XPHB} cantrip.",
+									"{@spell Healing Word|XPHB}",
+									"{@spell Prayer of Healing|XPHB}"
+								],
+								[
+									"Krokul",
+									"You have {@variantrule Resistance|XPHB} to Poison damage. You also know the {@spell Poison Spray|XPHB} cantrip.",
+									"{@spell Ray of Sickness|XPHB}",
+									"{@spell Hold Person|XPHB}"
+								],
+								[
+									"Lightforged",
+									"You have {@variantrule Resistance|XPHB} to Radiant damage. You also know the {@spell Sacred Flame|XPHB} cantrip.",
+									"{@spell Guiding Bolt|XPHB}",
+									"{@spell Aid|XPHB}"
+								],
+								[
+									"Man'ari",
+									"You have {@variantrule Resistance|XPHB} to Fire damage. You also know the {@spell Fire Bolt|XPHB} cantrip.",
+									"{@spell Hellish Rebuke|XPHB}",
+									"{@spell Darkness|XPHB}"
+								]
+							]
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Heroic Presence",
+					"entries": [
+						"When you cast a spell granted by your Eredar Lineage, if you don't have {@variantrule Heroic Inspiration|XPHB}, you gain it. You can gain {@variantrule Heroic Inspiration|XPHB} in this way once, and you regain the ability to do so when you finish a {@variantrule Short Rest|XPHB|Short} or {@variantrule Long Rest|XPHB}."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"_versions": [
+				{
+					"name": "Draenei; Draenei Lineage",
+					"source": "WoW",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Eredar Lineage",
+							"items": {
+								"name": "Eredar Lineage (Draenei)",
+								"type": "entries",
+								"entries": [
+									"You have {@variantrule Resistance|XPHB} to Necrotic damage. You also know the {@spell Spare the Dying|XPHB} cantrip.",
+									"When you reach character level 3, you learn the {@spell Healing Word|XPHB} spell. When you reach character level 5, you also learn the {@spell Prayer of Healing|XPHB} spell. You always have these spells prepared, and you can cast each spell once without a spell slot. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+									"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose when you select the lineage)."
+								]
+							}
+						}
+					},
+					"resist": [
+						"necrotic"
+					],
+					"additionalSpells": [
+						{
+							"ability": {
+								"choose": [
+									"int",
+									"wis",
+									"cha"
+								]
+							},
+							"known": {
+								"1": [
+									"spare the dying|xphb#c"
+								]
+							},
+							"prepared": {
+								"3": {
+									"daily": {
+										"1": [
+											"healing word|xphb"
+										]
+									}
+								},
+								"5": {
+									"daily": {
+										"1": [
+											"prayer of healing|xphb"
+										]
+									}
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "Draenei; Krokul Lineage",
+					"source": "WoW",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Eredar Lineage",
+							"items": {
+								"name": "Eredar Lineage (Krokul)",
+								"type": "entries",
+								"entries": [
+									"You have {@variantrule Resistance|XPHB} to Poison damage. You also know the {@spell Poison Spray|XPHB} cantrip.",
+									"When you reach character level 3, you learn the {@spell Ray of Sickness|XPHB} spell. When you reach character level 5, you also learn the {@spell Hold Person|XPHB} spell. You always have these spells prepared, and you can cast each spell once without a spell slot. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+									"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose when you select the lineage)."
+								]
+							}
+						}
+					},
+					"resist": [
+						"poison"
+					],
+					"additionalSpells": [
+						{
+							"ability": {
+								"choose": [
+									"int",
+									"wis",
+									"cha"
+								]
+							},
+							"known": {
+								"1": [
+									"poison spray|xphb#c"
+								]
+							},
+							"prepared": {
+								"3": {
+									"daily": {
+										"1": [
+											"ray of sickness|xphb"
+										]
+									}
+								},
+								"5": {
+									"daily": {
+										"1": [
+											"hold person|xphb"
+										]
+									}
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "Draenei; Lightforged Lineage",
+					"source": "WoW",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Eredar Lineage",
+							"items": {
+								"name": "Eredar Lineage (Lightforged)",
+								"type": "entries",
+								"entries": [
+									"You have {@variantrule Resistance|XPHB} to Radiant damage. You also know the {@spell Sacred Flame|XPHB} cantrip.",
+									"When you reach character level 3, you learn the {@spell Guiding Bolt|XPHB} spell. When you reach character level 5, you also learn the {@spell Aid|XPHB} spell. You always have these spells prepared, and you can cast each spell once without a spell slot. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+									"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose when you select the lineage)."
+								]
+							}
+						}
+					},
+					"resist": [
+						"radiant"
+					],
+					"additionalSpells": [
+						{
+							"ability": {
+								"choose": [
+									"int",
+									"wis",
+									"cha"
+								]
+							},
+							"known": {
+								"1": [
+									"sacred flame|xphb#c"
+								]
+							},
+							"prepared": {
+								"3": {
+									"daily": {
+										"1": [
+											"guiding bolt|xphb"
+										]
+									}
+								},
+								"5": {
+									"daily": {
+										"1": [
+											"aid|xphb"
+										]
+									}
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "Draenei; Man'ari Lineage",
+					"source": "WoW",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Eredar Lineage",
+							"items": {
+								"name": "Eredar Lineage (Man'ari)",
+								"type": "entries",
+								"entries": [
+									"You have {@variantrule Resistance|XPHB} to Fire damage. You also know the {@spell Fire Bolt|XPHB} cantrip.",
+									"When you reach character level 3, you learn the {@spell Hellish Rebuke|XPHB} spell. When you reach character level 5, you also learn the {@spell Darkness|XPHB} spell. You always have these spells prepared, and you can cast each spell once without a spell slot. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+									"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose when you select the lineage)."
+								]
+							}
+						}
+					},
+					"resist": [
+						"fire"
+					],
+					"additionalSpells": [
+						{
+							"ability": {
+								"choose": [
+									"int",
+									"wis",
+									"cha"
+								]
+							},
+							"known": {
+								"1": [
+									"fire bolt|xphb#c"
+								]
+							},
+							"prepared": {
+								"3": {
+									"daily": {
+										"1": [
+											"hellish rebuke|xphb"
+										]
+									}
+								},
+								"5": {
+									"daily": {
+										"1": [
+											"darkness|xphb"
+										]
+									}
+								}
+							}
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Dragonborn",
 			"source": "PHB",
 			"page": 32,
 			"srd": true,
+			"reprintedAs": [
+				"Dragonborn|XPHB"
+			],
 			"size": [
 				"M"
 			],
@@ -2319,9 +3106,277 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Dragonborn",
+			"source": "XPHB",
+			"page": 187,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 60,
+			"resist": [
+				{
+					"choose": {
+						"from": [
+							"acid",
+							"lightning",
+							"fire",
+							"poison",
+							"cold"
+						]
+					}
+				}
+			],
+			"soundClip": {
+				"type": "internal",
+				"path": "races/dragonborn.opus"
+			},
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 5-7 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Draconic Ancestry",
+					"entries": [
+						"Your lineage stems from a dragon progenitor. Choose the kind of dragon from the Draconic Ancestors table. Your choice affects your Breath Weapon and {@variantrule Damage|XPHB} {@variantrule Resistance|XPHB} traits as well as your appearance.",
+						{
+							"type": "table",
+							"caption": "Draconic Ancestors",
+							"colLabels": [
+								"Dragon",
+								"Damage Type"
+							],
+							"colStyles": [
+								"col-6",
+								"col-6"
+							],
+							"rows": [
+								[
+									"Black",
+									"Acid"
+								],
+								[
+									"Blue",
+									"Lightning"
+								],
+								[
+									"Brass",
+									"Fire"
+								],
+								[
+									"Bronze",
+									"Lightning"
+								],
+								[
+									"Copper",
+									"Acid"
+								],
+								[
+									"Gold",
+									"Fire"
+								],
+								[
+									"Green",
+									"Poison"
+								],
+								[
+									"Red",
+									"Fire"
+								],
+								[
+									"Silver",
+									"Cold"
+								],
+								[
+									"White",
+									"Cold"
+								]
+							]
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Breath Weapon",
+					"entries": [
+						"When you take the {@action Attack|XPHB} action on your turn, you can replace one of your attacks with an exhalation of magical energy in either a 15-foot {@variantrule Cone [Area of Effect]|XPHB|Cone} or a 30-foot {@variantrule Line [Area of Effect]|XPHB|Line} that is 5 feet wide (choose the shape each time). Each creature in that area must make a Dexterity saving throw ({@dc 8} plus your Constitution modifier and {@variantrule Proficiency|XPHB|Proficiency Bonus}). On a failed save, a creature takes {@damage 1d10} damage of the type determined by your Draconic Ancestry trait. On a successful save, a creature takes half as much damage. This damage increases by {@damage 1d10} when you reach character levels 5 ({@damage 2d10}), 11 ({@damage 3d10}), and 17 ({@damage 4d10}).",
+						"You can use this Breath Weapon a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Damage Resistance",
+					"entries": [
+						"You have {@variantrule Resistance|XPHB} to the damage type determined by your Draconic Ancestry trait."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Draconic Flight",
+					"entries": [
+						"When you reach character level 5, you can channel draconic magic to give yourself temporary flight. As a {@variantrule Bonus Action|XPHB}, you sprout spectral wings on your back that last for 10 minutes or until you retract the wings (no action required) or have the {@condition Incapacitated|XPHB} condition. During that time, you have a {@variantrule Fly Speed|XPHB} equal to your {@variantrule Speed|XPHB}. Your wings appear to be made of the same energy as your Breath Weapon. Once you use this trait, you can't use it again until you finish a {@variantrule Long Rest|XPHB}."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"_versions": [
+				{
+					"_abstract": {
+						"name": "Dragonborn ({{color}})",
+						"source": "XPHB",
+						"_mod": {
+							"entries": [
+								{
+									"mode": "removeArr",
+									"names": "Draconic Ancestry"
+								},
+								{
+									"mode": "replaceArr",
+									"replace": "Breath Weapon",
+									"items": {
+										"type": "entries",
+										"name": "Breath Weapon",
+										"entries": [
+											"When you take the {@action Attack|XPHB} action on your turn, you can replace one of your attacks with an exhalation of magical energy in either a 15-foot {@variantrule Cone [Area of Effect]|XPHB|Cone} or a 30-foot {@variantrule Line [Area of Effect]|XPHB|Line} that is 5 feet wide (choose the shape each time). Each creature in that area must make a Dexterity saving throw ({@dc 8} plus your Constitution modifier and {@variantrule Proficiency|XPHB|Proficiency Bonus}). On a failed save, a creature takes {@damage 1d10} {{damageType}} damage. On a successful save, a creature takes half as much damage. This damage increases by {@damage 1d10} when you reach character levels 5 ({@damage 2d10}), 11 ({@damage 3d10}), and 17 ({@damage 4d10}).",
+											"You can use this Breath Weapon a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}."
+										]
+									}
+								},
+								{
+									"mode": "replaceArr",
+									"replace": "Damage Resistance",
+									"items": {
+										"type": "entries",
+										"name": "Damage Resistance",
+										"entries": [
+											"You have {@variantrule Resistance|XPHB} to {{damageType}} damage."
+										]
+									}
+								}
+							]
+						}
+					},
+					"_implementations": [
+						{
+							"_variables": {
+								"color": "Black",
+								"damageType": "Acid"
+							},
+							"resist": [
+								"acid"
+							]
+						},
+						{
+							"_variables": {
+								"color": "Blue",
+								"damageType": "Lightning"
+							},
+							"resist": [
+								"lightning"
+							]
+						},
+						{
+							"_variables": {
+								"color": "Brass",
+								"damageType": "Fire"
+							},
+							"resist": [
+								"fire"
+							]
+						},
+						{
+							"_variables": {
+								"color": "Bronze",
+								"damageType": "Lightning"
+							},
+							"resist": [
+								"lightning"
+							]
+						},
+						{
+							"_variables": {
+								"color": "Copper",
+								"damageType": "Acid"
+							},
+							"resist": [
+								"acid"
+							]
+						},
+						{
+							"_variables": {
+								"color": "Gold",
+								"damageType": "Fire"
+							},
+							"resist": [
+								"fire"
+							]
+						},
+						{
+							"_variables": {
+								"color": "Green",
+								"damageType": "Poison"
+							},
+							"resist": [
+								"poison"
+							]
+						},
+						{
+							"_variables": {
+								"color": "Red",
+								"damageType": "Fire"
+							},
+							"resist": [
+								"fire"
+							]
+						},
+						{
+							"_variables": {
+								"color": "Silver",
+								"damageType": "Cold"
+							},
+							"resist": [
+								"cold"
+							]
+						},
+						{
+							"_variables": {
+								"color": "White",
+								"damageType": "Cold"
+							},
+							"resist": [
+								"cold"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Dragonborn (Chromatic)",
 			"source": "FTD",
 			"page": 10,
+			"reprintedAs": [
+				"Dragonborn|XPHB"
+			],
 			"lineage": "VRGR",
 			"size": [
 				"M"
@@ -2689,6 +3744,9 @@
 			"name": "Dragonborn (Metallic)",
 			"source": "FTD",
 			"page": 12,
+			"reprintedAs": [
+				"Dragonborn|XPHB"
+			],
 			"lineage": "VRGR",
 			"size": [
 				"M"
@@ -2985,6 +4043,9 @@
 			"page": 18,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Dwarf|XPHB"
+			],
 			"size": [
 				"M"
 			],
@@ -3100,6 +4161,80 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Dwarf",
+			"source": "WoW",
+			"page": 74,
+			"_copy": {
+				"name": "Dwarf",
+				"source": "XPHB"
+			},
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Dwarf",
+			"source": "XPHB",
+			"page": 188,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 120,
+			"resist": [
+				"poison"
+			],
+			"soundClip": {
+				"type": "internal",
+				"path": "races/dwarf.opus"
+			},
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 4-5 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 120 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Dwarven Resilience",
+					"entries": [
+						"You have {@variantrule Resistance|XPHB} to Poison damage. You also have {@variantrule Advantage|XPHB} on saving throws you make to avoid or end the {@condition Poisoned|XPHB} condition."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Dwarven Toughness",
+					"entries": [
+						"Your {@variantrule Hit Points|XPHB|Hit Point} maximum increases by 1, and it increases by 1 again whenever you gain a level."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Stonecunning",
+					"entries": [
+						"As a {@variantrule Bonus Action|XPHB}, you gain {@sense Tremorsense|XPHB} with a range of 60 feet for 10 minutes. You must be on a stone surface or touching a stone surface to use this {@sense Tremorsense|XPHB}. The stone can be natural or worked.",
+						"You can use this {@variantrule Bonus Action|XPHB} a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Dwarf (Kaladesh)",
 			"source": "PSK",
 			"page": 19,
@@ -3198,6 +4333,71 @@
 					"name": "Languages",
 					"entries": [
 						"You can speak, read, and write Common and {@language Dwarvish}. {@language Dwarvish} is full of hard consonants and guttural sounds, and those characteristics spill over into whatever other language a dwarf might speak."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Earthen",
+			"source": "WoW",
+			"page": 75,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 120,
+			"resist": [
+				"poison"
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 4\u20135 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Azerite Surge",
+					"entries": [
+						"When you take the {@action Attack|XPHB} action on your turn, you can replace one of the attacks with a blast of Azerite energy in a 15-foot {@variantrule Cone [Area of Effect]|XPHB|Cone}. Each creature of your choice in the {@variantrule Cone [Area of Effect]|XPHB|Cone} regains {@dice 1d10} {@variantrule Hit Points|XPHB}. Each other creature in the {@variantrule Cone [Area of Effect]|XPHB|Cone} makes a Dexterity saving throw ({@dc 8} plus your Constitution modifier and your {@variantrule Proficiency|XPHB|Proficiency Bonus}), taking {@damage 1d10} Radiant damage on a failed save or half as much damage on a successful one.",
+						"Both the damage and the healing increase by {@dice 1d10} when you reach character levels 5 ({@dice 2d10}), 11 ({@dice 3d10}), and 17 ({@dice 4d10}).",
+						"You can use this ability a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 120 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Earthen Resilience",
+					"entries": [
+						"You have {@variantrule Resistance|XPHB} to Poison damage. You also have {@variantrule Advantage|XPHB} on saving throws you make to avoid or end the {@condition Poisoned|XPHB} condition."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Ingest Minerals",
+					"entries": [
+						"You don't gain {@condition Exhaustion|XPHB} levels from malnutrition."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Quiet Contemplation",
+					"entries": [
+						"When you spend {@variantrule Hit Point Dice|XPHB} when you finish a {@variantrule Short Rest|XPHB}, you regain 1 additional {@variantrule Hit Points|XPHB|Hit Point} per {@variantrule Hit Point Dice|XPHB|Hit Point Die} you spend."
 					]
 				}
 			],
@@ -3311,10 +4511,245 @@
 		},
 		{
 			"name": "Elf",
+			"source": "LFL",
+			"_copy": {
+				"name": "Elf",
+				"source": "XPHB",
+				"_mod": {
+					"entries": {
+						"mode": "replaceArr",
+						"replace": "Elven Lineage",
+						"items": {
+							"type": "entries",
+							"name": "Elven Lineage",
+							"entries": [
+								"You are part of a lineage that grants you supernatural abilities. Choose a lineage from the Elven Lineages table. You gain the level 1 benefit of that lineage.",
+								"When you reach character levels 3 and 5, you learn a higher-level spell, as shown on the table. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+								"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage).",
+								{
+									"type": "table",
+									"caption": "Elven Lineages",
+									"colLabels": [
+										"Lineage",
+										"Level 1",
+										"Level 3",
+										"Level 5"
+									],
+									"colStyles": [
+										"col-2",
+										"col-6",
+										"col-2",
+										"col-2"
+									],
+									"rows": [
+										[
+											"Lorwyn",
+											"You know the {@spell Thorn Whip|XPHB} cantrip. Whenever you finish a {@variantrule Long Rest|XPHB}, you can replace that cantrip with a different cantrip from the {@filter Druid spell list|spells|class=druid}.",
+											"{@spell Command|XPHB}",
+											"{@spell Silence|XPHB}"
+										],
+										[
+											"Shadowmoor",
+											"The range of your {@sense Darkvision|XPHB} increases to 120 feet. You also know the {@spell Starry Wisp|XPHB} cantrip.",
+											"{@spell Heroism|XPHB}",
+											"{@spell Gentle Repose|XPHB}"
+										]
+									]
+								}
+							]
+						}
+					}
+				}
+			},
+			"additionalSpells": [
+				{
+					"name": "Lorwyn",
+					"innate": {
+						"3": {
+							"daily": {
+								"1": [
+									"command|xphb"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"silence|xphb"
+								]
+							}
+						}
+					},
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": {
+							"_": [
+								{
+									"choose": "level=0|class=Druid"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Shadowmoor",
+					"innate": {
+						"3": {
+							"daily": {
+								"1": [
+									"heroism|xphb"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"gentle repose|xphb"
+								]
+							}
+						}
+					},
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": [
+							"starry wisp|xphb#c"
+						]
+					}
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"_versions": [
+				{
+					"name": "Elf; Lorwyn Lineage",
+					"source": "LFL",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Elven Lineage",
+							"items": {
+								"name": "Elven Lineage (Lorwyn)",
+								"type": "entries",
+								"entries": [
+									"You are part of a lineage that grants you supernatural abilities. You know the {@spell Thorn Whip|XPHB} cantrip. Whenever you finish a {@variantrule Long Rest|XPHB}, you can replace that cantrip with a different cantrip from the {@filter Druid spell list|spells|class=druid}.",
+									"When you reach character level 3, you learn the {@spell Command|XPHB} spell. When you reach character level 5, you also learn the {@spell Silence|XPHB} spell. You always have these spells prepared, and you can cast each spell once without a spell slot. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+									"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage)."
+								]
+							}
+						}
+					},
+					"additionalSpells": [
+						{
+							"innate": {
+								"3": {
+									"daily": {
+										"1": [
+											"command|xphb"
+										]
+									}
+								},
+								"5": {
+									"daily": {
+										"1": [
+											"silence|xphb"
+										]
+									}
+								}
+							},
+							"ability": {
+								"choose": [
+									"int",
+									"wis",
+									"cha"
+								]
+							},
+							"known": {
+								"1": {
+									"_": [
+										{
+											"choose": "level=0|class=Druid"
+										}
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "Elf; Shadowmoor Lineage",
+					"source": "LFL",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Elven Lineage",
+							"items": {
+								"name": "Elven Lineage (Shadowmoor)",
+								"type": "entries",
+								"entries": [
+									"You are part of a lineage that grants you supernatural abilities. The range of your {@sense Darkvision|XPHB} increases to 120 feet. You also know the {@spell Starry Wisp|XPHB} cantrip.",
+									"When you reach character level 3, you learn the {@spell Heroism|XPHB} spell. When you reach character level 5, you also learn the {@spell Gentle Repose|XPHB} spell. You always have these spells prepared, and you can cast each spell once without a spell slot. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+									"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage)."
+								]
+							}
+						}
+					},
+					"darkvision": 120,
+					"additionalSpells": [
+						{
+							"innate": {
+								"3": {
+									"daily": {
+										"1": [
+											"heroism|xphb"
+										]
+									}
+								},
+								"5": {
+									"daily": {
+										"1": [
+											"gentle repose|xphb"
+										]
+									}
+								}
+							},
+							"ability": {
+								"choose": [
+									"int",
+									"wis",
+									"cha"
+								]
+							},
+							"known": {
+								"1": [
+									"starry wisp|xphb#c"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Elf",
 			"source": "PHB",
 			"page": 21,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Elf|XPHB"
+			],
 			"size": [
 				"M"
 			],
@@ -3401,6 +4836,938 @@
 			],
 			"hasFluff": true,
 			"hasFluffImages": true
+		},
+		{
+			"name": "Elf",
+			"source": "WoW",
+			"page": 76,
+			"_copy": {
+				"name": "Elf",
+				"source": "XPHB",
+				"_mod": {
+					"entries": {
+						"mode": "replaceArr",
+						"replace": "Elven Lineage",
+						"items": {
+							"type": "entries",
+							"name": "Azeroth Elven Lineage",
+							"entries": [
+								"You are part of a lineage that grants you supernatural abilities. Choose a lineage from the Azeroth Elven Lineages table. You gain the level 1 benefit of that lineage.",
+								"When you reach character levels 3 and 5, you learn a higher-level spell, as shown on the table. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+								"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage).",
+								{
+									"type": "table",
+									"caption": "Azeroth Elven Lineages",
+									"colLabels": [
+										"Lineage",
+										"Level 1",
+										"Level 3",
+										"Level 5"
+									],
+									"colStyles": [
+										"col-2",
+										"col-6",
+										"col-2",
+										"col-2"
+									],
+									"rows": [
+										[
+											"Blood Elf",
+											"You know the {@spell Prestidigitation|XPHB} cantrip. Whenever you finish a {@variantrule Long Rest|XPHB}, you can replace that cantrip with a different {@filter cantrip from the Wizard spell list|spells|level=0|class=Wizard}.",
+											"{@spell Detect Magic|XPHB}",
+											"{@spell Arcane Vigor|XPHB}"
+										],
+										[
+											"Night Elf",
+											"You have proficiency in the {@skill Stealth|XPHB} skill, and while you are in {@variantrule Dim Light|XPHB} or {@variantrule Darkness|XPHB}, you can take the {@action Hide|XPHB} action as a {@variantrule Bonus Action|XPHB}.",
+											"{@spell Longstrider|XPHB}",
+											"{@spell Pass without Trace|XPHB}"
+										],
+										[
+											"Nightborne",
+											"The range of your {@sense Darkvision|XPHB} increases to 120 feet. You also know the {@spell Arcane Pulse|WoW} cantrip.",
+											"{@spell Faerie Fire|XPHB}",
+											"{@spell Darkness|XPHB}"
+										],
+										[
+											"Void Elf",
+											"The range of your {@sense Darkvision|XPHB} increases to 120 feet. You also know the {@spell Mind Sliver|XPHB} cantrip.",
+											"{@spell Entropic Embrace|WoW}",
+											"{@spell Misty Step|XPHB}"
+										],
+										[
+											"High Elf",
+											"You know the {@spell Prestidigitation|XPHB} cantrip. Whenever you finish a {@variantrule Long Rest|XPHB}, you can replace that cantrip with a different {@filter cantrip from the Wizard spell list|spells|level=0|class=Wizard}.",
+											"{@spell Detect Magic|XPHB}",
+											"{@spell Misty Step|XPHB}"
+										]
+									]
+								}
+							]
+						}
+					}
+				}
+			},
+			"additionalSpells": [
+				{
+					"name": "Blood Elf",
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": {
+							"_": [
+								{
+									"choose": "level=0|class=Wizard"
+								}
+							]
+						}
+					},
+					"prepared": {
+						"3": {
+							"daily": {
+								"1": [
+									"detect magic|xphb"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"arcane vigor|xphb"
+								]
+							}
+						}
+					}
+				},
+				{
+					"name": "Night Elf",
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"prepared": {
+						"3": {
+							"daily": {
+								"1": [
+									"longstrider|xphb"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"pass without trace|xphb"
+								]
+							}
+						}
+					}
+				},
+				{
+					"name": "Nightborne",
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": [
+							"arcane pulse|wow#c"
+						]
+					},
+					"prepared": {
+						"3": {
+							"daily": {
+								"1": [
+									"faerie fire|xphb"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"darkness|xphb"
+								]
+							}
+						}
+					}
+				},
+				{
+					"name": "Void Elf",
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": [
+							"mind sliver|xphb#c"
+						]
+					},
+					"prepared": {
+						"3": {
+							"daily": {
+								"1": [
+									"entropic embrace|wow"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"misty step|xphb"
+								]
+							}
+						}
+					}
+				},
+				{
+					"name": "High Elf",
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": {
+							"_": [
+								{
+									"choose": "level=0|class=Wizard"
+								}
+							]
+						}
+					},
+					"prepared": {
+						"3": {
+							"daily": {
+								"1": [
+									"detect magic|xphb"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"misty step|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 6\u20138 feet tall)"
+				]
+			},
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"_versions": [
+				{
+					"name": "Elf; Blood Elf Lineage",
+					"source": "WoW",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Azeroth Elven Lineage",
+							"items": {
+								"name": "Azeroth Elven Lineage (Blood Elf)",
+								"type": "entries",
+								"entries": [
+									"You know the {@spell Prestidigitation|XPHB} cantrip. Whenever you finish a {@variantrule Long Rest|XPHB}, you can replace that cantrip with a different {@filter cantrip from the Wizard spell list|spells|level=0|class=Wizard}.",
+									"When you reach character level 3, you learn the {@spell Detect Magic|XPHB} spell. When you reach character level 5, you also learn the {@spell Arcane Vigor|XPHB} spell. You always have these spells prepared, and you can cast each spell once without a spell slot. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+									"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage)."
+								]
+							}
+						}
+					},
+					"additionalSpells": [
+						{
+							"ability": {
+								"choose": [
+									"int",
+									"wis",
+									"cha"
+								]
+							},
+							"known": {
+								"1": {
+									"_": [
+										{
+											"choose": "level=0|class=Wizard"
+										}
+									]
+								}
+							},
+							"prepared": {
+								"3": {
+									"daily": {
+										"1": [
+											"detect magic|xphb"
+										]
+									}
+								},
+								"5": {
+									"daily": {
+										"1": [
+											"arcane vigor|xphb"
+										]
+									}
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "Elf; High Elf Lineage",
+					"source": "WoW",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Azeroth Elven Lineage",
+							"items": {
+								"name": "Azeroth Elven Lineage (High Elf)",
+								"type": "entries",
+								"entries": [
+									"You know the {@spell Prestidigitation|XPHB} cantrip. Whenever you finish a {@variantrule Long Rest|XPHB}, you can replace that cantrip with a different {@filter cantrip from the Wizard spell list|spells|level=0|class=Wizard}.",
+									"When you reach character level 3, you learn the {@spell Detect Magic|XPHB} spell. When you reach character level 5, you also learn the {@spell Misty Step|XPHB} spell. You always have these spells prepared, and you can cast each spell once without a spell slot. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+									"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage)."
+								]
+							}
+						}
+					},
+					"additionalSpells": [
+						{
+							"ability": {
+								"choose": [
+									"int",
+									"wis",
+									"cha"
+								]
+							},
+							"known": {
+								"1": {
+									"_": [
+										{
+											"choose": "level=0|class=Wizard"
+										}
+									]
+								}
+							},
+							"prepared": {
+								"3": {
+									"daily": {
+										"1": [
+											"detect magic|xphb"
+										]
+									}
+								},
+								"5": {
+									"daily": {
+										"1": [
+											"misty step|xphb"
+										]
+									}
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "Elf; Night Elf Lineage",
+					"source": "WoW",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Azeroth Elven Lineage",
+							"items": {
+								"name": "Azeroth Elven Lineage (Night Elf)",
+								"type": "entries",
+								"entries": [
+									"You have proficiency in the {@skill Stealth|XPHB} skill, and while you are in {@variantrule Dim Light|XPHB} or {@variantrule Darkness|XPHB}, you can take the {@action Hide|XPHB} action as a {@variantrule Bonus Action|XPHB}.",
+									"When you reach character level 3, you learn the {@spell Longstrider|XPHB} spell. When you reach character level 5, you also learn the {@spell Pass without Trace|XPHB} spell. You always have these spells prepared, and you can cast each spell once without a spell slot. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+									"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage)."
+								]
+							}
+						}
+					},
+					"skillProficiencies": [
+						{
+							"stealth": true,
+							"choose": {
+								"from": [
+									"insight",
+									"perception",
+									"survival"
+								]
+							}
+						}
+					],
+					"additionalSpells": [
+						{
+							"ability": {
+								"choose": [
+									"int",
+									"wis",
+									"cha"
+								]
+							},
+							"prepared": {
+								"3": {
+									"daily": {
+										"1": [
+											"longstrider|xphb"
+										]
+									}
+								},
+								"5": {
+									"daily": {
+										"1": [
+											"pass without trace|xphb"
+										]
+									}
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "Elf; Nightborne Lineage",
+					"source": "WoW",
+					"_mod": {
+						"entries": [
+							{
+								"mode": "replaceArr",
+								"replace": "Azeroth Elven Lineage",
+								"items": {
+									"name": "Azeroth Elven Lineage (Nightborne)",
+									"type": "entries",
+									"entries": [
+										"The range of your {@sense Darkvision|XPHB} increases to 120 feet. You also know the {@spell Arcane Pulse|WoW} cantrip.",
+										"When you reach character level 3, you learn the {@spell Faerie Fire|XPHB} spell. When you reach character level 5, you also learn the {@spell Darkness|XPHB} spell. You always have these spells prepared, and you can cast each spell once without a spell slot. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+										"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage)."
+									]
+								}
+							},
+							{
+								"mode": "replaceArr",
+								"replace": "Darkvision",
+								"items": {
+									"type": "entries",
+									"name": "Darkvision",
+									"entries": [
+										"You have {@sense Darkvision|XPHB} with a range of 120 feet."
+									]
+								}
+							}
+						]
+					},
+					"darkvision": 120,
+					"additionalSpells": [
+						{
+							"ability": {
+								"choose": [
+									"int",
+									"wis",
+									"cha"
+								]
+							},
+							"known": {
+								"1": [
+									"arcane pulse|wow#c"
+								]
+							},
+							"prepared": {
+								"3": {
+									"daily": {
+										"1": [
+											"faerie fire|xphb"
+										]
+									}
+								},
+								"5": {
+									"daily": {
+										"1": [
+											"darkness|xphb"
+										]
+									}
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "Elf; Void Elf Lineage",
+					"source": "WoW",
+					"_mod": {
+						"entries": [
+							{
+								"mode": "replaceArr",
+								"replace": "Azeroth Elven Lineage",
+								"items": {
+									"name": "Azeroth Elven Lineage (Void Elf)",
+									"type": "entries",
+									"entries": [
+										"The range of your {@sense Darkvision|XPHB} increases to 120 feet. You also know the {@spell Mind Sliver|XPHB} cantrip.",
+										"When you reach character level 3, you learn the {@spell Entropic Embrace|WoW} spell. When you reach character level 5, you also learn the {@spell Misty Step|XPHB} spell. You always have these spells prepared, and you can cast each spell once without a spell slot. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+										"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage)."
+									]
+								}
+							},
+							{
+								"mode": "replaceArr",
+								"replace": "Darkvision",
+								"items": {
+									"type": "entries",
+									"name": "Darkvision",
+									"entries": [
+										"You have {@sense Darkvision|XPHB} with a range of 120 feet."
+									]
+								}
+							}
+						]
+					},
+					"darkvision": 120,
+					"additionalSpells": [
+						{
+							"ability": {
+								"choose": [
+									"int",
+									"wis",
+									"cha"
+								]
+							},
+							"known": {
+								"1": [
+									"mind sliver|xphb#c"
+								]
+							},
+							"prepared": {
+								"3": {
+									"daily": {
+										"1": [
+											"entropic embrace|wow"
+										]
+									}
+								},
+								"5": {
+									"daily": {
+										"1": [
+											"misty step|xphb"
+										]
+									}
+								}
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Elf",
+			"source": "XPHB",
+			"page": 189,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 60,
+			"traitTags": [
+				"Improved Resting"
+			],
+			"skillProficiencies": [
+				{
+					"choose": {
+						"from": [
+							"insight",
+							"perception",
+							"survival"
+						]
+					}
+				}
+			],
+			"soundClip": {
+				"type": "internal",
+				"path": "races/elf.opus"
+			},
+			"additionalSpells": [
+				{
+					"name": "Drow",
+					"innate": {
+						"3": {
+							"daily": {
+								"1": [
+									"faerie fire|xphb"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"darkness|xphb"
+								]
+							}
+						}
+					},
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": [
+							"dancing lights|xphb#c"
+						]
+					}
+				},
+				{
+					"name": "High Elf",
+					"innate": {
+						"3": {
+							"daily": {
+								"1": [
+									"detect magic|xphb"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"misty step|xphb"
+								]
+							}
+						}
+					},
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": {
+							"_": [
+								{
+									"choose": "level=0|class=Wizard"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Wood Elf",
+					"innate": {
+						"3": {
+							"daily": {
+								"1": [
+									"longstrider|xphb"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"pass without trace|xphb"
+								]
+							}
+						}
+					},
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": [
+							"druidcraft|xphb#c"
+						]
+					}
+				}
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 5-6 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Elven Lineage",
+					"entries": [
+						"You are part of a lineage that grants you supernatural abilities. Choose a lineage from the Elven Lineages table. You gain the level 1 benefit of that lineage.",
+						"When you reach character levels 3 and 5, you learn a higher-level spell, as shown on the table. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+						"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage).",
+						{
+							"type": "table",
+							"caption": "Elven Lineages",
+							"colLabels": [
+								"Lineage",
+								"Level 1",
+								"Level 3",
+								"Level 5"
+							],
+							"colStyles": [
+								"col-2",
+								"col-6",
+								"col-2",
+								"col-2"
+							],
+							"rows": [
+								[
+									"Drow",
+									"The range of your {@sense Darkvision|XPHB} increases to 120 feet. You also know the {@spell Dancing Lights|XPHB} cantrip.",
+									"{@spell Faerie Fire|XPHB}",
+									"{@spell Darkness|XPHB}"
+								],
+								[
+									"High Elf",
+									"You know the {@spell Prestidigitation|XPHB} cantrip. Whenever you finish a {@variantrule Long Rest|XPHB}, you can replace that cantrip with a different {@filter cantrip from the Wizard spell list|spells|level=0|class=Wizard}.",
+									"{@spell Detect Magic|XPHB}",
+									"{@spell Misty Step|XPHB}"
+								],
+								[
+									"Wood Elf",
+									"Your {@variantrule Speed|XPHB} increases to 35 feet. You also know the {@spell Druidcraft|XPHB} cantrip.",
+									"{@spell Longstrider|XPHB}",
+									"{@spell Pass without Trace|XPHB}"
+								]
+							]
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Fey Ancestry",
+					"entries": [
+						"You have {@variantrule Advantage|XPHB} on saving throws you make to avoid or end the {@condition Charmed|XPHB} condition."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Keen Senses",
+					"entries": [
+						"You have proficiency in the {@skill Insight|XPHB}, {@skill Perception|XPHB}, or {@skill Survival|XPHB} skill."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Trance",
+					"entries": [
+						"You don't need to sleep, and magic can't put you to sleep. You can finish a {@variantrule Long Rest|XPHB} in 4 hours if you spend those hours in a trancelike meditation, during which you retain consciousness."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"_versions": [
+				{
+					"name": "Elf; Drow Lineage",
+					"source": "XPHB",
+					"_mod": {
+						"entries": [
+							{
+								"mode": "replaceArr",
+								"replace": "Elven Lineage",
+								"items": {
+									"name": "Elven Lineage (Drow)",
+									"type": "entries",
+									"entries": [
+										"You are part of a lineage that grants you supernatural abilities. The range of your {@sense Darkvision|XPHB} increases to 120 feet. You also know the {@spell Dancing Lights|XPHB} cantrip.",
+										"When you reach character level 3, you learn the {@spell Faerie Fire|XPHB} spell. When you reach character level 5, you also learn the {@spell Darkness|XPHB} spell. You always have these spells prepared, and you can cast each spell once without a spell slot. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+										"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage)."
+									]
+								}
+							},
+							{
+								"mode": "replaceArr",
+								"replace": "Darkvision",
+								"items": {
+									"name": "Darkvision",
+									"type": "entries",
+									"entries": [
+										"You have {@sense Darkvision|XPHB} with a range of 120 feet."
+									]
+								}
+							}
+						]
+					},
+					"darkvision": 120,
+					"additionalSpells": [
+						{
+							"innate": {
+								"3": {
+									"daily": {
+										"1": [
+											"faerie fire|xphb"
+										]
+									}
+								},
+								"5": {
+									"daily": {
+										"1": [
+											"darkness|xphb"
+										]
+									}
+								}
+							},
+							"ability": {
+								"choose": [
+									"int",
+									"wis",
+									"cha"
+								]
+							},
+							"known": {
+								"1": [
+									"dancing lights|xphb#c"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Elf; High Elf Lineage",
+					"source": "XPHB",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Elven Lineage",
+							"items": {
+								"name": "Elven Lineage (High Elf)",
+								"type": "entries",
+								"entries": [
+									"You are part of a lineage that grants you supernatural abilities. You know the {@spell Prestidigitation|XPHB} cantrip. Whenever you finish a {@variantrule Long Rest|XPHB}, you can replace that cantrip with a different {@filter cantrip from the Wizard spell list|spells|level=0|class=Wizard}.",
+									"When you reach character level 3, you learn the {@spell Detect Magic|XPHB} spell. When you reach character level 5, you also learn the {@spell Misty Step|XPHB} spell. You always have these spells prepared, and you can cast each spell once without a spell slot. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+									"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage)."
+								]
+							}
+						}
+					},
+					"additionalSpells": [
+						{
+							"innate": {
+								"3": {
+									"daily": {
+										"1": [
+											"detect magic|xphb"
+										]
+									}
+								},
+								"5": {
+									"daily": {
+										"1": [
+											"misty step|xphb"
+										]
+									}
+								}
+							},
+							"ability": {
+								"choose": [
+									"int",
+									"wis",
+									"cha"
+								]
+							},
+							"known": {
+								"1": {
+									"_": [
+										{
+											"choose": "level=0|class=Wizard"
+										}
+									]
+								}
+							}
+						}
+					]
+				},
+				{
+					"name": "Elf; Wood Elf Lineage",
+					"source": "XPHB",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Elven Lineage",
+							"items": {
+								"name": "Elven Lineage (Wood Elf)",
+								"type": "entries",
+								"entries": [
+									"You are part of a lineage that grants you supernatural abilities. Your {@variantrule Speed|XPHB} increases to 35 feet. You also know the {@spell Druidcraft|XPHB} cantrip.",
+									"When you reach character level 3, you learn the {@spell Longstrider|XPHB} spell. When you reach character level 5, you also learn the {@spell Pass without Trace|XPHB} spell. You always have these spells prepared, and you can cast each spell once without a spell slot. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+									"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage)."
+								]
+							}
+						}
+					},
+					"speed": 35,
+					"additionalSpells": [
+						{
+							"innate": {
+								"3": {
+									"daily": {
+										"1": [
+											"longstrider|xphb"
+										]
+									}
+								},
+								"5": {
+									"daily": {
+										"1": [
+											"pass without trace|xphb"
+										]
+									}
+								}
+							},
+							"ability": {
+								"choose": [
+									"int",
+									"wis",
+									"cha"
+								]
+							},
+							"known": {
+								"1": [
+									"druidcraft|xphb#c"
+								]
+							}
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Elf (Kaladesh)",
@@ -3609,6 +5976,86 @@
 			],
 			"hasFluff": true,
 			"hasFluffImages": true
+		},
+		{
+			"name": "Faerie",
+			"source": "LFL",
+			"_copy": {
+				"name": "Fairy",
+				"source": "MPMM",
+				"_mod": {
+					"entries": {
+						"mode": "appendArr",
+						"items": {
+							"type": "entries",
+							"name": "Faerie Lineage",
+							"entries": [
+								"As a native of either Lorwyn and Shadowmoor, you may gain additional traits.",
+								{
+									"type": "list",
+									"style": "list-hang-notitle",
+									"items": [
+										{
+											"type": "item",
+											"name": "Lorwyn",
+											"entries": [
+												"You do not gain any additional traits."
+											]
+										},
+										{
+											"type": "item",
+											"name": "Shadowmoor",
+											"entries": [
+												"You have {@sense Darkvision|XPHB} with a range of 120 feet."
+											]
+										}
+									]
+								}
+							]
+						}
+					}
+				}
+			},
+			"lineage": null,
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"_versions": [
+				{
+					"name": "Faerie; Lorwyn",
+					"source": "LFL",
+					"_mod": {
+						"entries": [
+							{
+								"mode": "removeArr",
+								"names": "Faerie Lineage"
+							}
+						]
+					}
+				},
+				{
+					"name": "Faerie; Shadowmoor",
+					"source": "LFL",
+					"_mod": {
+						"entries": [
+							{
+								"mode": "prependArr",
+								"items": {
+									"type": "entries",
+									"name": "Darkvision",
+									"entries": [
+										"You have {@sense Darkvision|XPHB} with a range of 120 feet."
+									]
+								}
+							},
+							{
+								"mode": "removeArr",
+								"names": "Faerie Lineage"
+							}
+						]
+					},
+					"darkvision": 120
+				}
+			]
 		},
 		{
 			"name": "Fairy",
@@ -3942,6 +6389,142 @@
 					"name": "Languages",
 					"entries": [
 						"You can speak, read, and write Common, Elvish, and Giant."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Flamekin",
+			"source": "LFL",
+			"_copy": {
+				"name": "Genasi",
+				"source": "MPMM",
+				"_mod": {
+					"entries": {
+						"mode": "appendArr",
+						"items": [
+							{
+								"type": "entries",
+								"name": "Fire Resistance",
+								"entries": [
+									"You have resistance to fire damage."
+								]
+							},
+							{
+								"type": "entries",
+								"name": "Reach to the Blaze",
+								"entries": [
+									"You know the {@spell produce flame|XPHB} cantrip. Starting at 3rd level, you can cast the {@spell burning hands|XPHB} spell with this trait. Starting at 5th level, you can also cast the {@spell flame blade|XPHB} spell with this trait, without a material component. Once you cast {@spell burning hands|XPHB} or {@spell flame blade|XPHB} with this trait, you can't cast that spell with it again until you finish a long rest. You can also cast either of those spells using any spell slots you have of the appropriate level.",
+									"Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells when you cast them with this trait (choose when you select this race)."
+								]
+							}
+						]
+					}
+				}
+			},
+			"lineage": null,
+			"resist": [
+				"fire"
+			],
+			"additionalSpells": [
+				{
+					"innate": {
+						"3": {
+							"daily": {
+								"1": [
+									"burning hands|xphb"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"flame blade|xphb"
+								]
+							}
+						}
+					},
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": [
+							"produce flame|xphb#c"
+						]
+					}
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Forsaken",
+			"source": "WoW",
+			"page": 78,
+			"edition": "one",
+			"creatureTypes": [
+				"undead"
+			],
+			"size": [
+				"S",
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 60,
+			"traitTags": [
+				"Improved Resting"
+			],
+			"resist": [
+				"necrotic"
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 4\u20137 feet tall) or Small (about 2\u20134 feet tall), chosen when you select this species"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Deathly Endurance",
+					"entries": [
+						"You have {@variantrule Resistance|XPHB} to Necrotic damage."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Everlasting",
+					"entries": [
+						"You don't gain {@condition Exhaustion|XPHB} levels from dehydration, malnutrition, or suffocation. You don't need to sleep, and magic can't put you to sleep. You can finish a {@variantrule Long Rest|XPHB} in 4 hours if you spend those hours in an inactive, motionless state, during which you retain consciousness."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Touch of the Grave",
+					"entries": [
+						"When you deal damage to a creature, you can roll a number of d4s equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}. You deal extra Necrotic damage to the creature equal to the total rolled, and you regain a number of {@variantrule Hit Points|XPHB} equal to the extra damage dealt.",
+						"Once you use this benefit, you can't use it again until you finish a {@variantrule Long Rest|XPHB}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Will of the Forsaken",
+					"entries": [
+						"You have {@variantrule Advantage|XPHB} on saving throws to avoid or end the {@condition Charmed|XPHB} or {@condition Frightened|XPHB} condition."
 					]
 				}
 			],
@@ -4378,6 +6961,9 @@
 			"source": "PHB",
 			"page": 35,
 			"srd": true,
+			"reprintedAs": [
+				"Gnome|XPHB"
+			],
 			"size": [
 				"S"
 			],
@@ -4449,6 +7035,240 @@
 			],
 			"hasFluff": true,
 			"hasFluffImages": true
+		},
+		{
+			"name": "Gnome",
+			"source": "WoW",
+			"page": 80,
+			"_copy": {
+				"name": "Gnome",
+				"source": "XPHB",
+				"_mod": {
+					"entries": {
+						"mode": "replaceArr",
+						"replace": "Gnomish Lineage",
+						"items": {
+							"type": "entries",
+							"name": "Gnomish Lineage",
+							"entries": [
+								"You are part of a lineage that grants you supernatural abilities. Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait:",
+								"You know the {@spell Mending|XPHB} and {@spell Prestidigitation|XPHB} cantrips. In addition, you can spend 10 minutes casting {@spell Prestidigitation|XPHB} to create a Tiny clockwork device (AC 5, 1 HP), such as a toy, fire starter, or music box. When you create the device, you determine its function by choosing one effect from {@spell Prestidigitation|XPHB}; the device produces that effect whenever you or another creature takes a {@variantrule Bonus Action|XPHB} to activate it with a touch. If the chosen effect has options within it, you choose one of those options for the device when you create it. For example, if you choose the spell's ignite-extinguish effect, you determine whether the device ignites or extinguishes fire; the device doesn't do both. You can have three such devices in existence at a time, and each falls apart 8 hours after its creation or when you dismantle it with a touch as a {@action Utilize|XPHB} action."
+							]
+						}
+					}
+				}
+			},
+			"additionalSpells": [
+				{
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": [
+							"mending|xphb#c",
+							"prestidigitation|xphb#c"
+						]
+					}
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Gnome",
+			"source": "XPHB",
+			"page": 191,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"S"
+			],
+			"speed": 30,
+			"darkvision": 60,
+			"soundClip": {
+				"type": "internal",
+				"path": "races/gnome.opus"
+			},
+			"additionalSpells": [
+				{
+					"name": "Forest Gnome",
+					"innate": {
+						"1": {
+							"daily": {
+								"pb": [
+									"speak with animals|xphb"
+								]
+							}
+						}
+					},
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": [
+							"minor illusion|xphb#c"
+						]
+					}
+				},
+				{
+					"name": "Rock Gnome",
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": [
+							"mending|xphb#c",
+							"prestidigitation|xphb#c"
+						]
+					}
+				}
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Small (about 3-4 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Gnomish Cunning",
+					"entries": [
+						"You have {@variantrule Advantage|XPHB} on Intelligence, Wisdom, and Charisma saving throws."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Gnomish Lineage",
+					"entries": [
+						"You are part of a lineage that grants you supernatural abilities. Choose one of the following options; whichever one you choose, Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage):",
+						{
+							"type": "list",
+							"style": "list-hang-notitle",
+							"items": [
+								{
+									"type": "item",
+									"name": "Forest Gnome",
+									"entries": [
+										"You know the {@spell Minor Illusion|XPHB} cantrip. You also always have the {@spell Speak with Animals|XPHB} spell prepared. You can cast it without a spell slot a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}. You can also use any spell slots you have to cast the spell."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Rock Gnome",
+									"entries": [
+										"You know the {@spell Mending|XPHB} and {@spell Prestidigitation|XPHB} cantrips. In addition, you can spend 10 minutes casting {@spell Prestidigitation|XPHB} to create a Tiny clockwork device (AC 5, 1 HP), such as a toy, fire starter, or music box. When you create the device, you determine its function by choosing one effect from {@spell Prestidigitation|XPHB}; the device produces that effect whenever you or another creature takes a {@variantrule Bonus Action|XPHB} to activate it with a touch. If the chosen effect has options within it, you choose one of those options for the device when you create it. For example, if you choose the spell's ignite-extinguish effect, you determine whether the device ignites or extinguishes fire; the device doesn't do both. You can have three such devices in existence at a time, and each falls apart 8 hours after its creation or when you dismantle it with a touch as a {@action Utilize|XPHB} action."
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"_versions": [
+				{
+					"name": "Gnome; Forest Gnome Lineage",
+					"source": "XPHB",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Gnomish Lineage",
+							"items": {
+								"name": "Gnomish Lineage (Forest Gnome)",
+								"type": "entries",
+								"entries": [
+									"You know the {@spell Minor Illusion|XPHB} cantrip. You also always have the {@spell Speak with Animals|XPHB} spell prepared. You can cast it without a spell slot a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}. You can also use any spell slots you have to cast the spell."
+								]
+							}
+						}
+					},
+					"additionalSpells": [
+						{
+							"innate": {
+								"1": {
+									"daily": {
+										"pb": [
+											"speak with animals|xphb"
+										]
+									}
+								}
+							},
+							"ability": {
+								"choose": [
+									"int",
+									"wis",
+									"cha"
+								]
+							},
+							"known": {
+								"1": [
+									"minor illusion|xphb#c"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Gnome; Rock Gnome Lineage",
+					"source": "XPHB",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Gnomish Lineage",
+							"items": {
+								"name": "Gnomish Lineage (Rock Gnome)",
+								"type": "entries",
+								"entries": [
+									"You know the {@spell Mending|XPHB} and {@spell Prestidigitation|XPHB} cantrips. In addition, you can spend 10 minutes casting {@spell Prestidigitation|XPHB} to create a Tiny clockwork device (AC 5, 1 HP), such as a toy, fire starter, or music box. When you create the device, you determine its function by choosing one effect from {@spell Prestidigitation|XPHB}; the device produces that effect whenever you or another creature takes a {@variantrule Bonus Action|XPHB} to activate it with a touch. If the chosen effect has options within it, you choose one of those options for the device when you create it. For example, if you choose the spell's ignite-extinguish effect, you determine whether the device ignites or extinguishes fire; the device doesn't do both. You can have three such devices in existence at a time, and each falls apart 8 hours after its creation or when you dismantle it with a touch as a {@action Utilize|XPHB} action."
+								]
+							}
+						}
+					},
+					"additionalSpells": [
+						{
+							"ability": {
+								"choose": [
+									"int",
+									"wis",
+									"cha"
+								]
+							},
+							"known": {
+								"1": [
+									"mending|xphb#c",
+									"prestidigitation|xphb#c"
+								]
+							}
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Gnome (Deep)",
@@ -4940,6 +7760,60 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Goblin",
+			"source": "WoW",
+			"page": 81,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"S"
+			],
+			"speed": 30,
+			"darkvision": 60,
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Small (about 4 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Fey Ancestry",
+					"entries": [
+						"You have {@variantrule Advantage|XPHB} on saving throws you make to avoid or end the {@condition Charmed|XPHB} condition."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Fury of the Small",
+					"entries": [
+						"When you damage a creature with an attack or a spell and the creature's size is larger than yours, you can cause the attack or spell to deal extra damage to the creature. The extra damage equals your {@variantrule Proficiency|XPHB|Proficiency Bonus} and is the same damage type as the other damage dealt.",
+						"You can use this trait a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, regaining all expended uses when you finish a {@variantrule Long Rest|XPHB}, and you can use it no more than once per turn."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Nimble Escape",
+					"entries": [
+						"You can take the {@action Disengage|XPHB} or {@action Hide|XPHB} action as a {@variantrule Bonus Action|XPHB} on each of your turns."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Goblin (Dankwood)",
 			"source": "AWM",
 			"page": 35,
@@ -4998,6 +7872,9 @@
 			"name": "Goliath",
 			"source": "MPMM",
 			"page": 21,
+			"reprintedAs": [
+				"Goliath|XPHB"
+			],
 			"lineage": "VRGR",
 			"size": [
 				"M"
@@ -5064,7 +7941,8 @@
 				}
 			],
 			"reprintedAs": [
-				"Goliath|MPMM"
+				"Goliath|MPMM",
+				"Goliath|XPHB"
 			],
 			"size": [
 				"M"
@@ -5160,6 +8038,290 @@
 			],
 			"hasFluff": true,
 			"hasFluffImages": true
+		},
+		{
+			"name": "Goliath",
+			"source": "XPHB",
+			"page": 192,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"M"
+			],
+			"speed": 35,
+			"traitTags": [
+				"Powerful Build"
+			],
+			"soundClip": {
+				"type": "internal",
+				"path": "races/goliath.opus"
+			},
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 7-8 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Giant Ancestry",
+					"entries": [
+						"You are descended from Giants. Choose one of the following benefits\u2014a supernatural boon from your ancestry; you can use the chosen benefit a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}:",
+						{
+							"type": "list",
+							"style": "list-hang-notitle",
+							"items": [
+								{
+									"type": "item",
+									"name": "Cloud's Jaunt (Cloud Giant)",
+									"entries": [
+										"As a {@variantrule Bonus Action|XPHB}, you magically teleport up to 30 feet to an unoccupied space you can see."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Fire's Burn (Fire Giant)",
+									"entries": [
+										"When you hit a target with an attack roll and deal damage to it, you can also deal {@damage 1d10} Fire damage to that target."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Frost's Chill (Frost Giant)",
+									"entries": [
+										"When you hit a target with an attack roll and deal damage to it, you can also deal {@damage 1d6} Cold damage to that target and reduce its {@variantrule Speed|XPHB} by 10 feet until the start of your next turn."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Hill's Tumble (Hill Giant)",
+									"entries": [
+										"When you hit a Large or smaller creature with an attack roll and deal damage to it, you can give that target the {@condition Prone|XPHB} condition."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Stone's Endurance (Stone Giant)",
+									"entries": [
+										"When you take damage, you can take a {@variantrule Reaction|XPHB} to roll {@dice 1d12}. Add your Constitution modifier to the number rolled and reduce the damage by that total."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Storm's Thunder (Storm Giant)",
+									"entries": [
+										"When you take damage from a creature within 60 feet of you, you can take a {@variantrule Reaction|XPHB} to deal {@damage 1d8} Thunder damage to that creature."
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Large Form",
+					"entries": [
+						"Starting at character level 5, you can change your size to Large as a {@variantrule Bonus Action|XPHB} if you're in a big enough space. This transformation lasts for 10 minutes or until you end it (no action required). For that duration, you have {@variantrule Advantage|XPHB} on Strength checks, and your {@variantrule Speed|XPHB} increases by 10 feet. Once you use this trait, you can't use it again until you finish a {@variantrule Long Rest|XPHB}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Powerful Build",
+					"entries": [
+						"You have {@variantrule Advantage|XPHB} on any ability check you make to end the {@condition Grappled|XPHB} condition. You also count as one size larger when determining your carrying capacity."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"_versions": [
+				{
+					"name": "Goliath; Cloud Giant Ancestry",
+					"source": "XPHB",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Giant Ancestry",
+							"items": {
+								"name": "Giant Ancestry (Cloud)",
+								"type": "entries",
+								"entries": [
+									"You are descended from Giants, granting you a supernatural boon; you can use this boon a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}:",
+									{
+										"type": "list",
+										"style": "list-hang-notitle",
+										"items": [
+											{
+												"type": "item",
+												"name": "Cloud's Jaunt",
+												"entries": [
+													"As a {@variantrule Bonus Action|XPHB}, you magically teleport up to 30 feet to an unoccupied space you can see."
+												]
+											}
+										]
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"name": "Goliath; Fire Giant Ancestry",
+					"source": "XPHB",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Giant Ancestry",
+							"items": {
+								"name": "Giant Ancestry (Fire)",
+								"type": "entries",
+								"entries": [
+									"You are descended from Giants, granting you a supernatural boon; you can use this boon a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}:",
+									{
+										"type": "list",
+										"style": "list-hang-notitle",
+										"items": [
+											{
+												"type": "item",
+												"name": "Fire's Burn",
+												"entries": [
+													"When you hit a target with an attack roll and deal damage to it, you can also deal {@damage 1d10} Fire damage to that target."
+												]
+											}
+										]
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"name": "Goliath; Frost Giant Ancestry",
+					"source": "XPHB",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Giant Ancestry",
+							"items": {
+								"name": "Giant Ancestry (Frost)",
+								"type": "entries",
+								"entries": [
+									"You are descended from Giants, granting you a supernatural boon; you can use this boon a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}:",
+									{
+										"type": "list",
+										"style": "list-hang-notitle",
+										"items": [
+											{
+												"type": "item",
+												"name": "Frost's Chill",
+												"entries": [
+													"When you hit a target with an attack roll and deal damage to it, you can also deal {@damage 1d6} Cold damage to that target and reduce its {@variantrule Speed|XPHB} by 10 feet until the start of your next turn."
+												]
+											}
+										]
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"name": "Goliath; Hill Giant Ancestry",
+					"source": "XPHB",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Giant Ancestry",
+							"items": {
+								"name": "Giant Ancestry (Hill)",
+								"type": "entries",
+								"entries": [
+									"You are descended from Giants, granting you a supernatural boon; you can use this boon a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}:",
+									{
+										"type": "list",
+										"style": "list-hang-notitle",
+										"items": [
+											{
+												"type": "item",
+												"name": "Hill's Tumble",
+												"entries": [
+													"When you hit a Large or smaller creature with an attack roll and deal damage to it, you can give that target the {@condition Prone|XPHB} condition."
+												]
+											}
+										]
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"name": "Goliath; Stone Giant Ancestry",
+					"source": "XPHB",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Giant Ancestry",
+							"items": {
+								"name": "Giant Ancestry (Stone)",
+								"type": "entries",
+								"entries": [
+									"You are descended from Giants, granting you a supernatural boon; you can use this boon a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}:",
+									{
+										"type": "list",
+										"style": "list-hang-notitle",
+										"items": [
+											{
+												"type": "item",
+												"name": "Stone's Endurance",
+												"entries": [
+													"When you take damage, you can take a {@variantrule Reaction|XPHB} to roll {@dice 1d12}. Add your Constitution modifier to the number rolled and reduce the damage by that total."
+												]
+											}
+										]
+									}
+								]
+							}
+						}
+					}
+				},
+				{
+					"name": "Goliath; Storm Giant Ancestry",
+					"source": "XPHB",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Giant Ancestry",
+							"items": {
+								"name": "Giant Ancestry (Storm)",
+								"type": "entries",
+								"entries": [
+									"You are descended from Giants, granting you a supernatural boon; you can use this boon a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}:",
+									{
+										"type": "list",
+										"style": "list-hang-notitle",
+										"items": [
+											{
+												"type": "item",
+												"name": "Storm's Thunder",
+												"entries": [
+													"When you take damage from a creature within 60 feet of you, you can take a {@variantrule Reaction|XPHB} to deal {@damage 1d8} Thunder damage to that creature."
+												]
+											}
+										]
+									}
+								]
+							}
+						}
+					}
+				}
+			]
 		},
 		{
 			"name": "Grimlock",
@@ -5390,6 +8552,9 @@
 			"source": "PHB",
 			"page": 38,
 			"srd": true,
+			"reprintedAs": [
+				"Khoravar|EFA"
+			],
 			"size": [
 				"M"
 			],
@@ -5590,6 +8755,9 @@
 			"page": 26,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Halfling|XPHB"
+			],
 			"size": [
 				"S"
 			],
@@ -5659,6 +8827,152 @@
 					"name": "Languages",
 					"entries": [
 						"You can speak, read, and write Common and Halfling. The Halfling language isn't secret, but halflings are loath to share it with others. They write very little, so they don't have a rich body of literature. Their oral tradition, however, is very strong. Almost all halflings speak Common to converse with the people in whose lands they dwell or through which they are traveling."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Halfling",
+			"source": "XPHB",
+			"page": 193,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"S"
+			],
+			"speed": 30,
+			"soundClip": {
+				"type": "internal",
+				"path": "races/halfling.opus"
+			},
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Small (about 2-3 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Brave",
+					"entries": [
+						"You have {@variantrule Advantage|XPHB} on saving throws you make to avoid or end the {@condition Frightened|XPHB} condition."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Halfling Nimbleness",
+					"entries": [
+						"You can move through the space of any creature that is a size larger than you, but you can't stop in the same space."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Luck",
+					"entries": [
+						"When you roll a 1 on the {@dice d20} of a {@variantrule D20 Test|XPHB}, you can reroll the die, and you must use the new roll."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Naturally Stealthy",
+					"entries": [
+						"You can take the {@action Hide|XPHB} action even when you are obscured only by a creature that is at least one size larger than you."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Haranir",
+			"source": "WoW",
+			"page": 83,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 120,
+			"skillProficiencies": [
+				{
+					"nature": true,
+					"survival": true
+				}
+			],
+			"additionalSpells": [
+				{
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": [
+							"druidcraft|xphb#c",
+							"thorn whip|xphb#c"
+						]
+					},
+					"prepared": {
+						"3": {
+							"daily": {
+								"1": [
+									"entangle|xphb"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"spike growth|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 7\u20138 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 120 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Gift of the World Tree",
+					"entries": [
+						"Because of your supernatural connection to the world trees, you have proficiency in the {@skill Nature|XPHB} and {@skill Survival|XPHB} skills."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Haranir Magic",
+					"entries": [
+						"You know the {@spell Druidcraft|XPHB} and {@spell Thorn Whip|XPHB} cantrips.",
+						"When you reach character level 3, you learn the {@spell Entangle|XPHB} spell. You always have it prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+						"When you reach character level 5, you also always have the {@spell Spike Growth|XPHB} spell prepared and can cast it the same way.",
+						"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select this species)."
 					]
 				}
 			],
@@ -5780,8 +9094,100 @@
 		},
 		{
 			"name": "Hexblood",
+			"source": "RHW",
+			"page": 29,
+			"edition": "one",
+			"creatureTypes": [
+				"fey"
+			],
+			"size": [
+				"S",
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 60,
+			"additionalSpells": [
+				{
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"prepared": {
+						"_": {
+							"daily": {
+								"1e": [
+									"disguise self|xphb",
+									"hex|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 4-7 feet tall) or Small (about 2-4 feet tall), chosen when you select this species"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Eerie Token",
+					"entries": [
+						"As a {@variantrule Bonus Action|XPHB}, you can create a magical token by harmlessly removing a lock of hair, detaching a nail, or using some other method. While the token exists, you gain the following benefits:",
+						{
+							"type": "list",
+							"style": "list-hang-notitle",
+							"items": [
+								{
+									"type": "item",
+									"name": "Distant Message",
+									"entries": [
+										"As a {@action Magic|XPHB} action, you can send a telepathic message of 25 words or fewer to a creature holding or carrying the token, as long as you are within 10 miles of it."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Remote Viewing",
+									"entries": [
+										"If you are within 10 miles of the token, you can take a {@action Magic|XPHB} action to extend your senses through the token for 1 minute, until you have the Incapacitated condition, or until you end this state (no action required). During this state, you can see and hear from the token as if you were located where it is. When this state ends, the token is harmlessly destroyed.",
+										"Unless the token is destroyed early, it lasts until you finish a {@variantrule Long Rest|XPHB}. Once you create a token using this feature, you can't do so again until you finish a {@variantrule Long Rest|XPHB}."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Hex Magic",
+									"entries": [
+										"You always have the {@spell Disguise Self|XPHB} and {@spell Hex|XPHB} spells prepared. You can cast each spell once without a spell slot, and you regain the ability to cast it in that way when you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select this species)."
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Hexblood",
 			"source": "VRGR",
 			"page": 18,
+			"reprintedAs": [
+				"Hexblood|RHW"
+			],
 			"lineage": "VRGR",
 			"creatureTypes": [
 				"fey"
@@ -6170,6 +9576,9 @@
 			"page": 29,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Human|XPHB"
+			],
 			"size": [
 				"M"
 			],
@@ -6214,6 +9623,97 @@
 					"name": "Languages",
 					"entries": [
 						"You can speak, read, and write Common and one extra language of your choice. Humans typically learn the languages of other peoples they deal with, including obscure dialects. They are fond of sprinkling their speech with words borrowed from other tongues: Orc curses, Elvish musical expressions, Dwarvish military phrases, and so on."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Human",
+			"source": "WoW",
+			"page": 84,
+			"_copy": {
+				"name": "Human",
+				"source": "XPHB",
+				"_mod": {
+					"entries": {
+						"mode": "replaceArr",
+						"replace": "Versatile",
+						"items": {
+							"type": "entries",
+							"name": "Versatile",
+							"entries": [
+								"You gain an {@filter Origin feat|feats|category=O} of your choice."
+							]
+						}
+					}
+				}
+			},
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Human",
+			"source": "XPHB",
+			"page": 194,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"S",
+				"M"
+			],
+			"speed": 30,
+			"feats": [
+				{
+					"anyFromCategory": {
+						"category": [
+							"O"
+						],
+						"count": 1
+					}
+				}
+			],
+			"skillProficiencies": [
+				{
+					"any": 1
+				}
+			],
+			"soundClip": {
+				"type": "internal",
+				"path": "races/human.opus"
+			},
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 4-7 feet tall) or Small (about 2-4 feet tall), chosen when you select this species"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Resourceful",
+					"entries": [
+						"You gain {@variantrule Heroic Inspiration|XPHB} whenever you finish a {@variantrule Long Rest|XPHB}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Skillful",
+					"entries": [
+						"You gain proficiency in one skill of your choice."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Versatile",
+					"entries": [
+						"You gain an {@filter Origin feat|feats|category=o} of your choice (see {@book chapter 5|XPHB|5}). {@feat Skilled|XPHB} is recommended."
 					]
 				}
 			],
@@ -6446,8 +9946,69 @@
 		},
 		{
 			"name": "Kalashtar",
+			"source": "EFA",
+			"page": 35,
+			"edition": "one",
+			"creatureTypes": [
+				"aberration"
+			],
+			"size": [
+				"M"
+			],
+			"speed": 30,
+			"traitTags": [
+				"Skill Proficiency"
+			],
+			"resist": [
+				"psychic"
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 6\u20137 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Dual Mind",
+					"entries": [
+						"You have {@variantrule Advantage|XPHB} on Wisdom and Charisma saving throws."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Mental Discipline",
+					"entries": [
+						"You have {@variantrule Resistance|XPHB} to Psychic damage."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Mind Link",
+					"entries": [
+						"You have telepathy with a range in feet equal to 10 times your level. When you're using this trait to speak telepathically to a creature, you can take a {@action Magic|XPHB} action to give that creature the ability to speak telepathically with you for 1 hour or until you take another {@action Magic|XPHB} action to end this effect."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Severed from Dreams",
+					"entries": [
+						"You can't be the target of the {@spell Dream|XPHB} spell. In addition, when you finish a {@variantrule Long Rest|XPHB}, you gain proficiency in one skill of your choice. This proficiency lasts until you finish another {@variantrule Long Rest|XPHB}."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Kalashtar",
 			"source": "ERLW",
 			"page": 29,
+			"reprintedAs": [
+				"Kalashtar|EFA"
+			],
 			"size": [
 				"M"
 			],
@@ -6873,6 +10434,174 @@
 			],
 			"hasFluff": true,
 			"hasFluffImages": true
+		},
+		{
+			"name": "Khoravar",
+			"alias": [
+				"Half-Elf"
+			],
+			"source": "EFA",
+			"page": 36,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"S",
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 60,
+			"traitTags": [
+				"Skill Proficiency",
+				"Tool Proficiency"
+			],
+			"additionalSpells": [
+				{
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": {
+							"_": [
+								{
+									"choose": "level=0|class=Cleric;Druid;Wizard"
+								}
+							]
+						}
+					}
+				}
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 4-6 feet tall) or Small (about 2-4 feet tall), chosen when you select this species"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Fey Ancestry",
+					"entries": [
+						"You have {@variantrule Advantage|XPHB} on saving throws you make to avoid or end the {@condition Charmed|XPHB} condition."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Fey Gift",
+					"entries": [
+						"You know the {@spell Friends|XPHB} cantrip. Whenever you finish a {@variantrule Long Rest|XPHB}, you can replace that cantrip with a different cantrip from the Cleric, Druid, or Wizard spell list. Intelligence, Wisdom, or Charisma is your spellcasting ability for it (choose the ability when you select this species)."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Lethargy Resilience",
+					"entries": [
+						"When you fail a saving throw to avoid or end the {@condition Unconscious|XPHB} condition, you can succeed instead. Once you use this trait, you can't do so again until you finish {@dice 1d4} {@variantrule Long Rest|XPHB|Long Rests}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Skill Versatility",
+					"entries": [
+						"You gain proficiency in one skill or with one tool of your choice. Whenever you finish a {@variantrule Long Rest|XPHB}, you can replace it with another skill or tool proficiency."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Kithkin",
+			"source": "LFL",
+			"_copy": {
+				"name": "Halfling",
+				"source": "XPHB",
+				"_mod": {
+					"entries": {
+						"mode": "appendArr",
+						"items": {
+							"type": "entries",
+							"name": "Kithkin Lineage",
+							"entries": [
+								"As a native of either Lorwyn and Shadowmoor, you may gain additional traits.",
+								{
+									"type": "list",
+									"style": "list-hang-notitle",
+									"items": [
+										{
+											"type": "item",
+											"name": "Lorwyn",
+											"entries": [
+												"You do not gain any additional traits."
+											]
+										},
+										{
+											"type": "item",
+											"name": "Shadowmoor",
+											"entries": [
+												"You have {@sense Darkvision|XPHB} with a range of 120 feet."
+											]
+										}
+									]
+								}
+							]
+						}
+					}
+				}
+			},
+			"darkvision": 120,
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"_versions": [
+				{
+					"name": "Kithkin; Lorwyn",
+					"source": "LFL",
+					"_mod": {
+						"entries": [
+							{
+								"mode": "removeArr",
+								"names": "Kithkin Lineage"
+							}
+						]
+					}
+				},
+				{
+					"name": "Kithkin; Shadowmoor",
+					"source": "LFL",
+					"_mod": {
+						"entries": [
+							{
+								"mode": "prependArr",
+								"items": {
+									"type": "entries",
+									"name": "Darkvision",
+									"entries": [
+										"You have {@sense Darkvision|XPHB} with a range of 120 feet."
+									]
+								}
+							},
+							{
+								"mode": "removeArr",
+								"names": "Kithkin Lineage"
+							}
+						]
+					},
+					"darkvision": 120
+				}
+			]
 		},
 		{
 			"name": "Kobold",
@@ -7818,6 +11547,68 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Lorwyn Changeling",
+			"source": "LFL",
+			"creatureTypes": [
+				"fey"
+			],
+			"size": [
+				"S",
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 120,
+			"skillProficiencies": [
+				{
+					"choose": {
+						"from": [
+							"deception",
+							"performance"
+						]
+					}
+				}
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 4-7 feet tall) or Small (about 2-4 feet tall), chosen when you select this species"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Shape Self",
+					"entries": [
+						"As an action, you can reshape your body to a two-legged Humanoid shape or to a four-legged Beast shape. While you have a Humanoid shape, you can wear clothing and armor made for a Humanoid of your size."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 120 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Delightful Imitator",
+					"entries": [
+						"You have proficiency in the {@skill Deception|XPHB} or {@skill Performance|XPHB} skill."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Unpredictable Movement",
+					"entries": [
+						"When you roll {@variantrule Initiative|XPHB}, you can immediately move up to half your {@variantrule Speed|XPHB}, provided you don't have {@variantrule Disadvantage|XPHB} on the {@variantrule Initiative|XPHB} roll."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Loxodon",
 			"source": "GGR",
 			"page": 17,
@@ -7921,6 +11712,145 @@
 					"name": "Languages",
 					"entries": [
 						"You can speak, read, and write Common and Loxodon."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Lupin",
+			"source": "RHW",
+			"page": 30,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"S",
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 60,
+			"traitTags": [
+				"Natural Weapon"
+			],
+			"skillProficiencies": [
+				{
+					"choose": {
+						"from": [
+							"perception",
+							"stealth",
+							"survival"
+						]
+					}
+				}
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 4-7 feet tall) or Small (about 2-4 feet tall), chosen when you select this species"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Feral Pounce",
+					"entries": [
+						"Your {@variantrule Unarmed Strike|XPHB|Unarmed Strikes} deal Slashing damage instead of Bludgeoning damage. In addition, when you hit a creature with an {@variantrule Unarmed Strike|XPHB} as part of the {@action Attack|XPHB} action on your turn, you can use both the {@variantrule Damage|XPHB} and the Shove options. You can use this benefit only once per turn."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Howl",
+					"entries": [
+						"As a {@variantrule Bonus Action|XPHB}, you let out an unearthly howl. Each creature of your choice within 15 feet of you must succeed on a Wisdom saving throw (DC 8 plus your Constitution modifier and {@variantrule Proficiency|XPHB|Proficiency Bonus}) or have {@variantrule Disadvantage|XPHB} on attack rolls and saving throws until the start of your next turn.",
+						"You can use this trait a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Werewolf Instincts",
+					"entries": [
+						"You have proficiency in the {@skill Perception|XPHB}, {@skill Stealth|XPHB}, or {@skill Survival|XPHB} skill."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Mechagnome",
+			"source": "WoW",
+			"page": 80,
+			"edition": "one",
+			"creatureTypes": [
+				"construct"
+			],
+			"size": [
+				"S"
+			],
+			"speed": 30,
+			"traitTags": [
+				"Improved Resting"
+			],
+			"toolProficiencies": [
+				{
+					"any": 2
+				}
+			],
+			"resist": [
+				"poison"
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Small (about 4 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Built for Success",
+					"entries": [
+						"You can add {@dice 1d4} to one {@variantrule D20 Test|XPHB} you make, and you can do so after rolling the die but before resolving the effects of the roll. You can use this trait a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Emergency Fail-Safe",
+					"entries": [
+						"When you become {@status Bloodied|XPHB}, you can take a {@variantrule Reaction|XPHB} to spend one {@variantrule Hit Point Dice|XPHB|Hit Point Die}, roll it, and regain a number of {@variantrule Hit Points|XPHB} equal to the roll plus your Constitution modifier (minimum of 1 {@variantrule Hit Points|XPHB|Hit Point}). Once you use this trait, you can't use it again until you finish a {@variantrule Short Rest|XPHB|Short} or {@variantrule Long Rest|XPHB}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Mechanical Nature",
+					"entries": [
+						"You have {@variantrule Resistance|XPHB} to Poison damage, and you have {@variantrule Advantage|XPHB} on saving throws to avoid or end the {@condition Paralyzed|XPHB} or {@condition Poisoned|XPHB} condition. You don't gain {@condition Exhaustion|XPHB} levels from dehydration, malnutrition, or suffocation."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Sentry's Rest",
+					"entries": [
+						"You don't need to sleep. You can finish a {@variantrule Long Rest|XPHB} in 6 hours if you spend those hours in an inactive, motionless state, during which you retain consciousness."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Specialized Design",
+					"entries": [
+						"You gain proficiency with two {@filter tools|items|type=tool;artisan's tools;instrument;gaming set} of your choice."
 					]
 				}
 			],
@@ -8468,6 +12398,9 @@
 			"name": "Orc",
 			"source": "DMG",
 			"page": 282,
+			"reprintedAs": [
+				"Orc|XPHB"
+			],
 			"size": [
 				"M"
 			],
@@ -8520,6 +12453,9 @@
 			"name": "Orc",
 			"source": "EGW",
 			"page": 178,
+			"reprintedAs": [
+				"Orc|XPHB"
+			],
 			"_copy": {
 				"name": "Orc",
 				"source": "ERLW",
@@ -8601,7 +12537,8 @@
 			"source": "ERLW",
 			"page": 31,
 			"reprintedAs": [
-				"Orc|MPMM"
+				"Orc|MPMM",
+				"Orc|XPHB"
 			],
 			"size": [
 				"M"
@@ -8716,6 +12653,9 @@
 			"name": "Orc",
 			"source": "MPMM",
 			"page": 28,
+			"reprintedAs": [
+				"Orc|XPHB"
+			],
 			"lineage": "VRGR",
 			"size": [
 				"M"
@@ -8768,7 +12708,8 @@
 			"source": "VGM",
 			"page": 120,
 			"reprintedAs": [
-				"Orc|MPMM"
+				"Orc|MPMM",
+				"Orc|XPHB"
 			],
 			"size": [
 				"M"
@@ -8869,6 +12810,70 @@
 					"name": "Languages",
 					"entries": [
 						"You can speak, read, and write Common and Orc."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Orc",
+			"source": "WoW",
+			"page": 86,
+			"_copy": {
+				"name": "Orc",
+				"source": "XPHB"
+			},
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Orc",
+			"source": "XPHB",
+			"page": 195,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 120,
+			"soundClip": {
+				"type": "internal",
+				"path": "races/orc.opus"
+			},
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 6-7 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Adrenaline Rush",
+					"entries": [
+						"You can take the {@action Dash|XPHB} action as a {@variantrule Bonus Action|XPHB}. When you do so, you gain a number of {@variantrule Temporary Hit Points|XPHB} equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}.",
+						"You can use this trait a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Short Rest|XPHB|Short} or {@variantrule Long Rest|XPHB}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 120 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Relentless Endurance",
+					"entries": [
+						"When you are reduced to 0 {@variantrule Hit Points|XPHB} but not killed outright, you can drop to 1 {@variantrule Hit Points|XPHB|Hit Point} instead. Once you use this trait, you can't do so again until you finish a {@variantrule Long Rest|XPHB}."
 					]
 				}
 			],
@@ -9023,6 +13028,59 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Pandaren",
+			"source": "WoW",
+			"page": 87,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 60,
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 6\u20137 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Bouncy",
+					"entries": [
+						"You have {@variantrule Resistance|XPHB} to Bludgeoning damage from falling."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Inner Peace",
+					"entries": [
+						"When you spend {@variantrule Hit Point Dice|XPHB} to regain {@variantrule Hit Points|XPHB} after a {@variantrule Short Rest|XPHB}, you regain 1 additional {@variantrule Hit Points|XPHB|Hit Point} per {@variantrule Hit Point Dice|XPHB|Hit Point Die} you expend."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Quaking Palm",
+					"entries": [
+						"When you hit a creature with a melee attack on your turn, your movement doesn't provoke {@action Opportunity Attack|XPHB|Opportunity Attacks} from that creature until the end of your turn."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Plasmoid",
 			"source": "AAG",
 			"page": 14,
@@ -9097,8 +13155,86 @@
 		},
 		{
 			"name": "Reborn",
+			"source": "RHW",
+			"page": 31,
+			"otherSources": [
+				{
+					"source": "PL"
+				}
+			],
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"S",
+				"M"
+			],
+			"speed": 30,
+			"skillProficiencies": [
+				{
+					"any": 1
+				}
+			],
+			"resist": [
+				{
+					"choose": {
+						"from": [
+							"cold",
+							"necrotic",
+							"poison"
+						]
+					}
+				}
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 4-7 feet tall) or Small (about 2-4 feet tall), chosen when you select this species"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Escaped Death",
+					"entries": [
+						"You have {@variantrule Advantage|XPHB} on {@variantrule Death Saving Throw|XPHB|Death Saving Throws}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Everlasting",
+					"entries": [
+						"You don't gain {@condition Exhaustion|XPHB} levels from dehydration, malnutrition, or suffocation. You don't need to sleep, and magic can't put you to sleep. You can finish a {@variantrule Long Rest|XPHB} in 4 hours if you spend those hours in an inactive, motionless state, during which you retain consciousness."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Knowledge from a Past Life",
+					"entries": [
+						"You gain proficiency in one skill of your choice.",
+						"In addition, you can temporarily peer into the past to aid you in the present. When you fail an ability check, you can roll {@dice 1d6} and add the number rolled to the {@dice d20}, potentially turning the failure into a success. You can do this a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Strange Endurance",
+					"entries": [
+						"You have {@variantrule Resistance|XPHB} to one of the following damage types of your choice: Cold, Necrotic, or Poison."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Reborn",
 			"source": "VRGR",
 			"page": 20,
+			"reprintedAs": [
+				"Reborn|RHW"
+			],
 			"lineage": "VRGR",
 			"size": [
 				"S",
@@ -9148,6 +13284,87 @@
 					"name": "Knowledge from a Past Life",
 					"entries": [
 						"You temporarily remember glimpses of the past, perhaps faded memories from ages ago or a previous life. When you make an ability check that uses a skill, you can roll a {@dice d6} immediately after seeing the number on the {@dice d20} and add the number on the {@dice d6} to the check. You can use this feature a number of times equal to your proficiency bonus, and you regain all expended uses when you finish a long rest."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Rimekin",
+			"source": "LFL",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"S",
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 60,
+			"resist": [
+				"cold"
+			],
+			"additionalSpells": [
+				{
+					"known": {
+						"1": [
+							"ray of frost|xphb#c"
+						]
+					},
+					"innate": {
+						"3": {
+							"daily": {
+								"1": [
+									"ice knife|xphb"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"flame blade|xphb"
+								]
+							}
+						}
+					},
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					}
+				}
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 4-7 feet tall) or Small (about 2-4 feet tall), chosen when you select this species"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Cold Fire Magic",
+					"entries": [
+						"You know the {@spell Ray of Frost|XPHB} cantrip. When you reach character levels 3 and 5, you learn the {@spell Ice Knife|XPHB} spell and the {@spell Flame Blade|XPHB} spell, respectively. You always have those spells prepared. You can cast each once without a spell slot, and you regain the ability to cast these spells in this way when you finish a {@variantrule Long Rest|XPHB}. You can also cast the spells using any spell slots you have of the appropriate level. When you cast {@spell Flame Blade|XPHB} using this trait, the spell deals Cold damage instead of Fire damage.",
+						"Intelligence, Wisdom, or Charisma is your spellcasting ability for these spells (choose the ability when you select this species)."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Cold Resistance",
+					"entries": [
+						"You have {@variantrule Resistance|XPHB} to Cold damage."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
 					]
 				}
 			],
@@ -9536,10 +13753,187 @@
 		},
 		{
 			"name": "Shifter",
+			"source": "EFA",
+			"page": 37,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"S",
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 60,
+			"skillProficiencies": [
+				{
+					"choose": {
+						"from": [
+							"acrobatics",
+							"athletics",
+							"intimidation",
+							"survival"
+						]
+					}
+				}
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 4-7 feet tall) or Small (about 2-4 feet tall), chosen when you select this species"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Bestial Instincts",
+					"entries": [
+						"Channeling the beast within, you gain proficiency in one of the following skills of your choice: {@skill Acrobatics|XPHB}, {@skill Athletics|XPHB}, {@skill Intimidation|XPHB}, or {@skill Survival|XPHB}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Shifting",
+					"entries": [
+						"As a {@variantrule Bonus Action|XPHB}, you can shape-shift to assume a more bestial appearance. This transformation lasts for 1 minute or until you revert to your normal appearance as a {@variantrule Bonus Action|XPHB}. When you shift, you gain {@variantrule Temporary Hit Points|XPHB} equal to 2 times your {@variantrule Proficiency|XPHB|Proficiency Bonus}. You can shift a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}.",
+						"Whenever you shift, you gain the benefit of one of the following options (choose when you select this species)",
+						{
+							"type": "list",
+							"style": "list-hang-notitle",
+							"items": [
+								{
+									"type": "item",
+									"name": "Beasthide",
+									"entries": [
+										"You gain {@dice 1d6} additional {@variantrule Temporary Hit Points|XPHB}. While shifted, you have a +1 bonus to your {@variantrule Armor Class|XPHB}."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Longtooth",
+									"entries": [
+										"When you shift and as a {@variantrule Bonus Action|XPHB} on your other turns while shifted, you can use your elongated fangs to make an {@variantrule Unarmed Strike|XPHB}. If you hit with this {@variantrule Unarmed Strike|XPHB} and deal damage, you can deal Piercing damage equal to {@damage 1d6} plus your Strength modifier, instead of the normal damage of an {@variantrule Unarmed Strike|XPHB}."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Swiftstride",
+									"entries": [
+										"While you are shifted, your {@variantrule Speed|XPHB} increases by 10 feet. Additionally, you can move up to 10 feet as a {@variantrule Reaction|XPHB} when a creature ends its turn within 5 feet of you. This reactive movement doesn't provoke {@action Opportunity Attack|XPHB|Opportunity Attacks}."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Wildhunt",
+									"entries": [
+										"While shifted, you have {@variantrule Advantage|XPHB} on Wisdom checks. Additionally, no creature within 30 feet of you can have {@variantrule Advantage|XPHB} on an attack roll against you unless you have the {@condition Incapacitated|XPHB} condition."
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"_versions": [
+				{
+					"name": "Shifter; Beasthide",
+					"source": "EFA",
+					"_mod": {
+						"entries": [
+							{
+								"mode": "replaceArr",
+								"replace": "Shifting",
+								"items": {
+									"name": "Shifting (Beasthide)",
+									"type": "entries",
+									"entries": [
+										"As a {@variantrule Bonus Action|XPHB}, you can shape-shift to assume a more bestial appearance. This transformation lasts for 1 minute or until you revert to your normal appearance as a {@variantrule Bonus Action|XPHB}. When you shift, you gain {@variantrule Temporary Hit Points|XPHB} equal to 2 times your {@variantrule Proficiency|XPHB|Proficiency Bonus}. You can shift a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}.",
+										"Whenever you shift, you gain {@dice 1d6} additional {@variantrule Temporary Hit Points|XPHB}. While shifted, you have a +1 bonus to your {@variantrule Armor Class|XPHB}."
+									]
+								}
+							}
+						]
+					}
+				},
+				{
+					"name": "Shifter; Longtooth",
+					"source": "EFA",
+					"_mod": {
+						"entries": [
+							{
+								"mode": "replaceArr",
+								"replace": "Shifting",
+								"items": {
+									"name": "Shifting (Longtooth)",
+									"type": "entries",
+									"entries": [
+										"As a {@variantrule Bonus Action|XPHB}, you can shape-shift to assume a more bestial appearance. This transformation lasts for 1 minute or until you revert to your normal appearance as a {@variantrule Bonus Action|XPHB}. When you shift, you gain {@variantrule Temporary Hit Points|XPHB} equal to 2 times your {@variantrule Proficiency|XPHB|Proficiency Bonus}. You can shift a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}.",
+										"When you shift and as a {@variantrule Bonus Action|XPHB} on your other turns while shifted, you can use your elongated fangs to make an {@variantrule Unarmed Strike|XPHB}. If you hit with this {@variantrule Unarmed Strike|XPHB} and deal damage, you can deal Piercing damage equal to {@damage 1d6} plus your Strength modifier, instead of the normal damage of an {@variantrule Unarmed Strike|XPHB}."
+									]
+								}
+							}
+						]
+					}
+				},
+				{
+					"name": "Shifter; Swiftstride",
+					"source": "EFA",
+					"_mod": {
+						"entries": [
+							{
+								"mode": "replaceArr",
+								"replace": "Shifting",
+								"items": {
+									"name": "Shifting (Swiftstride)",
+									"type": "entries",
+									"entries": [
+										"As a {@variantrule Bonus Action|XPHB}, you can shape-shift to assume a more bestial appearance. This transformation lasts for 1 minute or until you revert to your normal appearance as a {@variantrule Bonus Action|XPHB}. When you shift, you gain {@variantrule Temporary Hit Points|XPHB} equal to 2 times your {@variantrule Proficiency|XPHB|Proficiency Bonus}. You can shift a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}.",
+										"While you are shifted, your {@variantrule Speed|XPHB} increases by 10 feet. Additionally, you can move up to 10 feet as a {@variantrule Reaction|XPHB} when a creature ends its turn within 5 feet of you. This reactive movement doesn't provoke {@action Opportunity Attack|XPHB|Opportunity Attacks}."
+									]
+								}
+							}
+						]
+					}
+				},
+				{
+					"name": "Shifter; Wildhunt",
+					"source": "EFA",
+					"_mod": {
+						"entries": [
+							{
+								"mode": "replaceArr",
+								"replace": "Shifting",
+								"items": {
+									"name": "Shifting (Wildhunt)",
+									"type": "entries",
+									"entries": [
+										"As a {@variantrule Bonus Action|XPHB}, you can shape-shift to assume a more bestial appearance. This transformation lasts for 1 minute or until you revert to your normal appearance as a {@variantrule Bonus Action|XPHB}. When you shift, you gain {@variantrule Temporary Hit Points|XPHB} equal to 2 times your {@variantrule Proficiency|XPHB|Proficiency Bonus}. You can shift a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}.",
+										"While shifted, you have {@variantrule Advantage|XPHB} on Wisdom checks. Additionally, no creature within 30 feet of you can have {@variantrule Advantage|XPHB} on an attack roll against you unless you have the {@condition Incapacitated|XPHB} condition."
+									]
+								}
+							}
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Shifter",
 			"source": "ERLW",
 			"page": 33,
 			"reprintedAs": [
-				"Shifter|MPMM"
+				"Shifter|MPMM",
+				"Shifter|EFA"
 			],
 			"size": [
 				"M"
@@ -9620,6 +14014,9 @@
 			"name": "Shifter",
 			"source": "MPMM",
 			"page": 32,
+			"reprintedAs": [
+				"Shifter|EFA"
+			],
 			"lineage": "VRGR",
 			"size": [
 				"M"
@@ -10230,6 +14627,158 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Tauren",
+			"source": "WoW",
+			"page": 88,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"M"
+			],
+			"speed": 30,
+			"traitTags": [
+				"Natural Armor",
+				"Natural Weapon"
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 8\u20139 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Horns",
+					"entries": [
+						"Your horns are powerful natural weapons. When you hit with your {@variantrule Unarmed Strike|XPHB} and deal damage, you can deal Piercing damage equal to {@damage 1d6} plus your Strength modifier instead of the normal damage of an {@variantrule Unarmed Strike|XPHB}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Goring Rush",
+					"entries": [
+						"Immediately after you take the {@action Dash|XPHB} action on your turn and move at least 20 feet, you can make one {@variantrule Unarmed Strike|XPHB} as a {@variantrule Bonus Action|XPHB}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Hammering Horns",
+					"entries": [
+						"Immediately after you hit a creature with a melee attack as part of the {@action Attack|XPHB} action on your turn, you can use a {@variantrule Bonus Action|XPHB} to shove that target with an {@variantrule Unarmed Strike|XPHB} as long as the target is within 5 feet of you. When you shove a target in this way, you can push the target up to 10 feet away instead of 5 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Tauren Lineage",
+					"entries": [
+						"You are part of a lineage that grants you supernatural qualities. If your lineage grants you an ability that allows a saving throw, the DC equals 8 plus your Strength, Constitution, or Wisdom modifier (choose when you select the lineage) and {@variantrule Proficiency|XPHB|Proficiency Bonus}. Choose one of the following options:",
+						{
+							"type": "list",
+							"style": "list-hang-notitle",
+							"items": [
+								{
+									"type": "item",
+									"name": "Mulgore Tauren",
+									"entries": [
+										"When you take the {@action Attack|XPHB} action on your turn, you can replace one of the attacks with a magically empowered stomp on the ground. You can't use this feature if you have the {@condition Prone|XPHB} condition or if you are flying, climbing, or swimming. When you use your war stomp, each creature of your choice within a 5-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} originating from you makes a Constitution saving throw. On a failed save, a creature has the {@condition Stunned|XPHB} condition until the end of your current turn."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Highmountain Tauren",
+									"entries": [
+										"As an action, you can move up to your {@variantrule Speed|XPHB} without provoking {@action Opportunity Attack|XPHB|Opportunity Attacks} and can move through the spaces of other creatures. Each Medium or smaller creature whose space you enter makes a Strength saving throw. On a failed save, a creature takes damage equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus} plus your Strength modifier and has the {@condition Prone|XPHB} condition. A creature can take this damage only once per turn."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Taunka",
+									"entries": [
+										"Your shaggy hide gives you a +1 bonus to {@variantrule Armor Class|XPHB} and {@variantrule Resistance|XPHB} to Cold damage."
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"_versions": [
+				{
+					"name": "Tauren; Highmountain Lineage",
+					"source": "WoW",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Tauren Lineage",
+							"items": {
+								"type": "entries",
+								"name": "Tauren Lineage (Highmountain Tauren)",
+								"entries": [
+									"You are part of a lineage that grants you supernatural qualities. If your lineage grants you an ability that allows a saving throw, the DC equals 8 plus your Strength, Constitution, or Wisdom modifier (choose when you select the lineage) and {@variantrule Proficiency|XPHB|Proficiency Bonus}.",
+									"As an action, you can move up to your {@variantrule Speed|XPHB} without provoking {@action Opportunity Attack|XPHB|Opportunity Attacks} and can move through the spaces of other creatures. Each Medium or smaller creature whose space you enter makes a Strength saving throw. On a failed save, a creature takes damage equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus} plus your Strength modifier and has the {@condition Prone|XPHB} condition. A creature can take this damage only once per turn."
+								]
+							}
+						}
+					},
+					"traitTags": [
+						"Natural Weapon"
+					]
+				},
+				{
+					"name": "Tauren; Mulgore Lineage",
+					"source": "WoW",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Tauren Lineage",
+							"items": {
+								"type": "entries",
+								"name": "Tauren Lineage (Mulgore Tauren)",
+								"entries": [
+									"You are part of a lineage that grants you supernatural qualities. If your lineage grants you an ability that allows a saving throw, the DC equals 8 plus your Strength, Constitution, or Wisdom modifier (choose when you select the lineage) and {@variantrule Proficiency|XPHB|Proficiency Bonus}.",
+									"When you take the {@action Attack|XPHB} action on your turn, you can replace one of the attacks with a magically empowered stomp on the ground. You can't use this feature if you have the {@condition Prone|XPHB} condition or if you are flying, climbing, or swimming. When you use your war stomp, each creature of your choice within a 5-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} originating from you makes a Constitution saving throw. On a failed save, a creature has the {@condition Stunned|XPHB} condition until the end of your current turn."
+								]
+							}
+						}
+					},
+					"traitTags": [
+						"Natural Weapon"
+					]
+				},
+				{
+					"name": "Tauren; Taunka Lineage",
+					"source": "WoW",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Tauren Lineage",
+							"items": {
+								"type": "entries",
+								"name": "Tauren Lineage (Taunka)",
+								"entries": [
+									"You are part of a lineage that grants you supernatural qualities. If your lineage grants you an ability that allows a saving throw, the DC equals 8 plus your Strength, Constitution, or Wisdom modifier (choose when you select the lineage) and {@variantrule Proficiency|XPHB|Proficiency Bonus}.",
+									"Your shaggy hide gives you a +1 bonus to {@variantrule Armor Class|XPHB} and {@variantrule Resistance|XPHB} to Cold damage."
+								]
+							}
+						}
+					},
+					"traitTags": [
+						"Natural Armor",
+						"Natural Weapon"
+					],
+					"resist": [
+						"cold"
+					]
+				}
+			]
+		},
+		{
 			"name": "Thri-kreen",
 			"source": "AAG",
 			"page": 15,
@@ -10311,6 +14860,9 @@
 			"source": "PHB",
 			"page": 42,
 			"srd": true,
+			"reprintedAs": [
+				"Tiefling|XPHB"
+			],
 			"size": [
 				"M"
 			],
@@ -10420,6 +14972,373 @@
 			],
 			"hasFluff": true,
 			"hasFluffImages": true
+		},
+		{
+			"name": "Tiefling",
+			"source": "XPHB",
+			"page": 197,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"S",
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 60,
+			"resist": [
+				{
+					"choose": {
+						"from": [
+							"poison",
+							"necrotic",
+							"fire"
+						]
+					}
+				}
+			],
+			"soundClip": {
+				"type": "internal",
+				"path": "races/tiefling.opus"
+			},
+			"additionalSpells": [
+				{
+					"name": "Abyssal",
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": [
+							"thaumaturgy|xphb#c",
+							"poison spray|xphb#c"
+						]
+					},
+					"innate": {
+						"3": {
+							"daily": {
+								"1": [
+									"ray of sickness|xphb"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"hold person|xphb"
+								]
+							}
+						}
+					}
+				},
+				{
+					"name": "Chthonic",
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": [
+							"thaumaturgy|xphb#c",
+							"chill touch|xphb#c"
+						]
+					},
+					"innate": {
+						"3": {
+							"daily": {
+								"1": [
+									"false life|xphb"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"ray of enfeeblement|xphb"
+								]
+							}
+						}
+					}
+				},
+				{
+					"name": "Infernal",
+					"ability": {
+						"choose": [
+							"int",
+							"wis",
+							"cha"
+						]
+					},
+					"known": {
+						"1": [
+							"thaumaturgy|xphb#c",
+							"fire bolt|xphb#c"
+						]
+					},
+					"innate": {
+						"3": {
+							"daily": {
+								"1": [
+									"hellish rebuke|xphb"
+								]
+							}
+						},
+						"5": {
+							"daily": {
+								"1": [
+									"darkness|xphb"
+								]
+							}
+						}
+					}
+				}
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 4-7 feet tall) or Small (about 3-4 feet tall), chosen when you select this species"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Fiendish Legacy",
+					"entries": [
+						"You are the recipient of a legacy that grants you supernatural abilities. Choose a legacy from the Fiendish Legacies table. You gain the level 1 benefit of the chosen legacy.",
+						"When you reach character levels 3 and 5, you learn a higher-level spell, as shown on the table. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the legacy).",
+						{
+							"type": "table",
+							"caption": "Fiendish Legacies",
+							"colLabels": [
+								"Legacy",
+								"Level 1",
+								"Level 3",
+								"Level 5"
+							],
+							"colStyles": [
+								"col-2",
+								"col-6",
+								"col-2",
+								"col-2"
+							],
+							"rows": [
+								[
+									"Abyssal",
+									"You have {@variantrule Resistance|XPHB} to Poison damage. You also know the {@spell Poison Spray|XPHB} cantrip.",
+									"{@spell Ray of Sickness|XPHB}",
+									"{@spell Hold Person|XPHB}"
+								],
+								[
+									"Chthonic",
+									"You have {@variantrule Resistance|XPHB} to Necrotic damage. You also know the {@spell Chill Touch|XPHB} cantrip.",
+									"{@spell False Life|XPHB}",
+									"{@spell Ray of Enfeeblement|XPHB}"
+								],
+								[
+									"Infernal",
+									"You have {@variantrule Resistance|XPHB} to Fire damage. You also know the {@spell Fire Bolt|XPHB} cantrip.",
+									"{@spell Hellish Rebuke|XPHB}",
+									"{@spell Darkness|XPHB}"
+								]
+							]
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Otherworldly Presence",
+					"entries": [
+						"You know the {@spell Thaumaturgy|XPHB} cantrip. When you cast it with this trait, the spell uses the same spellcasting ability you use for your Fiendish Legacy Trait."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"_versions": [
+				{
+					"name": "Tiefling; Abyssal Legacy",
+					"source": "XPHB",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Fiendish Legacy",
+							"items": {
+								"name": "Fiendish Legacy (Abyssal)",
+								"type": "entries",
+								"entries": [
+									"You are the recipient of a legacy that grants you supernatural abilities. You have {@variantrule Resistance|XPHB} to Poison damage. You also know the {@spell Poison Spray|XPHB} cantrip.",
+									"When you reach character level 3, you learn the {@spell Ray of Sickness|XPHB} spell. When you reach character level 5, you also learn the {@spell Hold Person|XPHB} spell. You always have these spells prepared, and you can cast each spell once without a spell slot. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+									"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the legacy)."
+								]
+							}
+						}
+					},
+					"darkvision": 120,
+					"resist": [
+						"poison"
+					],
+					"additionalSpells": [
+						{
+							"innate": {
+								"3": {
+									"daily": {
+										"1": [
+											"ray of sickness|xphb"
+										]
+									}
+								},
+								"5": {
+									"daily": {
+										"1": [
+											"hold person|xphb"
+										]
+									}
+								}
+							},
+							"ability": {
+								"choose": [
+									"int",
+									"wis",
+									"cha"
+								]
+							},
+							"known": {
+								"1": [
+									"thaumaturgy|xphb#c",
+									"poison spray|xphb#c"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Tiefling; Chthonic Legacy",
+					"source": "XPHB",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Fiendish Legacy",
+							"items": {
+								"name": "Fiendish Legacy (Chthonic)",
+								"type": "entries",
+								"entries": [
+									"You are the recipient of a legacy that grants you supernatural abilities. You have {@variantrule Resistance|XPHB} to Necrotic damage. You also know the {@spell Chill Touch|XPHB} cantrip.",
+									"When you reach character level 3, you learn the {@spell False Life|XPHB} spell. When you reach character level 5, you also learn the {@spell Ray of Enfeeblement|XPHB} spell. You always have these spells prepared, and you can cast each spell once without a spell slot. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+									"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the legacy)."
+								]
+							}
+						}
+					},
+					"resist": [
+						"necrotic"
+					],
+					"additionalSpells": [
+						{
+							"innate": {
+								"3": {
+									"daily": {
+										"1": [
+											"false life|xphb"
+										]
+									}
+								},
+								"5": {
+									"daily": {
+										"1": [
+											"ray of enfeeblement|xphb"
+										]
+									}
+								}
+							},
+							"ability": {
+								"choose": [
+									"int",
+									"wis",
+									"cha"
+								]
+							},
+							"known": {
+								"1": [
+									"thaumaturgy|xphb#c",
+									"chill touch|xphb#c"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Tiefling; Infernal Legacy",
+					"source": "XPHB",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Fiendish Legacy",
+							"items": {
+								"name": "Fiendish Legacy (Infernal)",
+								"type": "entries",
+								"entries": [
+									"You are the recipient of a legacy that grants you supernatural abilities. You have {@variantrule Resistance|XPHB} to Fire damage. You also know the {@spell Fire Bolt|XPHB} cantrip.",
+									"When you reach character level 3, you learn the {@spell Hellish Rebuke|XPHB} spell. When you reach character level 5, you also learn the {@spell Darkness|XPHB} spell. You always have these spells prepared, and you can cast each spell once without a spell slot. Once you cast either of these spells with this trait, you can't cast that spell with it again until you finish a {@variantrule Long Rest|XPHB}. You can also cast the spell using any spell slots you have of the appropriate level.",
+									"Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the legacy)."
+								]
+							}
+						}
+					},
+					"resist": [
+						"fire"
+					],
+					"additionalSpells": [
+						{
+							"innate": {
+								"3": {
+									"daily": {
+										"1": [
+											"hellish rebuke|xphb"
+										]
+									}
+								},
+								"5": {
+									"daily": {
+										"1": [
+											"darkness|xphb"
+										]
+									}
+								}
+							},
+							"ability": {
+								"choose": [
+									"int",
+									"wis",
+									"cha"
+								]
+							},
+							"known": {
+								"1": [
+									"thaumaturgy|xphb#c",
+									"fire bolt|xphb#c"
+								]
+							}
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Tortle",
@@ -10978,6 +15897,142 @@
 			]
 		},
 		{
+			"name": "Troll",
+			"source": "WoW",
+			"page": 91,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 60,
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 7 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Bloodied Frenzy",
+					"entries": [
+						"While {@status Bloodied|XPHB}, you have {@variantrule Advantage|XPHB} on attack rolls."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Troll Healing",
+					"entries": [
+						"When you expend {@variantrule Hit Point Dice|XPHB} to regain {@variantrule Hit Points|XPHB} after a {@variantrule Short Rest|XPHB}, you regain {@variantrule Hit Points|XPHB} equal to the maximum roll of the dice plus your Constitution modifier."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Troll Lineage",
+					"entries": [
+						"You are part of a lineage that grants you supernatural qualities. Choose one of the following options:",
+						{
+							"type": "list",
+							"style": "list-hang-notitle",
+							"items": [
+								{
+									"type": "item",
+									"name": "Amani Troll",
+									"entries": [
+										"Whenever you spend {@variantrule Heroic Inspiration|XPHB}, you regain 1 expended {@variantrule Hit Point Dice|XPHB|Hit Point Die}."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Darkspear Troll",
+									"entries": [
+										"When you take the {@action Dash|XPHB} action, {@variantrule Difficult Terrain|XPHB} composed of ice, rubble, snow, or undergrowth doesn't cost you extra movement until the end of your turn."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Zandalari Troll",
+									"entries": [
+										"If you roll a 1 on the {@dice d20} for a {@variantrule D20 Test|XPHB}, you gain {@variantrule Heroic Inspiration|XPHB} at the end of the current turn."
+									]
+								}
+							]
+						}
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"_versions": [
+				{
+					"name": "Troll; Amani Lineage",
+					"source": "WoW",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Troll Lineage",
+							"items": {
+								"type": "entries",
+								"name": "Troll Lineage (Amani Troll)",
+								"entries": [
+									"You are part of a lineage that grants you supernatural qualities.",
+									"Whenever you spend {@variantrule Heroic Inspiration|XPHB}, you regain 1 expended {@variantrule Hit Point Dice|XPHB|Hit Point Die}."
+								]
+							}
+						}
+					}
+				},
+				{
+					"name": "Troll; Darkspear Lineage",
+					"source": "WoW",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Troll Lineage",
+							"items": {
+								"type": "entries",
+								"name": "Troll Lineage (Darkspear Troll)",
+								"entries": [
+									"You are part of a lineage that grants you supernatural qualities.",
+									"When you take the {@action Dash|XPHB} action, {@variantrule Difficult Terrain|XPHB} composed of ice, rubble, snow, or undergrowth doesn't cost you extra movement until the end of your turn."
+								]
+							}
+						}
+					}
+				},
+				{
+					"name": "Troll; Zandalari Lineage",
+					"source": "WoW",
+					"_mod": {
+						"entries": {
+							"mode": "replaceArr",
+							"replace": "Troll Lineage",
+							"items": {
+								"type": "entries",
+								"name": "Troll Lineage (Zandalari Troll)",
+								"entries": [
+									"You are part of a lineage that grants you supernatural qualities.",
+									"If you roll a 1 on the {@dice d20} for a {@variantrule D20 Test|XPHB}, you gain {@variantrule Heroic Inspiration|XPHB} at the end of the current turn."
+								]
+							}
+						}
+					}
+				}
+			]
+		},
+		{
 			"name": "Vampire",
 			"source": "PSZ",
 			"page": 14,
@@ -11336,9 +16391,145 @@
 			"hasFluffImages": true
 		},
 		{
+			"name": "Vulpera",
+			"source": "WoW",
+			"page": 92,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"S"
+			],
+			"speed": 30,
+			"darkvision": 60,
+			"resist": [
+				"fire"
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Small (about 4\u20135 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Fire Resistance",
+					"entries": [
+						"You have {@variantrule Resistance|XPHB} to Fire damage."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Nose for Trouble",
+					"entries": [
+						"The first time you take damage after you roll {@variantrule Initiative|XPHB}, you reduce the damage you take by your level (to a minimum of 0 damage)."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Vulpera Nimbleness",
+					"entries": [
+						"You can move through the space of any creature that is a size larger than you, but you can't stop in the same space."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Warforged",
+			"source": "EFA",
+			"page": 38,
+			"edition": "one",
+			"creatureTypes": [
+				"construct"
+			],
+			"size": [
+				"S",
+				"M"
+			],
+			"speed": 30,
+			"traitTags": [
+				"Improved Resting",
+				"Natural Armor"
+			],
+			"skillProficiencies": [
+				{
+					"any": 1
+				}
+			],
+			"toolProficiencies": [
+				{
+					"any": 1
+				}
+			],
+			"resist": [
+				"poison"
+			],
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (about 6-8 feet tall) or Small (about 3-4 feet tall), chosen when you select this species"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Construct Resilience",
+					"entries": [
+						"You have {@variantrule Resistance|XPHB} to Poison damage. You also have {@variantrule Advantage|XPHB} on saving throws to avoid or end the {@condition Poisoned|XPHB} condition."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Integrated Protection",
+					"entries": [
+						"You gain a +1 bonus to your {@variantrule Armor Class|XPHB}. In addition, armor you have donned can't be removed against your will while you're alive."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Sentry's Rest",
+					"entries": [
+						"You don't need to sleep, and magic can't put you to sleep. You can finish a {@variantrule Long Rest|XPHB} in 6 hours if you spend those hours in an inactive, motionless state. During this time, you appear inert but remain conscious."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Specialized Design",
+					"entries": [
+						"You gain one skill proficiency and one tool proficiency of your choice."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Tireless",
+					"entries": [
+						"You don't gain {@condition Exhaustion|XPHB} levels from dehydration, malnutrition, or suffocation."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Warforged",
 			"source": "ERLW",
 			"page": 35,
+			"reprintedAs": [
+				"Warforged|EFA"
+			],
 			"size": [
 				"M"
 			],
@@ -11466,6 +16657,80 @@
 					"name": "Languages",
 					"entries": [
 						"You can speak, read, and write Common and one other language of your choice."
+					]
+				}
+			],
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Worgen",
+			"source": "WoW",
+			"page": 93,
+			"edition": "one",
+			"creatureTypes": [
+				"humanoid"
+			],
+			"size": [
+				"M"
+			],
+			"speed": 30,
+			"darkvision": 60,
+			"sizeEntry": {
+				"type": "item",
+				"name": "Size:",
+				"entries": [
+					"Medium (4\u20137 feet tall)"
+				]
+			},
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Darkflight",
+					"entries": [
+						"As a {@variantrule Bonus Action|XPHB}, you can shape-shift to assume a more bestial appearance. This transformation lasts for 1 minute or until you revert to your normal appearance as a {@variantrule Bonus Action|XPHB}. When you enter your bestial form, you gain {@variantrule Temporary Hit Points|XPHB} equal to 2 times your {@variantrule Proficiency|XPHB|Proficiency Bonus}. You can enter this form a number of times equal to your {@variantrule Proficiency|XPHB|Proficiency Bonus}, and you regain all expended uses when you finish a {@variantrule Long Rest|XPHB}.",
+						"In your bestial form, you gain the following benefits:",
+						{
+							"type": "list",
+							"style": "list-hang-notitle",
+							"items": [
+								{
+									"type": "item",
+									"name": "Increased Speed",
+									"entries": [
+										"Your {@variantrule Speed|XPHB} increases by 10 feet."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Reactive Movement",
+									"entries": [
+										"You can take a {@variantrule Reaction|XPHB} to move up to 10 feet when a creature ends its turn within 5 feet of you. This reactive movement doesn't provoke {@action Opportunity Attack|XPHB|Opportunity Attacks}."
+									]
+								},
+								{
+									"type": "item",
+									"name": "Necrotic Resistance",
+									"entries": [
+										"You have {@variantrule Resistance|XPHB} to Necrotic damage."
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Darkvision",
+					"entries": [
+						"You have {@sense Darkvision|XPHB} with a range of 60 feet."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Instinctual Shift",
+					"entries": [
+						"When you roll {@variantrule Initiative|XPHB} while you have one or more uses of your Darkflight species trait remaining, you can immediately use that trait to shape-shift (no action required)."
 					]
 				}
 			],
@@ -11814,7 +17079,8 @@
 			"raceSource": "VGM",
 			"page": 105,
 			"reprintedAs": [
-				"Aasimar|MPMM"
+				"Aasimar|MPMM",
+				"Aasimar|XPHB"
 			],
 			"ability": [
 				{
@@ -11842,7 +17108,8 @@
 			"raceSource": "VGM",
 			"page": 105,
 			"reprintedAs": [
-				"Aasimar|MPMM"
+				"Aasimar|MPMM",
+				"Aasimar|XPHB"
 			],
 			"ability": [
 				{
@@ -11870,7 +17137,8 @@
 			"raceSource": "VGM",
 			"page": 105,
 			"reprintedAs": [
-				"Aasimar|MPMM"
+				"Aasimar|MPMM",
+				"Aasimar|XPHB"
 			],
 			"ability": [
 				{
@@ -11948,6 +17216,9 @@
 			"raceSource": "PHB",
 			"page": 32,
 			"srd": true,
+			"reprintedAs": [
+				"Dragonborn|XPHB"
+			],
 			"hasFluff": true,
 			"hasFluffImages": true,
 			"_versions": [
@@ -12669,6 +17940,9 @@
 			"page": 20,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Dwarf|XPHB"
+			],
 			"ability": [
 				{
 					"wis": 1
@@ -12698,6 +17972,12 @@
 			"raceName": "Dwarf",
 			"raceSource": "PHB",
 			"page": 51,
+			"reprintedAs": [
+				{
+					"uid": "Mark of Warding|EFA",
+					"tag": "feat"
+				}
+			],
 			"ability": [
 				{
 					"int": 1
@@ -12805,6 +18085,9 @@
 			"raceSource": "PHB",
 			"page": 20,
 			"basicRules": true,
+			"reprintedAs": [
+				"Dwarf|XPHB"
+			],
 			"ability": [
 				{
 					"str": 2
@@ -12843,6 +18126,9 @@
 			"raceName": "Elf",
 			"raceSource": "PHB",
 			"page": 24,
+			"reprintedAs": [
+				"Elf|XPHB"
+			],
 			"ability": [
 				{
 					"cha": 1
@@ -13044,6 +18330,9 @@
 			"page": 23,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Elf|XPHB"
+			],
 			"speed": 30,
 			"ability": [
 				{
@@ -13120,6 +18409,12 @@
 			"raceName": "Elf",
 			"raceSource": "PHB",
 			"page": 49,
+			"reprintedAs": [
+				{
+					"uid": "Mark of Shadow|EFA",
+					"tag": "feat"
+				}
+			],
 			"ability": [
 				{
 					"cha": 1
@@ -13418,6 +18713,9 @@
 			"raceSource": "PHB",
 			"page": 24,
 			"basicRules": true,
+			"reprintedAs": [
+				"Elf|XPHB"
+			],
 			"speed": 35,
 			"ability": [
 				{
@@ -14565,6 +19863,9 @@
 			"raceName": "Gnome",
 			"raceSource": "PHB",
 			"page": 37,
+			"reprintedAs": [
+				"Gnome|XPHB"
+			],
 			"ability": [
 				{
 					"dex": 1
@@ -14605,6 +19906,12 @@
 			"raceName": "Gnome",
 			"raceSource": "PHB",
 			"page": 47,
+			"reprintedAs": [
+				{
+					"uid": "Mark of Scribing|EFA",
+					"tag": "feat"
+				}
+			],
 			"ability": [
 				{
 					"cha": 1
@@ -14727,6 +20034,9 @@
 			"raceSource": "PHB",
 			"page": 37,
 			"srd": true,
+			"reprintedAs": [
+				"Gnome|XPHB"
+			],
 			"ability": [
 				{
 					"con": 1
@@ -14911,6 +20221,9 @@
 			"raceSource": "PHB",
 			"page": 38,
 			"srd": true,
+			"reprintedAs": [
+				"Khoravar|EFA"
+			],
 			"hasFluff": true,
 			"hasFluffImages": true
 		},
@@ -15106,6 +20419,12 @@
 			"raceName": "Half-Elf",
 			"raceSource": "PHB",
 			"page": 40,
+			"reprintedAs": [
+				{
+					"uid": "Mark of Detection|EFA",
+					"tag": "feat"
+				}
+			],
 			"ability": [
 				{
 					"wis": 2,
@@ -15235,6 +20554,12 @@
 			"raceName": "Half-Elf",
 			"raceSource": "PHB",
 			"page": 50,
+			"reprintedAs": [
+				{
+					"uid": "Mark of Storm|EFA",
+					"tag": "feat"
+				}
+			],
 			"ability": [
 				{
 					"dex": 1,
@@ -15634,6 +20959,12 @@
 			"raceName": "Half-Orc",
 			"raceSource": "PHB",
 			"page": 41,
+			"reprintedAs": [
+				{
+					"uid": "Mark of Finding|EFA",
+					"tag": "feat"
+				}
+			],
 			"traitTags": [
 				"Dragonmark",
 				"Skill Bonus Dice"
@@ -15805,6 +21136,9 @@
 			"page": 28,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Halfling|XPHB"
+			],
 			"ability": [
 				{
 					"cha": 1
@@ -15884,6 +21218,12 @@
 			"raceName": "Halfling",
 			"raceSource": "PHB",
 			"page": 43,
+			"reprintedAs": [
+				{
+					"uid": "Mark of Healing|EFA",
+					"tag": "feat"
+				}
+			],
 			"ability": [
 				{
 					"wis": 1
@@ -15996,6 +21336,12 @@
 			"raceName": "Halfling",
 			"raceSource": "PHB",
 			"page": 44,
+			"reprintedAs": [
+				{
+					"uid": "Mark of Hospitality|EFA",
+					"tag": "feat"
+				}
+			],
 			"ability": [
 				{
 					"cha": 1
@@ -16104,6 +21450,9 @@
 			"raceSource": "PHB",
 			"page": 28,
 			"basicRules": true,
+			"reprintedAs": [
+				"Halfling|XPHB"
+			],
 			"ability": [
 				{
 					"con": 1
@@ -16131,6 +21480,9 @@
 			"page": 29,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Human|XPHB"
+			],
 			"ability": [
 				{
 					"str": 1,
@@ -16246,6 +21598,12 @@
 			"raceName": "Human",
 			"raceSource": "PHB",
 			"page": 42,
+			"reprintedAs": [
+				{
+					"uid": "Mark of Handling|EFA",
+					"tag": "feat"
+				}
+			],
 			"ability": [
 				{
 					"wis": 2,
@@ -16372,6 +21730,12 @@
 			"raceName": "Human",
 			"raceSource": "PHB",
 			"page": 45,
+			"reprintedAs": [
+				{
+					"uid": "Mark of Making|EFA",
+					"tag": "feat"
+				}
+			],
 			"ability": [
 				{
 					"int": 2,
@@ -16500,6 +21864,12 @@
 			"raceName": "Human",
 			"raceSource": "PHB",
 			"page": 46,
+			"reprintedAs": [
+				{
+					"uid": "Mark of Passage|EFA",
+					"tag": "feat"
+				}
+			],
 			"speed": 35,
 			"ability": [
 				{
@@ -16621,6 +21991,12 @@
 			"raceName": "Human",
 			"raceSource": "PHB",
 			"page": 48,
+			"reprintedAs": [
+				{
+					"uid": "Mark of Sentinel|EFA",
+					"tag": "feat"
+				}
+			],
 			"ability": [
 				{
 					"con": 2,
@@ -16734,6 +22110,9 @@
 			"raceSource": "PHB",
 			"page": 31,
 			"basicRules": true,
+			"reprintedAs": [
+				"Human|XPHB"
+			],
 			"ability": [
 				{
 					"choose": {
@@ -16782,6 +22161,12 @@
 			"raceName": "Human",
 			"raceSource": "PHB",
 			"page": 41,
+			"reprintedAs": [
+				{
+					"uid": "Mark of Finding|EFA",
+					"tag": "feat"
+				}
+			],
 			"ability": [
 				{
 					"con": 1,
@@ -17357,6 +22742,10 @@
 			"raceName": "Shifter",
 			"raceSource": "ERLW",
 			"page": 34,
+			"reprintedAs": [
+				"Shifter|MPMM",
+				"Shifter|EFA"
+			],
 			"ability": [
 				{
 					"str": 1,
@@ -17396,6 +22785,10 @@
 			"raceName": "Shifter",
 			"raceSource": "ERLW",
 			"page": 34,
+			"reprintedAs": [
+				"Shifter|MPMM",
+				"Shifter|EFA"
+			],
 			"ability": [
 				{
 					"str": 2,
@@ -17435,6 +22828,10 @@
 			"raceName": "Shifter",
 			"raceSource": "ERLW",
 			"page": 34,
+			"reprintedAs": [
+				"Shifter|MPMM",
+				"Shifter|EFA"
+			],
 			"ability": [
 				{
 					"dex": 2,
@@ -17471,6 +22868,10 @@
 			"raceName": "Shifter",
 			"raceSource": "ERLW",
 			"page": 34,
+			"reprintedAs": [
+				"Shifter|MPMM",
+				"Shifter|EFA"
+			],
 			"ability": [
 				{
 					"dex": 1,
@@ -17507,6 +22908,9 @@
 			"raceSource": "PHB",
 			"page": 42,
 			"srd": true,
+			"reprintedAs": [
+				"Tiefling|XPHB"
+			],
 			"hasFluff": true,
 			"hasFluffImages": true
 		},

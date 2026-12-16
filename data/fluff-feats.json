@@ -6,6 +6,40 @@
 	},
 	"featFluff": [
 		{
+			"name": "Aberrant Anatomy",
+			"source": "RHW",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/RHW/Aberrant Anatomy.webp"
+					},
+					"width": 850,
+					"height": 2056,
+					"title": "The Aberrant Anatomy Dark Gift might manifest as a distinctly piscine look",
+					"credit": "Leroy Steinmann"
+				}
+			]
+		},
+		{
+			"name": "Abjuration Adept",
+			"source": "AU",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/AU/Abjuration Adept.webp"
+					},
+					"width": 850,
+					"height": 898,
+					"title": "Any hero can use magic to enhance their skills.",
+					"credit": "Hendry Iwanaga"
+				}
+			]
+		},
+		{
 			"name": "Adept of the Black Robes",
 			"source": "DSotDQ",
 			"_copy": {
@@ -30,6 +64,74 @@
 			}
 		},
 		{
+			"name": "Boon of Fate",
+			"source": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/XPHB/Boon of Fate.webp"
+					},
+					"width": 2063,
+					"height": 1123,
+					"credit": "Wayne England"
+				}
+			]
+		},
+		{
+			"name": "Boon of Siberys",
+			"source": "EFA",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Siberys Mark of Detection.webp"
+					},
+					"width": 277,
+					"height": 287,
+					"credit": "Lee Moyer"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Siberys Mark of Making.webp"
+					},
+					"width": 252,
+					"height": 319,
+					"credit": "Lee Moyer"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Siberys Mark of Shadow.webp"
+					},
+					"width": 337,
+					"height": 250,
+					"credit": "Lee Moyer"
+				}
+			]
+		},
+		{
+			"name": "Boon of Skill",
+			"source": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/XPHB/Boon of Skill.webp"
+					},
+					"width": 1777,
+					"height": 1059,
+					"credit": "Wayne England"
+				}
+			]
+		},
+		{
 			"name": "Eldritch Adept",
 			"source": "TCE",
 			"images": [
@@ -46,6 +148,39 @@
 			]
 		},
 		{
+			"name": "Elemental Familiar",
+			"source": "AU",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/AU/Elemental Familiar.webp"
+					},
+					"width": 1700,
+					"height": 1049,
+					"title": "Familiars imbued with the power of the elements engage in battle.",
+					"credit": "Hendry Iwanaga"
+				}
+			]
+		},
+		{
+			"name": "Fey-Touched",
+			"source": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/XPHB/Fey-Touched.webp"
+					},
+					"width": 1637,
+					"height": 1182,
+					"credit": "Wayne England"
+				}
+			]
+		},
+		{
 			"name": "Fury of the Frost Giant",
 			"source": "BGG",
 			"images": [
@@ -57,6 +192,118 @@
 					},
 					"width": 850,
 					"height": 1172
+				}
+			]
+		},
+		{
+			"name": "Greater Mark of Detection",
+			"source": "EFA",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Greater Mark of Detection.webp"
+					},
+					"width": 283,
+					"height": 284,
+					"credit": "Lee Moyer"
+				}
+			]
+		},
+		{
+			"name": "Greater Mark of Finding",
+			"source": "EFA",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Greater Mark of Finding.webp"
+					},
+					"width": 632,
+					"height": 541,
+					"credit": "Lee Moyer"
+				}
+			]
+		},
+		{
+			"name": "Greater Mark of Making",
+			"source": "EFA",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Greater Mark of Making.webp"
+					},
+					"width": 211,
+					"height": 307,
+					"credit": "Lee Moyer"
+				}
+			]
+		},
+		{
+			"name": "Greater Mark of Passage",
+			"source": "EFA",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Greater Mark of Passage.webp"
+					},
+					"width": 592,
+					"height": 564,
+					"credit": "Lee Moyer"
+				}
+			]
+		},
+		{
+			"name": "Greater Mark of Shadow",
+			"source": "EFA",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Greater Mark of Shadow.webp"
+					},
+					"width": 306,
+					"height": 247,
+					"credit": "Lee Moyer"
+				}
+			]
+		},
+		{
+			"name": "Greater Mark of Storm",
+			"source": "EFA",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Greater Mark of Storm.webp"
+					},
+					"width": 484,
+					"height": 614,
+					"credit": "Lee Moyer"
+				}
+			]
+		},
+		{
+			"name": "Healer",
+			"source": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/XPHB/Healer.webp"
+					},
+					"width": 1999,
+					"height": 938,
+					"credit": "Wayne England"
 				}
 			]
 		},
@@ -93,6 +340,215 @@
 			]
 		},
 		{
+			"name": "Living Shadow",
+			"source": "RHW",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/RHW/Living Shadow.webp"
+					},
+					"width": 850,
+					"height": 2177,
+					"title": "The Living Shadow Dark Gift gives one's shadow an appearance and will of its own",
+					"credit": "Bokun An"
+				}
+			]
+		},
+		{
+			"name": "Mark of Detection",
+			"source": "EFA",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Mark of Detection.webp"
+					},
+					"width": 500,
+					"height": 525,
+					"credit": "Lee Moyer"
+				}
+			]
+		},
+		{
+			"name": "Mark of Finding",
+			"source": "EFA",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Mark of Finding.webp"
+					},
+					"width": 500,
+					"height": 525,
+					"credit": "Lee Moyer"
+				}
+			]
+		},
+		{
+			"name": "Mark of Handling",
+			"source": "EFA",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Mark of Handling.webp"
+					},
+					"width": 500,
+					"height": 525,
+					"credit": "Lee Moyer"
+				}
+			]
+		},
+		{
+			"name": "Mark of Healing",
+			"source": "EFA",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Mark of Healing.webp"
+					},
+					"width": 500,
+					"height": 525,
+					"credit": "Lee Moyer"
+				}
+			]
+		},
+		{
+			"name": "Mark of Hospitality",
+			"source": "EFA",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Mark of Hospitality.webp"
+					},
+					"width": 500,
+					"height": 525,
+					"credit": "Lee Moyer"
+				}
+			]
+		},
+		{
+			"name": "Mark of Making",
+			"source": "EFA",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Mark of Making.webp"
+					},
+					"width": 500,
+					"height": 525,
+					"credit": "Lee Moyer"
+				}
+			]
+		},
+		{
+			"name": "Mark of Passage",
+			"source": "EFA",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Mark of Passage.webp"
+					},
+					"width": 500,
+					"height": 525,
+					"credit": "Lee Moyer"
+				}
+			]
+		},
+		{
+			"name": "Mark of Scribing",
+			"source": "EFA",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Mark of Scribing.webp"
+					},
+					"width": 500,
+					"height": 525,
+					"credit": "Lee Moyer"
+				}
+			]
+		},
+		{
+			"name": "Mark of Sentinel",
+			"source": "EFA",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Mark of Sentinel.webp"
+					},
+					"width": 500,
+					"height": 525,
+					"credit": "Lee Moyer"
+				}
+			]
+		},
+		{
+			"name": "Mark of Shadow",
+			"source": "EFA",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Mark of Shadow.webp"
+					},
+					"width": 500,
+					"height": 525,
+					"credit": "Lee Moyer"
+				}
+			]
+		},
+		{
+			"name": "Mark of Storm",
+			"source": "EFA",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Mark of Storm.webp"
+					},
+					"width": 500,
+					"height": 525,
+					"credit": "Lee Moyer"
+				}
+			]
+		},
+		{
+			"name": "Mark of Warding",
+			"source": "EFA",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/EFA/Mark of Warding.webp"
+					},
+					"width": 500,
+					"height": 525,
+					"credit": "Lee Moyer"
+				}
+			]
+		},
+		{
 			"name": "Planar Wanderer",
 			"source": "SatO",
 			"images": [
@@ -110,6 +566,22 @@
 			]
 		},
 		{
+			"name": "Poisoner",
+			"source": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/XPHB/Poisoner.webp"
+					},
+					"width": 2098,
+					"height": 1275,
+					"credit": "Wayne England"
+				}
+			]
+		},
+		{
 			"name": "Ritual Caster",
 			"source": "PHB",
 			"images": [
@@ -121,6 +593,22 @@
 					},
 					"width": 1000,
 					"height": 749
+				}
+			]
+		},
+		{
+			"name": "Ritual Caster",
+			"source": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/XPHB/Ritual Caster.webp"
+					},
+					"width": 1627,
+					"height": 1094,
+					"credit": "Wayne England"
 				}
 			]
 		},
@@ -142,6 +630,23 @@
 			]
 		},
 		{
+			"name": "Spell Resistant",
+			"source": "AU",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/AU/Spell Resistant.webp"
+					},
+					"width": 1700,
+					"height": 1139,
+					"title": "The bond between heroes and their familiars is as close as any friendship.",
+					"credit": "Erion Makuo"
+				}
+			]
+		},
+		{
 			"name": "Telepathic",
 			"source": "TCE",
 			"images": [
@@ -155,6 +660,55 @@
 					"height": 802,
 					"title": "Astride a unicorn, a telepathic bard inspires her wizard companion.",
 					"credit": "Zoltan Boros"
+				}
+			]
+		},
+		{
+			"name": "Two-Weapon Fighting",
+			"source": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/XPHB/Two-Weapon Fighting.webp"
+					},
+					"width": 1409,
+					"height": 1440,
+					"credit": "Wayne England"
+				}
+			]
+		},
+		{
+			"name": "Watchers",
+			"source": "RHW",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/RHW/Watchers.webp"
+					},
+					"width": 850,
+					"height": 2068,
+					"title": "The Watchers Dark Gift might manifest as anything from simple vermin to alien beings\u2014like the Staring Cats of Uldun-Dar",
+					"credit": "Irina Nordsol"
+				}
+			]
+		},
+		{
+			"name": "Weapon Master",
+			"source": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "feats/XPHB/Weapon Master.webp"
+					},
+					"width": 850,
+					"height": 657,
+					"credit": "Wayne England"
 				}
 			]
 		}

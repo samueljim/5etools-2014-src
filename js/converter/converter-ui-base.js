@@ -1,6 +1,6 @@
 import {ConverterUiUtil} from "./converter-ui-utils.js";
 import {VetoolsConfig} from "../utils-config/utils-config-config.js";
-import {SITE_STYLE__CLASSIC, SITE_STYLE_DISPLAY} from "../consts.js";
+import {SITE_STYLE__CLASSIC, SITE_STYLE__ONE, SITE_STYLE_DISPLAY} from "../consts.js";
 import {SourceUiUtil} from "../utils-ui/utils-ui-sourcebuilder.js";
 
 export class ConverterUiBase extends BaseComponent {
@@ -360,6 +360,7 @@ export class ConverterUiBase extends BaseComponent {
 			{
 				values: [
 					SITE_STYLE__CLASSIC,
+					SITE_STYLE__ONE,
 				],
 				fnDisplay: val => SITE_STYLE_DISPLAY[val],
 			},

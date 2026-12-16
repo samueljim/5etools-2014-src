@@ -1,4 +1,4 @@
-import {SITE_STYLE__CLASSIC} from "./consts.js";
+import {SITE_STYLE__CLASSIC, SITE_STYLE__ONE} from "./consts.js";
 import {VetoolsConfig} from "./utils-config/utils-config-config.js";
 import {RenderPageImplBase} from "./render-page-base.js";
 
@@ -87,18 +87,33 @@ class _RenderConditionImplClassic extends _RenderConditionImplBase {
 	_style = SITE_STYLE__CLASSIC;
 }
 
+class _RenderConditionImplOne extends _RenderConditionImplBase {
+	_style = SITE_STYLE__ONE;
+}
+
 class _RenderDiseasesImplClassic extends _RenderDiseaseImplBase {
 	_style = SITE_STYLE__CLASSIC;
+}
+
+class _RenderDiseasesImplOne extends _RenderDiseaseImplBase {
+	_style = SITE_STYLE__ONE;
 }
 
 class _RenderStatusImplClassic extends _RenderStatusImplBase {
 	_style = SITE_STYLE__CLASSIC;
 }
 
+class _RenderStatusImplOne extends _RenderStatusImplBase {
+	_style = SITE_STYLE__ONE;
+}
+
 export class RenderConditionDiseases {
 	static _RENDER_CLASSIC__CONDITION = new _RenderConditionImplClassic();
+	static _RENDER_ONE__CONDITION = new _RenderConditionImplOne();
 	static _RENDER_CLASSIC__DISEASE = new _RenderDiseasesImplClassic();
+	static _RENDER_ONE__DISEASE = new _RenderDiseasesImplOne();
 	static _RENDER_CLASSIC__STATUS = new _RenderStatusImplClassic();
+	static _RENDER_ONE__STATUS = new _RenderStatusImplOne();
 
 	static getRenderedConditionDisease (ent) {
 		const styleHint = VetoolsConfig.get("styleSwitcher", "style");
@@ -107,18 +122,21 @@ export class RenderConditionDiseases {
 			case "condition": {
 				switch (styleHint) {
 					case SITE_STYLE__CLASSIC: return this._RENDER_CLASSIC__CONDITION.getRendered(ent);
+					case SITE_STYLE__ONE: return this._RENDER_ONE__CONDITION.getRendered(ent);
 					default: throw new Error(`Unhandled style "${styleHint}"!`);
 				}
 			}
 			case "disease": {
 				switch (styleHint) {
 					case SITE_STYLE__CLASSIC: return this._RENDER_CLASSIC__DISEASE.getRendered(ent);
+					case SITE_STYLE__ONE: return this._RENDER_ONE__DISEASE.getRendered(ent);
 					default: throw new Error(`Unhandled style "${styleHint}"!`);
 				}
 			}
 			case "status": {
 				switch (styleHint) {
 					case SITE_STYLE__CLASSIC: return this._RENDER_CLASSIC__STATUS.getRendered(ent);
+					case SITE_STYLE__ONE: return this._RENDER_ONE__STATUS.getRendered(ent);
 					default: throw new Error(`Unhandled style "${styleHint}"!`);
 				}
 			}

@@ -37,6 +37,47 @@
 			"migrationVersion": 3
 		},
 		{
+			"name": "Beast of the Land",
+			"source": "XPHB",
+			"prototypeToken": {
+				"actorLink": true
+			},
+			"effects": [
+				{
+					"name": "Ranger's Leadership",
+					"disabled": true,
+					"changes": [
+						{
+							"key": "system.attributes.prof",
+							"mode": "OVERRIDE",
+							"value": "@prof"
+						},
+						{
+							"key": "system.attributes.ac.formula",
+							"mode": "ADD",
+							"value": "+ @srd5e.userchar.abilities.wis.mod"
+						},
+						{
+							"key": "system.attributes.hp.max",
+							"mode": "ADD",
+							"value": "5 * @srd5e.userchar.classes.ranger.levels"
+						},
+						{
+							"key": "system.bonuses.abilities.save",
+							"mode": "ADD",
+							"value": "@prof"
+						},
+						{
+							"key": "system.bonuses.abilities.check",
+							"mode": "ADD",
+							"value": "@prof"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
 			"name": "Beast of the Sea",
 			"source": "TCE",
 			"prototypeToken": {
@@ -73,6 +114,47 @@
 			"migrationVersion": 3
 		},
 		{
+			"name": "Beast of the Sea",
+			"source": "XPHB",
+			"prototypeToken": {
+				"actorLink": true
+			},
+			"effects": [
+				{
+					"name": "Ranger's Leadership",
+					"disabled": true,
+					"changes": [
+						{
+							"key": "system.attributes.prof",
+							"mode": "OVERRIDE",
+							"value": "@prof"
+						},
+						{
+							"key": "system.attributes.ac.formula",
+							"mode": "ADD",
+							"value": "+ @srd5e.userchar.abilities.wis.mod"
+						},
+						{
+							"key": "system.attributes.hp.max",
+							"mode": "ADD",
+							"value": "5 * @srd5e.userchar.classes.ranger.levels"
+						},
+						{
+							"key": "system.bonuses.abilities.save",
+							"mode": "ADD",
+							"value": "@prof"
+						},
+						{
+							"key": "system.bonuses.abilities.check",
+							"mode": "ADD",
+							"value": "@prof"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
 			"name": "Beast of the Sky",
 			"source": "TCE",
 			"prototypeToken": {
@@ -87,6 +169,47 @@
 							"key": "system.attributes.prof",
 							"mode": "OVERRIDE",
 							"value": "@prof"
+						},
+						{
+							"key": "system.attributes.hp.max",
+							"mode": "ADD",
+							"value": "4 * @srd5e.userchar.classes.ranger.levels"
+						},
+						{
+							"key": "system.bonuses.abilities.save",
+							"mode": "ADD",
+							"value": "@prof"
+						},
+						{
+							"key": "system.bonuses.abilities.check",
+							"mode": "ADD",
+							"value": "@prof"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Beast of the Sky",
+			"source": "XPHB",
+			"prototypeToken": {
+				"actorLink": true
+			},
+			"effects": [
+				{
+					"name": "Ranger's Leadership",
+					"disabled": true,
+					"changes": [
+						{
+							"key": "system.attributes.prof",
+							"mode": "OVERRIDE",
+							"value": "@prof"
+						},
+						{
+							"key": "system.attributes.ac.formula",
+							"mode": "ADD",
+							"value": "+ @srd5e.userchar.abilities.wis.mod"
 						},
 						{
 							"key": "system.attributes.hp.max",

@@ -318,6 +318,74 @@
 					"height": 1000
 				}
 			]
+		},
+		{
+			"name": "Monk",
+			"source": "XPHB",
+			"entries": [
+				{
+					"type": "section",
+					"name": "Monk",
+					"source": "XPHB",
+					"page": 100,
+					"entries": [
+						"Monks use rigorous combat training and mental discipline to align themselves with the multiverse and focus their internal reservoirs of power. Different Monks conceptualize this power in various ways: as breath, energy, life force, essence, or self, for example. Whether channeled as a striking display of martial prowess or as a subtler manifestation of defense and speed, this power infuses all that a Monk does.",
+						"Monks focus their internal power to create extraordinary, even supernatural, effects. They channel uncanny speed and strength into their attacks, with or without the use of weapons. In a Monk's hands, even the most basic weapons can become sophisticated implements of combat mastery.",
+						"Many Monks find that a structured life of ascetic withdrawal helps them cultivate the physical and mental focus they need to harness their power. Other Monks believe that immersing themselves in the vibrant confusion of life helps to fuel their determination and discipline.",
+						"Monks generally view adventures as tests of their physical and mental development. They are driven by a desire to accomplish a greater mission than merely slaying monsters and plundering treasure; they strive to turn themselves into living weapons."
+					]
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Monk.webp"
+					},
+					"width": 1700,
+					"height": 2192,
+					"title": "A Martial Artist of Supernatural Focus",
+					"credit": "Joshua Raphael"
+				}
+			]
+		},
+		{
+			"name": "Monk",
+			"source": "WoW",
+			"entries": [
+				{
+					"type": "section",
+					"name": "Monk",
+					"entries": [
+						"When pandaren were subjugated by mogu millennia ago, the monks among them nurtured hope. While the mogu rulers banned weapons among their subjects, pandaren monks cultivated techniques of unarmed combat based on harnessing and focusing their innate spiritual energy. Finally, the monks and their disciples revolted against their masters and threw off the yoke of oppression.",
+						"Monks are masters of bare-handed combat, most widely known for their fearsome jabs and flying kicks, though monks don't limit themselves to a single method of combat. Some monks revel in the intoxicating effect of absorbing blow after blow while their companions press the attack. Other monks call on the restorative power of Pandaria's magical mists to return the sick and wounded to health.",
+						"Monks seek spiritual balance in life and in combat, and they rarely pick a fight without just cause. They find power through serenity and inner peace\u2014then express their power through artful combat techniques and powers that mend life. Perhaps most surprisingly, some monks are also adept at producing powerful brews they consume in battle."
+					]
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/WoW/Monk.webp"
+					},
+					"width": 1700,
+					"height": 2407,
+					"title": "Chen Stormstout, a Pandaren Monk",
+					"credit": "Wei Wang, Blizzard Artist"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/WoW/Monk Crest.webp"
+					},
+					"width": 1700,
+					"height": 615
+				}
+			]
 		}
 	],
 	"subclassFluff": [
@@ -450,6 +518,115 @@
 					},
 					"width": 1700,
 					"height": 1121
+				}
+			]
+		},
+		{
+			"name": "Warrior of Mercy",
+			"shortName": "Mercy",
+			"source": "XPHB",
+			"className": "Monk",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Mercy Monk.webp"
+					},
+					"width": 850,
+					"height": 2513,
+					"title": "Warrior of Mercy Subclass",
+					"credit": "Olivier Bernard"
+				}
+			]
+		},
+		{
+			"name": "Warrior of Shadow",
+			"shortName": "Shadow",
+			"source": "XPHB",
+			"className": "Monk",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Shadow Monk.webp"
+					},
+					"width": 850,
+					"height": 1762,
+					"title": "Warrior of Shadow Subclass",
+					"credit": "Nathaniel Himawan"
+				}
+			]
+		},
+		{
+			"name": "Warrior of the Elements",
+			"shortName": "Elements",
+			"source": "XPHB",
+			"className": "Monk",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Elements Monk.webp"
+					},
+					"width": 850,
+					"height": 2300,
+					"title": "Warrior of the Elements Subclass",
+					"credit": "Katerina Ladon"
+				}
+			]
+		},
+		{
+			"name": "Warrior of the Open Hand",
+			"shortName": "Open Hand",
+			"source": "XPHB",
+			"className": "Monk",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Open Hand Monk.webp"
+					},
+					"width": 850,
+					"height": 2005,
+					"title": "Warrior of the Open Hand Subclass",
+					"credit": "Katerina Ladon"
+				}
+			]
+		},
+		{
+			"name": "Warrior of the Mystic Arts",
+			"shortName": "Mystic Arts",
+			"source": "AU",
+			"className": "Monk",
+			"classSource": "XPHB",
+			"entries": [
+				{
+					"type": "quote",
+					"entries": [
+						"Fists can be powerful. Magic makes them more so."
+					],
+					"by": "Alustriel"
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/AU/Warrior of the Mystic Arts Monk.webp"
+					},
+					"width": 850,
+					"height": 1793,
+					"title": "Warrior of the Mystic Arts Monk",
+					"credit": "Swatches Studio"
 				}
 			]
 		}

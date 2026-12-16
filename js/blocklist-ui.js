@@ -41,6 +41,7 @@ class BlocklistUtil {
 		"vehicle",
 		"deck",
 		"language",
+		"facility",
 	];
 
 	static async pLoadData (
@@ -329,6 +330,16 @@ class BlocklistUi {
 			.vee.onn("click", () => this._addAllNonForgottenRealms());
 		const btnIncludeAllNonForgottenRealmsSources = this._getBtn_removeFromBlocklist()
 			.vee.onn("click", () => this._removeAllNonForgottenRealms());
+
+		const btnExcludeClassicSources = this._getBtn_addToBlocklist()
+			.vee.onn("click", () => this._addAllNonClassicSources());
+		const btnIncludeClassicSources = this._getBtn_removeFromBlocklist()
+			.vee.onn("click", () => this._removeAllClassicSources());
+
+		const btnExcludeModernSources = this._getBtn_addToBlocklist()
+			.vee.onn("click", () => this._addAllNonModernSources());
+		const btnIncludeModernSources = this._getBtn_removeFromBlocklist()
+			.vee.onn("click", () => this._removeAllModernSources());
 		// endregion
 
 		// region Primary controls
@@ -404,6 +415,8 @@ class BlocklistUi {
 			${getWrpExcludeInclude({name: "UA/Etc. Sources", btnExclude: btnExcludeAllUa, btnInclude: btnIncludeAllUa})}
 			${getWrpExcludeInclude({name: `Comedy Sources`, btnExclude: btnExcludeAllComedySources, btnInclude: btnIncludeAllComedySources})}
 			${getWrpExcludeInclude({name: `Non-<i>Forgotten Realms</i>`, btnExclude: btnExcludeAllNonForgottenRealmsSources, btnInclude: btnIncludeAllNonForgottenRealmsSources})}
+			${getWrpExcludeInclude({name: `5e (&apos;14) Sources`, btnExclude: btnExcludeClassicSources, btnInclude: btnIncludeClassicSources})}
+			${getWrpExcludeInclude({name: `5.5e (&apos;24) Sources`, btnExclude: btnExcludeModernSources, btnInclude: btnIncludeModernSources})}
 			${getWrpExcludeInclude({name: `All Sources`, btnExclude: btnExcludeAllSources, btnInclude: btnIncludeAllSources})}
 		</div>
 
@@ -667,6 +680,12 @@ class BlocklistUi {
 
 	_addAllNonForgottenRealms () { this._addMassSources({fnFilter: source => Parser.SOURCES_NON_FR.has(source)}); }
 	_removeAllNonForgottenRealms () { this._removeMassSources({fnFilter: source => Parser.SOURCES_NON_FR.has(source)}); }
+
+	_addAllNonClassicSources () { this._addMassSources({fnFilter: source => SourceUtil.isClassicSource(source)}); }
+	_removeAllClassicSources () { this._removeMassSources({fnFilter: source => SourceUtil.isClassicSource(source)}); }
+
+	_addAllNonModernSources () { this._addMassSources({fnFilter: source => !SourceUtil.isClassicSource(source)}); }
+	_removeAllModernSources () { this._removeMassSources({fnFilter: source => !SourceUtil.isClassicSource(source)}); }
 
 	_remove (id, hash, category, source, {isSkipListUpdate = false} = {}) {
 		this._removeExclude(hash, category, source);

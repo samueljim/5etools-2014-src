@@ -91,8 +91,27 @@
 		$rgb-source-VEoR: #b74c62;
 		$rgb-source-TD: #bb9528;
 		$rgb-source-PaF: #5d7993;
+		$rgb-source-XPHB: #ed7c00;
+		$rgb-source-XDMG: #c43c4c;
+		$rgb-source-XMM: #5686b6;
+		$rgb-source-HFDoMM: #00817f;
+		$rgb-source-DrDe: #e46910;
+		$rgb-source-HotB: #aa6f1a;
+		$rgb-source-WttHC: #c6053b;
+		$rgb-source-FRAiF: #746fa8;
+		$rgb-source-FRHoF: #95a038;
+		$rgb-source-ABH: #b42e4d;
+		$rgb-source-NF: #5bdbd6;
+		$rgb-source-LFL: #d35734;
+		$rgb-source-EFA: #827d4d;
 		$rgb-source-CaBoMP: #832c5a;
+		$rgb-source-RHW: #7e2327;
+		$rgb-source-AU: #b9618a;
+		$rgb-source-AUD: #729c3c;
 		$rgb-source-HFLotT: #1465a2;
+		$rgb-source-PL: #29be18;
+		$rgb-source-WoW: #0087b0;
+		$rgb-source-ICC: #1fb6e4;
 
 		// region Categories
 
@@ -489,12 +508,101 @@
 				@include mix-source-color($rgb-source-PaF);
 			}
 
+			&XPHB {
+				@include mix-source-color($rgb-source-XPHB);
+			}
+
+			&XDMG {
+				@include mix-source-color($rgb-source-XDMG);
+			}
+
+			&XMM {
+				@include mix-source-color($rgb-source-XMM);
+			}
+
+			&HFDoMM {
+				@include mix-source-color($rgb-source-HFDoMM);
+			}
+
+			&DrDe,
+			&DrDe-DaS,
+			&DrDe-BD,
+			&DrDe-TWoO,
+			&DrDe-FWtVC,
+			&DrDe-TDoN,
+			&DrDe-TFV,
+			&DrDe-BtS,
+			&DrDe-SD,
+			&DrDe-ACfaS,
+			&DrDe-DotSC {
+				@include mix-source-color($rgb-source-DrDe);
+			}
+
+			&HotB {
+				@include mix-source-color($rgb-source-HotB);
+			}
+
+			&WttHC {
+				@include mix-source-color($rgb-source-WttHC);
+			}
+
+			&FRAiF {
+				@include mix-source-color($rgb-source-FRAiF);
+			}
+
+			&FRHoF {
+				@include mix-source-color($rgb-source-FRHoF);
+			}
+
+			&ABH {
+				@include mix-source-color($rgb-source-ABH);
+			}
+
+			&NF {
+				@include mix-source-color($rgb-source-NF);
+			}
+
+			&LFL {
+				@include mix-source-color($rgb-source-LFL);
+			}
+
+			&EFA,
+			&FFotR {
+				@include mix-source-color($rgb-source-EFA);
+			}
+
 			&CaBoMP {
 				@include mix-source-color($rgb-source-CaBoMP);
 			}
 
+			&RHW,
+			&XScreenRHW {
+				@include mix-source-color($rgb-source-RHW);
+			}
+
+			&AU {
+				@include mix-source-color($rgb-source-AU);
+			}
+
+			&AUD {
+				@include mix-source-color($rgb-source-AUD);
+			}
+
 			&HFLotT {
 				@include mix-source-color($rgb-source-HFLotT);
+			}
+
+			&PL {
+				@include mix-source-color($rgb-source-PL);
+			}
+
+			&WoW,
+			&XScreenWoW {
+				@include mix-source-color($rgb-source-WoW);
+			}
+
+			&ICC {
+				@include mix-source-color($rgb-source-ICC);
 			}
 		}
 		// endregion

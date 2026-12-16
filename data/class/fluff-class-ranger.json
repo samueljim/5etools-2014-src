@@ -316,6 +316,45 @@
 					"height": 1000
 				}
 			]
+		},
+		{
+			"name": "Ranger",
+			"source": "XPHB",
+			"entries": [
+				{
+					"type": "section",
+					"name": "Ranger",
+					"source": "XPHB",
+					"page": 118,
+					"entries": [
+						"Far from bustling cities, amid the trees of trackless forests and across wide plains, Rangers keep their unending watch in the wilderness. Rangers learn to track their quarry as a predator does, moving stealthily through the wilds and hiding themselves in brush and rubble.",
+						"Thanks to their connection with nature, Rangers can also cast spells that harness primal powers of the wilderness. A Ranger's talents and magic are honed with deadly focus to protect the world from the ravages of monsters and tyrants."
+					]
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Ranger.webp"
+					},
+					"width": 1700,
+					"height": 2259,
+					"title": "A Wandering Warrior Imbued with Primal Magic",
+					"credit": "Chris Rallis"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/093-04-008.ranger-and-deer.webp"
+					},
+					"width": 540,
+					"height": 1440,
+					"credit": "Mike Pape"
+				}
+			]
 		}
 	],
 	"subclassFluff": [
@@ -448,6 +487,125 @@
 					},
 					"width": 850,
 					"height": 1015
+				}
+			]
+		},
+		{
+			"name": "Beast Master",
+			"shortName": "Beast Master",
+			"source": "XPHB",
+			"className": "Ranger",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Beast Master Ranger.webp"
+					},
+					"width": 850,
+					"height": 1863,
+					"title": "Beast Master Subclass",
+					"credit": "Alditha Siregar"
+				}
+			]
+		},
+		{
+			"name": "Fey Wanderer",
+			"shortName": "Fey Wanderer",
+			"source": "XPHB",
+			"className": "Ranger",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Fey Wanderer Ranger.webp"
+					},
+					"width": 850,
+					"height": 2199,
+					"title": "Fey Wanderer Subclass",
+					"credit": "John Grello"
+				}
+			]
+		},
+		{
+			"name": "Gloom Stalker",
+			"shortName": "Gloom Stalker",
+			"source": "XPHB",
+			"className": "Ranger",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Gloom Stalker Ranger.webp"
+					},
+					"width": 850,
+					"height": 2146,
+					"title": "Gloom Stalker Subclass",
+					"credit": "Polar Engine"
+				}
+			]
+		},
+		{
+			"name": "Hunter",
+			"shortName": "Hunter",
+			"source": "XPHB",
+			"className": "Ranger",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Hunter Ranger.webp"
+					},
+					"width": 850,
+					"height": 1752,
+					"title": "Hunter Subclass",
+					"credit": "Katerina Ladon"
+				}
+			]
+		},
+		{
+			"name": "Winter Walker",
+			"shortName": "Winter Walker",
+			"source": "FRHoF",
+			"className": "Ranger",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/FRHoF/Winter Walker Ranger.webp"
+					},
+					"width": 850,
+					"height": 2222,
+					"credit": "Alejandro Pacheco"
+				}
+			]
+		},
+		{
+			"name": "Hollow Warden",
+			"shortName": "Hollow Warden",
+			"source": "RHW",
+			"className": "Ranger",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/RHW/Hollow Warden Ranger.webp"
+					},
+					"width": 850,
+					"height": 1563,
+					"title": "Hollow Warden Ranger",
+					"credit": "Audy Ravindra"
 				}
 			]
 		}

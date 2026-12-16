@@ -189,7 +189,8 @@ export class EncounterBuilderComponent extends BaseComponent {
 
 		if (loadedState.creatureGroups?.length) {
 			loadedState.creatureGroups = loadedState.creatureGroups
-				.map(creatureGroup => EncounterBuilderCreatureGroupRegistry.fromSerial(creatureGroup));
+				.map(creatureGroup => EncounterBuilderCreatureGroupRegistry.fromSerial(creatureGroup))
+				.filter(creatureGroup => creatureGroup.isValid());
 		}
 	}
 

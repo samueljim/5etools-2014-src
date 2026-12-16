@@ -9,6 +9,9 @@
 			"referenceSources": [
 				"ToA"
 			],
+			"reprintedAs": [
+				"Acid Splash|XPHB"
+			],
 			"level": 0,
 			"school": "C",
 			"time": [
@@ -76,6 +79,9 @@
 			"referenceSources": [
 				"PotA",
 				"TftYP-DiT"
+			],
+			"reprintedAs": [
+				"Aid|XPHB"
 			],
 			"level": 2,
 			"school": "A",
@@ -149,6 +155,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Alarm|XPHB"
+			],
 			"level": 1,
 			"school": "A",
 			"time": [
@@ -206,6 +215,9 @@
 				"ToA",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Alter Self|XPHB"
 			],
 			"level": 2,
 			"school": "T",
@@ -278,6 +290,9 @@
 				"CRCotN",
 				"IDRotF",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Animal Friendship|XPHB"
 			],
 			"level": 1,
 			"school": "E",
@@ -353,6 +368,9 @@
 				"WBtW",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Animal Messenger|XPHB"
+			],
 			"level": 2,
 			"school": "E",
 			"time": [
@@ -413,6 +431,9 @@
 			"source": "PHB",
 			"page": 212,
 			"srd": true,
+			"reprintedAs": [
+				"Animal Shapes|XPHB"
+			],
 			"level": 8,
 			"school": "T",
 			"time": [
@@ -473,6 +494,9 @@
 				"US",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Animate Dead|XPHB"
 			],
 			"level": 3,
 			"school": "N",
@@ -536,6 +560,9 @@
 				"WBtW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Animate Objects|XPHB"
 			],
 			"level": 5,
 			"school": "T",
@@ -667,6 +694,9 @@
 				"CM",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Antilife Shell|XPHB"
+			],
 			"level": 5,
 			"school": "A",
 			"time": [
@@ -739,6 +769,9 @@
 				"VEoR",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Antimagic Field|XPHB"
 			],
 			"level": 8,
 			"school": "A",
@@ -844,6 +877,9 @@
 				"ToA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Antipathy/Sympathy|XPHB"
+			],
 			"level": 8,
 			"school": "E",
 			"time": [
@@ -926,6 +962,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Arcane Eye|XPHB"
+			],
 			"level": 4,
 			"school": "D",
 			"time": [
@@ -972,6 +1011,9 @@
 			"referenceSources": [
 				"DSotDQ",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Arcane Gate|XPHB"
 			],
 			"level": 6,
 			"school": "C",
@@ -1050,6 +1092,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Arcane Lock|XPHB"
+			],
 			"level": 2,
 			"school": "A",
 			"time": [
@@ -1095,6 +1140,9 @@
 			"page": 215,
 			"referenceSources": [
 				"KftGV"
+			],
+			"reprintedAs": [
+				"Armor of Agathys|XPHB"
 			],
 			"level": 1,
 			"school": "A",
@@ -1149,6 +1197,9 @@
 			"page": 215,
 			"referenceSources": [
 				"KftGV"
+			],
+			"reprintedAs": [
+				"Arms of Hadar|XPHB"
 			],
 			"level": 1,
 			"school": "C",
@@ -1208,6 +1259,9 @@
 				"ToA",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Astral Projection|XPHB"
 			],
 			"level": 9,
 			"school": "N",
@@ -1284,6 +1338,9 @@
 				"US",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Augury|XPHB"
+			],
 			"level": 2,
 			"school": "D",
 			"time": [
@@ -1333,6 +1390,9 @@
 			"name": "Aura of Life",
 			"source": "PHB",
 			"page": 216,
+			"reprintedAs": [
+				"Aura of Life|XPHB"
+			],
 			"level": 4,
 			"school": "A",
 			"time": [
@@ -1379,6 +1439,9 @@
 			"name": "Aura of Purity",
 			"source": "PHB",
 			"page": 216,
+			"reprintedAs": [
+				"Aura of Purity|XPHB"
+			],
 			"level": 4,
 			"school": "A",
 			"time": [
@@ -1425,6 +1488,9 @@
 			"name": "Aura of Vitality",
 			"source": "PHB",
 			"page": 216,
+			"reprintedAs": [
+				"Aura of Vitality|XPHB"
+			],
 			"level": 3,
 			"school": "V",
 			"time": [
@@ -1476,6 +1542,9 @@
 				"ToA",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Awaken|XPHB"
 			],
 			"level": 5,
 			"school": "T",
@@ -1533,6 +1602,9 @@
 				"KftGV",
 				"TftYP-TSC",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Bane|XPHB"
 			],
 			"level": 1,
 			"school": "E",
@@ -1594,6 +1666,9 @@
 			"referenceSources": [
 				"ToA"
 			],
+			"reprintedAs": [
+				"Banishing Smite|XPHB"
+			],
 			"level": 5,
 			"school": "A",
 			"time": [
@@ -1653,6 +1728,9 @@
 				"ToA",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Banishment|XPHB"
 			],
 			"level": 4,
 			"school": "A",
@@ -1723,6 +1801,9 @@
 				"SKT",
 				"TftYP-TSC"
 			],
+			"reprintedAs": [
+				"Barkskin|XPHB"
+			],
 			"level": 2,
 			"school": "T",
 			"time": [
@@ -1776,6 +1857,9 @@
 					"page": 50
 				}
 			],
+			"reprintedAs": [
+				"Beacon of Hope|XPHB"
+			],
 			"level": 3,
 			"school": "A",
 			"time": [
@@ -1820,6 +1904,9 @@
 			"name": "Beast Sense",
 			"source": "PHB",
 			"page": 217,
+			"reprintedAs": [
+				"Beast Sense|XPHB"
+			],
 			"level": 2,
 			"school": "D",
 			"time": [
@@ -1875,6 +1962,9 @@
 				"TftYP-ToH",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Bestow Curse|XPHB"
 			],
 			"level": 3,
 			"school": "N",
@@ -1952,6 +2042,9 @@
 				"WBtW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Bigby's Hand|XPHB"
 			],
 			"level": 5,
 			"school": "V",
@@ -2049,6 +2142,9 @@
 			"page": 218,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Blade Barrier|XPHB"
+			],
 			"level": 6,
 			"school": "V",
 			"time": [
@@ -2101,6 +2197,9 @@
 			"page": 218,
 			"referenceSources": [
 				"IDRotF"
+			],
+			"reprintedAs": [
+				"Blade Ward|XPHB"
 			],
 			"level": 0,
 			"school": "A",
@@ -2168,6 +2267,9 @@
 				"ToR",
 				"VEoR"
 			],
+			"reprintedAs": [
+				"Bless|XPHB"
+			],
 			"level": 1,
 			"school": "E",
 			"time": [
@@ -2231,6 +2333,9 @@
 				"ToA",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Blight|XPHB"
 			],
 			"level": 4,
 			"school": "N",
@@ -2304,6 +2409,9 @@
 			"referenceSources": [
 				"CoS"
 			],
+			"reprintedAs": [
+				"Blinding Smite|XPHB"
+			],
 			"level": 3,
 			"school": "V",
 			"time": [
@@ -2362,6 +2470,9 @@
 				"US",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Blindness/Deafness|XPHB"
 			],
 			"level": 2,
 			"school": "N",
@@ -2425,6 +2536,9 @@
 			"referenceSources": [
 				"OotA"
 			],
+			"reprintedAs": [
+				"Blink|XPHB"
+			],
 			"level": 3,
 			"school": "T",
 			"time": [
@@ -2482,6 +2596,9 @@
 				"PaBTSO",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Blur|XPHB"
+			],
 			"level": 2,
 			"school": "I",
 			"time": [
@@ -2521,6 +2638,9 @@
 			"referenceSources": [
 				"BGDIA",
 				"CoS"
+			],
+			"reprintedAs": [
+				"Shining Smite|XPHB"
 			],
 			"level": 2,
 			"school": "V",
@@ -2593,6 +2713,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Burning Hands|XPHB"
+			],
 			"level": 1,
 			"school": "V",
 			"time": [
@@ -2656,6 +2779,9 @@
 				"SKT",
 				"SLW",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Call Lightning|XPHB"
 			],
 			"level": 3,
 			"school": "C",
@@ -2732,6 +2858,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Calm Emotions|XPHB"
+			],
 			"level": 2,
 			"school": "E",
 			"time": [
@@ -2792,6 +2921,9 @@
 				"SDW",
 				"SKT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Chain Lightning|XPHB"
 			],
 			"level": 6,
 			"school": "V",
@@ -2878,6 +3010,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Charm Person|XPHB"
+			],
 			"level": 1,
 			"school": "E",
 			"time": [
@@ -2944,6 +3079,9 @@
 				"CRCotN",
 				"IDRotF"
 			],
+			"reprintedAs": [
+				"Chill Touch|XPHB"
+			],
 			"level": 0,
 			"school": "N",
 			"time": [
@@ -3005,6 +3143,9 @@
 			"page": 221,
 			"referenceSources": [
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Chromatic Orb|XPHB"
 			],
 			"level": 1,
 			"school": "V",
@@ -3074,6 +3215,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Circle of Death|XPHB"
+			],
 			"level": 6,
 			"school": "N",
 			"time": [
@@ -3128,6 +3272,9 @@
 			"name": "Circle of Power",
 			"source": "PHB",
 			"page": 221,
+			"reprintedAs": [
+				"Circle of Power|XPHB"
+			],
 			"level": 5,
 			"school": "A",
 			"time": [
@@ -3184,6 +3331,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Clairvoyance|XPHB"
+			],
 			"level": 3,
 			"school": "D",
 			"time": [
@@ -3234,6 +3384,9 @@
 			"referenceSources": [
 				"LoX"
 			],
+			"reprintedAs": [
+				"Clone|XPHB"
+			],
 			"level": 8,
 			"school": "N",
 			"time": [
@@ -3281,6 +3434,9 @@
 				"RoT",
 				"ToA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Cloud of Daggers|XPHB"
 			],
 			"level": 2,
 			"school": "C",
@@ -3353,6 +3509,9 @@
 				"ToA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Cloudkill|XPHB"
+			],
 			"level": 5,
 			"school": "C",
 			"time": [
@@ -3421,6 +3580,9 @@
 				"TftYP-TFoF",
 				"ToA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Color Spray|XPHB"
 			],
 			"level": 1,
 			"school": "I",
@@ -3497,6 +3659,9 @@
 				"US",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Command|XPHB"
 			],
 			"level": 1,
 			"school": "E",
@@ -3623,6 +3788,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Commune|XPHB"
+			],
 			"level": 5,
 			"school": "D",
 			"time": [
@@ -3668,6 +3836,9 @@
 			"referenceSources": [
 				"SKT",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Commune with Nature|XPHB"
 			],
 			"level": 5,
 			"school": "D",
@@ -3715,6 +3886,9 @@
 			"name": "Compelled Duel",
 			"source": "PHB",
 			"page": 224,
+			"reprintedAs": [
+				"Compelled Duel|XPHB"
+			],
 			"level": 1,
 			"school": "E",
 			"time": [
@@ -3789,6 +3963,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Comprehend Languages|XPHB"
+			],
 			"level": 1,
 			"school": "D",
 			"time": [
@@ -3830,6 +4007,9 @@
 			"source": "PHB",
 			"page": 224,
 			"srd": true,
+			"reprintedAs": [
+				"Compulsion|XPHB"
+			],
 			"level": 4,
 			"school": "E",
 			"time": [
@@ -3900,6 +4080,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Cone of Cold|XPHB"
+			],
 			"level": 5,
 			"school": "V",
 			"time": [
@@ -3965,6 +4148,9 @@
 				"TftYP-DiT",
 				"ToFW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Confusion|XPHB"
 			],
 			"level": 4,
 			"school": "E",
@@ -4087,6 +4273,9 @@
 				"US",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Conjure Animals|XPHB"
+			],
 			"level": 3,
 			"school": "C",
 			"time": [
@@ -4149,6 +4338,9 @@
 			"name": "Conjure Barrage",
 			"source": "PHB",
 			"page": 225,
+			"reprintedAs": [
+				"Conjure Barrage|XPHB"
+			],
 			"level": 3,
 			"school": "C",
 			"time": [
@@ -4191,6 +4383,9 @@
 			"srd": true,
 			"referenceSources": [
 				"WDH"
+			],
+			"reprintedAs": [
+				"Conjure Celestial|XPHB"
 			],
 			"level": 7,
 			"school": "C",
@@ -4252,6 +4447,9 @@
 				"SKT",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Conjure Elemental|XPHB"
+			],
 			"level": 5,
 			"school": "C",
 			"time": [
@@ -4309,6 +4507,9 @@
 			"referenceSources": [
 				"CM",
 				"WBtW"
+			],
+			"reprintedAs": [
+				"Conjure Fey|XPHB"
 			],
 			"level": 6,
 			"school": "C",
@@ -4369,6 +4570,9 @@
 				"SjA",
 				"SKT",
 				"TftYP-WPM"
+			],
+			"reprintedAs": [
+				"Conjure Minor Elementals|XPHB"
 			],
 			"level": 4,
 			"school": "C",
@@ -4432,6 +4636,9 @@
 			"name": "Conjure Volley",
 			"source": "PHB",
 			"page": 226,
+			"reprintedAs": [
+				"Conjure Volley|XPHB"
+			],
 			"level": 5,
 			"school": "C",
 			"time": [
@@ -4475,6 +4682,9 @@
 			"referenceSources": [
 				"SKT",
 				"WBtW"
+			],
+			"reprintedAs": [
+				"Conjure Woodland Beings|XPHB"
 			],
 			"level": 4,
 			"school": "C",
@@ -4550,6 +4760,9 @@
 				"SKT",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Contact Other Plane|XPHB"
+			],
 			"level": 5,
 			"school": "D",
 			"time": [
@@ -4600,6 +4813,9 @@
 				"CoS",
 				"OotA",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Contagion|XPHB"
 			],
 			"level": 5,
 			"school": "N",
@@ -4710,6 +4926,9 @@
 			"source": "PHB",
 			"page": 227,
 			"srd": true,
+			"reprintedAs": [
+				"Contingency|XPHB"
+			],
 			"level": 6,
 			"school": "V",
 			"time": [
@@ -4785,6 +5004,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Continual Flame|XPHB"
+			],
 			"level": 2,
 			"school": "V",
 			"time": [
@@ -4837,6 +5059,9 @@
 				"QftIS",
 				"WBtW",
 				"WDH"
+			],
+			"reprintedAs": [
+				"Control Water|XPHB"
 			],
 			"level": 4,
 			"school": "T",
@@ -4929,6 +5154,9 @@
 				"IDRotF",
 				"SKT",
 				"TTP"
+			],
+			"reprintedAs": [
+				"Control Weather|XPHB"
 			],
 			"level": 8,
 			"school": "T",
@@ -5076,6 +5304,9 @@
 			"name": "Cordon of Arrows",
 			"source": "PHB",
 			"page": 228,
+			"reprintedAs": [
+				"Cordon of Arrows|XPHB"
+			],
 			"level": 2,
 			"school": "T",
 			"time": [
@@ -5147,6 +5378,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Counterspell|XPHB"
+			],
 			"level": 3,
 			"school": "A",
 			"time": [
@@ -5198,6 +5432,9 @@
 				"SDW",
 				"SKT"
 			],
+			"reprintedAs": [
+				"Create Food and Water|XPHB"
+			],
 			"level": 3,
 			"school": "C",
 			"time": [
@@ -5235,6 +5472,9 @@
 				"PaBTSO",
 				"QftIS",
 				"TftYP-ToH"
+			],
+			"reprintedAs": [
+				"Create or Destroy Water|XPHB"
 			],
 			"level": 1,
 			"school": "T",
@@ -5303,6 +5543,9 @@
 				"ToA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Create Undead|XPHB"
+			],
 			"level": 6,
 			"school": "N",
 			"time": [
@@ -5361,6 +5604,9 @@
 			"srd": true,
 			"referenceSources": [
 				"RtG"
+			],
+			"reprintedAs": [
+				"Creation|XPHB"
 			],
 			"level": 5,
 			"school": "I",
@@ -5445,6 +5691,9 @@
 				"OotA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Crown of Madness|XPHB"
+			],
 			"level": 2,
 			"school": "E",
 			"time": [
@@ -5502,6 +5751,9 @@
 			"page": 230,
 			"referenceSources": [
 				"CoS"
+			],
+			"reprintedAs": [
+				"Crusader's Mantle|XPHB"
 			],
 			"level": 3,
 			"school": "V",
@@ -5576,6 +5828,9 @@
 				"ToFW",
 				"ToR",
 				"US"
+			],
+			"reprintedAs": [
+				"Cure Wounds|XPHB"
 			],
 			"level": 1,
 			"school": "V",
@@ -5654,6 +5909,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Dancing Lights|XPHB"
+			],
 			"level": 0,
 			"school": "V",
 			"time": [
@@ -5725,6 +5983,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Darkness|XPHB"
+			],
 			"level": 2,
 			"school": "V",
 			"time": [
@@ -5783,6 +6044,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Darkvision|XPHB"
+			],
 			"level": 2,
 			"school": "T",
 			"time": [
@@ -5831,6 +6095,9 @@
 				"HotDQ",
 				"QftIS",
 				"TftYP-DiT"
+			],
+			"reprintedAs": [
+				"Daylight|XPHB"
 			],
 			"level": 3,
 			"school": "V",
@@ -5884,6 +6151,9 @@
 				"IDRotF",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Death Ward|XPHB"
+			],
 			"level": 4,
 			"school": "A",
 			"time": [
@@ -5929,6 +6199,9 @@
 			"referenceSources": [
 				"TftYP-AtG",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Delayed Blast Fireball|XPHB"
 			],
 			"level": 7,
 			"school": "V",
@@ -5998,6 +6271,9 @@
 				"CM",
 				"KftGV"
 			],
+			"reprintedAs": [
+				"Demiplane|XPHB"
+			],
 			"level": 8,
 			"school": "C",
 			"time": [
@@ -6041,6 +6317,9 @@
 			"page": 231,
 			"referenceSources": [
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Destructive Wave|XPHB"
 			],
 			"level": 5,
 			"school": "V",
@@ -6101,6 +6380,9 @@
 				"TftYP-ToH",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Detect Evil and Good|XPHB"
 			],
 			"level": 1,
 			"school": "D",
@@ -6204,6 +6486,9 @@
 				"WDMM",
 				"XMtS"
 			],
+			"reprintedAs": [
+				"Detect Magic|XPHB"
+			],
 			"level": 1,
 			"school": "D",
 			"time": [
@@ -6248,6 +6533,9 @@
 			"source": "PHB",
 			"page": 231,
 			"srd": true,
+			"reprintedAs": [
+				"Detect Poison and Disease|XPHB"
+			],
 			"level": 1,
 			"school": "D",
 			"time": [
@@ -6305,6 +6593,9 @@
 				"WBtW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Detect Thoughts|XPHB"
 			],
 			"level": 2,
 			"school": "D",
@@ -6377,6 +6668,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Dimension Door|XPHB"
+			],
 			"level": 4,
 			"school": "C",
 			"time": [
@@ -6436,6 +6730,9 @@
 				"WBtW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Disguise Self|XPHB"
 			],
 			"level": 1,
 			"school": "I",
@@ -6502,6 +6799,9 @@
 				"VEoR",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Disintegrate|XPHB"
 			],
 			"level": 6,
 			"school": "T",
@@ -6571,6 +6871,9 @@
 				"QftIS",
 				"ToA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Dispel Evil and Good|XPHB"
 			],
 			"level": 5,
 			"school": "A",
@@ -6691,6 +6994,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Dispel Magic|XPHB"
+			],
 			"level": 3,
 			"school": "A",
 			"time": [
@@ -6738,6 +7044,9 @@
 			"name": "Dissonant Whispers",
 			"source": "PHB",
 			"page": 234,
+			"reprintedAs": [
+				"Dissonant Whispers|XPHB"
+			],
 			"level": 1,
 			"school": "E",
 			"time": [
@@ -6808,6 +7117,9 @@
 				"US",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Divination|XPHB"
+			],
 			"level": 4,
 			"school": "D",
 			"time": [
@@ -6852,6 +7164,9 @@
 			"srd": true,
 			"referenceSources": [
 				"CoS"
+			],
+			"reprintedAs": [
+				"Divine Favor|XPHB"
 			],
 			"level": 1,
 			"school": "V",
@@ -6899,6 +7214,9 @@
 			"referenceSources": [
 				"CoA",
 				"TftYP-AtG"
+			],
+			"reprintedAs": [
+				"Divine Word|XPHB"
 			],
 			"level": 7,
 			"school": "V",
@@ -6956,6 +7274,9 @@
 			"source": "PHB",
 			"page": 234,
 			"srd": true,
+			"reprintedAs": [
+				"Dominate Beast|XPHB"
+			],
 			"level": 4,
 			"school": "E",
 			"time": [
@@ -7032,6 +7353,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Dominate Monster|XPHB"
+			],
 			"level": 8,
 			"school": "E",
 			"time": [
@@ -7100,6 +7424,9 @@
 				"CM",
 				"CoS",
 				"WDH"
+			],
+			"reprintedAs": [
+				"Dominate Person|XPHB"
 			],
 			"level": 5,
 			"school": "E",
@@ -7171,6 +7498,9 @@
 				"OotA",
 				"VEoR"
 			],
+			"reprintedAs": [
+				"Drawmij's Instant Summons|XPHB"
+			],
 			"level": 6,
 			"school": "C",
 			"time": [
@@ -7227,6 +7557,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Dream|XPHB"
+			],
 			"level": 5,
 			"school": "I",
 			"time": [
@@ -7282,6 +7615,9 @@
 				"TftYP-TSC",
 				"ToA"
 			],
+			"reprintedAs": [
+				"Druidcraft|XPHB"
+			],
 			"level": 0,
 			"school": "T",
 			"time": [
@@ -7336,6 +7672,9 @@
 				"PotA",
 				"RoT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Earthquake|XPHB"
 			],
 			"level": 8,
 			"school": "V",
@@ -7418,6 +7757,9 @@
 			"referenceSources": [
 				"ToA"
 			],
+			"reprintedAs": [
+				"Eldritch Blast|XPHB"
+			],
 			"level": 0,
 			"school": "V",
 			"time": [
@@ -7464,6 +7806,9 @@
 			"name": "Elemental Weapon",
 			"source": "PHB",
 			"page": 237,
+			"reprintedAs": [
+				"Elemental Weapon|XPHB"
+			],
 			"level": 3,
 			"school": "T",
 			"time": [
@@ -7523,6 +7868,9 @@
 			"referenceSources": [
 				"CM",
 				"VEoR"
+			],
+			"reprintedAs": [
+				"Enhance Ability|XPHB"
 			],
 			"level": 2,
 			"school": "T",
@@ -7630,6 +7978,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Enlarge/Reduce|XPHB"
+			],
 			"level": 2,
 			"school": "T",
 			"time": [
@@ -7694,6 +8045,9 @@
 			"name": "Ensnaring Strike",
 			"source": "PHB",
 			"page": 237,
+			"reprintedAs": [
+				"Ensnaring Strike|XPHB"
+			],
 			"level": 1,
 			"school": "C",
 			"time": [
@@ -7759,6 +8113,9 @@
 				"TftYP-TSC",
 				"US"
 			],
+			"reprintedAs": [
+				"Entangle|XPHB"
+			],
 			"level": 1,
 			"school": "C",
 			"time": [
@@ -7811,6 +8168,9 @@
 			"source": "PHB",
 			"page": 238,
 			"srd": true,
+			"reprintedAs": [
+				"Enthrall|XPHB"
+			],
 			"level": 2,
 			"school": "E",
 			"time": [
@@ -7867,6 +8227,9 @@
 				"VEoR",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Etherealness|XPHB"
 			],
 			"level": 7,
 			"school": "T",
@@ -7938,6 +8301,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Evard's Black Tentacles|XPHB"
+			],
 			"level": 4,
 			"school": "C",
 			"time": [
@@ -8004,6 +8370,9 @@
 				"TftYP-TSC",
 				"ToA"
 			],
+			"reprintedAs": [
+				"Expeditious Retreat|XPHB"
+			],
 			"level": 1,
 			"school": "T",
 			"time": [
@@ -8048,6 +8417,9 @@
 				"CoA",
 				"OotA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Eyebite|XPHB"
 			],
 			"level": 6,
 			"school": "N",
@@ -8130,6 +8502,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Fabricate|XPHB"
+			],
 			"level": 4,
 			"school": "T",
 			"time": [
@@ -8180,6 +8555,9 @@
 				"ToA",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Faerie Fire|XPHB"
 			],
 			"level": 1,
 			"school": "V",
@@ -8235,6 +8613,9 @@
 				"SCC-ARiR",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"False Life|XPHB"
 			],
 			"level": 1,
 			"school": "N",
@@ -8297,6 +8678,9 @@
 				"ToA",
 				"US",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Fear|XPHB"
 			],
 			"level": 3,
 			"school": "I",
@@ -8366,6 +8750,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Feather Fall|XPHB"
+			],
 			"level": 1,
 			"school": "T",
 			"time": [
@@ -8414,6 +8801,9 @@
 				"PaBTSO",
 				"SKT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Befuddlement|XPHB"
 			],
 			"level": 8,
 			"school": "E",
@@ -8468,6 +8858,9 @@
 				"OotA",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Feign Death|XPHB"
 			],
 			"level": 3,
 			"school": "N",
@@ -8546,6 +8939,9 @@
 				"QftIS",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Find Familiar|XPHB"
+			],
 			"level": 1,
 			"school": "C",
 			"time": [
@@ -8602,6 +8998,9 @@
 				"BGDIA",
 				"CoS"
 			],
+			"reprintedAs": [
+				"Find Steed|XPHB"
+			],
 			"level": 2,
 			"school": "C",
 			"time": [
@@ -8652,6 +9051,9 @@
 				"ToA",
 				"VEoR"
 			],
+			"reprintedAs": [
+				"Find the Path|XPHB"
+			],
 			"level": 6,
 			"school": "D",
 			"time": [
@@ -8699,6 +9101,9 @@
 				"TftYP-ToH",
 				"ToA"
 			],
+			"reprintedAs": [
+				"Find Traps|XPHB"
+			],
 			"level": 2,
 			"school": "D",
 			"time": [
@@ -8743,6 +9148,9 @@
 				"TftYP-AtG",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Finger of Death|XPHB"
 			],
 			"level": 7,
 			"school": "N",
@@ -8804,6 +9212,9 @@
 				"TftYP-TFoF",
 				"TftYP-WPM",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Fire Bolt|XPHB"
 			],
 			"level": 0,
 			"school": "V",
@@ -8871,6 +9282,9 @@
 				"SKT",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Fire Shield|XPHB"
+			],
 			"level": 4,
 			"school": "V",
 			"time": [
@@ -8922,6 +9336,9 @@
 			"page": 242,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Fire Storm|XPHB"
+			],
 			"level": 7,
 			"school": "V",
 			"time": [
@@ -9002,6 +9419,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Fireball|XPHB"
+			],
 			"level": 3,
 			"school": "V",
 			"time": [
@@ -9060,6 +9480,9 @@
 			"source": "PHB",
 			"page": 242,
 			"srd": true,
+			"reprintedAs": [
+				"Flame Blade|XPHB"
+			],
 			"level": 2,
 			"school": "V",
 			"time": [
@@ -9127,6 +9550,9 @@
 			"referenceSources": [
 				"VEoR"
 			],
+			"reprintedAs": [
+				"Flame Strike|XPHB"
+			],
 			"level": 5,
 			"school": "V",
 			"time": [
@@ -9192,6 +9618,9 @@
 				"GoS",
 				"TftYP-TSC",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Flaming Sphere|XPHB"
 			],
 			"level": 2,
 			"school": "C",
@@ -9265,6 +9694,9 @@
 				"OotA",
 				"SKT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Flesh to Stone|XPHB"
 			],
 			"level": 6,
 			"school": "T",
@@ -9354,6 +9786,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Fly|XPHB"
+			],
 			"level": 3,
 			"school": "T",
 			"time": [
@@ -9421,6 +9856,9 @@
 				"US",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Fog Cloud|XPHB"
+			],
 			"level": 1,
 			"school": "C",
 			"time": [
@@ -9477,6 +9915,9 @@
 			"referenceSources": [
 				"DC",
 				"VEoR"
+			],
+			"reprintedAs": [
+				"Forbiddance|XPHB"
 			],
 			"level": 6,
 			"school": "A",
@@ -9544,6 +9985,9 @@
 				"OotA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Forcecage|XPHB"
+			],
 			"level": 7,
 			"school": "V",
 			"time": [
@@ -9600,6 +10044,9 @@
 			"referenceSources": [
 				"SKT"
 			],
+			"reprintedAs": [
+				"Foresight|XPHB"
+			],
 			"level": 9,
 			"school": "D",
 			"time": [
@@ -9650,6 +10097,9 @@
 				"LR",
 				"PaBTSO",
 				"SKT"
+			],
+			"reprintedAs": [
+				"Freedom of Movement|XPHB"
 			],
 			"level": 4,
 			"school": "A",
@@ -9703,6 +10153,9 @@
 				"IDRotF",
 				"OotA",
 				"US"
+			],
+			"reprintedAs": [
+				"Friends|XPHB"
 			],
 			"level": 0,
 			"school": "E",
@@ -9758,6 +10211,9 @@
 				"WBtW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Gaseous Form|XPHB"
 			],
 			"level": 3,
 			"school": "T",
@@ -9816,6 +10272,9 @@
 				"ToFW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Gate|XPHB"
 			],
 			"level": 9,
 			"school": "C",
@@ -9878,6 +10337,9 @@
 				"WBtW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Geas|XPHB"
 			],
 			"level": 5,
 			"school": "E",
@@ -9948,6 +10410,9 @@
 				"WBtW",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Gentle Repose|XPHB"
+			],
 			"level": 2,
 			"school": "N",
 			"time": [
@@ -9989,6 +10454,9 @@
 			"source": "PHB",
 			"page": 245,
 			"srd": true,
+			"reprintedAs": [
+				"Giant Insect|XPHB"
+			],
 			"level": 4,
 			"school": "T",
 			"time": [
@@ -10040,6 +10508,9 @@
 				"ToFW",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Glibness|XPHB"
+			],
 			"level": 8,
 			"school": "T",
 			"time": [
@@ -10084,6 +10555,9 @@
 				"RtG",
 				"SKT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Globe of Invulnerability|XPHB"
 			],
 			"level": 6,
 			"school": "A",
@@ -10168,6 +10642,9 @@
 				"VEoR",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Glyph of Warding|XPHB"
 			],
 			"level": 3,
 			"school": "A",
@@ -10260,6 +10737,9 @@
 				"SKT",
 				"VEoR"
 			],
+			"reprintedAs": [
+				"Goodberry|XPHB"
+			],
 			"level": 1,
 			"school": "T",
 			"time": [
@@ -10298,6 +10778,9 @@
 			"page": 246,
 			"referenceSources": [
 				"SKT"
+			],
+			"reprintedAs": [
+				"Grasping Vine|XPHB"
 			],
 			"level": 4,
 			"school": "C",
@@ -10356,6 +10839,9 @@
 				"QftIS",
 				"SCC-HfMT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Grease|XPHB"
 			],
 			"level": 1,
 			"school": "C",
@@ -10422,6 +10908,9 @@
 				"WBtW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Greater Invisibility|XPHB"
 			],
 			"level": 4,
 			"school": "I",
@@ -10497,6 +10986,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Greater Restoration|XPHB"
+			],
 			"level": 5,
 			"school": "A",
 			"time": [
@@ -10550,6 +11042,9 @@
 			"referenceSources": [
 				"CM"
 			],
+			"reprintedAs": [
+				"Guardian of Faith|XPHB"
+			],
 			"level": 4,
 			"school": "C",
 			"time": [
@@ -10602,6 +11097,9 @@
 				"IMR",
 				"OotA",
 				"SKT"
+			],
+			"reprintedAs": [
+				"Guards and Wards|XPHB"
 			],
 			"level": 6,
 			"school": "A",
@@ -10708,6 +11206,9 @@
 				"US",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Guidance|XPHB"
+			],
 			"level": 0,
 			"school": "D",
 			"time": [
@@ -10763,6 +11264,9 @@
 				"ToR",
 				"TTP",
 				"US"
+			],
+			"reprintedAs": [
+				"Guiding Bolt|XPHB"
 			],
 			"level": 1,
 			"school": "V",
@@ -10840,6 +11344,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Gust of Wind|XPHB"
+			],
 			"level": 2,
 			"school": "V",
 			"time": [
@@ -10891,6 +11398,9 @@
 			"name": "Hail of Thorns",
 			"source": "PHB",
 			"page": 249,
+			"reprintedAs": [
+				"Hail of Thorns|XPHB"
+			],
 			"level": 1,
 			"school": "C",
 			"time": [
@@ -10954,6 +11464,9 @@
 				"PotA",
 				"QftIS",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Hallow|XPHB"
 			],
 			"level": 5,
 			"school": "V",
@@ -11110,6 +11623,9 @@
 				"SKT",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Hallucinatory Terrain|XPHB"
+			],
 			"level": 4,
 			"school": "I",
 			"time": [
@@ -11158,6 +11674,9 @@
 			"basicRules": true,
 			"referenceSources": [
 				"TftYP-DiT"
+			],
+			"reprintedAs": [
+				"Harm|XPHB"
 			],
 			"level": 6,
 			"school": "N",
@@ -11213,6 +11732,9 @@
 				"TftYP-WPM",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Haste|XPHB"
 			],
 			"level": 3,
 			"school": "T",
@@ -11273,6 +11795,9 @@
 				"SDW",
 				"TftYP-AtG",
 				"TftYP-ToH"
+			],
+			"reprintedAs": [
+				"Heal|XPHB"
 			],
 			"level": 6,
 			"school": "V",
@@ -11344,6 +11869,9 @@
 					"page": 54
 				}
 			],
+			"reprintedAs": [
+				"Healing Word|XPHB"
+			],
 			"level": 1,
 			"school": "V",
 			"time": [
@@ -11410,6 +11938,9 @@
 				"CM",
 				"TftYP-THSoT",
 				"TftYP-ToH"
+			],
+			"reprintedAs": [
+				"Heat Metal|XPHB"
 			],
 			"level": 2,
 			"school": "T",
@@ -11478,6 +12009,9 @@
 				"BGDIA",
 				"CoA"
 			],
+			"reprintedAs": [
+				"Hellish Rebuke|XPHB"
+			],
 			"level": 1,
 			"school": "V",
 			"time": [
@@ -11541,6 +12075,9 @@
 				"QftIS",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Heroes' Feast|XPHB"
+			],
 			"level": 6,
 			"school": "C",
 			"time": [
@@ -11593,6 +12130,9 @@
 			"source": "PHB",
 			"page": 250,
 			"srd": true,
+			"reprintedAs": [
+				"Heroism|XPHB"
+			],
 			"level": 1,
 			"school": "E",
 			"time": [
@@ -11649,6 +12189,9 @@
 			"name": "Hex",
 			"source": "PHB",
 			"page": 251,
+			"reprintedAs": [
+				"Hex|XPHB"
+			],
 			"level": 1,
 			"school": "E",
 			"time": [
@@ -11717,6 +12260,9 @@
 				"SDW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Hold Monster|XPHB"
 			],
 			"level": 5,
 			"school": "E",
@@ -11821,6 +12367,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Hold Person|XPHB"
+			],
 			"level": 2,
 			"school": "E",
 			"time": [
@@ -11889,6 +12438,9 @@
 			"referenceSources": [
 				"DC"
 			],
+			"reprintedAs": [
+				"Holy Aura|XPHB"
+			],
 			"level": 8,
 			"school": "A",
 			"time": [
@@ -11942,6 +12494,9 @@
 			"name": "Hunger of Hadar",
 			"source": "PHB",
 			"page": 251,
+			"reprintedAs": [
+				"Hunger of Hadar|XPHB"
+			],
 			"level": 3,
 			"school": "C",
 			"time": [
@@ -12002,6 +12557,9 @@
 			"referenceSources": [
 				"VEoR"
 			],
+			"reprintedAs": [
+				"Hunter's Mark|XPHB"
+			],
 			"level": 1,
 			"school": "D",
 			"time": [
@@ -12061,6 +12619,9 @@
 				"SCC-ARiR",
 				"SKT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Hypnotic Pattern|XPHB"
 			],
 			"level": 3,
 			"school": "I",
@@ -12123,6 +12684,9 @@
 				"WBtW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Ice Storm|XPHB"
 			],
 			"level": 4,
 			"school": "V",
@@ -12212,6 +12776,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Identify|XPHB"
+			],
 			"level": 1,
 			"school": "D",
 			"time": [
@@ -12263,6 +12830,9 @@
 				"JttRC",
 				"QftIS",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Illusory Script|XPHB"
 			],
 			"level": 1,
 			"school": "I",
@@ -12317,6 +12887,9 @@
 				"ToFW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Imprisonment|XPHB"
 			],
 			"level": 9,
 			"school": "A",
@@ -12425,6 +12998,9 @@
 				"OotA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Incendiary Cloud|XPHB"
+			],
 			"level": 8,
 			"school": "C",
 			"time": [
@@ -12489,6 +13065,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Inflict Wounds|XPHB"
+			],
 			"level": 1,
 			"school": "N",
 			"time": [
@@ -12543,6 +13122,9 @@
 				"CM",
 				"OotA",
 				"TftYP-AtG"
+			],
+			"reprintedAs": [
+				"Insect Plague|XPHB"
 			],
 			"level": 5,
 			"school": "C",
@@ -12639,6 +13221,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Invisibility|XPHB"
+			],
 			"level": 2,
 			"school": "I",
 			"time": [
@@ -12702,6 +13287,9 @@
 				"SKT",
 				"TftYP-WPM",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Jump|XPHB"
 			],
 			"level": 1,
 			"school": "T",
@@ -12775,6 +13363,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Knock|XPHB"
+			],
 			"level": 2,
 			"school": "T",
 			"time": [
@@ -12830,6 +13421,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Legend Lore|XPHB"
+			],
 			"level": 5,
 			"school": "D",
 			"time": [
@@ -12879,6 +13473,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Leomund's Secret Chest|XPHB"
+			],
 			"level": 4,
 			"school": "C",
 			"time": [
@@ -12927,6 +13524,9 @@
 				"ToA",
 				"TTP",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Leomund's Tiny Hut|XPHB"
 			],
 			"level": 3,
 			"school": "V",
@@ -13005,6 +13605,9 @@
 				"US",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Lesser Restoration|XPHB"
+			],
 			"level": 2,
 			"school": "A",
 			"time": [
@@ -13057,6 +13660,9 @@
 				"VEoR",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Levitate|XPHB"
 			],
 			"level": 2,
 			"school": "T",
@@ -13134,6 +13740,9 @@
 				"US",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Light|XPHB"
+			],
 			"level": 0,
 			"school": "V",
 			"time": [
@@ -13177,6 +13786,9 @@
 			"name": "Lightning Arrow",
 			"source": "PHB",
 			"page": 255,
+			"reprintedAs": [
+				"Lightning Arrow|XPHB"
+			],
 			"level": 3,
 			"school": "T",
 			"time": [
@@ -13264,6 +13876,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Lightning Bolt|XPHB"
+			],
 			"level": 3,
 			"school": "V",
 			"time": [
@@ -13324,6 +13939,9 @@
 			"referenceSources": [
 				"SKT"
 			],
+			"reprintedAs": [
+				"Locate Animals or Plants|XPHB"
+			],
 			"level": 2,
 			"school": "D",
 			"time": [
@@ -13372,6 +13990,9 @@
 				"WBtW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Locate Creature|XPHB"
 			],
 			"level": 4,
 			"school": "D",
@@ -13424,6 +14045,9 @@
 				"SKT",
 				"XMtS"
 			],
+			"reprintedAs": [
+				"Locate Object|XPHB"
+			],
 			"level": 2,
 			"school": "D",
 			"time": [
@@ -13469,6 +14093,9 @@
 			"srd": true,
 			"referenceSources": [
 				"CRCotN"
+			],
+			"reprintedAs": [
+				"Longstrider|XPHB"
 			],
 			"level": 1,
 			"school": "T",
@@ -13548,6 +14175,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Mage Armor|XPHB"
+			],
 			"level": 1,
 			"school": "A",
 			"time": [
@@ -13620,6 +14250,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Mage Hand|XPHB"
+			],
 			"level": 0,
 			"school": "C",
 			"time": [
@@ -13666,6 +14299,9 @@
 			"referenceSources": [
 				"CoS",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Magic Circle|XPHB"
 			],
 			"level": 3,
 			"school": "A",
@@ -13752,6 +14388,9 @@
 				"RoT",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Magic Jar|XPHB"
+			],
 			"level": 6,
 			"school": "N",
 			"time": [
@@ -13836,6 +14475,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Magic Missile|XPHB"
+			],
 			"level": 1,
 			"school": "V",
 			"time": [
@@ -13905,6 +14547,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Magic Mouth|XPHB"
+			],
 			"level": 2,
 			"school": "I",
 			"time": [
@@ -13967,6 +14612,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Magic Weapon|XPHB"
+			],
 			"level": 2,
 			"school": "T",
 			"time": [
@@ -14025,6 +14673,9 @@
 				"ToA",
 				"VEoR",
 				"WDH"
+			],
+			"reprintedAs": [
+				"Major Image|XPHB"
 			],
 			"level": 3,
 			"school": "I",
@@ -14091,6 +14742,9 @@
 				"SDW",
 				"SLW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Mass Cure Wounds|XPHB"
 			],
 			"level": 5,
 			"school": "V",
@@ -14159,6 +14813,9 @@
 			"referenceSources": [
 				"CoA"
 			],
+			"reprintedAs": [
+				"Mass Heal|XPHB"
+			],
 			"level": 9,
 			"school": "V",
 			"time": [
@@ -14222,6 +14879,9 @@
 			],
 			"referenceSources": [
 				"BGDIA"
+			],
+			"reprintedAs": [
+				"Mass Healing Word|XPHB"
 			],
 			"level": 3,
 			"school": "V",
@@ -14292,6 +14952,9 @@
 				"WBtW",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Mass Suggestion|XPHB"
+			],
 			"level": 6,
 			"school": "E",
 			"time": [
@@ -14357,6 +15020,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Maze|XPHB"
+			],
 			"level": 8,
 			"school": "C",
 			"time": [
@@ -14411,6 +15077,9 @@
 				"SKT",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Meld into Stone|XPHB"
+			],
 			"level": 3,
 			"school": "T",
 			"time": [
@@ -14463,6 +15132,9 @@
 				"TftYP-DiT",
 				"TftYP-TSC",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Melf's Acid Arrow|XPHB"
 			],
 			"level": 2,
 			"school": "V",
@@ -14533,6 +15205,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Mending|XPHB"
+			],
 			"level": 0,
 			"school": "T",
 			"time": [
@@ -14580,6 +15255,9 @@
 				"LoX",
 				"SKT"
 			],
+			"reprintedAs": [
+				"Message|XPHB"
+			],
 			"level": 0,
 			"school": "T",
 			"time": [
@@ -14626,6 +15304,9 @@
 			"referenceSources": [
 				"SKT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Meteor Swarm|XPHB"
 			],
 			"level": 9,
 			"school": "V",
@@ -14686,6 +15367,9 @@
 				"SKT",
 				"ToA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Mind Blank|XPHB"
 			],
 			"level": 8,
 			"school": "A",
@@ -14750,6 +15434,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Minor Illusion|XPHB"
+			],
 			"level": 0,
 			"school": "I",
 			"time": [
@@ -14796,6 +15483,9 @@
 			"referenceSources": [
 				"OotA",
 				"SKT"
+			],
+			"reprintedAs": [
+				"Mirage Arcane|XPHB"
 			],
 			"level": 7,
 			"school": "I",
@@ -14848,6 +15538,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Mirror Image|XPHB"
+			],
 			"level": 2,
 			"school": "I",
 			"time": [
@@ -14895,6 +15588,9 @@
 				"IDRotF",
 				"LoX",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Mislead|XPHB"
 			],
 			"level": 5,
 			"school": "I",
@@ -14970,6 +15666,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Misty Step|XPHB"
+			],
 			"level": 2,
 			"school": "C",
 			"time": [
@@ -15012,6 +15711,9 @@
 				"VEoR",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Modify Memory|XPHB"
 			],
 			"level": 5,
 			"school": "E",
@@ -15084,6 +15786,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Moonbeam|XPHB"
+			],
 			"level": 2,
 			"school": "V",
 			"time": [
@@ -15154,6 +15859,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Mordenkainen's Faithful Hound|XPHB"
+			],
 			"level": 4,
 			"school": "C",
 			"time": [
@@ -15207,6 +15915,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Mordenkainen's Magnificent Mansion|XPHB"
+			],
 			"level": 7,
 			"school": "C",
 			"time": [
@@ -15256,6 +15967,9 @@
 			"referenceSources": [
 				"QftIS",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Mordenkainen's Private Sanctum|XPHB"
 			],
 			"level": 4,
 			"school": "A",
@@ -15330,6 +16044,9 @@
 				"SKT",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Mordenkainen's Sword|XPHB"
+			],
 			"level": 7,
 			"school": "V",
 			"time": [
@@ -15391,6 +16108,9 @@
 				"OotA",
 				"RoT"
 			],
+			"reprintedAs": [
+				"Move Earth|XPHB"
+			],
 			"level": 6,
 			"school": "T",
 			"time": [
@@ -15448,6 +16168,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Nondetection|XPHB"
+			],
 			"level": 3,
 			"school": "A",
 			"time": [
@@ -15501,6 +16224,9 @@
 				"QftIS",
 				"ToA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Nystul's Magic Aura|XPHB"
 			],
 			"level": 2,
 			"school": "I",
@@ -15566,6 +16292,9 @@
 			"referenceSources": [
 				"AitFR-ISF"
 			],
+			"reprintedAs": [
+				"Otiluke's Freezing Sphere|XPHB"
+			],
 			"level": 6,
 			"school": "V",
 			"time": [
@@ -15627,6 +16356,9 @@
 				"CRCotN",
 				"SKT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Otiluke's Resilient Sphere|XPHB"
 			],
 			"level": 4,
 			"school": "V",
@@ -15703,6 +16435,9 @@
 				"ToA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Otto's Irresistible Dance|XPHB"
+			],
 			"level": 6,
 			"school": "E",
 			"time": [
@@ -15755,6 +16490,9 @@
 				"SKT",
 				"WBtW",
 				"XMtS"
+			],
+			"reprintedAs": [
+				"Pass without Trace|XPHB"
 			],
 			"level": 2,
 			"school": "A",
@@ -15812,6 +16550,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Passwall|XPHB"
+			],
 			"level": 5,
 			"school": "T",
 			"time": [
@@ -15863,6 +16604,9 @@
 				"OotA",
 				"TftYP-THSoT",
 				"WDH"
+			],
+			"reprintedAs": [
+				"Phantasmal Force|XPHB"
 			],
 			"level": 2,
 			"school": "I",
@@ -15943,6 +16687,9 @@
 				"SKT",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Phantasmal Killer|XPHB"
+			],
 			"level": 4,
 			"school": "I",
 			"time": [
@@ -16011,6 +16758,9 @@
 				"DSotDQ",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Phantom Steed|XPHB"
+			],
 			"level": 3,
 			"school": "I",
 			"time": [
@@ -16058,6 +16808,9 @@
 			"referenceSources": [
 				"BGDIA"
 			],
+			"reprintedAs": [
+				"Planar Ally|XPHB"
+			],
 			"level": 6,
 			"school": "C",
 			"time": [
@@ -16102,6 +16855,9 @@
 			"referenceSources": [
 				"CM",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Planar Binding|XPHB"
 			],
 			"level": 5,
 			"school": "A",
@@ -16191,6 +16947,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Plane Shift|XPHB"
+			],
 			"level": 7,
 			"school": "C",
 			"time": [
@@ -16247,6 +17006,9 @@
 			"referenceSources": [
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Plant Growth|XPHB"
+			],
 			"level": 3,
 			"school": "T",
 			"time": [
@@ -16296,6 +17058,9 @@
 				"TftYP-TFoF",
 				"TftYP-TSC",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Poison Spray|XPHB"
 			],
 			"level": 0,
 			"school": "C",
@@ -16373,6 +17138,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Polymorph|XPHB"
+			],
 			"level": 4,
 			"school": "T",
 			"time": [
@@ -16424,6 +17192,9 @@
 			"name": "Power Word Heal",
 			"source": "PHB",
 			"page": 266,
+			"reprintedAs": [
+				"Power Word Heal|XPHB"
+			],
 			"level": 9,
 			"school": "V",
 			"time": [
@@ -16482,6 +17253,9 @@
 				"SKT",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Power Word Kill|XPHB"
+			],
 			"level": 9,
 			"school": "E",
 			"time": [
@@ -16524,6 +17298,9 @@
 			"referenceSources": [
 				"OotA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Power Word Stun|XPHB"
 			],
 			"level": 8,
 			"school": "E",
@@ -16579,6 +17356,9 @@
 			],
 			"referenceSources": [
 				"OoW"
+			],
+			"reprintedAs": [
+				"Prayer of Healing|XPHB"
 			],
 			"level": 2,
 			"school": "V",
@@ -16663,6 +17443,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Prestidigitation|XPHB"
+			],
 			"level": 0,
 			"school": "T",
 			"time": [
@@ -16722,6 +17505,9 @@
 				"SKT",
 				"ToA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Prismatic Spray|XPHB"
 			],
 			"level": 7,
 			"school": "V",
@@ -16838,6 +17624,9 @@
 			"srd": true,
 			"referenceSources": [
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Prismatic Wall|XPHB"
 			],
 			"level": 9,
 			"school": "A",
@@ -16964,6 +17753,9 @@
 				"US",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Produce Flame|XPHB"
+			],
 			"level": 0,
 			"school": "C",
 			"time": [
@@ -17029,6 +17821,9 @@
 				"CoS",
 				"TftYP-ToH"
 			],
+			"reprintedAs": [
+				"Programmed Illusion|XPHB"
+			],
 			"level": 6,
 			"school": "I",
 			"time": [
@@ -17080,6 +17875,9 @@
 				"IDRotF",
 				"JttRC",
 				"KftGV"
+			],
+			"reprintedAs": [
+				"Project Image|XPHB"
 			],
 			"level": 7,
 			"school": "I",
@@ -17152,6 +17950,9 @@
 				"SDW",
 				"SKT"
 			],
+			"reprintedAs": [
+				"Protection from Energy|XPHB"
+			],
 			"level": 3,
 			"school": "A",
 			"time": [
@@ -17210,6 +18011,9 @@
 				"VNotEE",
 				"WBtW",
 				"WDH"
+			],
+			"reprintedAs": [
+				"Protection from Evil and Good|XPHB"
 			],
 			"level": 1,
 			"school": "A",
@@ -17280,6 +18084,9 @@
 				"TftYP-TSC",
 				"VEoR"
 			],
+			"reprintedAs": [
+				"Protection from Poison|XPHB"
+			],
 			"level": 2,
 			"school": "A",
 			"time": [
@@ -17335,6 +18142,9 @@
 				"TftYP-ToH",
 				"ToA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Purify Food and Drink|XPHB"
 			],
 			"level": 1,
 			"school": "T",
@@ -17395,6 +18205,9 @@
 				"WBtW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Raise Dead|XPHB"
 			],
 			"level": 5,
 			"school": "N",
@@ -17463,6 +18276,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Rary's Telepathic Bond|XPHB"
+			],
 			"level": 5,
 			"school": "D",
 			"time": [
@@ -17513,6 +18329,9 @@
 			"srd": true,
 			"referenceSources": [
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Ray of Enfeeblement|XPHB"
 			],
 			"level": 2,
 			"school": "N",
@@ -17577,6 +18396,9 @@
 				"TftYP-TFoF",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Ray of Frost|XPHB"
+			],
 			"level": 0,
 			"school": "V",
 			"time": [
@@ -17640,6 +18462,9 @@
 				"OotA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Ray of Sickness|XPHB"
+			],
 			"level": 1,
 			"school": "N",
 			"time": [
@@ -17698,6 +18523,9 @@
 			"page": 271,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Regenerate|XPHB"
+			],
 			"level": 7,
 			"school": "T",
 			"time": [
@@ -17746,6 +18574,9 @@
 				"CoS",
 				"IDRotF",
 				"ToFW"
+			],
+			"reprintedAs": [
+				"Reincarnate|XPHB"
 			],
 			"level": 5,
 			"school": "T",
@@ -17982,6 +18813,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Remove Curse|XPHB"
+			],
 			"level": 3,
 			"school": "A",
 			"time": [
@@ -18033,6 +18867,9 @@
 				"TTP",
 				"US",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Resistance|XPHB"
 			],
 			"level": 0,
 			"school": "A",
@@ -18089,6 +18926,9 @@
 				"TftYP-ToH",
 				"ToA",
 				"ToFW"
+			],
+			"reprintedAs": [
+				"Resurrection|XPHB"
 			],
 			"level": 7,
 			"school": "N",
@@ -18156,6 +18996,9 @@
 				"ToA",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Reverse Gravity|XPHB"
 			],
 			"level": 7,
 			"school": "T",
@@ -18229,6 +19072,9 @@
 				"WBtW",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Revivify|XPHB"
+			],
 			"level": 3,
 			"school": "N",
 			"time": [
@@ -18279,6 +19125,9 @@
 				"VEoR",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Rope Trick|XPHB"
 			],
 			"level": 2,
 			"school": "T",
@@ -18331,6 +19180,9 @@
 				"BGDIA",
 				"DoSI",
 				"US"
+			],
+			"reprintedAs": [
+				"Sacred Flame|XPHB"
 			],
 			"level": 0,
 			"school": "V",
@@ -18403,6 +19255,9 @@
 				"HotDQ",
 				"TTP"
 			],
+			"reprintedAs": [
+				"Sanctuary|XPHB"
+			],
 			"level": 1,
 			"school": "A",
 			"time": [
@@ -18454,6 +19309,9 @@
 				"KftGV",
 				"TftYP-TFoF",
 				"TftYP-TSC"
+			],
+			"reprintedAs": [
+				"Scorching Ray|XPHB"
 			],
 			"level": 2,
 			"school": "V",
@@ -18523,6 +19381,9 @@
 				"WBtW",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Scrying|XPHB"
 			],
 			"level": 5,
 			"school": "D",
@@ -18622,6 +19483,9 @@
 			"name": "Searing Smite",
 			"source": "PHB",
 			"page": 274,
+			"reprintedAs": [
+				"Searing Smite|XPHB"
+			],
 			"level": 1,
 			"school": "V",
 			"time": [
@@ -18690,6 +19554,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"See Invisibility|XPHB"
+			],
 			"level": 2,
 			"school": "D",
 			"time": [
@@ -18734,6 +19601,9 @@
 				"SKT",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Seeming|XPHB"
 			],
 			"level": 5,
 			"school": "I",
@@ -18811,6 +19681,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Sending|XPHB"
+			],
 			"level": 3,
 			"school": "V",
 			"time": [
@@ -18854,6 +19727,9 @@
 				"KftGV",
 				"SKT",
 				"TftYP-TSC"
+			],
+			"reprintedAs": [
+				"Sequester|XPHB"
 			],
 			"level": 7,
 			"school": "T",
@@ -18912,6 +19788,9 @@
 				"BGDIA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Shapechange|XPHB"
+			],
 			"level": 9,
 			"school": "T",
 			"time": [
@@ -18969,6 +19848,9 @@
 				"SKT",
 				"TftYP-TFoF",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Shatter|XPHB"
 			],
 			"level": 2,
 			"school": "V",
@@ -19050,6 +19932,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Shield|XPHB"
+			],
 			"level": 1,
 			"school": "A",
 			"time": [
@@ -19096,6 +19981,9 @@
 					"source": "RMR",
 					"page": 59
 				}
+			],
+			"reprintedAs": [
+				"Shield of Faith|XPHB"
 			],
 			"level": 1,
 			"school": "A",
@@ -19145,6 +20033,9 @@
 			"referenceSources": [
 				"GoS",
 				"TftYP-TSC"
+			],
+			"reprintedAs": [
+				"Shillelagh|XPHB"
 			],
 			"level": 0,
 			"school": "T",
@@ -19201,6 +20092,9 @@
 				"TftYP-TFoF",
 				"TftYP-WPM",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Shocking Grasp|XPHB"
 			],
 			"level": 0,
 			"school": "V",
@@ -19279,6 +20173,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Silence|XPHB"
+			],
 			"level": 2,
 			"school": "I",
 			"time": [
@@ -19341,6 +20238,9 @@
 				"TftYP-TFoF",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Silent Image|XPHB"
+			],
 			"level": 1,
 			"school": "I",
 			"time": [
@@ -19394,6 +20294,9 @@
 				"VEoR",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Simulacrum|XPHB"
 			],
 			"level": 7,
 			"school": "I",
@@ -19467,6 +20370,9 @@
 				"ToA",
 				"WBtW",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Sleep|XPHB"
 			],
 			"level": 1,
 			"school": "E",
@@ -19543,6 +20449,9 @@
 				"TftYP-THSoT",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Sleet Storm|XPHB"
+			],
 			"level": 3,
 			"school": "C",
 			"time": [
@@ -19607,6 +20516,9 @@
 				"SKT",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Slow|XPHB"
+			],
 			"level": 3,
 			"school": "T",
 			"time": [
@@ -19664,6 +20576,9 @@
 				"CRCotN",
 				"SDW",
 				"US"
+			],
+			"reprintedAs": [
+				"Spare the Dying|XPHB"
 			],
 			"level": 0,
 			"school": "N",
@@ -19726,6 +20641,9 @@
 				"WBtW",
 				"WDMM",
 				"XMtS"
+			],
+			"reprintedAs": [
+				"Speak with Animals|XPHB"
 			],
 			"level": 1,
 			"school": "D",
@@ -19797,6 +20715,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Speak with Dead|XPHB"
+			],
 			"level": 3,
 			"school": "N",
 			"time": [
@@ -19859,6 +20780,9 @@
 				"SKT",
 				"WBtW"
 			],
+			"reprintedAs": [
+				"Speak with Plants|XPHB"
+			],
 			"level": 3,
 			"school": "T",
 			"time": [
@@ -19919,6 +20843,9 @@
 				"WBtW",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Spider Climb|XPHB"
+			],
 			"level": 2,
 			"school": "T",
 			"time": [
@@ -19962,6 +20889,9 @@
 			"srd": true,
 			"referenceSources": [
 				"US"
+			],
+			"reprintedAs": [
+				"Spike Growth|XPHB"
 			],
 			"level": 2,
 			"school": "T",
@@ -20028,6 +20958,9 @@
 				"OotA",
 				"SKT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Spirit Guardians|XPHB"
 			],
 			"level": 3,
 			"school": "C",
@@ -20109,6 +21042,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Spiritual Weapon|XPHB"
+			],
 			"level": 2,
 			"school": "V",
 			"time": [
@@ -20171,6 +21107,9 @@
 			"referenceSources": [
 				"CoS"
 			],
+			"reprintedAs": [
+				"Staggering Smite|XPHB"
+			],
 			"level": 4,
 			"school": "V",
 			"time": [
@@ -20226,6 +21165,9 @@
 				"TftYP-AtG",
 				"TftYP-WPM",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Stinking Cloud|XPHB"
 			],
 			"level": 3,
 			"school": "C",
@@ -20295,6 +21237,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Stone Shape|XPHB"
+			],
 			"level": 4,
 			"school": "T",
 			"time": [
@@ -20345,6 +21290,9 @@
 				"SKT",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Stoneskin|XPHB"
 			],
 			"level": 4,
 			"school": "A",
@@ -20402,6 +21350,9 @@
 			"referenceSources": [
 				"CoA",
 				"SKT"
+			],
+			"reprintedAs": [
+				"Storm of Vengeance|XPHB"
 			],
 			"level": 9,
 			"school": "C",
@@ -20513,6 +21464,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Suggestion|XPHB"
+			],
 			"level": 2,
 			"school": "E",
 			"time": [
@@ -20563,6 +21517,9 @@
 			"source": "PHB",
 			"page": 279,
 			"srd": true,
+			"reprintedAs": [
+				"Sunbeam|XPHB"
+			],
 			"level": 6,
 			"school": "V",
 			"time": [
@@ -20624,6 +21581,9 @@
 			"referenceSources": [
 				"VEoR"
 			],
+			"reprintedAs": [
+				"Sunburst|XPHB"
+			],
 			"level": 8,
 			"school": "V",
 			"time": [
@@ -20675,6 +21635,9 @@
 			"name": "Swift Quiver",
 			"source": "PHB",
 			"page": 279,
+			"reprintedAs": [
+				"Swift Quiver|XPHB"
+			],
 			"level": 5,
 			"school": "T",
 			"time": [
@@ -20726,6 +21689,9 @@
 				"TftYP-AtG",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Symbol|XPHB"
 			],
 			"level": 7,
 			"school": "A",
@@ -20866,6 +21832,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Tasha's Hideous Laughter|XPHB"
+			],
 			"level": 1,
 			"school": "E",
 			"time": [
@@ -20931,6 +21900,9 @@
 				"ToA",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Telekinesis|XPHB"
 			],
 			"level": 5,
 			"school": "T",
@@ -21006,6 +21978,9 @@
 				"OotA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Telepathy|XPHB"
+			],
 			"level": 8,
 			"school": "V",
 			"time": [
@@ -21072,6 +22047,9 @@
 				"VEoR",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Teleport|XPHB"
 			],
 			"level": 7,
 			"school": "C",
@@ -21242,6 +22220,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Teleportation Circle|XPHB"
+			],
 			"level": 5,
 			"school": "C",
 			"time": [
@@ -21300,6 +22281,9 @@
 				"ToA",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Tenser's Floating Disk|XPHB"
 			],
 			"level": 1,
 			"school": "C",
@@ -21363,6 +22347,9 @@
 				"TftYP-TSC",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Thaumaturgy|XPHB"
+			],
 			"level": 0,
 			"school": "T",
 			"time": [
@@ -21413,6 +22400,9 @@
 			"page": 282,
 			"referenceSources": [
 				"US"
+			],
+			"reprintedAs": [
+				"Thorn Whip|XPHB"
 			],
 			"level": 0,
 			"school": "T",
@@ -21473,6 +22463,9 @@
 			"referenceSources": [
 				"CoS",
 				"GoS"
+			],
+			"reprintedAs": [
+				"Thunderous Smite|XPHB"
 			],
 			"level": 1,
 			"school": "V",
@@ -21549,6 +22542,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Thunderwave|XPHB"
+			],
 			"level": 1,
 			"school": "V",
 			"time": [
@@ -21618,6 +22614,9 @@
 				"SKT",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Time Stop|XPHB"
+			],
 			"level": 9,
 			"school": "T",
 			"time": [
@@ -21665,6 +22664,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Tongues|XPHB"
+			],
 			"level": 3,
 			"school": "D",
 			"time": [
@@ -21707,6 +22709,9 @@
 			"referenceSources": [
 				"ToA",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Transport via Plants|XPHB"
 			],
 			"level": 6,
 			"school": "C",
@@ -21751,6 +22756,9 @@
 			"referenceSources": [
 				"OotA",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Tree Stride|XPHB"
 			],
 			"level": 5,
 			"school": "C",
@@ -21798,6 +22806,9 @@
 				"IDRotF",
 				"TftYP-DiT",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"True Polymorph|XPHB"
 			],
 			"level": 9,
 			"school": "T",
@@ -21884,6 +22895,9 @@
 				"JttRC",
 				"ToA"
 			],
+			"reprintedAs": [
+				"True Resurrection|XPHB"
+			],
 			"level": 9,
 			"school": "N",
 			"time": [
@@ -21945,6 +22959,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"True Seeing|XPHB"
+			],
 			"level": 6,
 			"school": "D",
 			"time": [
@@ -21992,6 +23009,9 @@
 			"referenceSources": [
 				"IDRotF"
 			],
+			"reprintedAs": [
+				"True Strike|XPHB"
+			],
 			"level": 0,
 			"school": "D",
 			"time": [
@@ -22034,6 +23054,9 @@
 			"name": "Tsunami",
 			"source": "PHB",
 			"page": 284,
+			"reprintedAs": [
+				"Tsunami|XPHB"
+			],
 			"level": 8,
 			"school": "C",
 			"time": [
@@ -22102,6 +23125,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Unseen Servant|XPHB"
+			],
 			"level": 1,
 			"school": "C",
 			"time": [
@@ -22154,6 +23180,9 @@
 				"CoS",
 				"IDRotF",
 				"WDH"
+			],
+			"reprintedAs": [
+				"Vampiric Touch|XPHB"
 			],
 			"level": 3,
 			"school": "N",
@@ -22215,6 +23244,9 @@
 			"srd": true,
 			"referenceSources": [
 				"IDRotF"
+			],
+			"reprintedAs": [
+				"Vicious Mockery|XPHB"
 			],
 			"level": 0,
 			"school": "E",
@@ -22282,6 +23314,9 @@
 				"ToA",
 				"WDH",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Wall of Fire|XPHB"
 			],
 			"level": 4,
 			"school": "V",
@@ -22359,6 +23394,9 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Wall of Force|XPHB"
+			],
 			"level": 5,
 			"school": "V",
 			"time": [
@@ -22421,6 +23459,9 @@
 				"CoA",
 				"IDRotF",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Wall of Ice|XPHB"
 			],
 			"level": 6,
 			"school": "V",
@@ -22497,6 +23538,9 @@
 				"ToA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Wall of Stone|XPHB"
+			],
 			"level": 5,
 			"school": "V",
 			"time": [
@@ -22551,6 +23595,9 @@
 			"source": "PHB",
 			"page": 287,
 			"srd": true,
+			"reprintedAs": [
+				"Wall of Thorns|XPHB"
+			],
 			"level": 6,
 			"school": "C",
 			"time": [
@@ -22617,6 +23664,9 @@
 					"source": "RMR",
 					"page": 61
 				}
+			],
+			"reprintedAs": [
+				"Warding Bond|XPHB"
 			],
 			"level": 2,
 			"school": "A",
@@ -22697,6 +23747,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Water Breathing|XPHB"
+			],
 			"level": 3,
 			"school": "T",
 			"time": [
@@ -22752,6 +23805,9 @@
 				"SKT",
 				"TftYP-DiT",
 				"ToFW"
+			],
+			"reprintedAs": [
+				"Water Walk|XPHB"
 			],
 			"level": 3,
 			"school": "T",
@@ -22822,6 +23878,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Web|XPHB"
+			],
 			"level": 2,
 			"school": "C",
 			"time": [
@@ -22887,6 +23946,9 @@
 			"referenceSources": [
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Weird|XPHB"
+			],
 			"level": 9,
 			"school": "I",
 			"time": [
@@ -22941,6 +24003,9 @@
 				"BGDIA",
 				"JttRC"
 			],
+			"reprintedAs": [
+				"Wind Walk|XPHB"
+			],
 			"level": 6,
 			"school": "T",
 			"time": [
@@ -22992,6 +24057,9 @@
 			"srd": true,
 			"referenceSources": [
 				"ToA"
+			],
+			"reprintedAs": [
+				"Wind Wall|XPHB"
 			],
 			"level": 3,
 			"school": "V",
@@ -23067,6 +24135,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Wish|XPHB"
+			],
 			"level": 9,
 			"school": "C",
 			"time": [
@@ -23140,6 +24211,9 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Witch Bolt|XPHB"
+			],
 			"level": 1,
 			"school": "V",
 			"time": [
@@ -23207,6 +24281,9 @@
 				"ToA",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Word of Recall|XPHB"
+			],
 			"level": 6,
 			"school": "C",
 			"time": [
@@ -23244,6 +24321,9 @@
 			"name": "Wrathful Smite",
 			"source": "PHB",
 			"page": 289,
+			"reprintedAs": [
+				"Wrathful Smite|XPHB"
+			],
 			"level": 1,
 			"school": "V",
 			"time": [
@@ -23299,6 +24379,9 @@
 				"JttRC",
 				"RoT",
 				"TftYP-AtG"
+			],
+			"reprintedAs": [
+				"Zone of Truth|XPHB"
 			],
 			"level": 2,
 			"school": "E",

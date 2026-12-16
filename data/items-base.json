@@ -30,6 +30,9 @@
 				"TTP",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Alchemist's Supplies|XPHB"
+			],
 			"type": "AT",
 			"rarity": "none",
 			"weight": 8,
@@ -101,12 +104,59 @@
 			]
 		},
 		{
+			"name": "Alchemist's Supplies",
+			"source": "XPHB",
+			"page": 220,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"DrDe-TFV"
+			],
+			"type": "AT|XPHB",
+			"rarity": "none",
+			"weight": 8,
+			"value": 5000,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Intelligence"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Identify a substance ({@dc 15}), or start a fire ({@dc 15})"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Craft:",
+							"entries": [
+								"{@item Acid|XPHB}, {@item Alchemist's Fire|XPHB}, {@item Component Pouch|XPHB}, {@item Oil|XPHB}, {@item Paper|XPHB}, {@item Perfume|XPHB}"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Antimatter Rifle",
 			"source": "DMG",
 			"page": 268,
 			"referenceSources": [
 				"QftIS"
 			],
+			"reprintedAs": [
+				"Antimatter Rifle|XDMG"
+			],
+			"edition": "classic",
 			"type": "R",
 			"rarity": "none",
 			"weight": 10,
@@ -126,6 +176,33 @@
 			"ammoType": "energy cell"
 		},
 		{
+			"name": "Antimatter Rifle",
+			"source": "XDMG",
+			"page": 73,
+			"edition": "one",
+			"type": "R|XPHB",
+			"rarity": "none",
+			"weight": 10,
+			"valueRarity": "very rare",
+			"weaponCategory": "martial",
+			"age": "futuristic",
+			"property": [
+				"AF|XDMG",
+				"RLD|XDMG",
+				"2H|XPHB"
+			],
+			"mastery": [
+				"Sap|XPHB"
+			],
+			"range": "120/360",
+			"reload": 2,
+			"dmg1": "6d8",
+			"dmgType": "N",
+			"firearm": true,
+			"weapon": true,
+			"ammoType": "energy cell|xdmg"
+		},
+		{
 			"name": "Arrow",
 			"source": "PHB",
 			"page": 150,
@@ -134,11 +211,31 @@
 			"referenceSources": [
 				"ToA"
 			],
+			"reprintedAs": [
+				"Arrow|XPHB"
+			],
+			"edition": "classic",
 			"type": "A",
 			"rarity": "none",
 			"weight": 0.05,
 			"value": 5,
 			"arrow": true
+		},
+		{
+			"name": "Arrow",
+			"source": "XPHB",
+			"page": 222,
+			"srd52": true,
+			"edition": "one",
+			"type": "A|XPHB",
+			"rarity": "none",
+			"weight": 0.05,
+			"value": 5,
+			"arrow": true,
+			"entries": [
+				"Arrows are used with a weapon that has the ammunition property to make a ranged attack. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack (you need a free hand to load a one-handed weapon). At the end of the battle, you can recover half your expended ammunition by taking a minute to search the battlefield.",
+				"Arrows are typically stored in a {@item Quiver|XPHB} (bought separately)."
+			]
 		},
 		{
 			"name": "Arrows (20)",
@@ -152,6 +249,10 @@
 				"IDRotF",
 				"TftYP-TSC"
 			],
+			"reprintedAs": [
+				"Arrows (20)|XPHB"
+			],
+			"edition": "classic",
 			"type": "A",
 			"rarity": "none",
 			"weight": 1,
@@ -165,9 +266,38 @@
 			]
 		},
 		{
+			"name": "Arrows (20)",
+			"source": "XPHB",
+			"page": 222,
+			"srd52": true,
+			"referenceSources": [
+				"DrDe-TWoO"
+			],
+			"edition": "one",
+			"type": "A|XPHB",
+			"rarity": "none",
+			"weight": 1,
+			"value": 100,
+			"arrow": true,
+			"entries": [
+				"Arrows are used with a weapon that has the ammunition property to make a ranged attack. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack (you need a free hand to load a one-handed weapon). At the end of the battle, you can recover half your expended ammunition by taking a minute to search the battlefield.",
+				"Arrows are typically stored in a {@item Quiver|XPHB} (bought separately)."
+			],
+			"packContents": [
+				{
+					"item": "arrow|xphb",
+					"quantity": 20
+				}
+			]
+		},
+		{
 			"name": "Automatic Pistol",
 			"source": "DMG",
 			"page": 268,
+			"reprintedAs": [
+				"Semiautomatic Pistol|XDMG"
+			],
+			"edition": "classic",
 			"type": "R",
 			"rarity": "none",
 			"weight": 3,
@@ -189,6 +319,10 @@
 			"name": "Automatic Rifle",
 			"source": "DMG",
 			"page": 268,
+			"reprintedAs": [
+				"Automatic Rifle|XDMG"
+			],
+			"edition": "classic",
 			"type": "R",
 			"rarity": "none",
 			"weight": 8,
@@ -209,15 +343,92 @@
 			"ammoType": "modern bullet"
 		},
 		{
+			"name": "Automatic Rifle",
+			"source": "XDMG",
+			"page": 73,
+			"edition": "one",
+			"type": "R|XPHB",
+			"rarity": "none",
+			"weight": 8,
+			"valueRarity": "rare",
+			"weaponCategory": "martial",
+			"age": "modern",
+			"property": [
+				"AF|XDMG",
+				"BF|XDMG",
+				"RLD|XDMG",
+				"2H|XPHB"
+			],
+			"mastery": [
+				"Slow|XPHB"
+			],
+			"range": "80/240",
+			"reload": 30,
+			"dmg1": "2d8",
+			"dmgType": "P",
+			"firearm": true,
+			"weapon": true,
+			"ammoType": "firearm bullet|xphb"
+		},
+		{
 			"name": "Bagpipes",
 			"source": "PHB",
 			"page": 154,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Bagpipes|XPHB"
+			],
+			"edition": "classic",
 			"type": "INS",
 			"rarity": "none",
 			"weight": 6,
 			"value": 3000
+		},
+		{
+			"name": "Bagpipes",
+			"source": "XPHB",
+			"page": 221,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "INS|XPHB",
+			"rarity": "none",
+			"weight": 6,
+			"value": 3000,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Charisma"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Play a known tune ({@dc 10}), or improvise a song ({@dc 15})"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Bandore",
+			"source": "FRHoF",
+			"page": 132,
+			"type": "INS|XPHB",
+			"rarity": "none",
+			"weight": 3,
+			"value": 6500,
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Battleaxe",
@@ -228,6 +439,10 @@
 			"referenceSources": [
 				"CoS"
 			],
+			"reprintedAs": [
+				"Battleaxe|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 4,
@@ -241,6 +456,31 @@
 			"dmg2": "1d10",
 			"axe": true,
 			"weapon": true
+		},
+		{
+			"name": "Battleaxe",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 4,
+			"value": 1000,
+			"weaponCategory": "martial",
+			"property": [
+				"V|XPHB"
+			],
+			"mastery": [
+				"Topple|XPHB"
+			],
+			"dmg1": "1d8",
+			"dmgType": "S",
+			"dmg2": "1d10",
+			"axe": true,
+			"weapon": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Birdpipes",
@@ -258,6 +498,10 @@
 			"page": 149,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Blowgun|XPHB"
+			],
+			"edition": "classic",
 			"type": "R",
 			"rarity": "none",
 			"weight": 1,
@@ -274,11 +518,41 @@
 			"ammoType": "blowgun needle|phb"
 		},
 		{
+			"name": "Blowgun",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "R|XPHB",
+			"rarity": "none",
+			"weight": 1,
+			"value": 1000,
+			"weaponCategory": "martial",
+			"property": [
+				"A|XPHB",
+				"LD|XPHB"
+			],
+			"mastery": [
+				"Vex|XPHB"
+			],
+			"range": "25/100",
+			"dmg1": "1",
+			"dmgType": "P",
+			"weapon": true,
+			"ammoType": "needle|xphb",
+			"hasFluffImages": true
+		},
+		{
 			"name": "Blowgun Needle",
 			"source": "PHB",
 			"page": 150,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Needle|XPHB"
+			],
+			"edition": "classic",
 			"type": "A",
 			"rarity": "none",
 			"weight": 0.02,
@@ -291,6 +565,10 @@
 			"page": 150,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Needles (50)|XPHB"
+			],
+			"edition": "classic",
 			"type": "A",
 			"rarity": "none",
 			"weight": 1,
@@ -300,6 +578,44 @@
 				{
 					"item": "blowgun needle|phb",
 					"quantity": 50
+				}
+			]
+		},
+		{
+			"name": "Bolt",
+			"source": "XPHB",
+			"page": 222,
+			"srd52": true,
+			"edition": "one",
+			"type": "A|XPHB",
+			"rarity": "none",
+			"weight": 0.075,
+			"value": 5,
+			"bolt": true,
+			"entries": [
+				"Crossbow bolts are used with a weapon that has the ammunition property to make a ranged attack. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack (you need a free hand to load a one-handed weapon). At the end of the battle, you can recover half your expended ammunition by taking a minute to search the battlefield.",
+				"Bolts are typically stored in a {@item Crossbow Bolt Case|XPHB} (bought separately)."
+			]
+		},
+		{
+			"name": "Bolts (20)",
+			"source": "XPHB",
+			"page": 222,
+			"srd52": true,
+			"edition": "one",
+			"type": "A|XPHB",
+			"rarity": "none",
+			"weight": 1.5,
+			"value": 100,
+			"bolt": true,
+			"entries": [
+				"Crossbow bolts are used with a weapon that has the ammunition property to make a ranged attack. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack (you need a free hand to load a one-handed weapon). At the end of the battle, you can recover half your expended ammunition by taking a minute to search the battlefield.",
+				"Bolts are typically stored in a {@item Crossbow Bolt Case|XPHB} (bought separately)."
+			],
+			"packContents": [
+				{
+					"item": "bolt|xphb",
+					"quantity": 20
 				}
 			]
 		},
@@ -314,6 +630,10 @@
 				"QftIS",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Breastplate|XPHB"
+			],
+			"edition": "classic",
 			"type": "MA",
 			"rarity": "none",
 			"weight": 20,
@@ -323,6 +643,25 @@
 			"entries": [
 				"This armor consists of a fitted metal chest piece worn with supple leather. Although it leaves the legs and arms relatively unprotected, this armor provides good protection for the wearer's vital organs while leaving the wearer relatively unencumbered."
 			]
+		},
+		{
+			"name": "Breastplate",
+			"source": "XPHB",
+			"page": 219,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"DrDe-TFV",
+				"HotB"
+			],
+			"edition": "one",
+			"type": "MA|XPHB",
+			"rarity": "none",
+			"weight": 20,
+			"value": 40000,
+			"ac": 14,
+			"armor": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Brewer's Supplies",
@@ -335,6 +674,9 @@
 					"source": "XGE",
 					"page": 79
 				}
+			],
+			"reprintedAs": [
+				"Brewer's Supplies|XPHB"
 			],
 			"type": "AT",
 			"rarity": "none",
@@ -406,6 +748,50 @@
 			]
 		},
 		{
+			"name": "Brewer's Supplies",
+			"source": "XPHB",
+			"page": 220,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"DrDe-TDoN",
+				"DrDe-TFV"
+			],
+			"type": "AT|XPHB",
+			"rarity": "none",
+			"weight": 9,
+			"value": 2000,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Intelligence"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Detect poisoned drink ({@dc 15}), or identify alcohol ({@dc 10})"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Craft:",
+							"entries": [
+								"{@item Antitoxin|XPHB}"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Calligrapher's Supplies",
 			"source": "PHB",
 			"page": 154,
@@ -425,6 +811,9 @@
 				"PaBTSO",
 				"SCC-HfMT",
 				"ToFW"
+			],
+			"reprintedAs": [
+				"Calligrapher's Supplies|XPHB"
 			],
 			"type": "AT",
 			"rarity": "none",
@@ -493,6 +882,46 @@
 			]
 		},
 		{
+			"name": "Calligrapher's Supplies",
+			"source": "XPHB",
+			"page": 220,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "AT|XPHB",
+			"rarity": "none",
+			"weight": 5,
+			"value": 1000,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Dexterity"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Write text with impressive flourishes that guard against forgery ({@dc 15})"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Craft:",
+							"entries": [
+								"{@item Ink|XPHB}, {@item Spell Scroll|XDMG}"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Carpenter's Tools",
 			"source": "PHB",
 			"page": 154,
@@ -506,6 +935,9 @@
 			],
 			"referenceSources": [
 				"OoW"
+			],
+			"reprintedAs": [
+				"Carpenter's Tools|XPHB"
 			],
 			"type": "AT",
 			"rarity": "none",
@@ -595,6 +1027,46 @@
 			]
 		},
 		{
+			"name": "Carpenter's Tools",
+			"source": "XPHB",
+			"page": 220,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "AT|XPHB",
+			"rarity": "none",
+			"weight": 6,
+			"value": 800,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Strength"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Seal or pry open a door or container ({@dc 20})"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Craft:",
+							"entries": [
+								"{@item Club|XPHB}, {@item Greatclub|XPHB}, {@item Quarterstaff|XPHB}, {@item Barrel|XPHB}, {@item Chest|XPHB}, {@item Ladder|XPHB}, {@item Pole|XPHB}, {@item Portable Ram|XPHB}, {@item Torch|XPHB}"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Cartographer's Tools",
 			"source": "PHB",
 			"page": 154,
@@ -611,6 +1083,9 @@
 				"KftGV",
 				"PaBTSO",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Cartographer's Tools|XPHB"
 			],
 			"type": "AT",
 			"rarity": "none",
@@ -686,6 +1161,46 @@
 			]
 		},
 		{
+			"name": "Cartographer's Tools",
+			"source": "XPHB",
+			"page": 220,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "AT|XPHB",
+			"rarity": "none",
+			"weight": 6,
+			"value": 1500,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Wisdom"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Draft a map of a small area ({@dc 15})"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Craft:",
+							"entries": [
+								"{@item Map|XPHB}"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Chain Mail",
 			"source": "PHB",
 			"page": 145,
@@ -701,6 +1216,10 @@
 				"SCC-ARiR",
 				"VEoR"
 			],
+			"reprintedAs": [
+				"Chain Mail|XPHB"
+			],
+			"edition": "classic",
 			"type": "HA",
 			"rarity": "none",
 			"weight": 55,
@@ -714,6 +1233,23 @@
 			]
 		},
 		{
+			"name": "Chain Mail",
+			"source": "XPHB",
+			"page": 219,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "HA|XPHB",
+			"rarity": "none",
+			"weight": 55,
+			"value": 7500,
+			"ac": 16,
+			"strength": "13",
+			"armor": true,
+			"stealth": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Chain Shirt",
 			"source": "PHB",
 			"page": 144,
@@ -725,6 +1261,10 @@
 				"TftYP-TSC",
 				"US"
 			],
+			"reprintedAs": [
+				"Chain Shirt|XPHB"
+			],
+			"edition": "classic",
 			"type": "MA",
 			"rarity": "none",
 			"weight": 20,
@@ -734,6 +1274,32 @@
 			"entries": [
 				"Made of interlocking metal rings, a chain shirt is worn between layers of clothing or leather. This armor offers modest protection to the wearer's upper body and allows the sound of the rings rubbing against one another to be muffled by outer layers."
 			]
+		},
+		{
+			"name": "Chain Shirt",
+			"source": "XPHB",
+			"page": 219,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "MA|XPHB",
+			"rarity": "none",
+			"weight": 20,
+			"value": 5000,
+			"ac": 13,
+			"armor": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Cittern",
+			"source": "FRHoF",
+			"page": 132,
+			"type": "INS|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"value": 6500,
+			"hasFluff": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Club",
@@ -747,6 +1313,10 @@
 				"TftYP-AtG",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Club|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 2,
@@ -761,6 +1331,30 @@
 			"weapon": true
 		},
 		{
+			"name": "Club",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"value": 10,
+			"weaponCategory": "simple",
+			"property": [
+				"L|XPHB"
+			],
+			"mastery": [
+				"Slow|XPHB"
+			],
+			"dmg1": "1d4",
+			"dmgType": "B",
+			"club": true,
+			"weapon": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Cobbler's Tools",
 			"source": "PHB",
 			"page": 154,
@@ -771,6 +1365,9 @@
 					"source": "XGE",
 					"page": 80
 				}
+			],
+			"reprintedAs": [
+				"Cobbler's Tools|XPHB"
 			],
 			"type": "AT",
 			"rarity": "none",
@@ -838,6 +1435,49 @@
 			]
 		},
 		{
+			"name": "Cobbler's Tools",
+			"source": "XPHB",
+			"page": 220,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"DrDe-TDoN"
+			],
+			"type": "AT|XPHB",
+			"rarity": "none",
+			"weight": 5,
+			"value": 500,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Dexterity"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Modify footwear to give {@variantrule Advantage|XPHB} on the wearer's next Dexterity ({@skill Acrobatics|XPHB}) check ({@dc 10})"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Craft:",
+							"entries": [
+								"{@item Climber's Kit|XPHB}"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Cook's Utensils",
 			"source": "PHB",
 			"page": 154,
@@ -848,6 +1488,9 @@
 					"source": "XGE",
 					"page": 80
 				}
+			],
+			"reprintedAs": [
+				"Cook's Utensils|XPHB"
 			],
 			"type": "AT",
 			"rarity": "none",
@@ -923,6 +1566,49 @@
 			]
 		},
 		{
+			"name": "Cook's Utensils",
+			"source": "XPHB",
+			"page": 220,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"DrDe-TDoN"
+			],
+			"type": "AT|XPHB",
+			"rarity": "none",
+			"weight": 8,
+			"value": 100,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Wisdom"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Improve food's flavor ({@dc 10}), or detect spoiled or poisoned food ({@dc 15})"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Craft:",
+							"entries": [
+								"{@item Rations|XPHB}"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Crossbow Bolt",
 			"source": "PHB",
 			"page": 150,
@@ -931,6 +1617,10 @@
 			"referenceSources": [
 				"TTP"
 			],
+			"reprintedAs": [
+				"Bolt|XPHB"
+			],
+			"edition": "classic",
 			"type": "A",
 			"rarity": "none",
 			"weight": 0.075,
@@ -954,6 +1644,10 @@
 				"SCC-ARiR",
 				"VEoR"
 			],
+			"reprintedAs": [
+				"Bolts (20)|XPHB"
+			],
+			"edition": "classic",
 			"type": "A",
 			"rarity": "none",
 			"weight": 1.5,
@@ -975,7 +1669,26 @@
 			"page": 151,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Crystal|XPHB"
+			],
+			"edition": "classic",
 			"type": "SCF",
+			"scfType": "arcane",
+			"rarity": "none",
+			"weight": 1,
+			"value": 1000
+		},
+		{
+			"name": "Crystal",
+			"group": [
+				"Arcane Focus"
+			],
+			"source": "XPHB",
+			"page": 224,
+			"srd52": true,
+			"edition": "one",
+			"type": "SCF|XPHB",
 			"scfType": "arcane",
 			"rarity": "none",
 			"weight": 1,
@@ -1002,6 +1715,10 @@
 				"ToFW",
 				"VEoR"
 			],
+			"reprintedAs": [
+				"Dagger|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 1,
@@ -1019,6 +1736,37 @@
 			"weapon": true
 		},
 		{
+			"name": "Dagger",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"DrDe-TFV",
+				"DrDe-TWoO"
+			],
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 1,
+			"value": 200,
+			"weaponCategory": "simple",
+			"property": [
+				"F|XPHB",
+				"L|XPHB",
+				"T|XPHB"
+			],
+			"mastery": [
+				"Nick|XPHB"
+			],
+			"range": "20/60",
+			"dmg1": "1d4",
+			"dmgType": "P",
+			"dagger": true,
+			"weapon": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Dart",
 			"source": "PHB",
 			"page": 149,
@@ -1027,6 +1775,10 @@
 			"referenceSources": [
 				"CM"
 			],
+			"reprintedAs": [
+				"Dart|XPHB"
+			],
+			"edition": "classic",
 			"type": "R",
 			"rarity": "none",
 			"weight": 0.25,
@@ -1040,6 +1792,31 @@
 			"dmg1": "1d4",
 			"dmgType": "P",
 			"weapon": true
+		},
+		{
+			"name": "Dart",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "R|XPHB",
+			"rarity": "none",
+			"weight": 0.25,
+			"value": 5,
+			"weaponCategory": "simple",
+			"property": [
+				"F|XPHB",
+				"T|XPHB"
+			],
+			"mastery": [
+				"Vex|XPHB"
+			],
+			"range": "20/60",
+			"dmg1": "1d4",
+			"dmgType": "P",
+			"weapon": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Double-Bladed Scimitar",
@@ -1079,10 +1856,51 @@
 				"JttRC",
 				"RtG"
 			],
+			"reprintedAs": [
+				"Drum|XPHB"
+			],
+			"edition": "classic",
 			"type": "INS",
 			"rarity": "none",
 			"weight": 3,
 			"value": 600
+		},
+		{
+			"name": "Drum",
+			"source": "XPHB",
+			"page": 221,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"HotB"
+			],
+			"edition": "one",
+			"type": "INS|XPHB",
+			"rarity": "none",
+			"weight": 3,
+			"value": 600,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Charisma"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Play a known tune ({@dc 10}), or improvise a song ({@dc 15})"
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Dulcimer",
@@ -1093,10 +1911,48 @@
 			"referenceSources": [
 				"ToA"
 			],
+			"reprintedAs": [
+				"Dulcimer|XPHB"
+			],
+			"edition": "classic",
 			"type": "INS",
 			"rarity": "none",
 			"weight": 10,
 			"value": 2500
+		},
+		{
+			"name": "Dulcimer",
+			"source": "XPHB",
+			"page": 221,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "INS|XPHB",
+			"rarity": "none",
+			"weight": 10,
+			"value": 2500,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Charisma"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Play a known tune ({@dc 10}), or improvise a song ({@dc 15})"
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Energy Cell",
@@ -1106,11 +1962,71 @@
 				"IDRotF",
 				"QftIS"
 			],
+			"reprintedAs": [
+				"Energy Cell|XDMG"
+			],
+			"edition": "classic",
 			"type": "AF|DMG",
 			"rarity": "none",
 			"weight": 0.3125,
 			"age": "futuristic",
 			"cellEnergy": true,
+			"miscTags": [
+				"CNS"
+			]
+		},
+		{
+			"name": "Energy Cell",
+			"source": "XDMG",
+			"page": 72,
+			"edition": "one",
+			"type": "AF|XDMG",
+			"rarity": "none",
+			"weight": 0.5,
+			"age": "futuristic",
+			"cellEnergy": true,
+			"miscTags": [
+				"CNS"
+			]
+		},
+		{
+			"name": "Firearm Bullet",
+			"source": "XPHB",
+			"page": 222,
+			"srd52": true,
+			"edition": "one",
+			"type": "A|XPHB",
+			"rarity": "none",
+			"weight": 0.2,
+			"value": 30,
+			"bulletFirearm": true,
+			"entries": [
+				"Firearm Bullets are destroyed upon use in a modern firearm."
+			],
+			"miscTags": [
+				"CNS"
+			]
+		},
+		{
+			"name": "Firearm Bullets (10)",
+			"source": "XPHB",
+			"page": 222,
+			"srd52": true,
+			"edition": "one",
+			"type": "A|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"value": 300,
+			"bulletFirearm": true,
+			"entries": [
+				"Firearm Bullets are destroyed upon use in a modern firearm."
+			],
+			"packContents": [
+				{
+					"item": "firearm bullet|xphb",
+					"quantity": 10
+				}
+			],
 			"miscTags": [
 				"CNS"
 			]
@@ -1125,6 +2041,10 @@
 				"CoS",
 				"TftYP-AtG"
 			],
+			"reprintedAs": [
+				"Flail|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 2,
@@ -1133,6 +2053,26 @@
 			"dmg1": "1d8",
 			"dmgType": "B",
 			"weapon": true
+		},
+		{
+			"name": "Flail",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"value": 1000,
+			"weaponCategory": "martial",
+			"mastery": [
+				"Sap|XPHB"
+			],
+			"dmg1": "1d8",
+			"dmgType": "B",
+			"weapon": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Flute",
@@ -1144,10 +2084,51 @@
 				"RtG",
 				"ToA"
 			],
+			"reprintedAs": [
+				"Flute|XPHB"
+			],
+			"edition": "classic",
 			"type": "INS",
 			"rarity": "none",
 			"weight": 1,
 			"value": 200
+		},
+		{
+			"name": "Flute",
+			"source": "XPHB",
+			"page": 221,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"HotB"
+			],
+			"edition": "one",
+			"type": "INS|XPHB",
+			"rarity": "none",
+			"weight": 1,
+			"value": 200,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Charisma"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Play a known tune ({@dc 10}), or improvise a song ({@dc 15})"
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Glaive",
@@ -1159,6 +2140,10 @@
 				"GoS",
 				"SCC-ARiR"
 			],
+			"reprintedAs": [
+				"Glaive|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 6,
@@ -1175,6 +2160,32 @@
 			"weapon": true
 		},
 		{
+			"name": "Glaive",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 6,
+			"value": 2000,
+			"weaponCategory": "martial",
+			"property": [
+				"H|XPHB",
+				"R|XPHB",
+				"2H|XPHB"
+			],
+			"mastery": [
+				"Graze|XPHB"
+			],
+			"dmg1": "1d10",
+			"dmgType": "S",
+			"polearm": true,
+			"weapon": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Glassblower's Tools",
 			"source": "PHB",
 			"page": 154,
@@ -1188,6 +2199,9 @@
 			],
 			"referenceSources": [
 				"IMR"
+			],
+			"reprintedAs": [
+				"Glassblower's Tools|XPHB"
 			],
 			"type": "AT",
 			"rarity": "none",
@@ -1248,6 +2262,49 @@
 			]
 		},
 		{
+			"name": "Glassblower's Tools",
+			"source": "XPHB",
+			"page": 220,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"DrDe-TDoN"
+			],
+			"type": "AT|XPHB",
+			"rarity": "none",
+			"weight": 5,
+			"value": 3000,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Intelligence"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Discern what a glass object held in the past 24 hours ({@dc 15})"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Craft:",
+							"entries": [
+								"{@item Glass Bottle|XPHB}, {@item Magnifying Glass|XPHB}, {@item Spyglass|XPHB}, {@item Vial|XPHB}"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Glaur",
 			"source": "SCAG",
 			"page": 124,
@@ -1270,6 +2327,10 @@
 				"TftYP-AtG",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Greataxe|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 7,
@@ -1285,11 +2346,40 @@
 			"weapon": true
 		},
 		{
+			"name": "Greataxe",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 7,
+			"value": 3000,
+			"weaponCategory": "martial",
+			"property": [
+				"H|XPHB",
+				"2H|XPHB"
+			],
+			"mastery": [
+				"Cleave|XPHB"
+			],
+			"dmg1": "1d12",
+			"dmgType": "S",
+			"axe": true,
+			"weapon": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Greatclub",
 			"source": "PHB",
 			"page": 149,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Greatclub|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 10,
@@ -1304,6 +2394,33 @@
 			"weapon": true
 		},
 		{
+			"name": "Greatclub",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"DrDe-BD"
+			],
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 10,
+			"value": 20,
+			"weaponCategory": "simple",
+			"property": [
+				"2H|XPHB"
+			],
+			"mastery": [
+				"Push|XPHB"
+			],
+			"dmg1": "1d8",
+			"dmgType": "B",
+			"club": true,
+			"weapon": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Greatsword",
 			"source": "PHB",
 			"page": 149,
@@ -1313,6 +2430,10 @@
 				"PaBTSO",
 				"TftYP-TSC"
 			],
+			"reprintedAs": [
+				"Greatsword|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 6,
@@ -1328,6 +2449,31 @@
 			"weapon": true
 		},
 		{
+			"name": "Greatsword",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 6,
+			"value": 5000,
+			"weaponCategory": "martial",
+			"property": [
+				"H|XPHB",
+				"2H|XPHB"
+			],
+			"mastery": [
+				"Graze|XPHB"
+			],
+			"dmg1": "2d6",
+			"dmgType": "S",
+			"sword": true,
+			"weapon": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Halberd",
 			"source": "PHB",
 			"page": 149,
@@ -1338,6 +2484,10 @@
 				"KftGV",
 				"VEoR"
 			],
+			"reprintedAs": [
+				"Halberd|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 6,
@@ -1354,6 +2504,32 @@
 			"weapon": true
 		},
 		{
+			"name": "Halberd",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 6,
+			"value": 2000,
+			"weaponCategory": "martial",
+			"property": [
+				"H|XPHB",
+				"R|XPHB",
+				"2H|XPHB"
+			],
+			"mastery": [
+				"Cleave|XPHB"
+			],
+			"dmg1": "1d10",
+			"dmgType": "S",
+			"polearm": true,
+			"weapon": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Half Plate Armor",
 			"source": "PHB",
 			"page": 145,
@@ -1363,6 +2539,10 @@
 				"LoX",
 				"ToA"
 			],
+			"reprintedAs": [
+				"Half Plate Armor|XPHB"
+			],
+			"edition": "classic",
 			"type": "MA",
 			"rarity": "none",
 			"weight": 40,
@@ -1375,6 +2555,22 @@
 			]
 		},
 		{
+			"name": "Half Plate Armor",
+			"source": "XPHB",
+			"page": 219,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "MA|XPHB",
+			"rarity": "none",
+			"weight": 40,
+			"value": 75000,
+			"ac": 15,
+			"armor": true,
+			"stealth": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Hand Crossbow",
 			"source": "PHB",
 			"page": 149,
@@ -1385,6 +2581,10 @@
 				"CoS",
 				"VEoR"
 			],
+			"reprintedAs": [
+				"Hand Crossbow|XPHB"
+			],
+			"edition": "classic",
 			"type": "R",
 			"rarity": "none",
 			"weight": 3,
@@ -1401,6 +2601,37 @@
 			"crossbow": true,
 			"weapon": true,
 			"ammoType": "crossbow bolt|phb"
+		},
+		{
+			"name": "Hand Crossbow",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"HotB"
+			],
+			"edition": "one",
+			"type": "R|XPHB",
+			"rarity": "none",
+			"weight": 3,
+			"value": 7500,
+			"weaponCategory": "martial",
+			"property": [
+				"A|XPHB",
+				"L|XPHB",
+				"LD|XPHB"
+			],
+			"mastery": [
+				"Vex|XPHB"
+			],
+			"range": "30/120",
+			"dmg1": "1d6",
+			"dmgType": "P",
+			"crossbow": true,
+			"weapon": true,
+			"ammoType": "bolt|xphb",
+			"hasFluffImages": true
 		},
 		{
 			"name": "Hand Drum",
@@ -1421,6 +2652,10 @@
 			"referenceSources": [
 				"TftYP-TFoF"
 			],
+			"reprintedAs": [
+				"Handaxe|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 2,
@@ -1437,6 +2672,32 @@
 			"weapon": true
 		},
 		{
+			"name": "Handaxe",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"value": 500,
+			"weaponCategory": "simple",
+			"property": [
+				"L|XPHB",
+				"T|XPHB"
+			],
+			"mastery": [
+				"Vex|XPHB"
+			],
+			"range": "20/60",
+			"dmg1": "1d6",
+			"dmgType": "S",
+			"axe": true,
+			"weapon": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Heavy Crossbow",
 			"source": "PHB",
 			"page": 149,
@@ -1451,6 +2712,10 @@
 				"SCC-ARiR",
 				"TTP"
 			],
+			"reprintedAs": [
+				"Heavy Crossbow|XPHB"
+			],
+			"edition": "classic",
 			"type": "R",
 			"rarity": "none",
 			"weight": 18,
@@ -1470,6 +2735,35 @@
 			"ammoType": "crossbow bolt|phb"
 		},
 		{
+			"name": "Heavy Crossbow",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "R|XPHB",
+			"rarity": "none",
+			"weight": 18,
+			"value": 5000,
+			"weaponCategory": "martial",
+			"property": [
+				"A|XPHB",
+				"H|XPHB",
+				"LD|XPHB",
+				"2H|XPHB"
+			],
+			"mastery": [
+				"Push|XPHB"
+			],
+			"range": "100/400",
+			"dmg1": "1d10",
+			"dmgType": "P",
+			"crossbow": true,
+			"weapon": true,
+			"ammoType": "bolt|xphb",
+			"hasFluffImages": true
+		},
+		{
 			"name": "Hide Armor",
 			"source": "PHB",
 			"page": 144,
@@ -1478,6 +2772,10 @@
 			"referenceSources": [
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Hide Armor|XPHB"
+			],
+			"edition": "classic",
 			"type": "MA",
 			"rarity": "none",
 			"weight": 12,
@@ -1487,6 +2785,21 @@
 			"entries": [
 				"This crude armor consists of thick furs and pelts. It is commonly worn by barbarian tribes, evil humanoids, and other folk who lack access to the tools and materials needed to create better armor."
 			]
+		},
+		{
+			"name": "Hide Armor",
+			"source": "XPHB",
+			"page": 219,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "MA|XPHB",
+			"rarity": "none",
+			"weight": 12,
+			"value": 1000,
+			"ac": 12,
+			"armor": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Hooked Shortspear",
@@ -1547,15 +2860,57 @@
 			"referenceSources": [
 				"TTP"
 			],
+			"reprintedAs": [
+				"Horn|XPHB"
+			],
+			"edition": "classic",
 			"type": "INS",
 			"rarity": "none",
 			"weight": 2,
 			"value": 300
 		},
 		{
+			"name": "Horn",
+			"source": "XPHB",
+			"page": 221,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "INS|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"value": 300,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Charisma"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Play a known tune ({@dc 10}), or improvise a song ({@dc 15})"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Hunting Rifle",
 			"source": "DMG",
 			"page": 268,
+			"reprintedAs": [
+				"Hunting Rifle|XDMG"
+			],
+			"edition": "classic",
 			"type": "R",
 			"rarity": "none",
 			"weight": 8,
@@ -1575,6 +2930,33 @@
 			"ammoType": "modern bullet"
 		},
 		{
+			"name": "Hunting Rifle",
+			"source": "XDMG",
+			"page": 73,
+			"edition": "one",
+			"type": "R|XPHB",
+			"rarity": "none",
+			"weight": 8,
+			"valueRarity": "rare",
+			"weaponCategory": "martial",
+			"age": "modern",
+			"property": [
+				"AF|XDMG",
+				"RLD|XDMG",
+				"2H|XPHB"
+			],
+			"mastery": [
+				"Slow|XPHB"
+			],
+			"range": "80/240",
+			"reload": 5,
+			"dmg1": "2d10",
+			"dmgType": "P",
+			"firearm": true,
+			"weapon": true,
+			"ammoType": "firearm bullet|xphb"
+		},
+		{
 			"name": "Javelin",
 			"source": "PHB",
 			"page": 149,
@@ -1586,6 +2968,10 @@
 				"IDRotF",
 				"TftYP-TSC"
 			],
+			"reprintedAs": [
+				"Javelin|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 2,
@@ -1599,6 +2985,31 @@
 			"dmgType": "P",
 			"spear": true,
 			"weapon": true
+		},
+		{
+			"name": "Javelin",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"value": 50,
+			"weaponCategory": "simple",
+			"property": [
+				"T|XPHB"
+			],
+			"mastery": [
+				"Slow|XPHB"
+			],
+			"range": "30/120",
+			"dmg1": "1d6",
+			"dmgType": "P",
+			"spear": true,
+			"weapon": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Jeweler's Tools",
@@ -1616,6 +3027,9 @@
 				"IMR",
 				"PaBTSO",
 				"RtG"
+			],
+			"reprintedAs": [
+				"Jeweler's Tools|XPHB"
 			],
 			"type": "AT",
 			"rarity": "none",
@@ -1676,11 +3090,58 @@
 			]
 		},
 		{
+			"name": "Jeweler's Tools",
+			"source": "XPHB",
+			"page": 220,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"DrDe-TFV"
+			],
+			"type": "AT|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"value": 2500,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Intelligence"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Discern a gem's value ({@dc 15})"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Craft:",
+							"entries": [
+								"{@item Arcane Focus|XPHB}, {@item Holy Symbol|XPHB}"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Lance",
 			"source": "PHB",
 			"page": 149,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Lance|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 6,
@@ -1705,6 +3166,38 @@
 			]
 		},
 		{
+			"name": "Lance",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 6,
+			"value": 1000,
+			"weaponCategory": "martial",
+			"property": [
+				"H|XPHB",
+				"R|XPHB",
+				{
+					"uid": "2H|XPHB",
+					"note": "unless mounted"
+				}
+			],
+			"mastery": [
+				"Topple|XPHB"
+			],
+			"dmg1": "1d10",
+			"dmgType": "P",
+			"lance": true,
+			"weapon": true,
+			"entries": [
+				"A Lance requires two hands to wield when you aren't mounted."
+			],
+			"hasFluffImages": true
+		},
+		{
 			"name": "Laser Pistol",
 			"source": "DMG",
 			"page": 268,
@@ -1712,6 +3205,10 @@
 				"IDRotF",
 				"QftIS"
 			],
+			"reprintedAs": [
+				"Laser Pistol|XDMG"
+			],
+			"edition": "classic",
 			"type": "R",
 			"rarity": "none",
 			"weight": 2,
@@ -1730,6 +3227,32 @@
 			"ammoType": "energy cell"
 		},
 		{
+			"name": "Laser Pistol",
+			"source": "XDMG",
+			"page": 73,
+			"edition": "one",
+			"type": "R|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"valueRarity": "very rare",
+			"weaponCategory": "martial",
+			"age": "futuristic",
+			"property": [
+				"AF|XDMG",
+				"RLD|XDMG"
+			],
+			"mastery": [
+				"Vex|XPHB"
+			],
+			"range": "40/120",
+			"reload": 50,
+			"dmg1": "3d6",
+			"dmgType": "R",
+			"firearm": true,
+			"weapon": true,
+			"ammoType": "energy cell|xdmg"
+		},
+		{
 			"name": "Laser Rifle",
 			"source": "DMG",
 			"page": 268,
@@ -1737,6 +3260,10 @@
 				"IDRotF",
 				"QftIS"
 			],
+			"reprintedAs": [
+				"Laser Rifle|XDMG"
+			],
+			"edition": "classic",
 			"type": "R",
 			"rarity": "none",
 			"weight": 7,
@@ -1756,6 +3283,33 @@
 			"ammoType": "energy cell"
 		},
 		{
+			"name": "Laser Rifle",
+			"source": "XDMG",
+			"page": 73,
+			"edition": "one",
+			"type": "R|XPHB",
+			"rarity": "none",
+			"weight": 7,
+			"valueRarity": "very rare",
+			"weaponCategory": "martial",
+			"age": "futuristic",
+			"property": [
+				"AF|XDMG",
+				"RLD|XDMG",
+				"2H|XPHB"
+			],
+			"mastery": [
+				"Slow|XPHB"
+			],
+			"range": "100/300",
+			"reload": 30,
+			"dmg1": "3d8",
+			"dmgType": "R",
+			"firearm": true,
+			"weapon": true,
+			"ammoType": "energy cell|xdmg"
+		},
+		{
 			"name": "Leather Armor",
 			"source": "PHB",
 			"page": 144,
@@ -1765,6 +3319,10 @@
 				"DSotDQ",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Leather Armor|XPHB"
+			],
+			"edition": "classic",
 			"type": "LA",
 			"rarity": "none",
 			"weight": 10,
@@ -1774,6 +3332,21 @@
 			"entries": [
 				"The breastplate and shoulder protectors of this armor are made of leather that has been stiffened by being boiled in oil. The rest of the armor is made of softer and more flexible materials."
 			]
+		},
+		{
+			"name": "Leather Armor",
+			"source": "XPHB",
+			"page": 219,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "LA|XPHB",
+			"rarity": "none",
+			"weight": 10,
+			"value": 1000,
+			"ac": 11,
+			"armor": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Leatherworker's Tools",
@@ -1791,6 +3364,9 @@
 				"KftGV",
 				"RtG",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Leatherworker's Tools|XPHB"
 			],
 			"type": "AT",
 			"rarity": "none",
@@ -1851,6 +3427,46 @@
 			]
 		},
 		{
+			"name": "Leatherworker's Tools",
+			"source": "XPHB",
+			"page": 221,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "AT|XPHB",
+			"rarity": "none",
+			"weight": 5,
+			"value": 500,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Dexterity"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Add a design to a leather item ({@dc 10})"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Craft:",
+							"entries": [
+								"{@item Sling|XPHB}, {@item Whip|XPHB}, {@item Hide Armor|XPHB}, {@item Leather Armor|XPHB}, {@item Studded Leather Armor|XPHB}, {@item Backpack|XPHB}, {@item Crossbow Bolt Case|XPHB}, {@item Map or Scroll Case|XPHB}, {@item Parchment|XPHB}, {@item Pouch|XPHB}, {@item Quiver|XPHB}, {@item Waterskin|XPHB}"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Light Crossbow",
 			"source": "PHB",
 			"page": 149,
@@ -1865,6 +3481,10 @@
 				"TftYP-AtG",
 				"US"
 			],
+			"reprintedAs": [
+				"Light Crossbow|XPHB"
+			],
+			"edition": "classic",
 			"type": "R",
 			"rarity": "none",
 			"weight": 5,
@@ -1883,11 +3503,46 @@
 			"ammoType": "crossbow bolt|phb"
 		},
 		{
+			"name": "Light Crossbow",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"DrDe-DaS"
+			],
+			"edition": "one",
+			"type": "R|XPHB",
+			"rarity": "none",
+			"weight": 5,
+			"value": 2500,
+			"weaponCategory": "simple",
+			"property": [
+				"A|XPHB",
+				"LD|XPHB",
+				"2H|XPHB"
+			],
+			"mastery": [
+				"Slow|XPHB"
+			],
+			"range": "80/320",
+			"dmg1": "1d8",
+			"dmgType": "P",
+			"crossbow": true,
+			"weapon": true,
+			"ammoType": "bolt|xphb",
+			"hasFluffImages": true
+		},
+		{
 			"name": "Light Hammer",
 			"source": "PHB",
 			"page": 149,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Light Hammer|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 2,
@@ -1902,6 +3557,32 @@
 			"dmgType": "B",
 			"hammer": true,
 			"weapon": true
+		},
+		{
+			"name": "Light Hammer",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"value": 200,
+			"weaponCategory": "simple",
+			"property": [
+				"L|XPHB",
+				"T|XPHB"
+			],
+			"mastery": [
+				"Nick|XPHB"
+			],
+			"range": "20/60",
+			"dmg1": "1d4",
+			"dmgType": "B",
+			"hammer": true,
+			"weapon": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Light Repeating Crossbow",
@@ -1937,6 +3618,10 @@
 				"TftYP-TSC",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Longbow|XPHB"
+			],
+			"edition": "classic",
 			"type": "R",
 			"rarity": "none",
 			"weight": 2,
@@ -1953,6 +3638,34 @@
 			"bow": true,
 			"weapon": true,
 			"ammoType": "arrow|phb"
+		},
+		{
+			"name": "Longbow",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "R|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"value": 5000,
+			"weaponCategory": "martial",
+			"property": [
+				"A|XPHB",
+				"H|XPHB",
+				"2H|XPHB"
+			],
+			"mastery": [
+				"Slow|XPHB"
+			],
+			"range": "150/600",
+			"dmg1": "1d8",
+			"dmgType": "P",
+			"bow": true,
+			"weapon": true,
+			"ammoType": "arrow|xphb",
+			"hasFluffImages": true
 		},
 		{
 			"name": "Longhorn",
@@ -1988,6 +3701,10 @@
 				"WDH",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Longsword|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 3,
@@ -2001,6 +3718,34 @@
 			"dmg2": "1d10",
 			"sword": true,
 			"weapon": true
+		},
+		{
+			"name": "Longsword",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"HotB"
+			],
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 3,
+			"value": 1500,
+			"weaponCategory": "martial",
+			"property": [
+				"V|XPHB"
+			],
+			"mastery": [
+				"Sap|XPHB"
+			],
+			"dmg1": "1d8",
+			"dmgType": "S",
+			"dmg2": "1d10",
+			"sword": true,
+			"weapon": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Lute",
@@ -2017,10 +3762,51 @@
 				"ToA",
 				"TTP"
 			],
+			"reprintedAs": [
+				"Lute|XPHB"
+			],
+			"edition": "classic",
 			"type": "INS",
 			"rarity": "none",
 			"weight": 2,
 			"value": 3500
+		},
+		{
+			"name": "Lute",
+			"source": "XPHB",
+			"page": 221,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"HotB"
+			],
+			"edition": "one",
+			"type": "INS|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"value": 3500,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Charisma"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Play a known tune ({@dc 10}), or improvise a song ({@dc 15})"
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Lyre",
@@ -2033,10 +3819,48 @@
 				"ToA",
 				"TTP"
 			],
+			"reprintedAs": [
+				"Lyre|XPHB"
+			],
+			"edition": "classic",
 			"type": "INS",
 			"rarity": "none",
 			"weight": 2,
 			"value": 3000
+		},
+		{
+			"name": "Lyre",
+			"source": "XPHB",
+			"page": 221,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "INS|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"value": 3000,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Charisma"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Play a known tune ({@dc 10}), or improvise a song ({@dc 15})"
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Mace",
@@ -2048,6 +3872,10 @@
 				"QftIS",
 				"VEoR"
 			],
+			"reprintedAs": [
+				"Mace|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 4,
@@ -2057,6 +3885,27 @@
 			"dmgType": "B",
 			"mace": true,
 			"weapon": true
+		},
+		{
+			"name": "Mace",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 4,
+			"value": 500,
+			"weaponCategory": "simple",
+			"mastery": [
+				"Sap|XPHB"
+			],
+			"dmg1": "1d6",
+			"dmgType": "B",
+			"mace": true,
+			"weapon": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Mason's Tools",
@@ -2079,6 +3928,9 @@
 				"RtG",
 				"SCC-ARiR",
 				"ToA"
+			],
+			"reprintedAs": [
+				"Mason's Tools|XPHB"
 			],
 			"type": "AT",
 			"rarity": "none",
@@ -2146,6 +3998,50 @@
 			]
 		},
 		{
+			"name": "Mason's Tools",
+			"source": "XPHB",
+			"page": 221,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"DrDe-TDoN",
+				"DrDe-TFV"
+			],
+			"type": "AT|XPHB",
+			"rarity": "none",
+			"weight": 8,
+			"value": 1000,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Strength"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Chisel a symbol or hole in stone ({@dc 10})"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Craft:",
+							"entries": [
+								"{@item Block and Tackle|XPHB}"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Maul",
 			"source": "PHB",
 			"page": 149,
@@ -2155,6 +4051,10 @@
 				"RMBRE",
 				"SCC-ARiR"
 			],
+			"reprintedAs": [
+				"Maul|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 10,
@@ -2170,12 +4070,41 @@
 			"weapon": true
 		},
 		{
+			"name": "Maul",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"HotB"
+			],
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 10,
+			"value": 1000,
+			"weaponCategory": "martial",
+			"property": [
+				"H|XPHB",
+				"2H|XPHB"
+			],
+			"mastery": [
+				"Topple|XPHB"
+			],
+			"dmg1": "2d6",
+			"dmgType": "B",
+			"hammer": true,
+			"weapon": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Modern Bullet",
 			"source": "DMG",
 			"page": 268,
 			"referenceSources": [
 				"WDMM"
 			],
+			"edition": "classic",
 			"type": "AF|DMG",
 			"rarity": "none",
 			"weight": 0.1,
@@ -2189,6 +4118,7 @@
 			"name": "Modern Bullets (10)",
 			"source": "DMG",
 			"page": 268,
+			"edition": "classic",
 			"type": "AF|DMG",
 			"rarity": "none",
 			"weight": 1,
@@ -2215,6 +4145,10 @@
 				"GoS",
 				"PaBTSO"
 			],
+			"reprintedAs": [
+				"Morningstar|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 4,
@@ -2226,6 +4160,27 @@
 			"weapon": true
 		},
 		{
+			"name": "Morningstar",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 4,
+			"value": 1500,
+			"weaponCategory": "martial",
+			"mastery": [
+				"Sap|XPHB"
+			],
+			"dmg1": "1d8",
+			"dmgType": "P",
+			"mace": true,
+			"weapon": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Musket",
 			"source": "DMG",
 			"page": 268,
@@ -2233,6 +4188,10 @@
 				"CoS",
 				"LoX"
 			],
+			"reprintedAs": [
+				"Musket|XPHB"
+			],
+			"edition": "classic",
 			"type": "R",
 			"rarity": "none",
 			"weight": 10,
@@ -2252,6 +4211,72 @@
 			"ammoType": "renaissance bullet"
 		},
 		{
+			"name": "Musket",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "R|XPHB",
+			"rarity": "none",
+			"weight": 10,
+			"value": 50000,
+			"weaponCategory": "martial",
+			"property": [
+				"A|XPHB",
+				"LD|XPHB",
+				"2H|XPHB"
+			],
+			"mastery": [
+				"Slow|XPHB"
+			],
+			"range": "40/120",
+			"dmg1": "1d12",
+			"dmgType": "P",
+			"firearm": true,
+			"weapon": true,
+			"ammoType": "firearm bullet|xphb",
+			"hasFluffImages": true
+		},
+		{
+			"name": "Needle",
+			"source": "XPHB",
+			"page": 222,
+			"srd52": true,
+			"edition": "one",
+			"type": "A|XPHB",
+			"rarity": "none",
+			"weight": 0.02,
+			"value": 2,
+			"needleBlowgun": true,
+			"entries": [
+				"Blowgun needles are used with a weapon that has the ammunition property to make a ranged attack. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack (you need a free hand to load a one-handed weapon). At the end of the battle, you can recover half your expended ammunition by taking a minute to search the battlefield.",
+				"Needles are typically stored in a {@item Pouch|XPHB} (bought separately)."
+			]
+		},
+		{
+			"name": "Needles (50)",
+			"source": "XPHB",
+			"page": 222,
+			"srd52": true,
+			"edition": "one",
+			"type": "A|XPHB",
+			"rarity": "none",
+			"weight": 1,
+			"value": 100,
+			"needleBlowgun": true,
+			"entries": [
+				"Blowgun needles are used with a weapon that has the ammunition property to make a ranged attack. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack (you need a free hand to load a one-handed weapon). At the end of the battle, you can recover half your expended ammunition by taking a minute to search the battlefield.",
+				"Needles are typically stored in a {@item Pouch|XPHB} (bought separately)."
+			],
+			"packContents": [
+				{
+					"item": "needle|xphb",
+					"quantity": 50
+				}
+			]
+		},
+		{
 			"name": "Net",
 			"source": "PHB",
 			"page": 149,
@@ -2261,6 +4286,13 @@
 				"ToA",
 				"TTP"
 			],
+			"reprintedAs": [
+				{
+					"uid": "Net|XPHB",
+					"tag": "item"
+				}
+			],
+			"edition": "classic",
 			"type": "R",
 			"rarity": "none",
 			"weight": 3,
@@ -2295,7 +4327,26 @@
 			"referenceSources": [
 				"CoS"
 			],
+			"reprintedAs": [
+				"Orb|XPHB"
+			],
+			"edition": "classic",
 			"type": "SCF",
+			"scfType": "arcane",
+			"rarity": "none",
+			"weight": 3,
+			"value": 2000
+		},
+		{
+			"name": "Orb",
+			"group": [
+				"Arcane Focus"
+			],
+			"source": "XPHB",
+			"page": 224,
+			"srd52": true,
+			"edition": "one",
+			"type": "SCF|XPHB",
 			"scfType": "arcane",
 			"rarity": "none",
 			"weight": 3,
@@ -2307,6 +4358,10 @@
 			"page": 144,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Padded Armor|XPHB"
+			],
+			"edition": "classic",
 			"type": "LA",
 			"rarity": "none",
 			"weight": 8,
@@ -2317,6 +4372,22 @@
 			"entries": [
 				"Padded armor consists of quilted layers of cloth and batting."
 			]
+		},
+		{
+			"name": "Padded Armor",
+			"source": "XPHB",
+			"page": 219,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "LA|XPHB",
+			"rarity": "none",
+			"weight": 8,
+			"value": 500,
+			"ac": 11,
+			"armor": true,
+			"stealth": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Painter's Supplies",
@@ -2332,6 +4403,9 @@
 			],
 			"referenceSources": [
 				"SCC-HfMT"
+			],
+			"reprintedAs": [
+				"Painter's Supplies|XPHB"
 			],
 			"type": "AT",
 			"rarity": "none",
@@ -2392,15 +4466,96 @@
 			]
 		},
 		{
+			"name": "Painter's Supplies",
+			"source": "XPHB",
+			"page": 221,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"DrDe-TDoN"
+			],
+			"type": "AT|XPHB",
+			"rarity": "none",
+			"weight": 5,
+			"value": 1000,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Wisdom"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Paint a recognizable image of something you've seen ({@dc 10})"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Craft:",
+							"entries": [
+								"{@item Druidic Focus|XPHB}, {@item Holy Symbol|XPHB}"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Pan Flute",
 			"source": "PHB",
 			"page": 154,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Pan Flute|XPHB"
+			],
+			"edition": "classic",
 			"type": "INS",
 			"rarity": "none",
 			"weight": 2,
 			"value": 1200
+		},
+		{
+			"name": "Pan Flute",
+			"source": "XPHB",
+			"page": 221,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "INS|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"value": 1200,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Charisma"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Play a known tune ({@dc 10}), or improvise a song ({@dc 15})"
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Pike",
@@ -2412,6 +4567,10 @@
 				"IDRotF",
 				"KftGV"
 			],
+			"reprintedAs": [
+				"Pike|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 18,
@@ -2427,6 +4586,31 @@
 			"weapon": true
 		},
 		{
+			"name": "Pike",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 18,
+			"value": 500,
+			"weaponCategory": "martial",
+			"property": [
+				"H|XPHB",
+				"R|XPHB",
+				"2H|XPHB"
+			],
+			"mastery": [
+				"Push|XPHB"
+			],
+			"dmg1": "1d10",
+			"dmgType": "P",
+			"weapon": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Pistol",
 			"source": "DMG",
 			"page": 268,
@@ -2434,6 +4618,10 @@
 				"HoL",
 				"LoX"
 			],
+			"reprintedAs": [
+				"Pistol|XPHB"
+			],
+			"edition": "classic",
 			"type": "R",
 			"rarity": "none",
 			"weight": 3,
@@ -2452,6 +4640,33 @@
 			"ammoType": "renaissance bullet"
 		},
 		{
+			"name": "Pistol",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "R|XPHB",
+			"rarity": "none",
+			"weight": 3,
+			"value": 25000,
+			"weaponCategory": "martial",
+			"property": [
+				"A|XPHB",
+				"LD|XPHB"
+			],
+			"mastery": [
+				"Vex|XPHB"
+			],
+			"range": "30/90",
+			"dmg1": "1d10",
+			"dmgType": "P",
+			"firearm": true,
+			"weapon": true,
+			"ammoType": "firearm bullet|xphb",
+			"hasFluffImages": true
+		},
+		{
 			"name": "Plate Armor",
 			"source": "PHB",
 			"page": 145,
@@ -2465,6 +4680,10 @@
 				"TftYP-AtG",
 				"US"
 			],
+			"reprintedAs": [
+				"Plate Armor|XPHB"
+			],
+			"edition": "classic",
 			"type": "HA",
 			"rarity": "none",
 			"weight": 65,
@@ -2478,6 +4697,23 @@
 			]
 		},
 		{
+			"name": "Plate Armor",
+			"source": "XPHB",
+			"page": 219,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "HA|XPHB",
+			"rarity": "none",
+			"weight": 65,
+			"value": 150000,
+			"ac": 18,
+			"strength": "15",
+			"armor": true,
+			"stealth": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Potter's Tools",
 			"source": "PHB",
 			"page": 154,
@@ -2488,6 +4724,9 @@
 					"source": "XGE",
 					"page": 84
 				}
+			],
+			"reprintedAs": [
+				"Potter's Tools|XPHB"
 			],
 			"type": "AT",
 			"rarity": "none",
@@ -2552,6 +4791,49 @@
 			]
 		},
 		{
+			"name": "Potter's Tools",
+			"source": "XPHB",
+			"page": 221,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"DrDe-TDoN"
+			],
+			"type": "AT|XPHB",
+			"rarity": "none",
+			"weight": 3,
+			"value": 1000,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Intelligence"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Discern what a ceramic object held in the past 24 hours ({@dc 15})"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Craft:",
+							"entries": [
+								"{@item Jug|XPHB}, {@item Lamp|XPHB}"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Quarterstaff",
 			"source": "PHB",
 			"page": 149,
@@ -2563,6 +4845,10 @@
 				"TTP",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Quarterstaff|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 4,
@@ -2577,6 +4863,30 @@
 			"weapon": true
 		},
 		{
+			"name": "Quarterstaff",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 4,
+			"value": 20,
+			"weaponCategory": "simple",
+			"property": [
+				"V|XPHB"
+			],
+			"mastery": [
+				"Topple|XPHB"
+			],
+			"dmg1": "1d6",
+			"dmgType": "B",
+			"dmg2": "1d8",
+			"weapon": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Rapier",
 			"source": "PHB",
 			"page": 149,
@@ -2589,6 +4899,10 @@
 				"QftIS",
 				"US"
 			],
+			"reprintedAs": [
+				"Rapier|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 2,
@@ -2604,9 +4918,41 @@
 			"weapon": true
 		},
 		{
+			"name": "Rapier",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"HotB"
+			],
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"value": 2500,
+			"weaponCategory": "martial",
+			"property": [
+				"F|XPHB"
+			],
+			"mastery": [
+				"Vex|XPHB"
+			],
+			"dmg1": "1d8",
+			"dmgType": "P",
+			"rapier": true,
+			"sword": true,
+			"weapon": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Renaissance Bullet",
 			"source": "DMG",
 			"page": 268,
+			"reprintedAs": [
+				"Firearm Bullet|XPHB"
+			],
+			"edition": "classic",
 			"type": "AF|DMG",
 			"rarity": "none",
 			"weight": 0.2,
@@ -2621,6 +4967,10 @@
 			"name": "Renaissance Bullets (10)",
 			"source": "DMG",
 			"page": 268,
+			"reprintedAs": [
+				"Firearm Bullets (10)|XPHB"
+			],
+			"edition": "classic",
 			"type": "AF|DMG",
 			"rarity": "none",
 			"weight": 2,
@@ -2644,6 +4994,10 @@
 			"referenceSources": [
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Revolver|XDMG"
+			],
+			"edition": "classic",
 			"type": "R",
 			"rarity": "none",
 			"weight": 3,
@@ -2662,6 +5016,32 @@
 			"ammoType": "modern bullet"
 		},
 		{
+			"name": "Revolver",
+			"source": "XDMG",
+			"page": 73,
+			"edition": "one",
+			"type": "R|XPHB",
+			"rarity": "none",
+			"weight": 3,
+			"valueRarity": "rare",
+			"weaponCategory": "martial",
+			"age": "modern",
+			"property": [
+				"AF|XDMG",
+				"RLD|XDMG"
+			],
+			"mastery": [
+				"Sap|XPHB"
+			],
+			"range": "40/120",
+			"reload": 6,
+			"dmg1": "2d8",
+			"dmgType": "P",
+			"firearm": true,
+			"weapon": true,
+			"ammoType": "firearm bullet|xphb"
+		},
+		{
 			"name": "Ring Mail",
 			"source": "PHB",
 			"page": 145,
@@ -2670,6 +5050,10 @@
 			"referenceSources": [
 				"HoL"
 			],
+			"reprintedAs": [
+				"Ring Mail|XPHB"
+			],
+			"edition": "classic",
 			"type": "HA",
 			"rarity": "none",
 			"weight": 40,
@@ -2682,6 +5066,22 @@
 			]
 		},
 		{
+			"name": "Ring Mail",
+			"source": "XPHB",
+			"page": 219,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "HA|XPHB",
+			"rarity": "none",
+			"weight": 40,
+			"value": 3000,
+			"ac": 14,
+			"armor": true,
+			"stealth": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Rod",
 			"group": [
 				"Arcane Focus"
@@ -2690,7 +5090,26 @@
 			"page": 151,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Rod|XPHB"
+			],
+			"edition": "classic",
 			"type": "SCF",
+			"scfType": "arcane",
+			"rarity": "none",
+			"weight": 2,
+			"value": 1000
+		},
+		{
+			"name": "Rod",
+			"group": [
+				"Arcane Focus"
+			],
+			"source": "XPHB",
+			"page": 224,
+			"srd52": true,
+			"edition": "one",
+			"type": "SCF|XPHB",
 			"scfType": "arcane",
 			"rarity": "none",
 			"weight": 2,
@@ -2708,6 +5127,10 @@
 				"TftYP-TFoF",
 				"TTP"
 			],
+			"reprintedAs": [
+				"Scale Mail|XPHB"
+			],
+			"edition": "classic",
 			"type": "MA",
 			"rarity": "none",
 			"weight": 45,
@@ -2720,6 +5143,25 @@
 			]
 		},
 		{
+			"name": "Scale Mail",
+			"source": "XPHB",
+			"page": 219,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"FFotR"
+			],
+			"edition": "one",
+			"type": "MA|XPHB",
+			"rarity": "none",
+			"weight": 45,
+			"value": 5000,
+			"ac": 14,
+			"armor": true,
+			"stealth": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Scimitar",
 			"source": "PHB",
 			"page": 149,
@@ -2730,6 +5172,10 @@
 				"RMBRE",
 				"TftYP-TSC"
 			],
+			"reprintedAs": [
+				"Scimitar|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 3,
@@ -2745,11 +5191,69 @@
 			"weapon": true
 		},
 		{
+			"name": "Scimitar",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"DrDe-DaS"
+			],
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 3,
+			"value": 2500,
+			"weaponCategory": "martial",
+			"property": [
+				"F|XPHB",
+				"L|XPHB"
+			],
+			"mastery": [
+				"Nick|XPHB"
+			],
+			"dmg1": "1d6",
+			"dmgType": "S",
+			"sword": true,
+			"weapon": true,
+			"hasFluffImages": true
+		},
+		{
+			"name": "Semiautomatic Pistol",
+			"source": "XDMG",
+			"page": 73,
+			"edition": "one",
+			"type": "R|XPHB",
+			"rarity": "none",
+			"weight": 3,
+			"valueRarity": "rare",
+			"weaponCategory": "martial",
+			"age": "modern",
+			"property": [
+				"AF|XDMG",
+				"RLD|XDMG"
+			],
+			"mastery": [
+				"Vex|XPHB"
+			],
+			"range": "50/150",
+			"reload": 15,
+			"dmg1": "2d6",
+			"dmgType": "P",
+			"firearm": true,
+			"weapon": true,
+			"ammoType": "firearm bullet|xphb"
+		},
+		{
 			"name": "Shawm",
 			"source": "PHB",
 			"page": 154,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Shawm|XPHB"
+			],
+			"edition": "classic",
 			"type": "INS",
 			"rarity": "none",
 			"weight": 1,
@@ -2759,10 +5263,48 @@
 			"name": "Shawm",
 			"source": "SCAG",
 			"page": 124,
+			"reprintedAs": [
+				"Shawm|XPHB"
+			],
+			"edition": "classic",
 			"type": "INS",
 			"rarity": "none",
 			"entries": [
 				"A double-reed instrument similar to an oboe or a bassoon, popular with gnomes, who have developed some bellows-powered versions."
+			]
+		},
+		{
+			"name": "Shawm",
+			"source": "XPHB",
+			"page": 221,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "INS|XPHB",
+			"rarity": "none",
+			"weight": 1,
+			"value": 200,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Charisma"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Play a known tune ({@dc 10}), or improvise a song ({@dc 15})"
+							]
+						}
+					]
+				}
 			]
 		},
 		{
@@ -2784,6 +5326,10 @@
 				"WBtW",
 				"WDH"
 			],
+			"reprintedAs": [
+				"Shield|XPHB"
+			],
+			"edition": "classic",
 			"type": "S",
 			"rarity": "none",
 			"weight": 6,
@@ -2792,6 +5338,24 @@
 			"entries": [
 				"A shield is made from wood or metal and is carried in one hand. Wielding a shield increases your Armor Class by 2. You can benefit from only one shield at a time."
 			]
+		},
+		{
+			"name": "Shield",
+			"source": "XPHB",
+			"page": 219,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"DrDe-TFV",
+				"HotB"
+			],
+			"edition": "one",
+			"type": "S|XPHB",
+			"rarity": "none",
+			"weight": 6,
+			"value": 1000,
+			"ac": 2,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Shortbow",
@@ -2803,6 +5367,10 @@
 				"CRCotN",
 				"TftYP-TSC"
 			],
+			"reprintedAs": [
+				"Shortbow|XPHB"
+			],
+			"edition": "classic",
 			"type": "R",
 			"rarity": "none",
 			"weight": 2,
@@ -2820,6 +5388,36 @@
 			"ammoType": "arrow|phb"
 		},
 		{
+			"name": "Shortbow",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"DrDe-TWoO"
+			],
+			"edition": "one",
+			"type": "R|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"value": 2500,
+			"weaponCategory": "simple",
+			"property": [
+				"A|XPHB",
+				"2H|XPHB"
+			],
+			"mastery": [
+				"Vex|XPHB"
+			],
+			"range": "80/320",
+			"dmg1": "1d6",
+			"dmgType": "P",
+			"bow": true,
+			"weapon": true,
+			"ammoType": "arrow|xphb",
+			"hasFluffImages": true
+		},
+		{
 			"name": "Shortsword",
 			"source": "PHB",
 			"page": 149,
@@ -2835,6 +5433,10 @@
 				"VEoR",
 				"WDMM"
 			],
+			"reprintedAs": [
+				"Shortsword|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 2,
@@ -2850,9 +5452,42 @@
 			"weapon": true
 		},
 		{
+			"name": "Shortsword",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"DrDe-SD",
+				"DrDe-TWoO"
+			],
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"value": 1000,
+			"weaponCategory": "martial",
+			"property": [
+				"F|XPHB",
+				"L|XPHB"
+			],
+			"mastery": [
+				"Vex|XPHB"
+			],
+			"dmg1": "1d6",
+			"dmgType": "P",
+			"sword": true,
+			"weapon": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Shotgun",
 			"source": "DMG",
 			"page": 268,
+			"reprintedAs": [
+				"Shotgun|XDMG"
+			],
+			"edition": "classic",
 			"type": "R",
 			"rarity": "none",
 			"weight": 7,
@@ -2872,11 +5507,42 @@
 			"ammoType": "modern bullet"
 		},
 		{
+			"name": "Shotgun",
+			"source": "XDMG",
+			"page": 73,
+			"edition": "one",
+			"type": "R|XPHB",
+			"rarity": "none",
+			"weight": 7,
+			"valueRarity": "rare",
+			"weaponCategory": "martial",
+			"age": "modern",
+			"property": [
+				"AF|XDMG",
+				"RLD|XDMG",
+				"2H|XPHB"
+			],
+			"mastery": [
+				"Push|XPHB"
+			],
+			"range": "30/90",
+			"reload": 2,
+			"dmg1": "2d8",
+			"dmgType": "P",
+			"firearm": true,
+			"weapon": true,
+			"ammoType": "firearm bullet|xphb"
+		},
+		{
 			"name": "Sickle",
 			"source": "PHB",
 			"page": 149,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Sickle|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 2,
@@ -2890,11 +5556,38 @@
 			"weapon": true
 		},
 		{
+			"name": "Sickle",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"value": 100,
+			"weaponCategory": "simple",
+			"property": [
+				"L|XPHB"
+			],
+			"mastery": [
+				"Nick|XPHB"
+			],
+			"dmg1": "1d4",
+			"dmgType": "S",
+			"weapon": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Sling",
 			"source": "PHB",
 			"page": 149,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Sling|XPHB"
+			],
+			"edition": "classic",
 			"type": "R",
 			"rarity": "none",
 			"value": 10,
@@ -2909,6 +5602,30 @@
 			"ammoType": "sling bullet|phb"
 		},
 		{
+			"name": "Sling",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "R|XPHB",
+			"rarity": "none",
+			"value": 10,
+			"weaponCategory": "simple",
+			"property": [
+				"A|XPHB"
+			],
+			"mastery": [
+				"Slow|XPHB"
+			],
+			"range": "30/120",
+			"dmg1": "1d4",
+			"dmgType": "B",
+			"weapon": true,
+			"ammoType": "sling bullet|xphb",
+			"hasFluffImages": true
+		},
+		{
 			"name": "Sling Bullet",
 			"source": "PHB",
 			"page": 150,
@@ -2918,6 +5635,10 @@
 				"DoSI",
 				"IDRotF"
 			],
+			"reprintedAs": [
+				"Sling Bullet|XPHB"
+			],
+			"edition": "classic",
 			"type": "A",
 			"rarity": "none",
 			"weight": 0.075,
@@ -2925,11 +5646,31 @@
 			"bulletSling": true
 		},
 		{
+			"name": "Sling Bullet",
+			"source": "XPHB",
+			"page": 222,
+			"srd52": true,
+			"edition": "one",
+			"type": "A|XPHB",
+			"rarity": "none",
+			"weight": 0.075,
+			"value": 0.2,
+			"bulletSling": true,
+			"entries": [
+				"Sling bullets are used with a weapon that has the ammunition property to make a ranged attack. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack (you need a free hand to load a one-handed weapon). At the end of the battle, you can recover half your expended ammunition by taking a minute to search the battlefield.",
+				"Sling Bullets are typically stored in a {@item Pouch|XPHB} (bought separately)."
+			]
+		},
+		{
 			"name": "Sling Bullets (20)",
 			"source": "PHB",
 			"page": 150,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Sling Bullets (20)|XPHB"
+			],
+			"edition": "classic",
 			"type": "A",
 			"rarity": "none",
 			"weight": 1.5,
@@ -2938,6 +5679,28 @@
 			"packContents": [
 				{
 					"item": "sling bullet|phb",
+					"quantity": 20
+				}
+			]
+		},
+		{
+			"name": "Sling Bullets (20)",
+			"source": "XPHB",
+			"page": 222,
+			"srd52": true,
+			"edition": "one",
+			"type": "A|XPHB",
+			"rarity": "none",
+			"weight": 1.5,
+			"value": 4,
+			"bulletSling": true,
+			"entries": [
+				"Sling bullets are used with a weapon that has the ammunition property to make a ranged attack. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack (you need a free hand to load a one-handed weapon). At the end of the battle, you can recover half your expended ammunition by taking a minute to search the battlefield.",
+				"Sling Bullets are typically stored in a {@item Pouch|XPHB} (bought separately)."
+			],
+			"packContents": [
+				{
+					"item": "sling bullet|xphb",
 					"quantity": 20
 				}
 			]
@@ -2963,6 +5726,9 @@
 				"ToA",
 				"TTP",
 				"WDH"
+			],
+			"reprintedAs": [
+				"Smith's Tools|XPHB"
 			],
 			"type": "AT",
 			"rarity": "none",
@@ -3027,6 +5793,46 @@
 			]
 		},
 		{
+			"name": "Smith's Tools",
+			"source": "XPHB",
+			"page": 221,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "AT|XPHB",
+			"rarity": "none",
+			"weight": 8,
+			"value": 2000,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Strength"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Pry open a door or container ({@dc 20})"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Craft:",
+							"entries": [
+								"Any Melee weapon (except {@item Club|XPHB}, {@item Greatclub|XPHB}, {@item Quarterstaff|XPHB}, and {@item Whip|XPHB}), Medium armor (except {@item Hide Armor|XPHB|Hide}), Heavy armor, {@item Ball Bearings|XPHB}, {@item Bucket|XPHB}, {@item Caltrops|XPHB}, {@item Chain|XPHB}, {@item Crowbar|XPHB}, {@item Firearm Bullets (10)|XPHB|Firearm Bullets}, {@item Grappling Hook|XPHB}, {@item Iron Pot|XPHB}, {@item Iron Spikes|XPHB}, {@item Sling Bullets (20)|XPHB|Sling Bullets}"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Songhorn",
 			"source": "SCAG",
 			"page": 124,
@@ -3054,6 +5860,10 @@
 				"TftYP-TSC",
 				"US"
 			],
+			"reprintedAs": [
+				"Spear|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 3,
@@ -3069,6 +5879,36 @@
 			"dmg2": "1d8",
 			"spear": true,
 			"weapon": true
+		},
+		{
+			"name": "Spear",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"HotB"
+			],
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 3,
+			"value": 100,
+			"weaponCategory": "simple",
+			"property": [
+				"T|XPHB",
+				"V|XPHB"
+			],
+			"mastery": [
+				"Sap|XPHB"
+			],
+			"range": "20/60",
+			"dmg1": "1d6",
+			"dmgType": "P",
+			"dmg2": "1d8",
+			"spear": true,
+			"weapon": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Spiked Armor",
@@ -3097,6 +5937,10 @@
 				"TftYP-TSC",
 				"VEoR"
 			],
+			"reprintedAs": [
+				"Splint Armor|XPHB"
+			],
+			"edition": "classic",
 			"type": "HA",
 			"rarity": "none",
 			"weight": 60,
@@ -3110,6 +5954,26 @@
 			]
 		},
 		{
+			"name": "Splint Armor",
+			"source": "XPHB",
+			"page": 219,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"HotB"
+			],
+			"edition": "one",
+			"type": "HA|XPHB",
+			"rarity": "none",
+			"weight": 60,
+			"value": 20000,
+			"ac": 17,
+			"strength": "15",
+			"armor": true,
+			"stealth": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Staff",
 			"group": [
 				"Arcane Focus"
@@ -3118,6 +5982,10 @@
 			"page": 151,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Staff|XPHB"
+			],
+			"edition": "classic",
 			"type": "SCF",
 			"scfType": "arcane",
 			"rarity": "none",
@@ -3126,6 +5994,32 @@
 			"weaponCategory": "simple",
 			"property": [
 				"V"
+			],
+			"dmg1": "1d6",
+			"dmgType": "B",
+			"dmg2": "1d8",
+			"staff": true
+		},
+		{
+			"name": "Staff",
+			"group": [
+				"Arcane Focus"
+			],
+			"source": "XPHB",
+			"page": 224,
+			"srd52": true,
+			"edition": "one",
+			"type": "SCF|XPHB",
+			"scfType": "arcane",
+			"rarity": "none",
+			"weight": 4,
+			"value": 500,
+			"weaponCategory": "simple",
+			"property": [
+				"V"
+			],
+			"mastery": [
+				"Topple|XPHB"
 			],
 			"dmg1": "1d6",
 			"dmgType": "B",
@@ -3147,6 +6041,10 @@
 				"TftYP-TSC",
 				"ToA"
 			],
+			"reprintedAs": [
+				"Studded Leather Armor|XPHB"
+			],
+			"edition": "classic",
 			"type": "LA",
 			"rarity": "none",
 			"weight": 13,
@@ -3156,6 +6054,24 @@
 			"entries": [
 				"Made from tough but flexible leather, studded leather is reinforced with close-set rivets or spikes."
 			]
+		},
+		{
+			"name": "Studded Leather Armor",
+			"source": "XPHB",
+			"page": 219,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"HotB"
+			],
+			"edition": "one",
+			"type": "LA|XPHB",
+			"rarity": "none",
+			"weight": 13,
+			"value": 4500,
+			"ac": 12,
+			"armor": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Tantan",
@@ -3204,6 +6120,9 @@
 				"TTP",
 				"VEoR",
 				"WDMM"
+			],
+			"reprintedAs": [
+				"Tinker's Tools|XPHB"
 			],
 			"type": "AT",
 			"rarity": "none",
@@ -3268,6 +6187,46 @@
 			]
 		},
 		{
+			"name": "Tinker's Tools",
+			"source": "XPHB",
+			"page": 221,
+			"srd52": true,
+			"basicRules2024": true,
+			"type": "AT|XPHB",
+			"rarity": "none",
+			"weight": 10,
+			"value": 5000,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Dexterity"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Assemble a Tiny item composed of scrap, which falls apart in 1 minute ({@dc 20})"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Craft:",
+							"entries": [
+								"{@item Musket|XPHB}, {@item Pistol|XPHB}, {@item Bell|XPHB}, {@item Bullseye Lantern|XPHB}, {@item Flask|XPHB}, {@item Hooded Lantern|XPHB}, {@item Hunting Trap|XPHB}, {@item Lock|XPHB}, {@item Manacles|XPHB}, {@item Mirror|XPHB}, {@item Shovel|XPHB}, {@item Signal Whistle|XPHB}, {@item Tinderbox|XPHB}"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Tocken",
 			"source": "SCAG",
 			"page": 124,
@@ -3287,6 +6246,10 @@
 				"GoS",
 				"TTP"
 			],
+			"reprintedAs": [
+				"Trident|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 4,
@@ -3303,6 +6266,32 @@
 			"weapon": true
 		},
 		{
+			"name": "Trident",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 4,
+			"value": 500,
+			"weaponCategory": "martial",
+			"property": [
+				"T|XPHB",
+				"V|XPHB"
+			],
+			"mastery": [
+				"Topple|XPHB"
+			],
+			"range": "20/60",
+			"dmg1": "1d8",
+			"dmgType": "P",
+			"dmg2": "1d10",
+			"weapon": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Viol",
 			"source": "PHB",
 			"page": 154,
@@ -3312,10 +6301,51 @@
 				"ToA",
 				"TTP"
 			],
+			"reprintedAs": [
+				"Viol|XPHB"
+			],
+			"edition": "classic",
 			"type": "INS",
 			"rarity": "none",
 			"weight": 1,
 			"value": 3000
+		},
+		{
+			"name": "Viol",
+			"source": "XPHB",
+			"page": 221,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"HotB"
+			],
+			"edition": "one",
+			"type": "INS|XPHB",
+			"rarity": "none",
+			"weight": 1,
+			"value": 3000,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Charisma"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Play a known tune ({@dc 10}), or improvise a song ({@dc 15})"
+							]
+						}
+					]
+				}
+			]
 		},
 		{
 			"name": "Wand",
@@ -3329,7 +6359,26 @@
 			"referenceSources": [
 				"CM"
 			],
+			"reprintedAs": [
+				"Wand|XPHB"
+			],
+			"edition": "classic",
 			"type": "SCF",
+			"scfType": "arcane",
+			"rarity": "none",
+			"weight": 1,
+			"value": 1000
+		},
+		{
+			"name": "Wand",
+			"group": [
+				"Arcane Focus"
+			],
+			"source": "XPHB",
+			"page": 224,
+			"srd52": true,
+			"edition": "one",
+			"type": "SCF|XPHB",
 			"scfType": "arcane",
 			"rarity": "none",
 			"weight": 1,
@@ -3344,6 +6393,10 @@
 			"referenceSources": [
 				"CoS"
 			],
+			"reprintedAs": [
+				"War Pick|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 2,
@@ -3352,6 +6405,30 @@
 			"dmg1": "1d8",
 			"dmgType": "P",
 			"weapon": true
+		},
+		{
+			"name": "War Pick",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"value": 500,
+			"weaponCategory": "martial",
+			"property": [
+				"V|XPHB"
+			],
+			"mastery": [
+				"Sap|XPHB"
+			],
+			"dmg1": "1d8",
+			"dmgType": "P",
+			"dmg2": "1d10",
+			"weapon": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Wargong",
@@ -3375,6 +6452,10 @@
 				"TftYP-TFoF",
 				"US"
 			],
+			"reprintedAs": [
+				"Warhammer|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 2,
@@ -3390,6 +6471,31 @@
 			"weapon": true
 		},
 		{
+			"name": "Warhammer",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 5,
+			"value": 1500,
+			"weaponCategory": "martial",
+			"property": [
+				"V|XPHB"
+			],
+			"mastery": [
+				"Push|XPHB"
+			],
+			"dmg1": "1d8",
+			"dmgType": "B",
+			"dmg2": "1d10",
+			"hammer": true,
+			"weapon": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Weaver's Tools",
 			"source": "PHB",
 			"page": 154,
@@ -3400,6 +6506,9 @@
 					"source": "XGE",
 					"page": 85
 				}
+			],
+			"reprintedAs": [
+				"Weaver's Tools|XPHB"
 			],
 			"type": "AT",
 			"rarity": "none",
@@ -3471,11 +6580,58 @@
 			]
 		},
 		{
+			"name": "Weaver's Tools",
+			"source": "XPHB",
+			"page": 221,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"DrDe-TDoN"
+			],
+			"type": "AT|XPHB",
+			"rarity": "none",
+			"weight": 5,
+			"value": 100,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Dexterity"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Mend a tear in clothing ({@dc 10}), or sew a Tiny design ({@dc 10})"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Craft:",
+							"entries": [
+								"{@item Padded Armor|XPHB}, {@item Basket|XPHB}, {@item Bedroll|XPHB}, {@item Blanket|XPHB}, {@item Fine Clothes|XPHB}, {@item Net|XPHB}, {@item Robe|XPHB}, {@item Rope|XPHB}, {@item Sack|XPHB}, {@item String|XPHB}, {@item Tent|XPHB}, {@item Traveler's Clothes|XPHB}"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Whip",
 			"source": "PHB",
 			"page": 149,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Whip|XPHB"
+			],
+			"edition": "classic",
 			"type": "M",
 			"rarity": "none",
 			"weight": 3,
@@ -3488,6 +6644,30 @@
 			"dmg1": "1d4",
 			"dmgType": "S",
 			"weapon": true
+		},
+		{
+			"name": "Whip",
+			"source": "XPHB",
+			"page": 215,
+			"srd52": true,
+			"basicRules2024": true,
+			"edition": "one",
+			"type": "M|XPHB",
+			"rarity": "none",
+			"weight": 3,
+			"value": 200,
+			"weaponCategory": "martial",
+			"property": [
+				"F|XPHB",
+				"R|XPHB"
+			],
+			"mastery": [
+				"Slow|XPHB"
+			],
+			"dmg1": "1d4",
+			"dmgType": "S",
+			"weapon": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Woodcarver's Tools",
@@ -3505,6 +6685,9 @@
 				"IDRotF",
 				"RtG",
 				"VEoR"
+			],
+			"reprintedAs": [
+				"Woodcarver's Tools|XPHB"
 			],
 			"type": "AT",
 			"rarity": "none",
@@ -3572,6 +6755,49 @@
 			]
 		},
 		{
+			"name": "Woodcarver's Tools",
+			"source": "XPHB",
+			"page": 221,
+			"srd52": true,
+			"basicRules2024": true,
+			"referenceSources": [
+				"DrDe-TDoN"
+			],
+			"type": "AT|XPHB",
+			"rarity": "none",
+			"weight": 5,
+			"value": 100,
+			"entries": [
+				{
+					"type": "list",
+					"style": "list-hang-notitle",
+					"items": [
+						{
+							"type": "item",
+							"name": "Ability:",
+							"entries": [
+								"Dexterity"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Utilize:",
+							"entries": [
+								"Carve a pattern in wood ({@dc 10})"
+							]
+						},
+						{
+							"type": "item",
+							"name": "Craft:",
+							"entries": [
+								"{@item Club|XPHB}, {@item Greatclub|XPHB}, {@item Quarterstaff|XPHB}, Ranged weapons (except {@item Pistol|XPHB}, {@item Musket|XPHB}, and {@item Sling|XPHB}), {@item Arcane Focus|XPHB}, {@item Arrows (20)|XPHB|Arrows}, {@item Bolts (20)|XPHB|Bolts}, {@item Druidic Focus|XPHB}, {@item Ink Pen|XPHB}, {@item Needles (50)|XPHB|Needles}"
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"name": "Wooden Staff",
 			"group": [
 				"Druidic Focus"
@@ -3580,6 +6806,10 @@
 			"page": 151,
 			"srd": true,
 			"basicRules": true,
+			"reprintedAs": [
+				"Wooden Staff|XPHB"
+			],
+			"edition": "classic",
 			"type": "SCF",
 			"scfType": "druid",
 			"rarity": "none",
@@ -3595,9 +6825,49 @@
 			"staff": true
 		},
 		{
+			"name": "Wooden Staff",
+			"group": [
+				"Druidic Focus"
+			],
+			"source": "XPHB",
+			"page": 225,
+			"srd52": true,
+			"edition": "one",
+			"type": "SCF|XPHB",
+			"scfType": "druid",
+			"rarity": "none",
+			"weight": 4,
+			"value": 500,
+			"weaponCategory": "simple",
+			"property": [
+				"V"
+			],
+			"mastery": [
+				"Topple|XPHB"
+			],
+			"dmg1": "1d6",
+			"dmgType": "B",
+			"dmg2": "1d8",
+			"staff": true
+		},
+		{
+			"name": "Yarting",
+			"source": "FRHoF",
+			"page": 132,
+			"type": "INS|XPHB",
+			"rarity": "none",
+			"weight": 2,
+			"value": 4000,
+			"hasFluff": true,
+			"hasFluffImages": true
+		},
+		{
 			"name": "Yarting",
 			"source": "SCAG",
 			"page": 124,
+			"reprintedAs": [
+				"Yarting|FRHoF"
+			],
 			"type": "INS",
 			"rarity": "none",
 			"entries": [
@@ -3640,6 +6910,9 @@
 			"abbreviation": "2H",
 			"source": "PHB",
 			"page": 147,
+			"reprintedAs": [
+				"2H|XPHB"
+			],
 			"template": "{{prop_name_lower}}",
 			"entries": [
 				{
@@ -3652,9 +6925,28 @@
 			]
 		},
 		{
+			"abbreviation": "2H",
+			"source": "XPHB",
+			"page": 214,
+			"basicRules2024": true,
+			"template": "{{prop_name}}",
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Two-Handed",
+					"entries": [
+						"A Two-Handed weapon requires two hands when you attack with it."
+					]
+				}
+			]
+		},
+		{
 			"abbreviation": "A",
 			"source": "PHB",
 			"page": 146,
+			"reprintedAs": [
+				"A|XPHB"
+			],
 			"template": "{{prop_name_lower}} ({{item.range}}\u00A0ft.)",
 			"entries": [
 				{
@@ -3668,9 +6960,28 @@
 			]
 		},
 		{
+			"abbreviation": "A",
+			"source": "XPHB",
+			"page": 213,
+			"basicRules2024": true,
+			"template": "{{prop_name}} (Range {{item.range}}\u00A0ft.; {{item.ammoType}})",
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Ammunition",
+					"entries": [
+						"You can use a weapon that has the Ammunition property to make a ranged attack only if you have ammunition to fire from it. The type of ammunition required is specified with the weapon's range. Each attack expends one piece of ammunition. Drawing the ammunition is part of the attack (you need a free hand to load a one-handed weapon). After a fight, you can spend 1 minute to recover half the ammunition (round down) you used in the fight; the rest is lost."
+					]
+				}
+			]
+		},
+		{
 			"abbreviation": "AF",
 			"source": "DMG",
 			"page": 267,
+			"reprintedAs": [
+				"AF|XDMG"
+			],
 			"template": "{{prop_name_lower}} ({{item.range}}\u00A0ft.)",
 			"entries": [
 				{
@@ -3684,9 +6995,27 @@
 			]
 		},
 		{
+			"abbreviation": "AF",
+			"source": "XDMG",
+			"page": 72,
+			"template": "{{prop_name}} ({{item.range}}\u00A0ft.; {{item.ammoType}})",
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Ammunition",
+					"entries": [
+						"Firearm Bullets are destroyed upon use in a modern firearm. Futuristic firearms use Energy Cells that become depleted but could possibly be recharged with the proper equipment, at the GM's discretion."
+					]
+				}
+			]
+		},
+		{
 			"abbreviation": "BF",
 			"source": "DMG",
 			"page": 267,
+			"reprintedAs": [
+				"BF|XDMG"
+			],
 			"template": "{{prop_name_lower}}",
 			"entries": [
 				{
@@ -3699,9 +7028,42 @@
 			]
 		},
 		{
+			"abbreviation": "BF",
+			"source": "XDMG",
+			"page": 72,
+			"template": "{{prop_name}}",
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Burst Fire",
+					"entries": [
+						"As an action, you can expend 10 pieces of a Burst Fire weapon's ammunition to spray shots in a 10-foot {@variantrule Cube [Area of Effect]|XPHB|Cube} within the weapon's normal range. Each creature in that area must succeed on a {@dc 15} Dexterity saving throw or take damage. Roll the weapon's damage once, and apply it to each creature that failed the save."
+					]
+				}
+			]
+		},
+		{
+			"abbreviation": "Evo",
+			"source": "AU",
+			"page": 0,
+			"template": "Evolving Item",
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Evolving Item",
+					"entries": [
+						"{@note This item is an Evolving Item, see {@book Evolving Magic Items|AU|5|Evolving Magic Items} for more information.}"
+					]
+				}
+			]
+		},
+		{
 			"abbreviation": "F",
 			"source": "PHB",
 			"page": 147,
+			"reprintedAs": [
+				"F|XPHB"
+			],
 			"template": "{{prop_name_lower}}",
 			"entries": [
 				{
@@ -3714,9 +7076,28 @@
 			]
 		},
 		{
+			"abbreviation": "F",
+			"source": "XPHB",
+			"page": 213,
+			"basicRules2024": true,
+			"template": "{{prop_name}}",
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Finesse",
+					"entries": [
+						"When making an attack with a Finesse weapon, use your choice of your Strength or Dexterity modifier for the attack and damage rolls. You must use the same modifier for both rolls."
+					]
+				}
+			]
+		},
+		{
 			"abbreviation": "H",
 			"source": "PHB",
 			"page": 147,
+			"reprintedAs": [
+				"H|XPHB"
+			],
 			"template": "{{prop_name_lower}}",
 			"entries": [
 				{
@@ -3729,9 +7110,28 @@
 			]
 		},
 		{
+			"abbreviation": "H",
+			"source": "XPHB",
+			"page": 213,
+			"basicRules2024": true,
+			"template": "{{prop_name}}",
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Heavy",
+					"entries": [
+						"You have {@variantrule Disadvantage|XPHB} on attack rolls with a Heavy weapon if it's a Melee weapon and your Strength score isn't at least 13 or if it's a Ranged weapon and your Dexterity score isn't at least 13."
+					]
+				}
+			]
+		},
+		{
 			"abbreviation": "L",
 			"source": "PHB",
 			"page": 147,
+			"reprintedAs": [
+				"L|XPHB"
+			],
 			"template": "{{prop_name_lower}}",
 			"entries": [
 				{
@@ -3744,9 +7144,28 @@
 			]
 		},
 		{
+			"abbreviation": "L",
+			"source": "XPHB",
+			"page": 213,
+			"basicRules2024": true,
+			"template": "{{prop_name}}",
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Light",
+					"entries": [
+						"When you take the {@action Attack|XPHB} action on your turn and attack with a Light weapon, you can make one extra attack as a {@variantrule Bonus Action|XPHB} later on the same turn. That extra attack must be made with a different Light weapon, and you don't add your ability modifier to the extra attack's damage unless that modifier is negative. For example, you can attack with a {@item Shortsword|XPHB} in one hand and a {@item Dagger|XPHB} in the other using the {@action Attack|XPHB} action and a {@variantrule Bonus Action|XPHB}, but you don't add your Strength or Dexterity modifier to the damage roll of the {@variantrule Bonus Action|XPHB} unless that modifier is negative."
+					]
+				}
+			]
+		},
+		{
 			"abbreviation": "LD",
 			"source": "PHB",
 			"page": 147,
+			"reprintedAs": [
+				"LD|XPHB"
+			],
 			"template": "{{prop_name_lower}}",
 			"entries": [
 				{
@@ -3759,9 +7178,28 @@
 			]
 		},
 		{
+			"abbreviation": "LD",
+			"source": "XPHB",
+			"page": 214,
+			"basicRules2024": true,
+			"template": "{{prop_name}}",
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Loading",
+					"entries": [
+						"You can fire only one piece of ammunition from a Loading weapon when you use an action, a {@variantrule Bonus Action|XPHB}, or a {@variantrule Reaction|XPHB} to fire it, regardless of the number of attacks you can normally make."
+					]
+				}
+			]
+		},
+		{
 			"abbreviation": "R",
 			"source": "PHB",
 			"page": 147,
+			"reprintedAs": [
+				"R|XPHB"
+			],
 			"template": "{{prop_name_lower}}",
 			"entries": [
 				{
@@ -3774,9 +7212,28 @@
 			]
 		},
 		{
+			"abbreviation": "R",
+			"source": "XPHB",
+			"page": 214,
+			"basicRules2024": true,
+			"template": "{{prop_name}}",
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Reach",
+					"entries": [
+						"A Reach weapon adds 5 feet to your reach when you attack with it, as well as when determining your reach for {@action Opportunity Attack|XPHB|Opportunity Attacks} with it."
+					]
+				}
+			]
+		},
+		{
 			"abbreviation": "RLD",
 			"source": "DMG",
 			"page": 267,
+			"reprintedAs": [
+				"RLD|XDMG"
+			],
 			"template": "{{prop_name_lower}} ({{item.reload}} shots)",
 			"entries": [
 				{
@@ -3784,6 +7241,21 @@
 					"name": "Reload",
 					"entries": [
 						"A limited number of shots can be made with a weapon that has the reload property. A character must then reload it using an action or a bonus action (the character's choice)."
+					]
+				}
+			]
+		},
+		{
+			"abbreviation": "RLD",
+			"source": "XDMG",
+			"page": 72,
+			"template": "{{prop_name}} ({{item.reload}} shots)",
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Reload",
+					"entries": [
+						"You can make a limited number of shots with a Reload weapon. You must then reload the weapon as an action or a {@variantrule Bonus Action|XPHB}."
 					]
 				}
 			]
@@ -3799,6 +7271,9 @@
 			"abbreviation": "T",
 			"source": "PHB",
 			"page": 147,
+			"reprintedAs": [
+				"T|XPHB"
+			],
 			"template": "{{prop_name_lower}} ({{item.range}}\u00A0ft.)",
 			"entries": [
 				{
@@ -3811,9 +7286,28 @@
 			]
 		},
 		{
+			"abbreviation": "T",
+			"source": "XPHB",
+			"page": 214,
+			"basicRules2024": true,
+			"template": "{{prop_name}} ({{item.range}}\u00A0ft.)",
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Thrown",
+					"entries": [
+						"If a weapon has the Thrown property, you can throw the weapon to make a ranged attack, and you can draw that weapon as part of the attack. If the weapon is a Melee weapon, use the same ability modifier for the attack and damage rolls that you use for a melee attack with that weapon."
+					]
+				}
+			]
+		},
+		{
 			"abbreviation": "V",
 			"source": "PHB",
 			"page": 147,
+			"reprintedAs": [
+				"V|XPHB"
+			],
 			"template": "{{prop_name_lower}} ({{item.dmg2}})",
 			"entries": [
 				{
@@ -3821,6 +7315,22 @@
 					"name": "Versatile",
 					"entries": [
 						"This weapon can be used with one or two hands. A damage value in parentheses appears with the property\u2014the damage when the weapon is used with two hands to make a melee attack."
+					]
+				}
+			]
+		},
+		{
+			"abbreviation": "V",
+			"source": "XPHB",
+			"page": 214,
+			"basicRules2024": true,
+			"template": "{{prop_name}} ({{item.dmg2}})",
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Versatile",
+					"entries": [
+						"A Versatile weapon can be used with one or two hands. A damage value in parentheses appears with the property. The weapon deals that damage when used with two hands to make a melee attack."
 					]
 				}
 			]
@@ -3853,40 +7363,129 @@
 			"name": "Treasure (Art Object)",
 			"abbreviation": "$A",
 			"source": "DMG",
-			"page": 133
+			"page": 133,
+			"reprintedAs": [
+				"$A|XDMG"
+			]
+		},
+		{
+			"name": "Treasure (Art Object)",
+			"abbreviation": "$A",
+			"source": "XDMG",
+			"page": 215,
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Treasure (Art Object)",
+					"entries": [
+						"Idols cast of solid gold, necklaces studded with precious stones, paintings of ancient kings, bejeweled dishes\u2014art objects include all these and more."
+					]
+				}
+			]
 		},
 		{
 			"name": "Treasure (Coinage)",
 			"abbreviation": "$C",
 			"source": "PHB",
-			"page": 143
+			"page": 143,
+			"reprintedAs": [
+				"$C|XPHB"
+			]
+		},
+		{
+			"name": "Treasure (Coinage)",
+			"abbreviation": "$C",
+			"source": "XPHB",
+			"page": 213,
+			"basicRules2024": true,
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Treasure (Coinage)",
+					"entries": [
+						"Characters often find coins on their adventures and can spend those coins in shops, inns, and other businesses. Coins come in different denominations based on the relative worth of their material. The Coin Values table lists coins and how much they're worth relative to the Gold Piece, which is the game's main coin. For example, 100 Copper Pieces are worth 1 Gold Piece.",
+						"A coin weighs about a third of an ounce, so fifty coins weigh a pound."
+					]
+				}
+			]
 		},
 		{
 			"name": "Treasure (Gemstone)",
 			"abbreviation": "$G",
 			"source": "DMG",
-			"page": 133
+			"page": 133,
+			"reprintedAs": [
+				"$G|XDMG"
+			]
+		},
+		{
+			"name": "Treasure (Gemstone)",
+			"abbreviation": "$G",
+			"source": "XDMG",
+			"page": 214,
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Treasure (Gemstone)",
+					"entries": [
+						"Gemstones are small, lightweight, and easily secured compared to their same value in coins."
+					]
+				}
+			]
 		},
 		{
 			"name": "Ammunition",
 			"abbreviation": "A",
 			"source": "PHB",
-			"page": 148
+			"page": 148,
+			"reprintedAs": [
+				"A|XPHB"
+			]
+		},
+		{
+			"name": "Ammunition",
+			"abbreviation": "A",
+			"source": "XPHB",
+			"page": 222,
+			"basicRules2024": true
 		},
 		{
 			"name": "Ammunition",
 			"abbreviation": "AF",
 			"source": "DMG",
-			"page": 267
+			"page": 267,
+			"reprintedAs": [
+				"AF|XDMG"
+			]
+		},
+		{
+			"name": "Ammunition",
+			"abbreviation": "AF",
+			"source": "XDMG",
+			"page": 72
 		},
 		{
 			"name": "Vehicle (Air)",
 			"abbreviation": "AIR",
 			"source": "DMG",
 			"page": 119,
+			"reprintedAs": [
+				"AIR|XPHB"
+			],
 			"_copy": {
 				"abbreviation": "SHP",
 				"source": "DMG"
+			}
+		},
+		{
+			"name": "Vehicle (Air)",
+			"abbreviation": "AIR",
+			"source": "XPHB",
+			"page": 230,
+			"basicRules2024": true,
+			"_copy": {
+				"abbreviation": "SHP",
+				"source": "XPHB"
 			}
 		},
 		{
@@ -3894,6 +7493,9 @@
 			"abbreviation": "AT",
 			"source": "PHB",
 			"page": 154,
+			"reprintedAs": [
+				"AT|XPHB"
+			],
 			"entries": [
 				{
 					"type": "entries",
@@ -3905,28 +7507,77 @@
 			]
 		},
 		{
+			"name": "Artisan's Tools",
+			"abbreviation": "AT",
+			"source": "XPHB",
+			"page": 220,
+			"basicRules2024": true,
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Artisan's Tool",
+					"entries": [
+						"Artisan's Tools are each focused on crafting items and pursuing a trade. Each type of Artisan's Tools tools requires a separate proficiency.",
+						"If you have proficiency with a tool, add your {@variantrule Proficiency|XPHB|Proficiency Bonus} to any ability check you make that uses the tool. If you have proficiency in a skill that's used with that check, you have {@variantrule Advantage|XPHB} on the check too."
+					]
+				}
+			]
+		},
+		{
 			"name": "Explosive",
 			"abbreviation": "EXP",
 			"source": "DMG",
-			"page": 267
+			"page": 267,
+			"reprintedAs": [
+				"EXP|XDMG"
+			]
+		},
+		{
+			"name": "Explosive",
+			"abbreviation": "EXP",
+			"source": "XDMG",
+			"page": 72
 		},
 		{
 			"name": "Food and Drink",
 			"abbreviation": "FD",
 			"source": "PHB",
-			"page": 158
+			"page": 158,
+			"reprintedAs": [
+				"FD|XPHB"
+			]
+		},
+		{
+			"name": "Food and Drink",
+			"abbreviation": "FD",
+			"source": "XPHB",
+			"page": 231,
+			"basicRules2024": true
 		},
 		{
 			"name": "Adventuring Gear",
 			"abbreviation": "G",
 			"source": "PHB",
-			"page": 148
+			"page": 148,
+			"reprintedAs": [
+				"G|XPHB"
+			]
+		},
+		{
+			"name": "Adventuring Gear",
+			"abbreviation": "G",
+			"source": "XPHB",
+			"page": 222,
+			"basicRules2024": true
 		},
 		{
 			"name": "Gaming Set",
 			"abbreviation": "GS",
 			"source": "PHB",
 			"page": 154,
+			"reprintedAs": [
+				"GS|XPHB"
+			],
 			"entries": [
 				{
 					"type": "entries",
@@ -3938,22 +7589,57 @@
 			]
 		},
 		{
+			"name": "Gaming Set",
+			"abbreviation": "GS",
+			"source": "XPHB",
+			"page": 221,
+			"basicRules2024": true,
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Tool (Gaming Set)",
+					"entries": [
+						"If you have proficiency with a tool, add your {@variantrule Proficiency|XPHB|Proficiency Bonus} to any ability check you make that uses the tool. If you have proficiency in a skill that's used with that check, you have {@variantrule Advantage|XPHB} on the check too."
+					]
+				}
+			]
+		},
+		{
 			"name": "Generic Variant",
 			"abbreviation": "GV",
 			"source": "DMG",
 			"page": 135
 		},
 		{
+			"name": "Generic Variant",
+			"abbreviation": "GV",
+			"source": "XDMG",
+			"page": 216
+		},
+		{
 			"name": "Heavy Armor",
 			"abbreviation": "HA",
 			"source": "PHB",
-			"page": 145
+			"page": 145,
+			"reprintedAs": [
+				"HA|XPHB"
+			]
+		},
+		{
+			"name": "Heavy Armor",
+			"abbreviation": "HA",
+			"source": "XPHB",
+			"page": 219,
+			"basicRules2024": true
 		},
 		{
 			"name": "Instrument",
 			"abbreviation": "INS",
 			"source": "PHB",
 			"page": 154,
+			"reprintedAs": [
+				"INS|XPHB"
+			],
 			"entries": [
 				{
 					"type": "entries",
@@ -3965,28 +7651,84 @@
 			]
 		},
 		{
+			"name": "Instrument",
+			"abbreviation": "INS",
+			"source": "XPHB",
+			"page": 221,
+			"basicRules2024": true,
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Tool (Musical Instrument)",
+					"entries": [
+						"If you have proficiency with a tool, add your {@variantrule Proficiency|XPHB|Proficiency Bonus} to any ability check you make that uses the tool. If you have proficiency in a skill that's used with that check, you have {@variantrule Advantage|XPHB} on the check too."
+					]
+				}
+			]
+		},
+		{
 			"name": "Light Armor",
 			"abbreviation": "LA",
 			"source": "PHB",
-			"page": 144
+			"page": 144,
+			"reprintedAs": [
+				"LA|XPHB"
+			]
+		},
+		{
+			"name": "Light Armor",
+			"abbreviation": "LA",
+			"source": "XPHB",
+			"page": 219,
+			"basicRules2024": true
 		},
 		{
 			"name": "Melee Weapon",
 			"abbreviation": "M",
 			"source": "PHB",
-			"page": 146
+			"page": 146,
+			"reprintedAs": [
+				"M|XPHB"
+			]
+		},
+		{
+			"name": "Melee Weapon",
+			"abbreviation": "M",
+			"source": "XPHB",
+			"page": 213,
+			"basicRules2024": true
 		},
 		{
 			"name": "Medium Armor",
 			"abbreviation": "MA",
 			"source": "PHB",
-			"page": 144
+			"page": 144,
+			"reprintedAs": [
+				"MA|XPHB"
+			]
+		},
+		{
+			"name": "Medium Armor",
+			"abbreviation": "MA",
+			"source": "XPHB",
+			"page": 219,
+			"basicRules2024": true
 		},
 		{
 			"name": "Mount",
 			"abbreviation": "MNT",
 			"source": "PHB",
-			"page": 155
+			"page": 155,
+			"reprintedAs": [
+				"MNT|XPHB"
+			]
+		},
+		{
+			"name": "Mount",
+			"abbreviation": "MNT",
+			"source": "XPHB",
+			"page": 230,
+			"basicRules2024": true
 		},
 		{
 			"name": "Other",
@@ -3995,16 +7737,35 @@
 			"page": 143
 		},
 		{
+			"name": "Other",
+			"abbreviation": "OTH",
+			"source": "XPHB",
+			"page": 213
+		},
+		{
 			"name": "Potion",
 			"abbreviation": "P",
 			"source": "PHB",
-			"page": 148
+			"page": 148,
+			"reprintedAs": [
+				"P|XPHB"
+			]
+		},
+		{
+			"name": "Potion",
+			"abbreviation": "P",
+			"source": "XPHB",
+			"page": 222,
+			"basicRules2024": true
 		},
 		{
 			"name": "Ranged Weapon",
 			"abbreviation": "R",
 			"source": "PHB",
 			"page": 146,
+			"reprintedAs": [
+				"R|XPHB"
+			],
 			"entries": [
 				{
 					"type": "entries",
@@ -4016,40 +7777,107 @@
 			]
 		},
 		{
+			"name": "Ranged Weapon",
+			"abbreviation": "R",
+			"source": "XPHB",
+			"page": 214,
+			"basicRules2024": true,
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Range",
+					"entries": [
+						"A Range weapon has a range in parentheses after the Ammunition or Thrown property. The range lists two numbers. The first is the weapon's normal range in feet, and the second is the weapon's long range. When attacking a target beyond normal range, you have {@variantrule Disadvantage|XPHB} on the attack roll. You can't attack a target beyond the long range."
+					]
+				}
+			]
+		},
+		{
 			"name": "Rod",
 			"abbreviation": "RD",
 			"source": "DMG",
-			"page": 139
+			"page": 139,
+			"reprintedAs": [
+				"RD|XPHB"
+			]
+		},
+		{
+			"name": "Rod",
+			"abbreviation": "RD",
+			"source": "XDMG",
+			"page": 216
 		},
 		{
 			"name": "Ring",
 			"abbreviation": "RG",
 			"source": "DMG",
-			"page": 139
+			"page": 139,
+			"reprintedAs": [
+				"RG|XPHB"
+			]
+		},
+		{
+			"name": "Ring",
+			"abbreviation": "RG",
+			"source": "XDMG",
+			"page": 216
 		},
 		{
 			"name": "Shield",
 			"abbreviation": "S",
 			"source": "PHB",
-			"page": 144
+			"page": 144,
+			"reprintedAs": [
+				"S|XPHB"
+			]
+		},
+		{
+			"name": "Shield",
+			"abbreviation": "S",
+			"source": "XPHB",
+			"page": 219,
+			"basicRules2024": true
 		},
 		{
 			"name": "Scroll",
 			"abbreviation": "SC",
 			"source": "DMG",
-			"page": 139
+			"page": 139,
+			"reprintedAs": [
+				"SC|XPHB"
+			]
+		},
+		{
+			"name": "Scroll",
+			"abbreviation": "SC",
+			"source": "XPHB",
+			"page": 222,
+			"basicRules2024": true
 		},
 		{
 			"name": "Spellcasting Focus",
 			"abbreviation": "SCF",
 			"source": "PHB",
-			"page": 148
+			"page": 148,
+			"reprintedAs": [
+				"SCF|XPHB"
+			]
+		},
+		{
+			"name": "Spellcasting Focus",
+			"abbreviation": "SCF",
+			"source": "XPHB",
+			"page": 222,
+			"basicRules2024": true
 		},
 		{
 			"name": "Vehicle (Water)",
 			"abbreviation": "SHP",
 			"source": "DMG",
 			"page": 119,
+			"reprintedAs": [
+				"SHP|XPHB"
+			],
 			"entries": [
 				{
 					"type": "entries",
@@ -4092,6 +7920,50 @@
 			]
 		},
 		{
+			"name": "Vehicle (Water)",
+			"abbreviation": "SHP",
+			"source": "XPHB",
+			"page": 230,
+			"basicRules2024": true,
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Speed",
+					"entries": [
+						"A ship sailing against a strong wind moves at half speed. In a dead calm (no wind), waterborne ships can't move under sail and must be rowed. Keelboats and Rowboats are used on lakes and rivers. If going downstream, add the speed of the current (typically 3 miles per hour) to the speed of the vehicle. These vehicles can't be rowed against any significant current, but they can be pulled upstream by draft animals on the shores. A Rowboat can be carried and weighs 100 pounds."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Crew",
+					"entries": [
+						"A ship larger than a Keelboat or Rowboat needs a crew of skilled hirelings (see \"{@book Services|XPHB|6|Services}\") to function. The minimum number of skilled hirelings needed to crew a ship depends on the type of ship."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Passengers",
+					"entries": [
+						"The number of Small and Medium passengers the ship can accommodate using hammocks. A ship outfitted with private accommodations can carry one-fifth as many passengers. A passenger usually pays 5 SP per day for a hammock, but prices can vary from ship to ship. A small private cabin usually costs 2 GP per day."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Damage Threshold",
+					"entries": [
+						"See the {@variantrule Damage Threshold|XPHB|rules glossary}."
+					]
+				},
+				{
+					"type": "entries",
+					"name": "Ship Repair",
+					"entries": [
+						"Repairs to a damaged ship can be made while the vessel is berthed. Repairing 1 {@variantrule Hit Points|XPHB|Hit Point} of damage requires 1 day and costs 20 GP for materials and labor. If the repairs are made in a location where supplies and skilled labor are abundant, such as a city shipyard, the repair time and cost are halved."
+					]
+				}
+			]
+		},
+		{
 			"name": "Vehicle (Space)",
 			"abbreviation": "SPC",
 			"source": "AAG",
@@ -4101,19 +7973,66 @@
 			"name": "Tool",
 			"abbreviation": "T",
 			"source": "PHB",
-			"page": 154
+			"page": 154,
+			"reprintedAs": [
+				"T|XPHB"
+			]
+		},
+		{
+			"name": "Tool",
+			"abbreviation": "T",
+			"source": "XPHB",
+			"page": 220,
+			"basicRules2024": true,
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Tool",
+					"entries": [
+						"If you have proficiency with a tool, add your {@variantrule Proficiency|XPHB|Proficiency Bonus} to any ability check you make that uses the tool. If you have proficiency in a skill that's used with that check, you have {@variantrule Advantage|XPHB} on the check too."
+					]
+				}
+			]
 		},
 		{
 			"name": "Tack and Harness",
 			"abbreviation": "TAH",
 			"source": "PHB",
-			"page": 155
+			"page": 155,
+			"reprintedAs": [
+				"TAH|XPHB"
+			]
+		},
+		{
+			"name": "Tack and Harness",
+			"abbreviation": "TAH",
+			"source": "XPHB",
+			"page": 230,
+			"basicRules2024": true
+		},
+		{
+			"name": "Trade Bar",
+			"abbreviation": "TB",
+			"source": "XDMG",
+			"page": 213,
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Trade Bar",
+					"entries": [
+						"Because large numbers of coins can be difficult to transport and account for, many merchants prefer to use trade bars\u2014ingots of precious metals and alloys (usually silver). These bars are valued by weight."
+					]
+				}
+			]
 		},
 		{
 			"name": "Trade Good",
 			"abbreviation": "TG",
 			"source": "PHB",
 			"page": 146,
+			"reprintedAs": [
+				"TG|XDMG"
+			],
 			"entries": [
 				{
 					"type": "entries",
@@ -4126,16 +8045,50 @@
 			]
 		},
 		{
+			"name": "Trade Good",
+			"abbreviation": "TG",
+			"source": "XDMG",
+			"page": 213,
+			"entries": [
+				{
+					"type": "entries",
+					"name": "Trade Good",
+					"entries": [
+						"Merchants commonly exchange trade goods without using currency."
+					]
+				}
+			]
+		},
+		{
 			"name": "Vehicle (Land)",
 			"abbreviation": "VEH",
 			"source": "PHB",
-			"page": 155
+			"page": 155,
+			"reprintedAs": [
+				"VEH|XPHB"
+			]
+		},
+		{
+			"name": "Vehicle (Land)",
+			"abbreviation": "VEH",
+			"source": "XPHB",
+			"page": 230,
+			"basicRules2024": true
 		},
 		{
 			"name": "Wand",
 			"abbreviation": "WD",
 			"source": "DMG",
-			"page": 139
+			"page": 139,
+			"reprintedAs": [
+				"WD|XPHB"
+			]
+		},
+		{
+			"name": "Wand",
+			"abbreviation": "WD",
+			"source": "XDMG",
+			"page": 216
 		}
 	],
 	"itemTypeAdditionalEntries": [
@@ -4287,12 +8240,28 @@
 			]
 		},
 		{
+			"name": "Armor of Resistance",
+			"source": "XDMG",
+			"entriesTemplate": [
+				"You have {@variantrule Resistance|XPHB} to {{getFullImmRes item.resist}} damage while you wear this armor."
+			]
+		},
+		{
 			"name": "Chromatic Rose",
 			"source": "WBtW",
 			"entriesTemplate": [
 				"While this rose is held, it {{item.detail1}} as a harmless visual effect.",
 				"While holding the rose by its stem, you gain resistance to {{item.resist}} damage. If you would take more than 10 {{item.resist}} damage from a single source (after applying the resistance), the rose disintegrates, and you take no damage instead.",
 				"As an action, you can blow the petals from the rose to produce a 20-foot cone of {{item.resist}}. Each creature in the cone must make a {@dc 15} Constitution saving throw, taking {@damage 3d10} {{item.resist}} damage on a failed save, or half as much damage on a successful one. Using this property destroys the rose."
+			]
+		},
+		{
+			"name": "Dragon Scale Mail",
+			"source": "XDMG",
+			"entriesTemplate": [
+				"Dragon Scale Mail is made of the scales of one kind of dragon. Sometimes dragons collect their cast-off scales and gift them. Other times, hunters carefully preserve the hide of a dead dragon. In either case, Dragon Scale Mail is highly valued.",
+				"While wearing this armor, you gain a +1 bonus to {@variantrule Armor Class|XPHB}, you have {@variantrule Advantage|XPHB} on saving throws against the breath weapons of Dragons, and you have {@variantrule Resistance|XPHB} to {{getFullImmRes item.resist}} damage.",
+				"Additionally, you can focus your senses as a {@action Magic|XPHB} action to discern the distance and direction to the closest {{item.detail1}} dragon within 30 miles of yourself. This action can't be used again until the next dawn."
 			]
 		},
 		{
@@ -4303,6 +8272,23 @@
 			]
 		},
 		{
+			"name": "Grenade",
+			"source": "XDMG",
+			"entriesTemplate": [
+				"As an action, you can either throw a grenade at a point up to 60 feet away or use a Grenade Launcher to propel the grenade to a point up to 1,000 feet away. The grenade explodes at that point, creating a particular effect in a 20-foot-radius {@variantrule Sphere [Area of Effect]|XPHB|Sphere}."
+			]
+		},
+		{
+			"name": "Ioun Stone",
+			"source": "XDMG",
+			"entriesTemplate": [
+				"Roughly marble sized, {@i Ioun Stones} are named after Ioun, a god of knowledge and prophecy revered on some worlds. Many types of {@i Ioun Stones} exist, each type a distinct combination of shape and color.",
+				"When you take a {@action Magic|XPHB} action to toss an {@i Ioun Stone} into the air, the stone orbits your head at a distance of {@dice 1d3} feet, conferring its benefit to you while doing so. You can have up to three {@i Ioun Stones} orbiting your head at the same time.",
+				"Each {@i Ioun Stone} orbiting your head is considered to be an object you are wearing. The orbiting stone avoids contact with other creatures and objects, adjusting its orbit to avoid collisions and thwarting all attempts by other creatures to attack or snatch it.",
+				"As a {@action Utilize|XPHB} action, you can seize and stow any number of {@i Ioun Stones} orbiting your head. If your {@variantrule Attunement|XPHB} to an Ioun Stone ends while it's orbiting your head, the stone falls as though you had dropped it."
+			]
+		},
+		{
 			"name": "Potion of Resistance",
 			"source": "DMG",
 			"entriesTemplate": [
@@ -4310,10 +8296,122 @@
 			]
 		},
 		{
+			"name": "Potion of Resistance",
+			"source": "XDMG",
+			"entriesTemplate": [
+				"When you drink this potion, you have {@variantrule Resistance|XPHB} to {{getFullImmRes item.resist}} damage for 1 hour."
+			]
+		},
+		{
+			"name": "Powered Vehicles",
+			"source": "WoW",
+			"entriesTemplate": [
+				"Characters traveling in this vehicle use the vehicle's speed in miles per hour to determine their rate of travel, and they don't choose a travel pace.",
+				"These vehicles require Fuel, which weighs 10 pounds and costs 1 GP for each 8 hours of travel. (Characters can use the {@book alchemy|WoW|3|Alchemy} profession to craft Fuel.)"
+			]
+		},
+		{
 			"name": "Ring of Resistance",
 			"source": "DMG",
 			"entriesTemplate": [
 				"You have resistance to {{item.resist}} damage while wearing this ring. The ring is set with {{item.detail1}}."
+			]
+		},
+		{
+			"name": "Ring of Resistance",
+			"source": "XDMG",
+			"entriesTemplate": [
+				"You have {@variantrule Resistance|XPHB} to {{getFullImmRes item.resist}} damage while wearing this ring. The ring is set with {{item.detail1}}."
+			]
+		},
+		{
+			"name": "Scroll of Protection",
+			"source": "XDMG",
+			"entriesTemplate": [
+				"Using a {@action Magic|XPHB} action to read the scroll creates a 5-foot {@variantrule Emanation [Area of Effect]|XPHB|Emanation} originating from you. For 5 minutes, {{item.detail2}} can't enter or affect anything in the area. However, if you move in such a way that an {{item.detail1}} would be inside the area, the effect ends.",
+				"As a {@action Magic|XPHB} action, a creature within 5 feet of the {@variantrule Emanation [Area of Effect]|XPHB|Emanation} can attempt to overcome it, which forces the creature to make a {@dc 15} Charisma saving throw. On a successful save, the creature ceases to be affected by the {@variantrule Emanation [Area of Effect]|XPHB|Emanation}."
+			]
+		}
+	],
+	"itemMastery": [
+		{
+			"name": "Cleave",
+			"source": "XPHB",
+			"page": 214,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"If you hit a creature with a melee attack roll using this weapon, you can make a melee attack roll with the weapon against a second creature within 5 feet of the first that is also within your reach. On a hit, the second creature takes the weapon's damage, but don't add your ability modifier to that damage unless that modifier is negative. You can make this extra attack only once per turn."
+			]
+		},
+		{
+			"name": "Graze",
+			"source": "XPHB",
+			"page": 214,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"If your attack roll with this weapon misses a creature, you can deal damage to that creature equal to the ability modifier you used to make the attack roll. This damage is the same type dealt by the weapon, and the damage can be increased only by increasing the ability modifier."
+			]
+		},
+		{
+			"name": "Nick",
+			"source": "XPHB",
+			"page": 214,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"When you make the extra attack of the Light property, you can make it as part of the {@action Attack|XPHB} action instead of as a {@variantrule Bonus Action|XPHB}. You can make this extra attack only once per turn."
+			]
+		},
+		{
+			"name": "Push",
+			"source": "XPHB",
+			"page": 214,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"If you hit a creature with this weapon, you can push the creature up to 10 feet straight away from yourself if it is Large or smaller."
+			]
+		},
+		{
+			"name": "Sap",
+			"source": "XPHB",
+			"page": 214,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"If you hit a creature with this weapon, that creature has {@variantrule Disadvantage|XPHB} on its next attack roll before the start of your next turn."
+			]
+		},
+		{
+			"name": "Slow",
+			"source": "XPHB",
+			"page": 214,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"If you hit a creature with this weapon and deal damage to it, you can reduce its {@variantrule Speed|XPHB} by 10 feet until the start of your next turn. If the creature is hit more than once by weapons that have this property, the {@variantrule Speed|XPHB} reduction doesn't exceed 10 feet."
+			]
+		},
+		{
+			"name": "Topple",
+			"source": "XPHB",
+			"page": 214,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"If you hit a creature with this weapon, you can force the creature to make a Constitution saving throw ({@dc 8} plus the ability modifier used to make the attack roll and your {@variantrule Proficiency|XPHB|Proficiency Bonus}). On a failed save, the creature has the {@condition Prone|XPHB} condition."
+			]
+		},
+		{
+			"name": "Vex",
+			"source": "XPHB",
+			"page": 214,
+			"srd52": true,
+			"basicRules2024": true,
+			"entries": [
+				"If you hit a creature with this weapon and deal damage to the creature, you have {@variantrule Advantage|XPHB} on your next attack roll against that creature before the end of your next turn."
 			]
 		}
 	]

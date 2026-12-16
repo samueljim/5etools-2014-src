@@ -117,6 +117,343 @@
 			"migrationVersion": 3
 		},
 		{
+			"name": "Apotheosis",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "apotheosis"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "apotheosis",
+					"name": "Apotheosis Benefits",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.fly",
+							"value": 90,
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "bludgeoning",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "piercing",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "radiant",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "slashing",
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Arcane Gate",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "wall",
+							"size": "10",
+							"count": "2",
+							"width": "5",
+							"height": "5"
+						},
+						"affects": {
+							"count": "2",
+							"type": "space",
+							"special": "Large, unoccupied spaces"
+						}
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Arcane Pulse",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"force"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "arcanePulse"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "arcanePulse",
+					"name": "Reduce Speed -10 Ft.",
+					"duration": {
+						"units": "seconds",
+						"expiry": "sourceEnd"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.walk",
+							"value": -10,
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Arcane Vigor",
+			"source": "XPHB",
+			"activities": [
+				{
+					"name": "Cast",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"roll": {
+						"formula": "@attributes.hd.largest",
+						"name": "Roll Largest Hit Die"
+					}
+				},
+				{
+					"name": "Expend d6 Hit Dice",
+					"type": "heal",
+					"activation": {
+						"type": ""
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "hitDice",
+								"value": "2",
+								"target": "d6",
+								"scaling": {
+									"mode": "amount",
+									"formula": "1"
+								}
+							}
+						]
+					},
+					"healing": {
+						"number": 2,
+						"denomination": "6",
+						"bonus": "@mod",
+						"types": [
+							"healing"
+						],
+						"custom": {
+							"formula": "2d@attributes.hd.largestFace + @mod"
+						},
+						"scaling": {
+							"mode": "whole",
+							"number": 1
+						}
+					}
+				},
+				{
+					"name": "Expend d8 Hit Dice",
+					"type": "heal",
+					"activation": {
+						"type": ""
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "hitDice",
+								"value": "2",
+								"target": "d8",
+								"scaling": {
+									"mode": "amount",
+									"formula": "1"
+								}
+							}
+						]
+					},
+					"healing": {
+						"number": 2,
+						"denomination": "8",
+						"bonus": "@mod",
+						"types": [
+							"healing"
+						],
+						"custom": {
+							"formula": "2d@attributes.hd.largestFace + @mod"
+						},
+						"scaling": {
+							"mode": "whole",
+							"number": 1
+						}
+					}
+				},
+				{
+					"name": "Expend d10 Hit Dice",
+					"type": "heal",
+					"activation": {
+						"type": ""
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "hitDice",
+								"value": "2",
+								"target": "d10",
+								"scaling": {
+									"mode": "amount",
+									"formula": "1"
+								}
+							}
+						]
+					},
+					"healing": {
+						"number": 2,
+						"denomination": "10",
+						"bonus": "@mod",
+						"types": [
+							"healing"
+						],
+						"custom": {
+							"formula": "2d@attributes.hd.largestFace + @mod"
+						},
+						"scaling": {
+							"mode": "whole",
+							"number": 1
+						}
+					}
+				},
+				{
+					"name": "Expend d12 Hit Dice",
+					"type": "heal",
+					"activation": {
+						"type": ""
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "hitDice",
+								"value": "2",
+								"target": "d12",
+								"scaling": {
+									"mode": "amount",
+									"formula": "1"
+								}
+							}
+						]
+					},
+					"healing": {
+						"number": 2,
+						"denomination": "12",
+						"bonus": "@mod",
+						"types": [
+							"healing"
+						],
+						"custom": {
+							"formula": "2d@attributes.hd.largestFace + @mod"
+						},
+						"scaling": {
+							"mode": "whole",
+							"number": 1
+						}
+					}
+				},
+				{
+					"name": "Expend d12 Hit Dice",
+					"type": "heal",
+					"activation": {
+						"type": ""
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "hitDice",
+								"value": "2",
+								"target": "d12",
+								"scaling": {
+									"mode": "amount",
+									"formula": "1"
+								}
+							}
+						]
+					},
+					"healing": {
+						"number": 2,
+						"denomination": 12,
+						"bonus": "@mod",
+						"types": [
+							"healing"
+						],
+						"custom": {
+							"formula": "2d@attributes.hd.largestFace + @mod"
+						},
+						"scaling": {
+							"mode": "whole",
+							"number": 1
+						}
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
 			"name": "Armor of Agathys",
 			"source": "PHB",
 			"activities": [
@@ -130,6 +467,489 @@
 						"types": [
 							"temphp"
 						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Armor of Agathys",
+			"source": "XPHB",
+			"activities": [
+				{
+					"name": "Cast",
+					"type": "heal",
+					"activation": {
+						"type": "action"
+					},
+					"healing": {
+						"bonus": "5",
+						"types": [
+							"temphp"
+						],
+						"custom": {
+							"formula": "5 * @item.level"
+						},
+						"scaling": {
+							"mode": "whole",
+							"formula": "5"
+						}
+					}
+				},
+				{
+					"name": "Frost Damage",
+					"type": "damage",
+					"activation": {
+						"type": "",
+						"condition": "when a creature hits you with a melee attack"
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"formula": "(5 * @item.level)d1[cold]"
+								},
+								"bonus": "5",
+								"types": [
+									"cold"
+								],
+								"scaling": {
+									"mode": "whole",
+									"formula": "5"
+								}
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Arms of Hadar",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "armsOfHadar"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "armsOfHadar",
+					"name": "No Reactions",
+					"duration": {
+						"units": "turns",
+						"expiry": "targetStart"
+					},
+					"description": "The target can't take Reactions until the start of its next turn."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Aura of Evasion",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "auraOfEvasion"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "auraOfEvasion",
+					"name": "Aura",
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.abilities.dex.save.roll.mode",
+							"value": 1,
+							"conditions": {
+								"o": "NOT",
+								"v": {
+									"k": "statuses.incapacitated",
+									"o": "exact",
+									"v": 1
+								}
+							},
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Aura of Purity",
+			"source": "XPHB",
+			"activities": [
+				{
+					"name": "Create Aura",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"behaviors": [
+						{
+							"type": "applyActiveEffect",
+							"config": {
+								"effects": [
+									{
+										"foundryId": "auraOfPurity"
+									}
+								]
+							}
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "auraOfPurity",
+					"duration": {
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.traits.dr.value",
+							"value": "poison",
+							"mode": "ADD"
+						}
+					],
+					"description": "While in the aura, you and your allies have Resistance to Poison damage and Advantage on saving throws to avoid or end effects that include the &Reference[Blinded apply=false], &Reference[Charmed apply=false], &Reference[Deafened apply=false], &Reference[Frightened apply=false], &Reference[Paralyzed apply=false], &Reference[Poisoned apply=false], or &Reference[Stunned apply=false] condition."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Aura of Vitality",
+			"source": "XPHB",
+			"activities": [
+				{
+					"name": "Create Aura",
+					"type": "heal",
+					"img": "systems/dnd5e/icons/svg/trait-damage-immunities.svg",
+					"activation": {
+						"type": "action"
+					},
+					"healing": {
+						"number": 2,
+						"denomination": "6",
+						"types": [
+							"healing"
+						]
+					}
+				},
+				{
+					"name": "Start of Turn Heal",
+					"type": "heal",
+					"activation": {
+						"type": "",
+						"condition": "start of your turn"
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "30"
+					},
+					"healing": {
+						"number": 2,
+						"denomination": "6",
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1
+						}
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Azure Strike",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Attack",
+					"type": "attack",
+					"activation": {
+						"type": "action"
+					},
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						},
+						"ability": "spellcasting"
+					},
+					"damage": {
+						"includeBase": true,
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"force"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"effects": [
+						{
+							"foundryId": "azureStrike"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "azureStrike",
+					"name": "Speed -10 Ft.",
+					"duration": {
+						"units": "seconds",
+						"expiry": "targetEnd"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.walk",
+							"value": -10,
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Azure Sweep",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Save",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 7,
+								"denomination": 8,
+								"types": [
+									"force"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "azureSweep"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "azureSweep",
+					"name": "Speed -20 Feet",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.walk",
+							"value": -20,
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Banishing Smite",
+			"source": "XPHB",
+			"activities": [
+				{
+					"name": "Banishment Save",
+					"type": "save",
+					"activation": {
+						"type": ""
+					},
+					"duration": {
+						"units": "minute",
+						"value": "1"
+					},
+					"damage": {
+						"onSave": "full"
+					},
+					"save": {
+						"ability": "cha",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "banishingSmite"
+						}
+					]
+				},
+				{
+					"name": "Damage",
+					"type": "damage",
+					"activation": {
+						"type": "action"
+					},
+					"duration": {
+						"concentration": true
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
+							{
+								"number": 5,
+								"denomination": 10,
+								"types": [
+									"force"
+								]
+							}
+						]
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "banishingSmite",
+					"name": "Banished",
+					"duration": {
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"statuses": [
+						"incapacitated"
+					],
+					"description": "The target is transported to a harmless demiplane for the duration. While there, the target has the &Reference[Incapacitated apply=false] condition. When the spell ends, the target reappears in the space it left or in the nearest unoccupied space if that space is occupied.",
+					"showIcon": 2
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Battle Familiar",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "summon",
+					"activation": {
+						"type": "action"
+					},
+					"profiles": [
+						{
+							"name": "Brute",
+							"uuid": "@creature[battle familiar (brute)|au]"
+						},
+						{
+							"name": "Flyer",
+							"uuid": "@creature[battle familiar (flyer)|au]"
+						},
+						{
+							"name": "Stalker",
+							"uuid": "@creature[battle familiar (stalker)|au]"
+						}
+					],
+					"creatureTypes": [
+						"celestial",
+						"fey",
+						"fiend"
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "5 * (@item.level - 2)"
+					},
+					"match": {
+						"attacks": true,
+						"disposition": true,
+						"proficiency": true
 					}
 				}
 			],
@@ -168,6 +988,224 @@
 			"migrationVersion": 3
 		},
 		{
+			"name": "Blade Ward",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"roll": {
+						"visible": true,
+						"name": "Attack Penalty",
+						"formula": "1d4"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Blinding Smite",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "damage",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"effects": [
+						{
+							"foundryId": "blindingSmite"
+						}
+					]
+				},
+				{
+					"name": "End of Turn Save",
+					"type": "save",
+					"activation": {
+						"type": ""
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": "con",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "blindingSmite"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "blindingSmite",
+					"name": "Blinded",
+					"duration": {
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"statuses": [
+						"blinded"
+					],
+					"description": "The target has the Blinded condition until the spell ends. At the end of each of its turns, the Blinded target makes a [[/save ability=con]] saving throw, ending the spell on itself on a success.",
+					"showIcon": 2
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Blistering Scales",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"description": "Explosive scales formed: [[5 + @scaling.increase]]",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "blisteringScales"
+						}
+					]
+				},
+				{
+					"name": "Scale Explosion",
+					"type": "damage",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1",
+							"special": "the attacker"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "blisteringScales",
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.ac.bonus",
+							"value": 1,
+							"mode": "ADD"
+						}
+					],
+					"showIcon": 2
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Bonestorm",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Save",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 8,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Regain Hit Points",
+					"type": "heal",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"number": 4,
+						"denomination": 6
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
 			"name": "Booming Blade",
 			"source": "TCE",
 			"activities": [
@@ -197,29 +1235,3875 @@
 					}
 				}
 			],
-			"ignoreSrdActivities": true,
-			"ignoreSrdEffects": true,
 			"migrationVersion": 3
 		},
 		{
-			"name": "Flame Blade",
-			"source": "PHB",
+			"name": "Breath of Eons",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "breathOfEons"
+						}
+					]
+				},
+				{
+					"name": "Temporal Wounds",
+					"type": "utility",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "5"
+					},
+					"effects": [
+						{
+							"foundryId": "breathOfEons1"
+						}
+					]
+				},
+				{
+					"name": "Temporal Wounds Damage",
+					"type": "damage",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 10,
+								"types": [
+									"force"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "breathOfEons",
+					"name": "Fly Speed 60 Ft.",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.fly",
+							"value": 60,
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "system.attributes.movement.hover",
+							"value": true,
+							"mode": "OVERRIDE"
+						}
+					]
+				},
+				{
+					"foundryId": "breathOfEons1",
+					"name": "Cursed",
+					"duration": {
+						"units": "seconds",
+						"expiry": "sourceStart"
+					},
+					"statuses": [
+						"cursed"
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Catnap",
+			"source": "AU",
+			"system": {
+				"target.affects.count": "@item.level"
+			},
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "catnap"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "catnap",
+					"name": "Unconscious",
+					"duration": {
+						"value": 10,
+						"units": "minutes"
+					},
+					"statuses": [
+						"unconscious"
+					],
+					"description": "You have the &Reference[Unconscious] condition for the spell's duration."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Chains of Ice",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Save",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 10,
+								"types": [
+									"cold"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "chainsOfIce"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "chainsOfIce",
+					"name": "Speed Halved",
+					"duration": {
+						"units": "seconds",
+						"expiry": "targetEnd"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.walk",
+							"value": 0.5,
+							"mode": "MULTIPLY"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Chaos Nova",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Damage",
+					"type": "damage",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"force"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					}
+				},
+				{
+					"name": "Save",
+					"type": "save",
+					"activation": {
+						"type": ""
+					},
+					"duration": {
+						"expiry": "sourceEnd"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"special": "Chosen creatures in the Emanation"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "chaosNova"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "chaosNova",
+					"name": "Stunned",
+					"duration": {
+						"units": "seconds",
+						"expiry": "sourceEnd"
+					},
+					"statuses": [
+						"stunned"
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Circle of Power",
+			"source": "XPHB",
+			"activities": [
+				{
+					"name": "Create Circle",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"behaviors": [
+						{
+							"type": "applyActiveEffect",
+							"config": {
+								"effects": [
+									{
+										"foundryId": "circleOfPower"
+									}
+								]
+							}
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "circleOfPower",
+					"name": "Circle's Power",
+					"duration": {
+						"units": "minutes"
+					},
+					"description": "While in the aura, you and your allies have Advantage on saving throws against spells and other magical effects. If an affected creature succeeds on a saving throw against a spell or magical effect that allows it to take only half damage on a success, it takes no damage instead."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Cloud of Daggers",
+			"source": "XPHB",
 			"activities": [
 				{
 					"type": "damage",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 4,
+								"types": [
+									"slashing"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 2
+								}
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Collapsing Star",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Save",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 12,
+								"types": [
+									"force"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Combustion",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "combustion"
+						}
+					]
+				},
+				{
+					"name": "Damage: End of Turn",
+					"type": "damage",
+					"activation": {
+						"type": "turnEnd"
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "radius",
+							"size": "5"
+						},
+						"affects": {
+							"choice": true,
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "combustion",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.traits.di.value",
+							"value": "fire",
+							"mode": "ADD"
+						},
+						{
+							"key": "token.light.bright",
+							"value": 20,
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "token.light.dim",
+							"value": 30,
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "token.light.color",
+							"value": "#7f4a14",
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "token.light.alpha",
+							"value": 0.5,
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "attack",
+							"value": 1,
+							"conditions": {
+								"k": "roll.attack.classification",
+								"o": "exact",
+								"v": "spell"
+							},
+							"mode": "dnd5e.advantage"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Compelled Duel",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half"
+					},
+					"save": {
+						"ability": "wis",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "compelledDuel"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "compelledDuel",
+					"name": "Compelled",
+					"duration": {
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"description": "The target has Disadvantage on attack rolls against creatures other than you, and it can't willingly move to a space that is more than 30 feet away from you."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Conjure Volley",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 8,
+								"denomination": 8,
+								"types": [
+									"force"
+								]
+							}
+						]
+					},
+					"save": {
+						"ability": "dex",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Consecration",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					}
+				},
+				{
+					"name": "Consecration Damage",
+					"type": "damage",
+					"description": "A creature of your choice that starts its turn in the Emanation takes [[/damage]] damage.",
+					"activation": {
+						"type": "turnStart"
+					},
+					"target": {
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Consume Soul",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Save",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 4,
+								"types": [
+									"force"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Cordon of Arrows",
+			"source": "XPHB",
+			"system": {
+				"target.affects.count": "2 * @item.level"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"activation": {
+						"type": ""
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "30"
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 4,
+								"types": [
+									"piercing"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": "dex",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					}
+				},
+				{
+					"name": "Cast",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "@item.uses.value - (2 * @item.level)"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "sphere",
+							"size": "30"
+						},
+						"affects": {
+							"choice": true,
+							"type": "creature"
+						}
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Crown of Madness",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half"
+					},
+					"save": {
+						"ability": "wis",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "crownOfMadness"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "crownOfMadness",
+					"name": "Spectral Crown",
+					"duration": {
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"statuses": [
+						"charmed"
+					],
+					"description": "The target must use its action before moving on each of its turns to make a melee attack against a creature other than itself that you mentally choose. The target can act normally on its turn if you choose no creature or if no creature is within its reach. The target repeats the [[/save ability=wis]] save at the end of each of its turns, ending the spell on itself on a success.",
+					"showIcon": 2
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Crusader's Mantle",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"behaviors": [
+						{
+							"type": "applyActiveEffect",
+							"config": {
+								"effects": [
+									{
+										"foundryId": "crusadersMantle"
+									}
+								]
+							}
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "crusadersMantle",
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.bonuses.mwak.damage",
+							"value": "1d4[radiant]",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.bonuses.rwak.damage",
+							"value": "1d4[radiant]",
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Curse of Agony",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "full",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 4,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "curseOfAgony"
+						}
+					]
+				},
+				{
+					"name": "Save (1d6)",
+					"type": "save",
+					"activation": {
+						"type": "turnEnd"
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "full",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Save (1d8)",
+					"type": "save",
+					"activation": {
+						"type": "turnEnd"
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "full",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Save (1d10)",
+					"type": "save",
+					"activation": {
+						"type": "turnEnd"
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "full",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 10,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Save (1d12)",
+					"type": "save",
+					"activation": {
+						"type": "turnEnd"
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "full",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 12,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "curseOfAgony",
+					"name": "Cursed",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"statuses": [
+						"cursed"
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Death and Decay",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Save",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"duration": {
+						"expiry": "sourceEnd"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "deathAndDecay"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "deathAndDecay",
+					"name": "Cursed",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"cursed"
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Death Grip",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Save",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Pull Target",
+					"type": "teleport",
+					"activation": {
+						"type": ""
+					},
+					"teleport": {
+						"units": "ft",
+						"value": "30"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Demon Spikes",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "demonSpikes"
+						}
+					]
+				},
+				{
+					"name": "Spikes Retaliation",
+					"type": "damage",
+					"activation": {
+						"type": "special",
+						"condition": "A creature within 5 feet hits you with a melee attack roll"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "5"
+					},
 					"damage": {
 						"parts": [
 							{
 								"custom": {
 									"enabled": true,
-									"formula": "(floor((@item.level) / 2) + 2)d6"
+									"formula": "10"
 								},
 								"types": [
-									"fire"
-								]
+									"piercing"
+								],
+								"scaling": {
+									"number": 1
+								}
 							}
 						]
 					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "demonSpikes",
+					"name": "+2 AC",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.ac.bonus",
+							"value": 2,
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Destructive Wave",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 5,
+								"denomination": "6",
+								"types": [
+									"thunder"
+								]
+							},
+							{
+								"number": 5,
+								"denomination": "6",
+								"types": [
+									"radiant",
+									"necrotic"
+								]
+							}
+						]
+					},
+					"save": {
+						"ability": "con",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "destructiveWave"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "destructiveWave",
+					"name": "Prone",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"prone"
+					],
+					"showIcon": 2
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Detonate",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Detonate Target",
+					"type": "save",
+					"description": "The target makes a Constitution saving throw, taking [[/damage average]] damage on a failed save or half as much damage on a successful one.",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 10,
+								"denomination": 10,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"foundryId": "detonate",
+					"name": "Explosion",
+					"type": "save",
+					"description": "Each creature in the [[lookup @target.template.size activity=detonate]]-foot Emanation, other than the original target, makes a Dexterity saving throw, taking [[/damage average]] damage on a failed save or half as much damage on a successful one. If the initial damage reduced the original target to 0 Hit Points, make these saving throws with Disadvantage.",
+					"activation": {
+						"type": "special"
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "radius",
+							"size": "60"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 10,
+								"denomination": 10,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Disruptive Tune",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Disruptive Tune",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "disruptiveTune"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "disruptiveTune",
+					"name": "Disadv. CON Saves",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.concentration.roll.mode",
+							"value": -1,
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Distorted Distance",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Dizzying Elongation",
+					"type": "save",
+					"description": "Choose this effect for an eligible creature in the Sphere. The creature makes an Intelligence saving throw. On a failed save, roll the Psychic damage and treat the Sphere as &Reference[Difficult Terrain] for that creature until the end of its turn.",
+					"activation": {
+						"type": "special"
+					},
+					"target": {
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 10,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"int"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Shortened Space",
+					"type": "utility",
+					"description": "Choose this effect for an eligible creature in the Sphere. Apply the Shortened Space effect to increase the creature's Speed by 20 feet until the end of its next turn.",
+					"activation": {
+						"type": "special"
+					},
+					"target": {
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "distortedDistanc"
+						}
+					]
+				},
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"description": "Create the 60-foot-radius Sphere. Choose Dizzying Elongation or Shortened Space for each eligible creature in the Sphere.",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "sphere",
+							"size": "60"
+						},
+						"affects": {
+							"type": "space",
+							"count": "1"
+						}
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "distortedDistanc",
+					"name": "+20 Speed",
+					"duration": {
+						"units": "seconds",
+						"expiry": "targetEnd"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.bonus",
+							"value": 20,
+							"mode": "ADD"
+						}
+					],
+					"description": "Your Speed is increased by 20 feet until the end of your next turn."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Divine Shield",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "divineShield"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "divineShield",
+					"name": "Immunity: All Damage",
+					"duration": {
+						"units": "seconds",
+						"expiry": "targetStart"
+					},
+					"changes": [
+						{
+							"key": "system.traits.di.value",
+							"value": "ALL",
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Dream Breath",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Heal",
+					"type": "heal",
+					"activation": {
+						"type": "action"
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 2,
+							"mode": "whole"
+						},
+						"number": 2,
+						"denomination": 6
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Dream Flight",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "dreamFlight"
+						}
+					]
+				},
+				{
+					"name": "Healing Presence",
+					"type": "heal",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "5"
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"number": 5,
+						"denomination": 4
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "dreamFlight",
+					"name": "Fly Speed 60 Ft.",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.fly",
+							"value": 60,
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "system.attributes.movement.hover",
+							"value": true,
+							"mode": "OVERRIDE"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Dueling Ground",
+			"source": "AU",
+			"system": {
+				"target.affects.count": "@item.level"
+			},
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"description": "Place the 15-foot-radius Sphere and designate the willing creatures participating in the duel. Apply the {@b Dueling Ground Target} active effect to each designated creature.",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "duelingGround"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "duelingGround",
+					"name": "Mark Dueling Ground Target",
+					"duration": {
+						"value": 1,
+						"units": "hours"
+					},
+					"statuses": [
+						"marked"
+					],
+					"descriptionEntries": [
+						"You are a designated target of {@spell Dueling Ground|AU}."
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Ebon Might",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "ebonMight"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "ebonMight",
+					"name": "Damage Bonuses",
+					"duration": {
+						"units": "seconds",
+						"expiry": "sourceEnd"
+					},
+					"changes": [
+						{
+							"key": "system.rolls.damage.mwak.bonus",
+							"value": "1d4[force]",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.rolls.damage.rwak.bonus",
+							"value": "1d4[force]",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.rolls.damage.msak.bonus",
+							"value": "1d4[force]",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.rolls.damage.rsak.bonus",
+							"value": "1d4[force]",
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Elemental Weapon",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "enchant",
+					"activation": {
+						"type": "action"
+					},
+					"restrictions": {
+						"type": "weapon"
+					},
+					"effects": [
+						{
+							"foundryId": "elementalWeapon"
+						},
+						{
+							"foundryId": "elementalWeapon1"
+						},
+						{
+							"foundryId": "elementalWeapon2"
+						},
+						{
+							"foundryId": "elementalWeapon3"
+						},
+						{
+							"foundryId": "elementalWeapon4"
+						},
+						{
+							"foundryId": "elementalWeapon5"
+						},
+						{
+							"foundryId": "elementalWeapon6"
+						},
+						{
+							"foundryId": "elementalWeapon7"
+						},
+						{
+							"foundryId": "elementalWeapon8"
+						},
+						{
+							"foundryId": "elementalWeapon9"
+						},
+						{
+							"foundryId": "elementalWeapo10"
+						},
+						{
+							"foundryId": "elementalWeapo11"
+						},
+						{
+							"foundryId": "elementalWeapo12"
+						},
+						{
+							"foundryId": "elementalWeapo13"
+						},
+						{
+							"foundryId": "elementalWeapo14"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "elementalWeapon",
+					"name": "Elemental Acid +1",
+					"type": "enchantment",
+					"duration": {
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.properties",
+							"value": "mgc",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attack.bonus",
+							"value": 1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.damage.parts",
+							"value": [
+								[
+									"1d4",
+									"acid"
+								]
+							],
+							"mode": "ADD"
+						}
+					],
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 3,
+									"max": 4
+								}
+							}
+						}
+					}
+				},
+				{
+					"foundryId": "elementalWeapon1",
+					"name": "Elemental Cold +1",
+					"type": "enchantment",
+					"duration": {
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.properties",
+							"value": "mgc",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attack.bonus",
+							"value": 1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.damage.parts",
+							"value": [
+								[
+									"1d4",
+									"cold"
+								]
+							],
+							"mode": "ADD"
+						}
+					],
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 3,
+									"max": 4
+								}
+							}
+						}
+					}
+				},
+				{
+					"foundryId": "elementalWeapon2",
+					"name": "Elemental Fire +1",
+					"type": "enchantment",
+					"duration": {
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.properties",
+							"value": "mgc",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attack.bonus",
+							"value": 1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.damage.parts",
+							"value": [
+								[
+									"1d4",
+									"fire"
+								]
+							],
+							"mode": "ADD"
+						}
+					],
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 3,
+									"max": 4
+								}
+							}
+						}
+					}
+				},
+				{
+					"foundryId": "elementalWeapon3",
+					"name": "Elemental Lightning +1",
+					"type": "enchantment",
+					"duration": {
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.properties",
+							"value": "mgc",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attack.bonus",
+							"value": 1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.damage.parts",
+							"value": [
+								[
+									"1d4",
+									"lightning"
+								]
+							],
+							"mode": "ADD"
+						}
+					],
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 3,
+									"max": 4
+								}
+							}
+						}
+					}
+				},
+				{
+					"foundryId": "elementalWeapon4",
+					"name": "Elemental Thunder +1",
+					"type": "enchantment",
+					"duration": {
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.properties",
+							"value": "mgc",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attack.bonus",
+							"value": 1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.damage.parts",
+							"value": [
+								[
+									"1d4",
+									"thunder"
+								]
+							],
+							"mode": "ADD"
+						}
+					],
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 3,
+									"max": 4
+								}
+							}
+						}
+					}
+				},
+				{
+					"foundryId": "elementalWeapon5",
+					"name": "Elemental Acid +2",
+					"type": "enchantment",
+					"duration": {
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.properties",
+							"value": "mgc",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attack.bonus",
+							"value": 2,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.damage.parts",
+							"value": [
+								[
+									"2d4",
+									"acid"
+								]
+							],
+							"mode": "ADD"
+						}
+					],
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 5,
+									"max": 6
+								}
+							}
+						}
+					}
+				},
+				{
+					"foundryId": "elementalWeapon6",
+					"name": "Elemental Cold +2",
+					"type": "enchantment",
+					"duration": {
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.properties",
+							"value": "mgc",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attack.bonus",
+							"value": 2,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.damage.parts",
+							"value": [
+								[
+									"2d4",
+									"cold"
+								]
+							],
+							"mode": "ADD"
+						}
+					],
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 5,
+									"max": 6
+								}
+							}
+						}
+					}
+				},
+				{
+					"foundryId": "elementalWeapon7",
+					"name": "Elemental Fire +2",
+					"type": "enchantment",
+					"duration": {
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.properties",
+							"value": "mgc",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attack.bonus",
+							"value": 2,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.damage.parts",
+							"value": [
+								[
+									"2d4",
+									"fire"
+								]
+							],
+							"mode": "ADD"
+						}
+					],
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 5,
+									"max": 6
+								}
+							}
+						}
+					}
+				},
+				{
+					"foundryId": "elementalWeapon8",
+					"name": "Elemental Lightning +2",
+					"type": "enchantment",
+					"duration": {
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.properties",
+							"value": "mgc",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attack.bonus",
+							"value": 2,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.damage.parts",
+							"value": [
+								[
+									"2d4",
+									"lightning"
+								]
+							],
+							"mode": "ADD"
+						}
+					],
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 5,
+									"max": 6
+								}
+							}
+						}
+					}
+				},
+				{
+					"foundryId": "elementalWeapon9",
+					"name": "Elemental Thunder +2",
+					"type": "enchantment",
+					"duration": {
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.properties",
+							"value": "mgc",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attack.bonus",
+							"value": 2,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.damage.parts",
+							"value": [
+								[
+									"2d4",
+									"thunder"
+								]
+							],
+							"mode": "ADD"
+						}
+					],
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 5,
+									"max": 6
+								}
+							}
+						}
+					}
+				},
+				{
+					"foundryId": "elementalWeapo10",
+					"name": "Elemental Acid +3",
+					"type": "enchantment",
+					"duration": {
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.properties",
+							"value": "mgc",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attack.bonus",
+							"value": 3,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.damage.parts",
+							"value": [
+								[
+									"3d4",
+									"acid"
+								]
+							],
+							"mode": "ADD"
+						}
+					],
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 7
+								}
+							}
+						}
+					}
+				},
+				{
+					"foundryId": "elementalWeapo11",
+					"name": "Elemental Cold +3",
+					"type": "enchantment",
+					"duration": {
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.properties",
+							"value": "mgc",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attack.bonus",
+							"value": 3,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.damage.parts",
+							"value": [
+								[
+									"3d4",
+									"cold"
+								]
+							],
+							"mode": "ADD"
+						}
+					],
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 7
+								}
+							}
+						}
+					}
+				},
+				{
+					"foundryId": "elementalWeapo12",
+					"name": "Elemental Fire +3",
+					"type": "enchantment",
+					"duration": {
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.properties",
+							"value": "mgc",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attack.bonus",
+							"value": 3,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.damage.parts",
+							"value": [
+								[
+									"3d4",
+									"fire"
+								]
+							],
+							"mode": "ADD"
+						}
+					],
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 7
+								}
+							}
+						}
+					}
+				},
+				{
+					"foundryId": "elementalWeapo13",
+					"name": "Elemental Lightning +3",
+					"type": "enchantment",
+					"duration": {
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.properties",
+							"value": "mgc",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attack.bonus",
+							"value": 3,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.damage.parts",
+							"value": [
+								[
+									"3d4",
+									"lightning"
+								]
+							],
+							"mode": "ADD"
+						}
+					],
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 7
+								}
+							}
+						}
+					}
+				},
+				{
+					"foundryId": "elementalWeapo14",
+					"name": "Elemental Thunder +3",
+					"type": "enchantment",
+					"duration": {
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.properties",
+							"value": "mgc",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attack.bonus",
+							"value": 3,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.damage.parts",
+							"value": [
+								[
+									"3d4",
+									"thunder"
+								]
+							],
+							"mode": "ADD"
+						}
+					],
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 7
+								}
+							}
+						}
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Emberstorm",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Save",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 6,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "emberstorm"
+						}
+					]
+				},
+				{
+					"name": "Burning Damage",
+					"type": "damage",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"type": "any",
+							"special": "Any"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "emberstorm",
+					"name": "Emberstorm Burning",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"burning"
+					],
+					"showIcon": 2
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Emerald Blossom",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Conjure Bulb",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					}
+				},
+				{
+					"name": "Healing Pulse",
+					"type": "heal",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"type": "ally"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"custom": {
+							"enabled": true,
+							"formula": "5"
+						},
+						"scaling": {
+							"number": 1
+						}
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Enervation",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Initial Life Drain",
+					"type": "save",
+					"description": "The target makes a [[/save format=long]]. On a failed save, roll the Necrotic damage and maintain the spell on that target. On a successful save, apply half damage and end the spell.",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 6,
+								"denomination": 8,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Drain Life",
+					"type": "damage",
+					"description": "Deal [[/damage]] damage to the creature affected by this casting of {@spell Enervation|XGE}.",
+					"activation": {
+						"type": "bonus"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 8,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Entrancing Mirrors",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Save",
+					"type": "save",
+					"description": "Each target makes an Intelligence saving throw. On a failed save, the target takes Psychic damage and gains the &Reference[Stunned apply=false] condition. On a successful save, the target takes half damage only.",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 7,
+								"denomination": 6,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"int"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "entrancingMirror"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "entrancingMirror",
+					"name": "Stunned",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"statuses": [
+						"stunned"
+					],
+					"changes": [
+						{
+							"key": "system.attributes.movement.multiplier",
+							"value": 0.5,
+							"mode": "MULTIPLY"
+						}
+					],
+					"description": "You have the &Reference[Stunned apply=false] condition. While Stunned by this spell, your Speed is halved."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Entropic Embrace",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					}
+				},
+				{
+					"name": "Touch Damage",
+					"type": "damage",
+					"activation": {
+						"type": "special"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 4,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					}
+				},
+				{
+					"name": "Touch Healing",
+					"type": "heal",
+					"activation": {
+						"type": "special"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1,
+							"mode": "whole"
+						},
+						"number": 1,
+						"denomination": 4
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Eruption",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Save",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"behaviors": [
+						{
+							"type": "difficultTerrain"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Explosive Trap",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"description": "An Invisible, intangible trap appears at the chosen ground point.",
+					"activation": {
+						"type": "action"
+					}
+				},
+				{
+					"name": "Detonate",
+					"type": "save",
+					"description": "Each creature in the Sphere makes a Dexterity saving throw. On a failed save, it takes 8d6 Fire damage and, if Huge or smaller, is pushed 20 feet straight away from the trap.",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "sphere",
+							"size": "20"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 8,
+								"denomination": 6,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Eye Beam",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 6,
+								"types": [
+									"force"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Subsequent Eye Beam",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 6,
+								"types": [
+									"force"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Feign Death",
+			"source": "XPHB",
+			"effects": [
+				{
+					"name": "Cataleptic",
+					"duration": {
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"statuses": [
+						"blinded",
+						"incapacitated"
+					],
+					"changes": [
+						{
+							"key": "system.attributes.movement.multiplier",
+							"value": 0,
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "acid",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "bludgeoning",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "cold",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "fire",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "force",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "lightning",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "necrotic",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "piercing",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "poison",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "radiant",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "slashing",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "thunder",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.ci.value",
+							"value": "poisoned",
+							"mode": "ADD"
+						}
+					],
+					"showIcon": 2
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Fel Rush",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "felRush"
+						}
+					]
+				},
+				{
+					"name": "Fel Rush Damage",
+					"type": "save",
+					"activation": {
+						"type": "special",
+						"condition": "When you move within 5 feet of a creature or an object that isn't being worn or carried"
+					},
+					"target": {
+						"affects": {
+							"type": "creatureOrObject",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "5"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "felRush",
+					"name": "Speed +30 Ft.",
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.speeds.walk",
+							"value": 30,
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Feral Prowl",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "-1",
+								"target": {
+									"prop": "classFeature",
+									"uid": "Wild Shape|Druid|XPHB|2"
+								}
+							}
+						]
+					},
+					"effects": [
+						{
+							"foundryId": "feralProwl"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "feralProwl",
+					"name": "Invisible",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"statuses": [
+						"invisible"
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Festering Blast",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "save",
+					"description": "A line of festering miasma blasts from you. Creatures caught in the Line make a Constitution saving throw, taking Necrotic damage and becoming Poisoned on a failed save.",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 10,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "festeringBlast"
+						}
+					]
+				},
+				{
+					"name": "Ongoing Poison Damage",
+					"type": "damage",
+					"description": "A creature Poisoned by {@spell Festering Blast|AU} takes Poison damage at the start of its turn.",
+					"activation": {
+						"type": "special"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1",
+							"special": "Poisoned by the spell"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 10,
+								"types": [
+									"poison"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					}
+				},
+				{
+					"name": "Repeat Save",
+					"type": "save",
+					"description": "At the end of its turn, a creature Poisoned by {@spell Festering Blast|AU} repeats the Constitution saving throw, ending the spell on itself on a success.",
+					"activation": {
+						"type": "special"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "festeringBlast",
+					"name": "Poisoned",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"statuses": [
+						"poisoned"
+					],
+					"description": "The target is &Reference[Poisoned apply=false] for one minute."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Fiery Brand",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Save",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 10,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "fieryBrand"
+						}
+					]
+				},
+				{
+					"name": "Repeat Save",
+					"type": "save",
+					"activation": {
+						"type": "special",
+						"condition": "at the end of the cursed creature's turn"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "fieryBrand",
+					"name": "Cursed",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"statuses": [
+						"cursed"
+					]
+				},
+				{
+					"name": "Resistant to All Damage",
+					"disabled": true,
+					"transfer": true,
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.traits.dr.value",
+							"value": "ALL",
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Flurry",
+			"source": "WoW",
+			"system": {
+				"target.affects.count": "@item.level"
+			},
+			"activities": [
+				{
+					"name": "Cast & Attack",
+					"type": "attack",
+					"activation": {
+						"type": "action"
+					},
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						},
+						"ability": "spellcasting"
+					},
+					"damage": {
+						"includeBase": true,
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 6,
+								"types": [
+									"cold"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"effects": [
+						{
+							"foundryId": "flurry"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "flurry",
+					"name": "Restrained",
+					"duration": {
+						"units": "seconds",
+						"expiry": "sourceEnd"
+					},
+					"statuses": [
+						"restrained"
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Fount of Moonlight",
+			"source": "XPHB",
+			"activities": [
+				{
+					"name": "Blinding Reaction",
+					"type": "save",
+					"activation": {
+						"type": "reaction",
+						"condition": "you take damage from a creature you can see within range"
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "60"
+					},
+					"damage": {
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "fountOfMoonlight"
+						}
+					]
+				},
+				{
+					"name": "Cast",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "fountOfMoonligh1"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "fountOfMoonligh1",
+					"name": "Wreathed in Light",
+					"disabled": true,
+					"transfer": true,
+					"duration": {
+						"value": 600,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.traits.dr.value",
+							"mode": "ADD",
+							"value": "radiant"
+						},
+						{
+							"key": "system.bonuses.mwak.damage",
+							"mode": "ADD",
+							"value": "2d6[radiant]"
+						},
+						{
+							"key": "system.bonuses.msak.damage",
+							"mode": "ADD",
+							"value": "2d6[radiant]"
+						}
+					]
+				},
+				{
+					"foundryId": "fountOfMoonlight",
+					"name": "Blinded",
+					"duration": {
+						"units": "seconds",
+						"expiry": "sourceEnd"
+					},
+					"statuses": [
+						"blinded"
+					],
+					"description": "The creature has the &Reference[Blinded apply=false] condition until the end of your next turn.",
+					"showIcon": 2
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Fractured Awareness",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "save",
+					"description": "The target is flooded with conflicting visions of possible futures. It makes an Intelligence saving throw, taking Psychic damage and suffering fractured awareness on a failed save.",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 12,
+								"denomination": 10,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"int"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "fracturedAwarene"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "fracturedAwarene",
+					"name": "Disadv. D20 Tests",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.rolls.attack.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.rolls.ability.check.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.rolls.ability.save.mode",
+							"value": -1,
+							"mode": "ADD"
+						}
+					],
+					"description": "Conflicting visions disrupt the target's ability to act decisively, imposing Disadvantage on their D20 Tests."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Freezing Trap",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"description": "An Invisible, intangible trap appears at the chosen ground point.",
+					"activation": {
+						"type": "action"
+					}
+				},
+				{
+					"name": "Detonate",
+					"type": "save",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "freezingTrap"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "freezingTrap",
+					"name": "Restrained",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"statuses": [
+						"restrained"
+					],
+					"description": "You are Restrained by freezing frost."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Friends",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": "wis",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "friends"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "friends",
+					"name": "Charmed",
+					"duration": {
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"statuses": [
+						"charmed"
+					],
+					"description": "The spell ends early if the &Reference[Charmed apply=false] target takes damage or if you make an attack roll, deal damage, or force anyone to make a saving throw. When the spell ends, the target knows it was Charmed by you.",
+					"showIcon": 2
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Frost Nova",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Save",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"cold"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "frostNova"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "frostNova",
+					"name": "Restrained",
+					"duration": {
+						"units": "seconds",
+						"expiry": "sourceEnd"
+					},
+					"statuses": [
+						"restrained"
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Frostscythe",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Save",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"cold"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "frostscythe"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "frostscythe",
+					"name": "Speed Reduced 10 Ft.",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.walk",
+							"value": -10,
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Grave Ground",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "save",
+					"description": "Skeletal hands burst from the ground. Enemies caught in the area make a Strength saving throw, taking Necrotic damage and weakening their damage rolls on a failed save.",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 6,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"behaviors": [
+						{
+							"type": "difficultTerrain"
+						}
+					],
+					"effects": [
+						{
+							"foundryId": "graveGround"
+						}
+					]
+				},
+				{
+					"name": "Grave Ground Save",
+					"type": "save",
+					"description": "An enemy that enters the grave ground or ends its turn there makes a Strength saving throw. On a failed save, the skeletal hands deal Necrotic damage and weaken the creature's damage rolls.",
+					"activation": {
+						"type": "special",
+						"condition": "When an enemy enters the area or ends its turn there"
+					},
+					"target": {
+						"affects": {
+							"type": "enemy",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 6,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "graveGround"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "graveGround",
+					"name": "-1d6 Damage Penalty",
+					"duration": {
+						"units": "seconds",
+						"expiry": "targetEnd"
+					},
+					"changes": [
+						{
+							"key": "damage",
+							"value": "-1d6",
+							"mode": "dnd5e.bonus"
+						}
+					],
+					"description": "Skeletal hands sap the creature's strength. It subtracts 1d6 from its damage rolls until the end of its next turn."
 				}
 			],
 			"migrationVersion": 3
@@ -266,6 +5150,894 @@
 			"migrationVersion": 3
 		},
 		{
+			"name": "Guided Prayer",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Heal",
+					"type": "heal",
+					"activation": {
+						"type": "action"
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"number": 8,
+						"denomination": 4,
+						"bonus": "@mod"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Hail of Thorns",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "radius",
+							"size": "5"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": "10",
+								"types": [
+									"piercing"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": "dex",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Hand of Gul'dan",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"number": 1
+								}
+							},
+							{
+								"number": 2,
+								"denomination": 8,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Spirit Damage",
+					"type": "save",
+					"activation": {
+						"type": "special"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"number": 1
+								}
+							},
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Hindsight",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"description": "You peer backward through the fabric of time, witnessing visions of events that occurred within range during the past 10 years.",
+					"activation": {
+						"type": "action"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Holy Nova",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Save",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 5,
+								"denomination": 6,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Heal Other Creatures",
+					"type": "heal",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "30"
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1,
+							"mode": "whole"
+						},
+						"number": 3,
+						"denomination": 6
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Hunger of Hadar",
+			"source": "XPHB",
+			"activities": [
+				{
+					"name": "Open Gateway",
+					"type": "utility",
+					"img": "systems/dnd5e/icons/svg/activity/summon.svg",
+					"activation": {
+						"type": "action"
+					},
+					"behaviors": [
+						{
+							"type": "difficultTerrain"
+						}
+					]
+				},
+				{
+					"name": "Start of Turn Damage",
+					"type": "damage",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"cold"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					}
+				},
+				{
+					"name": "End of Turn Save",
+					"type": "save",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"acid"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						],
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Illusory Dragon",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Study Illusion",
+					"type": "check",
+					"description": "A creature studies the shadowy dragon, making an Intelligence (Investigation) check against the caster's spell save DC to discern its illusory nature.",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"check": {
+						"associated": [
+							"inv"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true,
+						"ability": "int"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Infernal Strike",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					}
+				},
+				{
+					"name": "Landing Burst",
+					"type": "save",
+					"activation": {
+						"type": "special"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "infernalStrike"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "infernalStrike",
+					"name": "Landing Burst",
+					"duration": {
+						"units": "seconds",
+						"expiry": "sourceStart"
+					},
+					"description": "You have Disadvantage on attack rolls against creatures other than the Infernal Strike caster."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Inflict Doubt",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "save",
+					"description": "The target makes a Wisdom saving throw. On a failed save, it has Disadvantage on D20 Tests for the duration.",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "inflictDoubt"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "inflictDoubt",
+					"name": "Disadv. D20 Tests",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.rolls.attack.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.rolls.ability.check.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.rolls.ability.save.mode",
+							"value": -1,
+							"mode": "ADD"
+						}
+					],
+					"description": "The creature has Disadvantage on D20 Tests."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Innervate",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "-1",
+								"target": {
+									"prop": "classFeature",
+									"uid": "Wild Shape|Druid|XPHB|2"
+								}
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Invulnerability",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"description": "You become immune to all damage until the spell ends.",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "invulnerability"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "invulnerability",
+					"disabled": true,
+					"transfer": true,
+					"duration": {
+						"value": 10,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.traits.di.value",
+							"value": "ALL",
+							"mode": "ADD"
+						}
+					],
+					"description": "You have Immunity to all damage until the spell ends."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Iron Body",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"description": "A willing creature you touch transforms into living metal, gaining the spell's resistances and immunities for the duration.",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "ironBody"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "ironBody",
+					"duration": {
+						"value": 1,
+						"units": "hours"
+					},
+					"changes": [
+						{
+							"key": "system.traits.dr.value",
+							"value": "bludgeoning",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "fire",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "piercing",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "slashing",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.di.value",
+							"value": "poison",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.ci.value",
+							"value": "paralyzed",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.ci.value",
+							"value": "petrified",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.ci.value",
+							"value": "poisoned",
+							"mode": "ADD"
+						}
+					],
+					"description": "The creature has Resistance to Bludgeoning, Fire, Piercing, and Slashing damage; Immunity to Poison damage; and Immunity to the Paralyzed, Petrified, and Poisoned conditions."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Jallarzi's Storm of Radiance",
+			"source": "XPHB",
+			"identifier": "storm-of-radiance",
+			"activities": [
+				{
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 10,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							},
+							{
+								"custom": {
+									"formula": "2d10"
+								},
+								"number": 2,
+								"denomination": 10,
+								"types": [
+									"thunder"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"behaviors": [
+						{
+							"type": "applyActiveEffect",
+							"config": {
+								"effects": [
+									{
+										"foundryId": "jallarzisStormOf"
+									}
+								]
+							}
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "jallarzisStormOf",
+					"name": "Senses Overwhelmed",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"blinded",
+						"deafened",
+						"silenced"
+					],
+					"description": "While in this area, creatures have the &Reference[Blinded apply=false] and &Reference[Deafened apply=false] conditions, and they can't cast spells with a Verbal component.",
+					"showIcon": 2
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Lay Waste",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Save",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 12,
+								"denomination": 6,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Teleport",
+					"type": "teleport",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"teleport": {
+						"units": "ft",
+						"value": "125"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Leeching Strike",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Damage",
+					"type": "damage",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					}
+				},
+				{
+					"name": "Regain Hit Points",
+					"type": "heal",
+					"activation": {
+						"type": "special",
+						"condition": "Resolve healing from that casting"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1,
+							"mode": "whole"
+						},
+						"number": 3,
+						"denomination": 4
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Lightning Arrow",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 8,
+								"types": [
+									"lightning"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					}
+				},
+				{
+					"type": "damage",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 8,
+								"types": [
+									"lightning"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
 			"name": "Lightning Lure",
 			"source": "TCE",
 			"system": {
@@ -276,28 +6048,195 @@
 			"migrationVersion": 3
 		},
 		{
-			"name": "Magic Missile",
-			"source": "PHB",
+			"name": "Lightning Ring",
+			"source": "AU",
 			"activities": [
 				{
-					"type": "damage",
+					"name": "Emanation Save",
+					"type": "save",
+					"description": "The creature makes a Constitution saving throw, taking [[/damage]] damage on a failed save or half as much damage on a successful one. On a failed save, it also becomes deafened for 1 minute.",
+					"activation": {
+						"type": "special",
+						"condition": "When the Emanation enters a creature's space, or a creature enters the Emanation or ends its turn there"
+					},
 					"damage": {
+						"onSave": "half",
 						"parts": [
 							{
-								"custom": {
-									"enabled": true,
-									"formula": "(1d4 + 1) * (2 + @item.level)"
-								},
+								"number": 3,
+								"denomination": 6,
 								"types": [
-									"force"
-								]
+									"lightning"
+								],
+								"scaling": {
+									"number": 1
+								}
+							},
+							{
+								"number": 3,
+								"denomination": 6,
+								"types": [
+									"thunder"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "lightningRing"
+						}
+					]
+				},
+				{
+					"name": "Lightning Line",
+					"type": "save",
+					"description": "You emit a 60-foot-long, 5-foot-wide Line of lightning. Creatures in the Line make a Dexterity saving throw, taking [[/damage]] damage on a failed save or half as much damage on a successful one.",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "line",
+							"size": "60",
+							"width": "5"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 6,
+								"denomination": 6,
+								"types": [
+									"lightning"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "lightningRing",
+					"name": "Deafened",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"statuses": [
+						"deafened"
+					],
+					"description": "The target is &Reference[deafened apply=false] for one minute."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Living Flame",
+			"source": "WoW",
+			"system": {
+				"target.affects.count": "1 + floor((@item.level - 1) / 2)"
+			},
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					}
+				},
+				{
+					"name": "Healing Flames",
+					"type": "heal",
+					"description": "The target regains 2d6 Hit Points.",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"number": 2,
+						"denomination": 6
+					}
+				},
+				{
+					"name": "Searing Flames",
+					"type": "attack",
+					"description": "Make a ranged attack roll against the target. On a hit, the target takes 2d8 Fire damage.",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						},
+						"ability": "spellcasting"
+					},
+					"damage": {
+						"includeBase": true,
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"number": 1
+								}
 							}
 						]
 					}
 				}
 			],
-			"ignoreSrdActivities": true,
-			"ignoreSrdEffects": true,
 			"migrationVersion": 3
 		},
 		{
@@ -341,33 +6280,1915 @@
 			"migrationVersion": 3
 		},
 		{
-			"name": "Melf's Acid Arrow",
-			"source": "PHB",
+			"name": "Mass Polymorph",
+			"source": "WoW",
 			"activities": [
 				{
-					"type": "attack",
+					"name": "Cast & Save",
+					"type": "save",
+					"description": "Creatures other than Beasts, Giants, Humanoids, and Monstrosities automatically succeed. After resolving saves, use Transform Targets for creatures that failed.",
+					"activation": {
+						"type": "action"
+					},
 					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Transform Targets",
+					"type": "transform",
+					"description": "Choose one CR 0 Beast for all affected creatures. The GM controls only the failed-save tokens, then clicks Transform. Use Restore Transformation when a target has no Temporary Hit Points or the spell ends.",
+					"activation": {
+						"type": "special"
+					},
+					"profiles": [
+						{
+							"cr": "0",
+							"types": [
+								"beast"
+							]
+						}
+					],
+					"transform": {
+						"mode": "cr",
+						"preset": "polymorph"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Metamorphosis",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Devourer",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "metamorphosis"
+						}
+					]
+				},
+				{
+					"name": "Havoc",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "metamorphosis1"
+						}
+					]
+				},
+				{
+					"name": "Havoc Fire Damage",
+					"type": "damage",
+					"description": "Use only while the Havoc Active Effect is active.",
+					"activation": {
+						"type": "special",
+						"condition": "after you hit a creature with a Melee weapon attack roll"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "spec",
+						"special": "triggering weapon's reach"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					}
+				},
+				{
+					"name": "Vengeance",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "metamorphosis2"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "metamorphosis",
+					"name": "Devourer",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"description": "When you roll Force damage for a spell, weapon, or feature, treat each 1 or 2 on a damage die as a 3."
+				},
+				{
+					"foundryId": "metamorphosis1",
+					"name": "Havoc",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"description": "After you hit a creature with a Melee weapon attack roll, use the Havoc Fire Damage activity."
+				},
+				{
+					"foundryId": "metamorphosis2",
+					"name": "Vengeance",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.ac.bonus",
+							"value": 2,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attributes.hp.tempmax",
+							"value": 5,
+							"mode": "ADD"
+						}
+					],
+					"description": "When this effect is applied, increase your current Hit Points by 5. Before removing it, reduce your current Hit Points by 5, to a minimum of 0."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Mind Sliver",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						],
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"int"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "mindSliver"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "mindSliver",
+					"name": "Slivered",
+					"duration": {
+						"units": "rounds",
+						"expiry": "sourceEnd"
+					},
+					"changes": [
+						{
+							"key": "system.bonuses.abilities.save",
+							"value": "-1d4",
+							"mode": "ADD"
+						}
+					],
+					"description": "The target subtracts 1d4 from the next saving throw it makes before the end of your next turn."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Moment of Prescience",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"description": "Change the roll of your failed D20 test to a 20, or turn the roll of the triggering attack roll into a 1.",
+					"activation": {
+						"type": "action"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Moonfire",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 8,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "moonfire"
+						}
+					]
+				},
+				{
+					"name": "Later Damage",
+					"type": "damage",
+					"description": "At the end of the affected creature's next turn, it takes the later Radiant damage, and the spell ends.",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "moonfire",
+					"duration": {
+						"units": "seconds",
+						"expiry": "targetEnd"
+					},
+					"changes": [
+						{
+							"key": "system.traits.ci.value",
+							"value": "invisible",
+							"mode": "ADD"
+						},
+						{
+							"key": "token.light.dim",
+							"value": 10,
+							"mode": "UPGRADE"
+						},
+						{
+							"key": "token.light.angle",
+							"value": 360,
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "token.light.color",
+							"value": "#647080",
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "token.light.alpha",
+							"value": 0.25,
+							"mode": "OVERRIDE"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Mordenkainen's Lucubration",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"description": "You can recover up to two expended spell slots of the level allowed by the spell slot used to cast this spell.",
+					"activation": {
+						"type": "action"
+					}
+				},
+				{
+					"name": "Recover 1st-Level Slot",
+					"type": "utility",
+					"description": "Recover one 1st-level spell slot.",
+					"activation": {
+						"type": "special",
+						"condition": "After casting the spell."
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "attribute",
+								"value": "-1",
+								"target": "spells.spell1.value"
+							}
+						]
+					}
+				},
+				{
+					"name": "Recover 2nd-Level Slot",
+					"type": "utility",
+					"description": "Recover one 2nd-level spell slot.",
+					"activation": {
+						"type": "special",
+						"condition": "After casting the spell."
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "attribute",
+								"value": "-1",
+								"target": "spells.spell2.value"
+							}
+						]
+					}
+				},
+				{
+					"name": "Recover 3rd-Level Slot",
+					"type": "utility",
+					"description": "Recover one 3rd-level spell slot.",
+					"activation": {
+						"type": "special",
+						"condition": "After casting the spell."
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "attribute",
+								"value": "-1",
+								"target": "spells.spell3.value"
+							}
+						]
+					}
+				},
+				{
+					"name": "Recover 4th-Level Slot",
+					"type": "utility",
+					"description": "Recover one 4th-level spell slot.",
+					"activation": {
+						"type": "special",
+						"condition": "After casting the spell."
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "attribute",
+								"value": "-1",
+								"target": "spells.spell4.value"
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Negative Energy Flood",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Save: Living Target",
+					"type": "save",
+					"description": "A non-Undead creature makes a Constitution saving throw, taking [[/damage]] damage on a failed save or half as much damage on a successful one.",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 10,
+								"bonus": "25",
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Heal: Undead Target",
+					"type": "heal",
+					"description": "An Undead target gains [[/healing]] Temporary Hit Points.",
+					"activation": {
+						"type": "action"
+					},
+					"healing": {
+						"types": [
+							"temphp"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"number": 3,
+						"denomination": 10
+					}
+				},
+				{
+					"name": "Raise Zombie",
+					"type": "summon",
+					"description": "A humanoid killed by this spell rises as a zombie at the start of your next turn.",
+					"activation": {
+						"type": "special",
+						"condition": "At the start of your next turn after a Humanoid is killed by this spell"
+					},
+					"duration": {
+						"units": "hour",
+						"value": "24"
+					},
+					"profiles": [
+						{
+							"uuid": "@creature[zombie|xmm]"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Power Word Fortify",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "-120"
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Power Word Pain",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "damage",
+					"description": "The target takes [[/damage]] Force damage. If it has 100 Hit Points or fewer, apply the {@b Power Word Pain} active effect.",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 6,
+								"denomination": 8,
+								"types": [
+									"force"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"effects": [
+						{
+							"foundryId": "powerWordPain"
+						}
+					]
+				},
+				{
+					"name": "Spellcasting Save",
+					"type": "save",
+					"description": "The affected creature makes a Constitution saving throw before casting its spell. On a failed save, resolve the failed-casting consequences described in {@spell Power Word Pain|XGE}.",
+					"activation": {
+						"type": "special"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Repeat Save",
+					"type": "save",
+					"description": "At the end of its turn, the affected creature makes a Constitution saving throw, ending {@spell Power Word Pain|XGE} on itself on a successful save.",
+					"activation": {
+						"type": "special"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "powerWordPain",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"statuses": [
+						"charmed"
+					],
+					"changes": [
+						{
+							"key": "system.rolls.attack.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.rolls.ability.check.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.abilities.str.save.roll.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.abilities.dex.save.roll.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.abilities.int.save.roll.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.abilities.wis.save.roll.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.abilities.cha.save.roll.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attributes.death.roll.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attributes.movement.speeds.walk",
+							"value": 10,
+							"mode": "DOWNGRADE"
+						},
+						{
+							"key": "system.attributes.movement.speeds.burrow",
+							"value": 10,
+							"mode": "DOWNGRADE"
+						},
+						{
+							"key": "system.attributes.movement.speeds.climb",
+							"value": 10,
+							"mode": "DOWNGRADE"
+						},
+						{
+							"key": "system.attributes.movement.speeds.fly",
+							"value": 10,
+							"mode": "DOWNGRADE"
+						}
+					],
+					"description": "The target is &Reference[Charmed apply=false]. Its Speed can be no more than 10 feet, and it has Disadvantage on D20 Tests except Constitution saving throws."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Prayer of Mending",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "prayerOfMending"
+						}
+					]
+				},
+				{
+					"name": "Ward Healing",
+					"type": "heal",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "spec"
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"number": 1,
+						"denomination": 8,
+						"bonus": "@mod"
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "prayerOfMending",
+					"name": "Warded",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Psychic Horror",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 10,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "psychicHorror"
+						},
+						{
+							"foundryId": "psychicHorror1"
+						}
+					]
+				},
+				{
+					"name": "Repeat Save",
+					"type": "save",
+					"activation": {
+						"type": "turnEnd"
+					},
+					"range": {
+						"units": "spec"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "psychicHorror",
+					"name": "Frightened",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"statuses": [
+						"frightened"
+					]
+				},
+				{
+					"foundryId": "psychicHorror1",
+					"name": "Stunned",
+					"duration": {
+						"units": "seconds",
+						"expiry": "sourceEnd"
+					},
+					"statuses": [
+						"stunned"
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Rain of Fire",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Falling Fire",
+					"type": "save",
+					"activation": {
+						"type": "special"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Regrowth",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Heal",
+					"type": "heal",
+					"activation": {
+						"type": "action"
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"number": 3,
+						"denomination": 8
+					}
+				},
+				{
+					"name": "Ongoing Healing",
+					"type": "heal",
+					"activation": {
+						"type": "turnStart"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"number": 1,
+						"denomination": 8
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Remorseless Winter",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Save",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 6,
+								"denomination": 6,
+								"types": [
+									"cold"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "remorselessWinte"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "remorselessWinte",
+					"name": "Speed 10 Ft.",
+					"duration": {
+						"units": "seconds",
+						"expiry": "targetEnd"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.walk",
+							"value": 10,
+							"mode": "OVERRIDE"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Rescue",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Teleport",
+					"type": "teleport",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"teleport": {
+						"units": "ft"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Reweave Fate",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"description": "The creature that failed the triggering D20 Test can reroll it with Advantage and must use the new roll.",
+					"activation": {
+						"type": "action"
+					}
+				},
+				{
+					"name": "Strengthened Fate",
+					"type": "heal",
+					"description": "If the rerolled D20 Test succeeds, the creature gains [[/healing]] Temporary Hit Points.",
+					"activation": {
+						"type": "special"
+					},
+					"healing": {
+						"types": [
+							"temphp"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"number": 6,
+						"denomination": 10
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Roar of Ursoc",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "-1",
+								"target": {
+									"prop": "classFeature",
+									"uid": "Wild Shape|Druid|XPHB|2"
+								}
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Rune Strike",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Damage",
+					"type": "damage",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 8,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					}
+				},
+				{
+					"name": "Celestial Bonus Damage",
+					"type": "damage",
+					"activation": {
+						"type": ""
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Scourge Strike",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Damage",
+					"type": "damage",
+					"activation": {
+						"type": "action"
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					}
+				},
+				{
+					"name": "Initial Save",
+					"type": "save",
+					"activation": {
+						"type": ""
+					},
+					"duration": {
+						"expiry": "targetEnd"
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "scourgeStrike"
+						}
+					]
+				},
+				{
+					"name": "Repeat Save",
+					"type": "save",
+					"activation": {
+						"type": "special",
+						"condition": "End of the Poisoned target's turn"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "scourgeStrike",
+					"name": "Poisoned",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"statuses": [
+						"poisoned"
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Serpent Sting",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "damage",
+					"description": "The creature hit by your weapon takes an extra 4d6 Poison damage from the attack and is Poisoned until the spell ends.",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 6,
+								"types": [
+									"poison"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"effects": [
+						{
+							"foundryId": "serpentSting"
+						}
+					]
+				},
+				{
+					"name": "Save: End of Turn",
+					"type": "save",
+					"description": "At the end of its turn, the Poisoned target makes a Constitution saving throw. On a failed save, it takes 2d6 Poison damage. On a successful save, the spell ends.",
+					"activation": {
+						"type": "turnEnd"
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"poison"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "serpentSting",
+					"name": "Poisoned",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"statuses": [
+						"poisoned"
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Shadow Word: Pain",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 10,
+								"bonus": "@mod",
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "shadowWordPain"
+						}
+					]
+				},
+				{
+					"name": "Ongoing Pain",
+					"type": "damage",
+					"activation": {
+						"type": "turnStart"
+					},
+					"range": {
+						"units": "spec"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 10,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					}
+				},
+				{
+					"name": "Repeat Save",
+					"type": "save",
+					"activation": {
+						"type": "turnEnd"
+					},
+					"range": {
+						"units": "spec"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "shadowWordPain",
+					"name": "Cursed",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"statuses": [
+						"cursed"
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Shattering Star",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Attack",
+					"type": "attack",
+					"activation": {
+						"type": "action"
+					},
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						},
+						"ability": "spellcasting"
+					},
+					"damage": {
+						"includeBase": true,
+						"parts": [
+							{
+								"number": 10,
+								"denomination": 8,
+								"types": [
+									"force"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"effects": [
+						{
+							"foundryId": "shatteringStar"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "shatteringStar",
+					"name": "-2 AC  Penalty",
+					"duration": {
+						"units": "seconds",
+						"expiry": "sourceStart"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.ac.bonus",
+							"value": -2,
+							"mode": "ADD"
+						}
+					],
+					"description": "Clinging frost makes your exterior brittle, imposing a \u22122 penalty to AC."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Sigil of Chains",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Save",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 5,
+								"denomination": 6,
+								"types": [
+									"force"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "sigilOfChains"
+						},
+						{
+							"foundryId": "sigilOfChains1"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "sigilOfChains",
+					"name": "Restrained (Save Failure)",
+					"duration": {
+						"units": "seconds",
+						"expiry": "sourceEnd"
+					},
+					"statuses": [
+						"restrained"
+					],
+					"description": "After the failed save, move your token up to 10 feet straight toward the sigil."
+				},
+				{
+					"foundryId": "sigilOfChains1",
+					"name": "Speed -10 Ft. (Save Success)",
+					"duration": {
+						"units": "seconds",
+						"expiry": "sourceEnd"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.speeds.walk",
+							"value": -10,
+							"mode": "ADD"
+						}
+					],
+					"description": "Your walking Speed is reduced by 10 feet while this effect is active."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Sigil of Flame",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Save",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "sigilOfFlame"
+						}
+					]
+				},
+				{
+					"name": "Heat Burst",
+					"type": "save",
+					"activation": {
+						"type": "special",
+						"condition": "start of the marked creature's next turn"
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "radius",
+							"size": "10"
+						},
+						"affects": {
+							"type": "creature",
+							"special": "attach the Emanation to the marked creature's token"
+						}
+					},
+					"range": {
+						"units": "any",
+						"special": "the marked creature can move beyond 90 feet"
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "sigilOfFlame",
+					"name": "Sigil of Flame Marker",
+					"duration": {
+						"units": "seconds",
+						"expiry": "targetEnd"
+					},
+					"description": "At the start of your next turn, the caster uses Heat Burst with its Emanation attached to your token."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Soul Reap",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Attack",
+					"type": "attack",
+					"activation": {
+						"type": "action"
+					},
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						},
+						"ability": "spellcasting"
+					},
+					"damage": {
+						"includeBase": true,
 						"parts": [
 							{
 								"custom": {
 									"enabled": true,
-									"formula": "4d4[immediate]"
+									"formula": "6d6x@mod=6"
 								},
+								"number": 6,
+								"denomination": 6,
 								"types": [
-									"acid"
-								]
-							},
-							{
-								"custom": {
-									"enabled": true,
-									"formula": "(@item.level)d4[end of turn]"
-								},
-								"types": [
-									"acid"
-								]
+									"force"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
 							}
 						]
 					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Spirit Lantern",
+			"source": "AU",
+			"system": {
+				"uses.max": "@attributes.spell.mod"
+			},
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"description": "You conjure the spirit lantern, which sheds Dim Light in a 60-foot radius for the spell's duration.",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "spiritLantern"
+						}
+					]
+				},
+				{
+					"name": "Drain Life",
+					"type": "save",
+					"description": "The soul fragment darts at a creature of your choice that you can see within 60 feet of yourself. The target makes a [[/save format=long]], taking Necrotic damage equal to 4d8 plus your spellcasting ability modifier on a failed save or half as much damage on a successful one.",
+					"activation": {
+						"type": "bonus"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "60"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 8,
+								"bonus": "@mod",
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Repair Undead",
+					"type": "heal",
+					"description": "The soul fragment flies into an Undead creature of your choice that you can see within 60 feet of yourself. That creature regains Hit Points equal to 4d8 plus your spellcasting ability modifier.",
+					"activation": {
+						"type": "bonus"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "60"
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"number": 4,
+						"denomination": 8,
+						"bonus": "@mod"
+					}
+				},
+				{
+					"name": "Ward Ally",
+					"type": "utility",
+					"description": "The soul fragment darts around a creature of your choice that you can see within 60 feet of yourself. Other creatures have Disadvantage on attack rolls against the chosen creature until the start of your next turn.",
+					"activation": {
+						"type": "bonus"
+					},
+					"duration": {
+						"units": "round",
+						"value": "1"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "60"
+					},
+					"effects": [
+						{
+							"foundryId": "spiritLantern1"
+						}
+					]
+				},
+				{
+					"name": "Capture Soul",
+					"type": "utility",
+					"description": "When an eligible enemy dies within the lantern's Dim Light, use this activity to store 1 soul fragment, up to the lantern's maximum capacity.",
+					"activation": {
+						"type": "special"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "-1"
+							}
+						]
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "spiritLantern",
+					"disabled": true,
+					"transfer": true,
+					"duration": {
+						"value": 10,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "token.light.dim",
+							"value": 60,
+							"mode": "UPGRADE"
+						}
+					],
+					"description": "A ghostly black lantern hovers above you and sheds Dim Light in a 60-foot radius."
+				},
+				{
+					"foundryId": "spiritLantern1",
+					"name": "Ward Ally",
+					"duration": {
+						"units": "seconds",
+						"expiry": "sourceStart"
+					},
+					"description": "Other creatures have Disadvantage on attack rolls against this creature until the start of the caster's next turn."
 				}
 			],
 			"migrationVersion": 3
@@ -405,21 +8226,119 @@
 			"migrationVersion": 3
 		},
 		{
-			"name": "Spiritual Weapon",
-			"source": "PHB",
+			"name": "Staggering Smite",
+			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Stun Save",
+					"type": "save",
+					"activation": {
+						"type": ""
+					},
+					"damage": {
+						"onSave": "full"
+					},
+					"save": {
+						"ability": "wis",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					}
+				},
+				{
+					"name": "Damage",
 					"type": "damage",
+					"activation": {
+						"type": "action"
+					},
+					"duration": {
+						"concentration": true
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 6,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"mode": "whole"
+								}
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Starfall",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 7,
+								"denomination": 8,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "AOE Damage",
+					"type": "damage",
+					"activation": {
+						"type": "special",
+						"condition": "a creature that enters the Cylinder for the first time on a turn or ends its turn"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
 						"parts": [
 							{
 								"custom": {
 									"enabled": true,
-									"formula": "(floor((@item.level) / 2))d8 + @mod"
+									"formula": "@classes.druid.levels"
 								},
 								"types": [
-									"force"
-								]
+									"radiant"
+								],
+								"scaling": {
+									"number": 1
+								}
 							}
 						]
 					}
@@ -462,6 +8381,41 @@
 			"migrationVersion": 3
 		},
 		{
+			"name": "Summon Aberration",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "summon",
+					"activation": {
+						"type": "action"
+					},
+					"profiles": [
+						{
+							"uuid": "@creature[aberrant spirit (beholderkin)|xphb]"
+						},
+						{
+							"uuid": "@creature[aberrant spirit (mind flayer)|xphb]"
+						},
+						{
+							"uuid": "@creature[aberrant spirit (slaad)|xphb]"
+						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "10 * (@item.level - 4)",
+						"attackDamage": "@item.level"
+					},
+					"match": {
+						"proficiency": true,
+						"attacks": true,
+						"saves": true,
+						"disposition": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
 			"name": "Summon Beast",
 			"source": "TCE",
 			"activities": [
@@ -489,6 +8443,40 @@
 					"match": {
 						"proficiency": true,
 						"attacks": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Summon Beast",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "summon",
+					"activation": {
+						"type": "action"
+					},
+					"profiles": [
+						{
+							"uuid": "@creature[bestial spirit (air)|xphb]"
+						},
+						{
+							"uuid": "@creature[bestial spirit (land)|xphb]"
+						},
+						{
+							"uuid": "@creature[bestial spirit (water)|xphb]"
+						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "5 * (@item.level - 2)",
+						"attackDamage": "@item.level"
+					},
+					"match": {
+						"proficiency": true,
+						"attacks": true,
+						"disposition": true
 					}
 				}
 			],
@@ -525,6 +8513,39 @@
 			"migrationVersion": 3
 		},
 		{
+			"name": "Summon Celestial",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "summon",
+					"activation": {
+						"type": "action"
+					},
+					"profiles": [
+						{
+							"name": "Avenger",
+							"uuid": "@creature[celestial spirit (avenger)|xphb]"
+						},
+						{
+							"name": "Defender",
+							"uuid": "@creature[celestial spirit (defender)|xphb]"
+						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "10 * (@item.level - 5)",
+						"attackDamage": "@item.level"
+					},
+					"match": {
+						"attacks": true,
+						"proficiency": true,
+						"disposition": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
 			"name": "Summon Construct",
 			"source": "TCE",
 			"activities": [
@@ -553,6 +8574,92 @@
 						"proficiency": true,
 						"attacks": true,
 						"saves": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Summon Construct",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "summon",
+					"activation": {
+						"type": "action"
+					},
+					"profiles": [
+						{
+							"name": "Clay",
+							"uuid": "@creature[construct spirit (clay)|xphb]"
+						},
+						{
+							"name": "Metal",
+							"uuid": "@creature[construct spirit (metal)|xphb]"
+						},
+						{
+							"name": "Stone",
+							"uuid": "@creature[construct spirit (stone)|xphb]"
+						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "15 * (@item.level - 4)",
+						"attackDamage": "@item.level"
+					},
+					"match": {
+						"proficiency": true,
+						"attacks": true,
+						"saves": true,
+						"disposition": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Summon Dinosaur",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Summon Dinosaur",
+					"type": "summon",
+					"description": "Summon one Dinosaur Spirit, choosing Ankylosaur, Triceratops, or Tyrannosaur.",
+					"activation": {
+						"type": "action"
+					},
+					"profiles": [
+						{
+							"uuid": "@creature[dinosaur spirit (ankylosaur)|au]",
+							"level": {
+								"min": 6,
+								"max": 9
+							}
+						},
+						{
+							"uuid": "@creature[dinosaur spirit (triceratops)|au]",
+							"level": {
+								"min": 6,
+								"max": 9
+							}
+						},
+						{
+							"uuid": "@creature[dinosaur spirit (tyrannosaur)|au]",
+							"level": {
+								"min": 6,
+								"max": 9
+							}
+						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "10 * (@item.level - 6)",
+						"attackDamage": "@item.level"
+					},
+					"match": {
+						"attacks": true,
+						"disposition": true,
+						"proficiency": true
 					}
 				}
 			],
@@ -620,6 +8727,47 @@
 			"migrationVersion": 3
 		},
 		{
+			"name": "Summon Elemental",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "summon",
+					"activation": {
+						"type": "action"
+					},
+					"profiles": [
+						{
+							"name": "Air",
+							"uuid": "@creature[elemental spirit (air)|xphb]"
+						},
+						{
+							"name": "Earth",
+							"uuid": "@creature[elemental spirit (earth)|xphb]"
+						},
+						{
+							"name": "Fire",
+							"uuid": "@creature[elemental spirit (fire)|xphb]"
+						},
+						{
+							"name": "Water",
+							"uuid": "@creature[elemental spirit (water)|xphb]"
+						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "10 * (@item.level - 4)",
+						"attackDamage": "@item.level"
+					},
+					"match": {
+						"proficiency": true,
+						"attacks": true,
+						"disposition": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
 			"name": "Summon Fey",
 			"source": "TCE",
 			"activities": [
@@ -648,6 +8796,41 @@
 						"proficiency": true,
 						"attacks": true,
 						"saves": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Summon Fey",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "summon",
+					"activation": {
+						"type": "action"
+					},
+					"profiles": [
+						{
+							"uuid": "@creature[fey spirit (fuming)|xphb]"
+						},
+						{
+							"uuid": "@creature[fey spirit (mirthful)|xphb]"
+						},
+						{
+							"uuid": "@creature[fey spirit (tricksy)|xphb]"
+						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "10 * (@item.level - 3)",
+						"attackDamage": "@item.level"
+					},
+					"match": {
+						"attacks": true,
+						"saves": true,
+						"proficiency": true,
+						"disposition": true
 					}
 				}
 			],
@@ -683,6 +8866,83 @@
 						"attacks": true,
 						"proficiency": true,
 						"saves": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Summon Fiend",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "summon",
+					"activation": {
+						"type": "action"
+					},
+					"profiles": [
+						{
+							"name": "Demon",
+							"uuid": "@creature[fiendish spirit (demon)|xphb]"
+						},
+						{
+							"name": "Devil",
+							"uuid": "@creature[fiendish spirit (devil)|xphb]"
+						},
+						{
+							"name": "Yugoloth",
+							"uuid": "@creature[fiendish spirit (yugoloth)|xphb]"
+						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "15 * (@item.level - 6)",
+						"attackDamage": "@item.level",
+						"saveDamage": "@item.level"
+					},
+					"match": {
+						"attacks": true,
+						"proficiency": true,
+						"saves": true,
+						"disposition": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Summon Plant",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Summon Plant",
+					"type": "summon",
+					"activation": {
+						"type": "action"
+					},
+					"profiles": [
+						{
+							"name": "Fungus",
+							"uuid": "@creature[plant spirit (fungus)|au]"
+						},
+						{
+							"name": "Tree",
+							"uuid": "@creature[plant spirit (tree)|au]"
+						},
+						{
+							"name": "Vine",
+							"uuid": "@creature[plant spirit (vine)|au]"
+						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "10 * (@item.level - 5)",
+						"attackDamage": "@item.level"
+					},
+					"match": {
+						"attacks": true,
+						"disposition": true,
+						"proficiency": true
 					}
 				}
 			],
@@ -751,6 +9011,1341 @@
 						"proficiency": true,
 						"saves": true
 					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Summon Undead",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "summon",
+					"activation": {
+						"type": "action"
+					},
+					"profiles": [
+						{
+							"uuid": "@creature[undead spirit (ghostly)|xphb]"
+						},
+						{
+							"uuid": "@creature[undead spirit (putrid)|xphb]"
+						},
+						{
+							"uuid": "@creature[undead spirit (skeletal)|xphb]"
+						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "10 * (@item.level - 3)",
+						"attackDamage": "@item.level"
+					},
+					"match": {
+						"proficiency": true,
+						"attacks": true,
+						"saves": true,
+						"disposition": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Swift Quiver",
+			"source": "XPHB",
+			"activities": [
+				{
+					"name": "Cast",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					}
+				},
+				{
+					"name": "Cast and Enchant",
+					"type": "enchant",
+					"activation": {
+						"type": "action"
+					},
+					"restrictions": {
+						"allowMagical": true,
+						"categories": [
+							"simpleR",
+							"martialR"
+						],
+						"properties": [
+							"amm"
+						],
+						"type": "weapon"
+					},
+					"effects": [
+						{
+							"foundryId": "swiftQuiver"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "swiftQuiver",
+					"name": "Endless Ammunition",
+					"type": "enchantment",
+					"duration": {
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.properties",
+							"value": "-amm",
+							"mode": "ADD"
+						},
+						{
+							"key": "name",
+							"value": "Swift {}",
+							"mode": "OVERRIDE"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Synaptic Static",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 8,
+								"denomination": 6,
+								"types": [
+									"psychic"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": "int",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "synapticStatic"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "synapticStatic",
+					"name": "Muddled Thoughts",
+					"duration": {
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.bonuses.mwak.attack",
+							"value": "- 1d6",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.bonuses.msak.attack",
+							"value": "- 1d6",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.bonuses.rsak.attack",
+							"value": "- 1d6",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.bonuses.rwak.attack",
+							"value": "- 1d6",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.bonuses.abilities.check",
+							"value": "- 1d6",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attributes.concentration.bonuses.save",
+							"value": "- 1d6",
+							"mode": "ADD"
+						}
+					],
+					"description": "The target subtracts 1d6 from all its attack rolls and ability checks, as well as any Constitution saving throws to maintain Concentration. The target makes an [[/save ability=int format=long]] at the end of each of its turns, ending the effect on itself on a success."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Tasha's Bubbling Cauldron",
+			"source": "XPHB",
+			"activities": [
+				{
+					"name": "Create Cauldron",
+					"type": "utility",
+					"img": "systems/dnd5e/icons/svg/activity/summon.svg",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "-@attributes.spell.dc"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "square",
+							"size": "5"
+						},
+						"affects": {
+							"count": "1",
+							"type": "space"
+						}
+					}
+				},
+				{
+					"name": "Withdraw Potion",
+					"type": "utility",
+					"img": "systems/dnd5e/icons/svg/ink-pot.svg",
+					"activation": {
+						"type": "bonus",
+						"condition": "you or an ally"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "object"
+						}
+					},
+					"range": {
+						"units": "touch"
+					},
+					"roll": {
+						"visible": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Telepathy",
+			"source": "XPHB",
+			"activities": [
+				{
+					"name": "Create Telepathic Link",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "telepathy"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "telepathy",
+					"name": "Telepathically Linked",
+					"duration": {
+						"value": 86400,
+						"units": "seconds",
+						"expiry": "turnStart"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Thorn Whip",
+			"source": "XPHB",
+			"activities": [
+				{
+					"name": "Attack and Pull",
+					"type": "attack",
+					"activation": {
+						"type": "action"
+					},
+					"attack": {
+						"type": {
+							"value": "melee"
+						}
+					},
+					"damage": {
+						"includeBase": true,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": "6",
+								"types": [
+									"piercing"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Throw Glaive",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Attack",
+					"type": "attack",
+					"activation": {
+						"type": "action"
+					},
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						},
+						"ability": "spellcasting"
+					},
+					"damage": {
+						"includeBase": true,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"slashing"
+								],
+								"scaling": {
+									"number": 1
+								}
+							},
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					}
+				},
+				{
+					"name": "Ricochet",
+					"type": "attack",
+					"activation": {
+						"type": "special",
+						"condition": "after the previous attack hits"
+					},
+					"target": {
+						"affects": {
+							"type": "creatureOrObject",
+							"count": "1",
+							"special": "different from the previous target"
+						}
+					},
+					"range": {
+						"units": "spec",
+						"special": "within 30 feet of the previous target"
+					},
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						},
+						"ability": "spellcasting"
+					},
+					"damage": {
+						"includeBase": true,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"slashing"
+								],
+								"scaling": {
+									"number": 1
+								}
+							},
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Thunderous Smite",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "damage",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"thunder"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					}
+				},
+				{
+					"name": "Save vs. Push",
+					"type": "save",
+					"activation": {
+						"type": ""
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": "str",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "thunderousSmite"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "thunderousSmite",
+					"name": "Prone",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"prone"
+					],
+					"description": "Due to being pushed 10 feet away, the target is &Reference[prone apply=false].",
+					"showIcon": 2
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Time Dilation",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Reduce Damage",
+					"type": "utility",
+					"description": "The target reduces the triggering damage by 4d8.",
+					"activation": {
+						"type": "action"
+					},
+					"roll": {
+						"name": "Damage Reduction",
+						"formula": "4d8"
+					}
+				},
+				{
+					"name": "Hit Point Loss",
+					"type": "utility",
+					"description": "At the end of the target's turn, the target loses 1d8 Hit Points.",
+					"activation": {
+						"type": "turnEnd"
+					},
+					"range": {
+						"units": "any"
+					},
+					"roll": {
+						"visible": true,
+						"name": "Hit Point Loss",
+						"formula": "1d8"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Toll the Dead",
+			"source": "XPHB",
+			"activities": [
+				{
+					"name": "Healthy Target",
+					"type": "save",
+					"img": "systems/dnd5e/icons/svg/hit-points.svg",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature",
+							"special": "undamaged creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 1,
+								"denomination": "8",
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						],
+						"onSave": "none"
+					},
+					"save": {
+						"ability": "wis",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					}
+				},
+				{
+					"name": "Damaged Target",
+					"type": "save",
+					"img": "systems/dnd5e/icons/svg/trait-damage-vulnerabilities.svg",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature",
+							"special": "creature missing any of its Hit Points"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 1,
+								"denomination": "12",
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						],
+						"onSave": "none"
+					},
+					"save": {
+						"ability": "wis",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Tranquility",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "tranquility"
+						}
+					]
+				},
+				{
+					"name": "Restore Hit Points",
+					"type": "heal",
+					"activation": {
+						"type": "bonus"
+					},
+					"target": {
+						"affects": {
+							"type": "ally",
+							"special": "Each ally in the emanation"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1,
+							"mode": "whole"
+						},
+						"number": 2,
+						"denomination": 8,
+						"bonus": "@mod"
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "tranquility",
+					"name": "Physical Damage Resistances",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.traits.dr.value",
+							"value": "bludgeoning",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "piercing",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "slashing",
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Transfix",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "save",
+					"description": "One creature you can see within 60 feet makes a Charisma saving throw. On a failed save, it becomes Charmed and Incapacitated by this spell. For subsequent targets and damaging-terrain saves during this casting, use this card's Charisma saving throw without activating the spell again.",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "60"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"cha"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "transfix"
+						}
+					]
+				},
+				{
+					"name": "Psychic Damage",
+					"type": "damage",
+					"description": "Roll the Psychic damage when a creature Charmed by this casting ends its turn within 5 feet of you.",
+					"activation": {
+						"type": "special"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "5"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 8,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "transfix",
+					"name": "Charmed & Incapacitated",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"statuses": [
+						"charmed",
+						"incapacitated"
+					],
+					"description": "This creature is &Reference[Charmed apply=false] and &Reference[Incapacitated apply=false] for the duration."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Tree of Life",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					}
+				},
+				{
+					"name": "Tree Form",
+					"type": "utility",
+					"activation": {
+						"type": ""
+					},
+					"effects": [
+						{
+							"foundryId": "treeOfLife"
+						}
+					]
+				},
+				{
+					"name": "Bark Skin",
+					"type": "heal",
+					"activation": {
+						"type": ""
+					},
+					"healing": {
+						"types": [
+							"temphp"
+						],
+						"custom": {
+							"enabled": true,
+							"formula": "10"
+						},
+						"scaling": {
+							"number": 1
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "treeOfLife1"
+						}
+					]
+				},
+				{
+					"name": "Condition Immunity",
+					"type": "utility",
+					"activation": {
+						"type": ""
+					},
+					"effects": [
+						{
+							"foundryId": "treeOfLife2"
+						}
+					]
+				},
+				{
+					"name": "Source of Life",
+					"type": "heal",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"number": 1,
+						"denomination": 8
+					}
+				},
+				{
+					"name": "Spells Enhanced",
+					"type": "utility",
+					"activation": {
+						"type": ""
+					},
+					"effects": [
+						{
+							"foundryId": "treeOfLife3"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "treeOfLife",
+					"name": "Tree Form",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.traits.size",
+							"value": "lg",
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "system.attributes.movement.ignoredDifficultTerrain",
+							"value": "all",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attributes.movement.speeds.walk",
+							"value": 10,
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "token.width",
+							"value": 2,
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "token.height",
+							"value": 2,
+							"mode": "OVERRIDE"
+						}
+					]
+				},
+				{
+					"foundryId": "treeOfLife1",
+					"name": "+2 AC Bonus",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.ac.bonus",
+							"value": 2,
+							"mode": "ADD"
+						}
+					]
+				},
+				{
+					"foundryId": "treeOfLife2",
+					"name": "Condition Immunities",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.traits.ci.value",
+							"value": "paralyzed",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.ci.value",
+							"value": "restrained",
+							"mode": "ADD"
+						}
+					]
+				},
+				{
+					"foundryId": "treeOfLife3",
+					"name": "Spells Enhanced",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.bonuses.spell.dc",
+							"value": 1,
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Uncertain Footing",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "save",
+					"description": "Up to three creatures make an Intelligence saving throw. On a failed save, apply the Hampered effect. At the end of a hampered creature's turn, use this card's Intelligence saving throw without activating the spell again.",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"int"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "uncertainFooting"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "uncertainFooting",
+					"name": "Hampered",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.multiplier",
+							"value": 0.5,
+							"mode": "ADD"
+						}
+					],
+					"description": "The creature's Speed is halved, and it can't take the &Reference[Dash] action."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Upheaval",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Save",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 12,
+								"types": [
+									"bludgeoning"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							},
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"fire"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"behaviors": [
+						{
+							"type": "difficultTerrain",
+							"config": {
+								"types": [
+									"rocks"
+								]
+							}
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Vampiric Blood",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "vampiricBlood"
+						}
+					]
+				},
+				{
+					"name": "Extra Healing",
+					"type": "heal",
+					"activation": {
+						"type": ""
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1,
+							"mode": "whole"
+						},
+						"number": 1,
+						"denomination": 6
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "vampiricBlood",
+					"duration": {
+						"value": 1,
+						"units": "minutes",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.hp.tempmax",
+							"value": 10,
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Vision of Elapsing Eons",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "save",
+					"description": "One creature makes an Intelligence saving throw. On a failed save, it takes [[/damage]] Psychic damage and becomes &Reference[Paralyzed apply=false] for the duration.",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"number": 10,
+								"denomination": 12,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"int"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "visionOfElapsing"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "visionOfElapsing",
+					"name": "Paralyzed",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"statuses": [
+						"paralyzed"
+					],
+					"description": "The target is &Reference[Paralyzed apply=false] condition for the duration."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Void Eruption",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 5,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Void Bolt",
+					"type": "attack",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "60"
+					},
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						},
+						"ability": "spellcasting"
+					},
+					"damage": {
+						"includeBase": true,
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"bonus": "@mod",
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Wail of the Banshee",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 12,
+								"denomination": 10,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "wailOfTheBanshee"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "wailOfTheBanshee",
+					"name": "Deafened",
+					"duration": {
+						"value": 1,
+						"units": "hours"
+					},
+					"statuses": [
+						"deafened"
+					],
+					"description": "The target is &Reference[Deafened apply=false] condition for 1 hour."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Waves of Exhaustion",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Emit Wave",
+					"type": "save",
+					"activation": {
+						"type": "bonus"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "wavesOfExhaustio"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "wavesOfExhaustio",
+					"name": "Exhaustion",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"exhaustion"
+					],
+					"description": "The target gains a level of &Reference[Exhaustion apply=false]."
 				}
 			],
 			"migrationVersion": 3
@@ -825,8 +10420,366 @@
 					}
 				}
 			],
-			"ignoreSrdActivities": true,
-			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Witch Bolt",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "attack",
+					"activation": {
+						"type": "action"
+					},
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						}
+					},
+					"damage": {
+						"includeBase": true,
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 12,
+								"types": [
+									"lightning"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"effects": [
+						{
+							"foundryId": "witchBolt"
+						}
+					]
+				},
+				{
+					"name": "Bonus Action Damage",
+					"type": "damage",
+					"activation": {
+						"type": "bonus"
+					},
+					"duration": {
+						"units": "inst",
+						"concentration": false,
+						"override": true
+					},
+					"consumption": {
+						"scaling": {
+							"allowed": false
+						},
+						"spellSlot": false
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 1,
+								"denomination": "12",
+								"types": [
+									"lightning"
+								]
+							}
+						]
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "witchBolt",
+					"name": "Sustained Lightning",
+					"duration": {
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"description": "On each of your subsequent turns, you can take a Bonus Action to deal [[/damage 1d12 type=lightning]] damage to the target automatically, even if the first attack missed. The spell ends if the target is ever outside the spell's range or if it has &Reference[totalcover] from you."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Wither and Bloom",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell: Wither",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Bloom",
+					"type": "heal",
+					"description": "Choose one creature in the spell's area. That creature can roll and expend the number of unexpended Hit Point Dice allowed by this casting, then regains Hit Points equal to the total rolled plus your spellcasting ability modifier once.",
+					"activation": {
+						"type": "special"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"custom": {
+							"enabled": true,
+							"formula": "@attributes.spell.mod"
+						},
+						"scaling": {
+							"number": 1
+						}
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Wrath",
+			"source": "WoW",
+			"activities": [
+				{
+					"name": "Cast & Attack",
+					"type": "attack",
+					"activation": {
+						"type": "action"
+					},
+					"attack": {
+						"type": {
+							"value": "ranged",
+							"classification": "spell"
+						},
+						"ability": "spellcasting"
+					},
+					"damage": {
+						"includeBase": true,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 8,
+								"types": [
+									"lightning"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"effects": [
+						{
+							"foundryId": "wrath"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "wrath",
+					"name": "Speed Reduced 10 Ft.",
+					"duration": {
+						"units": "seconds",
+						"expiry": "sourceEnd"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.bonus",
+							"value": -10,
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Wrathful Smite",
+			"source": "XPHB",
+			"activities": [
+				{
+					"name": "Frightened Save",
+					"type": "save",
+					"activation": {
+						"type": ""
+					},
+					"damage": {
+						"onSave": "full"
+					},
+					"save": {
+						"ability": "wis",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "wrathfulSmite"
+						}
+					]
+				},
+				{
+					"name": "Damage",
+					"type": "damage",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "wrathfulSmite",
+					"name": "Frightened",
+					"duration": {
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"statuses": [
+						"frightened"
+					],
+					"description": "The target has the &Reference[frightened apply=false] condition until the spell ends. At the end of each of its turns, the Frightened target repeats the [[/save ability=wis]] save, ending the spell on itself on a success.",
+					"showIcon": 2
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Yolande's Regal Presence",
+			"source": "XPHB",
+			"activities": [
+				{
+					"name": "Surround Self",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					}
+				},
+				{
+					"name": "Emanation Save",
+					"type": "save",
+					"descriptionChat": "Push 10 ft. and &Reference[prone] on failure",
+					"activation": {
+						"type": "",
+						"condition": "a creature is within the Emanation"
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"value": "10",
+						"units": "ft"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 6,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": "wis",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Zone of Amicability",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					}
+				}
+			],
+			"effects": [
+				{
+					"disabled": true,
+					"transfer": true,
+					"duration": {
+						"value": 10,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "check",
+							"value": 10,
+							"mode": "dnd5e.minimum"
+						}
+					],
+					"description": "Enable this effect when making an ability check to influence a creature within the spell's Emanation, then disable it after the check."
+				}
+			],
 			"migrationVersion": 3
 		}
 	]

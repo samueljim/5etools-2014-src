@@ -1,4 +1,4 @@
-import {SITE_STYLE__CLASSIC} from "./consts.js";
+import {SITE_STYLE__CLASSIC, SITE_STYLE__ONE} from "./consts.js";
 import {VetoolsConfig} from "./utils-config/utils-config-config.js";
 import {RenderPageImplBase} from "./render-page-base.js";
 
@@ -112,13 +112,52 @@ class _RenderItemsImplClassic extends _RenderItemsImplBase {
 	}
 }
 
+class _RenderItemsImplOne extends _RenderItemsImplBase {
+	_style = SITE_STYLE__ONE;
+
+	_getRendered ({ent, opts, renderer}) {
+		const {
+			htmlPtIsExcluded,
+			htmlPtName,
+
+			htmlPtTypeRarityAttunement,
+			htmlPtTextLeftRight,
+
+			htmlPtEntries,
+
+			htmlPtPage,
+		} = this._getCommonHtmlParts({
+			ent,
+			renderer,
+			opts,
+		});
+
+		return `
+			${Renderer.utils.getBorderTr()}
+
+			${htmlPtIsExcluded}
+			${htmlPtName}
+
+			${htmlPtTypeRarityAttunement}
+			${htmlPtTextLeftRight}
+
+			${htmlPtEntries}
+
+			${htmlPtPage}
+			${Renderer.utils.getBorderTr()}
+		`;
+	}
+}
+
 export class RenderItems {
 	static _RENDER_CLASSIC = new _RenderItemsImplClassic();
+	static _RENDER_ONE = new _RenderItemsImplOne();
 
 	static getRenderedItem (ent) {
 		const styleHint = VetoolsConfig.get("styleSwitcher", "style");
 		switch (styleHint) {
 			case SITE_STYLE__CLASSIC: return this._RENDER_CLASSIC.getRendered(ent);
+			case SITE_STYLE__ONE: return this._RENDER_ONE.getRendered(ent);
 			default: throw new Error(`Unhandled style "${styleHint}"!`);
 		}
 	}

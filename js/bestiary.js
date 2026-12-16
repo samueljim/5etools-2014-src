@@ -4,6 +4,7 @@ import {EncounterBuilderUiBestiary} from "./bestiary/bestiary-encounterbuilder-u
 import {EncounterBuilderSublistPlugin} from "./bestiary/bestiary-encounterbuilder-sublistplugin.js";
 import {RenderBestiary} from "./render-bestiary.js";
 import {EncounterBuilderRulesClassic} from "./encounterbuilder/rules/encounterbuilder-rules-classic.js";
+import {EncounterBuilderRulesOne} from "./encounterbuilder/rules/encounterbuilder-rules-one.js";
 import {EncounterBuilderRulesMcdmFleeMortals} from "./encounterbuilder/rules/encounterbuilder-rules-mcdmfleemortals.js";
 import {EncounterBuilderShapesLookup} from "./encounterbuilder/encounterbuilder-shapeslookup.js";
 import {WrappedRenderer} from "./render-wrapped.js";
@@ -762,7 +763,7 @@ class BestiaryPage extends ListPageMultiSource {
 	) {
 		Renderer.get().setFirstSection(true);
 
-		const btnScaleCr = !ScaleCreature.isCrInScaleRange(mon) ? null : veT`<button id="btn-scale-cr" title="Scale Creature By CR (Highly Experimental; based on the &quot;Monster Statistics by Challenge Rating&quot; table in the Dungeon Master's Guide, page 274)" class="mon__btn-scale-cr ve-btn ve-btn-xs ve-btn-default ve-popwindow__hidden ve-print__hidden ve-lst-is-exporting-image__hidden"><span class="glyphicon glyphicon-signal"></span></button>`
+		const btnScaleCr = !ScaleCreature.isCrInScaleRange(mon) ? null : veT`<button id="btn-scale-cr" title="Scale Creature By CR (Highly Experimental; based on the &quot;Monster Statistics by Challenge Rating&quot; table in the Dungeon Master's Guide (2014), page 274)" class="mon__btn-scale-cr ve-btn ve-btn-xs ve-btn-default ve-popwindow__hidden ve-print__hidden ve-lst-is-exporting-image__hidden"><span class="glyphicon glyphicon-signal"></span></button>`
 			.vee.onn("click", (evt) => {
 				evt.stopPropagation();
 				const win = (evt.view || {}).window;
@@ -939,12 +940,14 @@ const encounterBuilderComp = new EncounterBuilderComponentBestiary({cache: encou
 
 const rulesBaseArgs = {comp: encounterBuilderComp, cache: encounterBuilderCache, encounterShapesLookup, rendererWrapped};
 const rulesClassic = new EncounterBuilderRulesClassic({...rulesBaseArgs});
+const rulesOne = new EncounterBuilderRulesOne({...rulesBaseArgs});
 const rulesMcdmFleeMortals = new EncounterBuilderRulesMcdmFleeMortals({...rulesBaseArgs});
 
 const encounterBuilder = new EncounterBuilderUiBestiary({
 	cache: encounterBuilderCache,
 	comp: encounterBuilderComp,
 	rulesComps: [
+		rulesOne,
 		rulesClassic,
 		rulesMcdmFleeMortals,
 	],

@@ -321,7 +321,7 @@
 			"name": "Bigby's Brew",
 			"source": "HFLotT",
 			"entries": [
-				"Bigby, a name synonymous with powerful spells and legendary feats, is perhaps most renowned for his iconic and versatile spell, {@spell Bigby's hand|PHB}, which manifests a massive, magical fist. But few know that this famous wizard was also a skilled zymologist with a keen interest in concocting potent bar beverages. Among his many creations, Bigby's Brew shines brightest. This powerful, fruit-infused pick-me-up packs enough punch to knock a giant onto its backside. Blending crushed fruits with a splash of spirits, the brew creates a vibrant ombre appearance that's as eye-catching as it is potent, delivering a delightful mix of sweetness and strength. The ingredients, including exotic fruits (from starfruits to purple pears) and spices, are left to comingle and marinate, allowing the flavors to intensify. A favorite among the magically inclined, Bigby's Brew is the perfect tonic for celebrating a victory...or forgetting your woes."
+				"Bigby, a name synonymous with powerful spells and legendary feats, is perhaps most renowned for his iconic and versatile spell, {@spell Bigby's hand|XPHB}, which manifests a massive, magical fist. But few know that this famous wizard was also a skilled zymologist with a keen interest in concocting potent bar beverages. Among his many creations, Bigby's Brew shines brightest. This powerful, fruit-infused pick-me-up packs enough punch to knock a giant onto its backside. Blending crushed fruits with a splash of spirits, the brew creates a vibrant ombre appearance that's as eye-catching as it is potent, delivering a delightful mix of sweetness and strength. The ingredients, including exotic fruits (from starfruits to purple pears) and spices, are left to comingle and marinate, allowing the flavors to intensify. A favorite among the magically inclined, Bigby's Brew is the perfect tonic for celebrating a victory...or forgetting your woes."
 			],
 			"images": [
 				{
@@ -552,7 +552,7 @@
 			"name": "Candied Phase Spider Eyes",
 			"source": "HFLotT",
 			"entries": [
-				"The eyes of certain creatures can prove quite delicious to those bold enough to try them. {@creature Phase Spider|MM|Phase spiders} evolved an unusual array of bright blue eyes that allow them to see as they shift partially into the ethereal plane, and with careful preparation, they can be quite an unexpected dessert. The key is that they are served in a bath of thick raspberry liquor, which perfectly offsets their texture and flavor. Candied Phase Spider Eyes is a rare dish found on the menu at establishments that cater to the more discerning extraplanar diner: places like Infernal Rapture in the first circle of the Nine Hells or Nessus in the Afterlife Casino. You will never experience anything like it."
+				"The eyes of certain creatures can prove quite delicious to those bold enough to try them. {@creature Phase Spider|XMM|Phase spiders} evolved an unusual array of bright blue eyes that allow them to see as they shift partially into the ethereal plane, and with careful preparation, they can be quite an unexpected dessert. The key is that they are served in a bath of thick raspberry liquor, which perfectly offsets their texture and flavor. Candied Phase Spider Eyes is a rare dish found on the menu at establishments that cater to the more discerning extraplanar diner: places like Infernal Rapture in the first circle of the Nine Hells or Nessus in the Afterlife Casino. You will never experience anything like it."
 			],
 			"images": [
 				{
@@ -629,7 +629,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "recipes/HFLotT/Caster's Stew 2.webp"
+						"path": "book/FRAiF/048-02-002.adventurers-gather.webp"
 					},
 					"width": 1700,
 					"height": 1132,
@@ -804,7 +804,7 @@
 			"name": "Chocolate Scones with Yak Butter",
 			"source": "HFLotT",
 			"entries": [
-				"Whether slipping out backstage to avoid overzealous fans or fleeing in haste due to a performance gone wrong, bards are in the habit of eating on the run. And few dishes travel better in the artist's {@item Bag of Holding|DMG} than Chocolate Scones with Yak Butter. Made from the finest flour, butter, fresh cream, vanilla, chocolate chips, and heaps of cocoa, these delicious breakfast pastries taste as great while hiking on the trails of Ansalon as they do while sipping tea on a seaside balcony of Neverwinter. Bards who have the time and ingredients on hand often level up the experience by slathering these treats with a dollop of creamy yak honey butter to balance the notes of heavy chocolate."
+				"Whether slipping out backstage to avoid overzealous fans or fleeing in haste due to a performance gone wrong, bards are in the habit of eating on the run. And few dishes travel better in the artist's {@item bag of holding|XDMG} than Chocolate Scones with Yak Butter. Made from the finest flour, butter, fresh cream, vanilla, chocolate chips, and heaps of cocoa, these delicious breakfast pastries taste as great while hiking on the trails of Ansalon as they do while sipping tea on a seaside balcony of Neverwinter. Bards who have the time and ingredients on hand often level up the experience by slathering these treats with a dollop of creamy yak honey butter to balance the notes of heavy chocolate."
 			],
 			"images": [
 				{
@@ -821,7 +821,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "recipes/HFLotT/Chocolate Scones with Yak Butter 2.webp"
+						"path": "races/XPHB/Dwarf.webp"
 					},
 					"width": 1700,
 					"height": 1126,
@@ -1127,7 +1127,7 @@
 			"name": "Double-High Halfling Pie",
 			"source": "HFLotT",
 			"entries": [
-				"According to halfling rogues across the multiverse, the true spoils of a successful heist aren't the gold, jewels, or artworks but rather the celebratory dessert that comes afterward. Few dishes are more appropriate for these joyous occasions than the fabled Double-High Halfling Pie. The graham cracker crust nearly buckles like a pit trap beneath the weight of the luscious raspberry and mango fillings, the latter adorned with hints of orange and vanilla for good measure. This masterpiece of the culinary variety is then topped with an impossibly high cap of sweet whipped cream, sure to satisfy the sweet tooth of any rogue, halfling or otherwise. They say this pie is so delectable, even a {@item Bag of Holding|DMG} couldn't handle your appetite."
+				"According to halfling rogues across the multiverse, the true spoils of a successful heist aren't the gold, jewels, or artworks but rather the celebratory dessert that comes afterward. Few dishes are more appropriate for these joyous occasions than the fabled Double-High Halfling Pie. The graham cracker crust nearly buckles like a pit trap beneath the weight of the luscious raspberry and mango fillings, the latter adorned with hints of orange and vanilla for good measure. This masterpiece of the culinary variety is then topped with an impossibly high cap of sweet whipped cream, sure to satisfy the sweet tooth of any rogue, halfling or otherwise. They say this pie is so delectable, even a {@item bag of holding|XDMG} couldn't handle your appetite."
 			],
 			"images": [
 				{
@@ -1144,7 +1144,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "recipes/HFLotT/Double-High Halfling Pie 2.webp"
+						"path": "book/FRAiF/001-01-001.jarlaxle.webp"
 					},
 					"width": 1700,
 					"height": 2301,
@@ -1351,7 +1351,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "recipes/HFLotT/Eel Rolls with Sticky Rice 2.webp"
+						"path": "book/SCAG/scag04-08.webp"
 					},
 					"width": 665,
 					"height": 1000
@@ -1672,7 +1672,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "recipes/HFLotT/Faerie Cake 2.webp"
+						"path": "bastions/FRHoF/Emerald Enclave Grove.webp"
 					},
 					"width": 1700,
 					"height": 1091,
@@ -1901,7 +1901,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "recipes/HFLotT/Fruit and Ricotta Pancakes.webp"
+						"path": "races/XPHB/Halfling.webp"
 					},
 					"width": 1700,
 					"height": 1119,
@@ -2442,7 +2442,7 @@
 			"name": "Holiday Rib Roast",
 			"source": "HFLotT",
 			"entries": [
-				"There are meals, and then there are offerings\u2014this Holiday Rib Roast is the latter. Grand, reverent, and unapologetically indulgent, it's the dish you prepare not just to feed but to honor. Inspired by ancient temple feasts, this dish demands attention, patience, and a certain amount of holy boldness. Aromatic stuffing fills a crown of marbled beef, roasted whole, worthy of the table of {@deity Kord|Greyhawk|PHB} or {@deity Moradin|Dwarven|SCAG}, where strength and hearth are one. If ever there were a time to cook with reverence and ambition, it is for this: a high holiday, a sacred homecoming, or a moment when even the gods might draw near to savor a slice."
+				"There are meals, and then there are offerings\u2014this Holiday Rib Roast is the latter. Grand, reverent, and unapologetically indulgent, it's the dish you prepare not just to feed but to honor. Inspired by ancient temple feasts, this dish demands attention, patience, and a certain amount of holy boldness. Aromatic stuffing fills a crown of marbled beef, roasted whole, worthy of the table of {@deity Kord|Greyhawk|XDMG} or {@deity Moradin|Dwarven|SCAG}, where strength and hearth are one. If ever there were a time to cook with reverence and ambition, it is for this: a high holiday, a sacred homecoming, or a moment when even the gods might draw near to savor a slice."
 			],
 			"images": [
 				{
@@ -3005,7 +3005,7 @@
 			"name": "Magister's Delight",
 			"source": "HFLotT",
 			"entries": [
-				"Soft, spiced, and steeped in tradition, this eggnog-glazed pound cake was once a sacred indulgence served in cleric sanctums during wintertide vigils. It first arrived at Strixhaven as a humble offering from a visiting orator, a {@subclass Knowledge|Cleric|PHB|PHB|Knowledge Domain} cleric whose seasonal lecture was rivaled only by her dessert. The recipe, like her wisdom, left a lasting impression. Now prepared annually by the university's kitchen stewards, Magister's Delight has become a much-anticipated ritual among students and faculty alike\u2014with all regarding it as the dessert worth skipping a main course for. This cake doesn't just sweeten the season, it brings a taste of reverence to even the most arcane of tables."
+				"Soft, spiced, and steeped in tradition, this eggnog-glazed pound cake was once a sacred indulgence served in cleric sanctums during wintertide vigils. It first arrived at Strixhaven as a humble offering from a visiting orator, a {@subclass Knowledge|Cleric|XPHB|FRHoF|Knowledge Domain} cleric whose seasonal lecture was rivaled only by her dessert. The recipe, like her wisdom, left a lasting impression. Now prepared annually by the university's kitchen stewards, Magister's Delight has become a much-anticipated ritual among students and faculty alike\u2014with all regarding it as the dessert worth skipping a main course for. This cake doesn't just sweeten the season, it brings a taste of reverence to even the most arcane of tables."
 			],
 			"images": [
 				{
@@ -3095,7 +3095,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "recipes/HFLotT/Midnight Mushroom Caps 2.webp"
+						"path": "book/TCE/105-04-016.webp"
 					},
 					"width": 884,
 					"height": 1000,
@@ -3249,7 +3249,7 @@
 			"name": "Morning Cookies",
 			"source": "HFLotT",
 			"entries": [
-				"Travelers on the road to adventure rely heavily on {@recipe Halfling Iron Rations|HFFotM|various types} of {@recipe iron rations|HF} for sustenance, from dried meats, nuts, and crackers to preserved fruits, grains, and vegetables. Druids have their own take on a breakfast ration with a dish they call Morning Cookies. Loaded with locally sourced dried fruits and seeds, this oatmeal bar is hearty enough to satisfy the appetite while portable enough to consume during a morning sojourn through the timberlands. To make for a more holistic dining experience, some druids craft these bars into shapes that have special meaning or significance to them. This crescent-shaped variation is a favorite of druids of the {@subclass Moon|Druid|PHB|PHB|Circle of the Moon}."
+				"Travelers on the road to adventure rely heavily on {@recipe Halfling Iron Rations|HFFotM|various types} of {@recipe iron rations|HF} for sustenance, from dried meats, nuts, and crackers to preserved fruits, grains, and vegetables. Druids have their own take on a breakfast ration with a dish they call Morning Cookies. Loaded with locally sourced dried fruits and seeds, this oatmeal bar is hearty enough to satisfy the appetite while portable enough to consume during a morning sojourn through the timberlands. To make for a more holistic dining experience, some druids craft these bars into shapes that have special meaning or significance to them. This crescent-shaped variation is a favorite of druids of the {@subclass Moon|Druid|XPHB|XPHB|Circle of the Moon}."
 			]
 		},
 		{
@@ -3355,7 +3355,7 @@
 			"name": "Night Hag's Delight",
 			"source": "HFDoMM",
 			"entries": [
-				"{@creature Night Hag|MM|Night hags} live to spoil and corrupt, so it should come as no surprise that their signature dessert known as Night Hag's Delight both spoils the taste buds and corrupts one's ability to stop eating them. While night hags are known to bewitch with visions and nightmares, this blackberry butter-filled tartlet is far closer to a dream. Made with fresh Feywild blackberries, Sembian honey, and a touch of Prismeer vanilla, these tasty tarts can be found from Hither and Thither to Yon and everywhere in between. But remember, the hospitality of a night hag always comes with a catch\u2014their baking prowess is nothing but a lure for sweet-toothed souls, and there's always room in a night hag's soul bag for one more."
+				"{@creature Night hag|XMM|Night hags} live to spoil and corrupt, so it should come as no surprise that their signature dessert known as Night Hag's Delight both spoils the taste buds and corrupts one's ability to stop eating them. While night hags are known to bewitch with visions and nightmares, this blackberry butter-filled tartlet is far closer to a dream. Made with fresh Feywild blackberries, Sembian honey, and a touch of Prismeer vanilla, these tasty tarts can be found from Hither and Thither to Yon and everywhere in between. But remember, the hospitality of a night hag always comes with a catch\u2014their baking prowess is nothing but a lure for sweet-toothed souls, and there's always room in a night hag's soul bag for one more."
 			],
 			"images": [
 				{
@@ -3479,7 +3479,7 @@
 			"name": "Otto's Irresistible Noodles",
 			"source": "HFLotT",
 			"entries": [
-				"Wizardry and cooking go hand in hand. Just ask the great caster Otto, a member of the Circle of Eight, a powerful council of wizards hailing from Greyhawk. Otto's magical ability is formidable; however, his talents extend beyond the arcane to the culinary arts. Best known for his spell, {@spell Otto's irresistible dance|PHB}, which forces a creature to uncontrollably groove, Otto's self-named noodle dish is a testament to his cooking prowess. While his original recipe remains a guarded secret, the version of Otto's Irresistible Noodles served at the Afterlife Casino is as close as anyone has gotten to emulating his classic. This plate, featuring tender noodles coated in rich brown butter, fresh sage, and a generous sprinkle of sharp cheese, is comfort food at its finest, offering warm, flavorful bites that tantalize the taste buds with every forkful. This savory pasta is best enjoyed paired with a flute of Nessian liqueur, also on the menu at the casino, delivering an enchanting contrast to the richness of the noodles."
+				"Wizardry and cooking go hand in hand. Just ask the great caster Otto, a member of the Circle of Eight, a powerful council of wizards hailing from Greyhawk. Otto's magical ability is formidable; however, his talents extend beyond the arcane to the culinary arts. Best known for his spell, {@spell Otto's irresistible dance|XPHB}, which forces a creature to uncontrollably groove, Otto's self-named noodle dish is a testament to his cooking prowess. While his original recipe remains a guarded secret, the version of Otto's Irresistible Noodles served at the Afterlife Casino is as close as anyone has gotten to emulating his classic. This plate, featuring tender noodles coated in rich brown butter, fresh sage, and a generous sprinkle of sharp cheese, is comfort food at its finest, offering warm, flavorful bites that tantalize the taste buds with every forkful. This savory pasta is best enjoyed paired with a flute of Nessian liqueur, also on the menu at the casino, delivering an enchanting contrast to the richness of the noodles."
 			]
 		},
 		{
@@ -3783,7 +3783,7 @@
 			"name": "Purskul Welcome Soup",
 			"source": "HFLotT",
 			"entries": [
-				"Purskul, also known as the Granary City, is renowned for the produce that it ships out to the remainder of Amn and greater Faerûn. Halfling families own the majority of Purskul's businesses, and it is they who instituted the custom of local taverns offering a \"welcome soup\" to guests. It is customarily made with smoked bacon and beans in a thick cream with spices. This version is much acclaimed for its blend of parsley, thyme, and paprika. It is a very welcome introduction to Purskul, which can be a bit of a dangerous place, and a favorite of devotees of {@deity Chauntea|Forgotten Realms|PHB}, as well as warlocks whose patrons favor home and hearth."
+				"Purskul, also known as the Granary City, is renowned for the produce that it ships out to the remainder of Amn and greater Faerûn. Halfling families own the majority of Purskul's businesses, and it is they who instituted the custom of local taverns offering a \"welcome soup\" to guests. It is customarily made with smoked bacon and beans in a thick cream with spices. This version is much acclaimed for its blend of parsley, thyme, and paprika. It is a very welcome introduction to Purskul, which can be a bit of a dangerous place, and a favorite of devotees of {@deity Chauntea|Faerûnian|FRHoF}, as well as warlocks whose patrons favor home and hearth."
 			]
 		},
 		{
@@ -4028,7 +4028,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "recipes/HFLotT/Roast Gammon Pie 2.webp"
+						"path": "spells/XPHB/Heroes' Feast.webp"
 					},
 					"width": 1700,
 					"height": 1073,
@@ -4339,7 +4339,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "recipes/HFLotT/Skyway Special 2.webp"
+						"path": "book/ERLW/098-3-03.webp"
 					},
 					"width": 1000,
 					"height": 646,
@@ -4556,7 +4556,7 @@
 			"name": "Squid Ink Pasta with Scallops",
 			"source": "HFLotT",
 			"entries": [
-				"For the wizard, cooking is a pathway to explore the balance between flavors and precision, much like spellcraft, where timing and technique must be carefully managed. Silverquill Squid Ink Pasta with Scallops combines the complex, dark squid ink pasta with the bright and delicate sweetness of seared sea scallops, creating a rich, contrasting dish refined through technique. The scallops are carefully dried before cooking to prevent the milky liquid that can hinder a proper sear, ensuring a tender bite. The pasta, cooked just shy of al dente, is tossed in a savory sauce of shallots, garlic, and a splash of dry white wine, reducing into a silky coating. A final squeeze of lemon slices through the richness like an {@spell ice knife|XGE}."
+				"For the wizard, cooking is a pathway to explore the balance between flavors and precision, much like spellcraft, where timing and technique must be carefully managed. Silverquill Squid Ink Pasta with Scallops combines the complex, dark squid ink pasta with the bright and delicate sweetness of seared sea scallops, creating a rich, contrasting dish refined through technique. The scallops are carefully dried before cooking to prevent the milky liquid that can hinder a proper sear, ensuring a tender bite. The pasta, cooked just shy of al dente, is tossed in a savory sauce of shallots, garlic, and a splash of dry white wine, reducing into a silky coating. A final squeeze of lemon slices through the richness like an {@spell ice knife|XPHB}."
 			],
 			"images": [
 				{
@@ -4907,7 +4907,7 @@
 					"type": "image",
 					"href": {
 						"type": "internal",
-						"path": "recipes/HFLotT/The Bored Weasel's Salty Fish Surprise 2.webp"
+						"path": "backgrounds/FRHoF/Ice Fisher.webp"
 					},
 					"width": 1700,
 					"height": 627,

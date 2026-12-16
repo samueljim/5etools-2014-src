@@ -6,6 +6,356 @@
 	},
 	"race": [
 		{
+			"name": "Dragonborn (Black)",
+			"source": "XPHB",
+			"advancement": [
+				{
+					"type": "ScaleValue",
+					"configuration": {
+						"identifier": "breath",
+						"type": "dice",
+						"scale": {
+							"0": {
+								"number": 1,
+								"faces": 10
+							},
+							"5": {
+								"number": 2,
+								"faces": 10
+							},
+							"11": {
+								"number": 3,
+								"faces": 10
+							},
+							"17": {
+								"number": 4,
+								"faces": 10
+							}
+						}
+					},
+					"title": "Breath"
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Dragonborn (Blue)",
+			"source": "XPHB",
+			"advancement": [
+				{
+					"type": "ScaleValue",
+					"configuration": {
+						"identifier": "breath",
+						"type": "dice",
+						"scale": {
+							"0": {
+								"number": 1,
+								"faces": 10
+							},
+							"5": {
+								"number": 2,
+								"faces": 10
+							},
+							"11": {
+								"number": 3,
+								"faces": 10
+							},
+							"17": {
+								"number": 4,
+								"faces": 10
+							}
+						}
+					},
+					"title": "Breath"
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Dragonborn (Brass)",
+			"source": "XPHB",
+			"advancement": [
+				{
+					"type": "ScaleValue",
+					"configuration": {
+						"identifier": "breath",
+						"type": "dice",
+						"scale": {
+							"0": {
+								"number": 1,
+								"faces": 10
+							},
+							"5": {
+								"number": 2,
+								"faces": 10
+							},
+							"11": {
+								"number": 3,
+								"faces": 10
+							},
+							"17": {
+								"number": 4,
+								"faces": 10
+							}
+						}
+					},
+					"title": "Breath"
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Dragonborn (Bronze)",
+			"source": "XPHB",
+			"advancement": [
+				{
+					"type": "ScaleValue",
+					"configuration": {
+						"identifier": "breath",
+						"type": "dice",
+						"scale": {
+							"0": {
+								"number": 1,
+								"faces": 10
+							},
+							"5": {
+								"number": 2,
+								"faces": 10
+							},
+							"11": {
+								"number": 3,
+								"faces": 10
+							},
+							"17": {
+								"number": 4,
+								"faces": 10
+							}
+						}
+					},
+					"title": "Breath"
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Dragonborn (Copper)",
+			"source": "XPHB",
+			"advancement": [
+				{
+					"type": "ScaleValue",
+					"configuration": {
+						"identifier": "breath",
+						"type": "dice",
+						"scale": {
+							"0": {
+								"number": 1,
+								"faces": 10
+							},
+							"5": {
+								"number": 2,
+								"faces": 10
+							},
+							"11": {
+								"number": 3,
+								"faces": 10
+							},
+							"17": {
+								"number": 4,
+								"faces": 10
+							}
+						}
+					},
+					"title": "Breath"
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Dragonborn (Gold)",
+			"source": "XPHB",
+			"advancement": [
+				{
+					"type": "ScaleValue",
+					"configuration": {
+						"identifier": "breath",
+						"type": "dice",
+						"scale": {
+							"0": {
+								"number": 1,
+								"faces": 10
+							},
+							"5": {
+								"number": 2,
+								"faces": 10
+							},
+							"11": {
+								"number": 3,
+								"faces": 10
+							},
+							"17": {
+								"number": 4,
+								"faces": 10
+							}
+						}
+					},
+					"title": "Breath"
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Dragonborn (Green)",
+			"source": "XPHB",
+			"advancement": [
+				{
+					"type": "ScaleValue",
+					"configuration": {
+						"identifier": "breath",
+						"type": "dice",
+						"scale": {
+							"0": {
+								"number": 1,
+								"faces": 10
+							},
+							"5": {
+								"number": 2,
+								"faces": 10
+							},
+							"11": {
+								"number": 3,
+								"faces": 10
+							},
+							"17": {
+								"number": 4,
+								"faces": 10
+							}
+						}
+					},
+					"title": "Breath"
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Dragonborn (Red)",
+			"source": "XPHB",
+			"advancement": [
+				{
+					"type": "ScaleValue",
+					"configuration": {
+						"identifier": "breath",
+						"type": "dice",
+						"scale": {
+							"0": {
+								"number": 1,
+								"faces": 10
+							},
+							"5": {
+								"number": 2,
+								"faces": 10
+							},
+							"11": {
+								"number": 3,
+								"faces": 10
+							},
+							"17": {
+								"number": 4,
+								"faces": 10
+							}
+						}
+					},
+					"title": "Breath"
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Dragonborn (Silver)",
+			"source": "XPHB",
+			"advancement": [
+				{
+					"type": "ScaleValue",
+					"configuration": {
+						"identifier": "breath",
+						"type": "dice",
+						"scale": {
+							"0": {
+								"number": 1,
+								"faces": 10
+							},
+							"5": {
+								"number": 2,
+								"faces": 10
+							},
+							"11": {
+								"number": 3,
+								"faces": 10
+							},
+							"17": {
+								"number": 4,
+								"faces": 10
+							}
+						}
+					},
+					"title": "Breath"
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Dragonborn (White)",
+			"source": "XPHB",
+			"advancement": [
+				{
+					"type": "ScaleValue",
+					"configuration": {
+						"identifier": "breath",
+						"type": "dice",
+						"scale": {
+							"0": {
+								"number": 1,
+								"faces": 10
+							},
+							"5": {
+								"number": 2,
+								"faces": 10
+							},
+							"11": {
+								"number": 3,
+								"faces": 10
+							},
+							"17": {
+								"number": 4,
+								"faces": 10
+							}
+						}
+					},
+					"title": "Breath"
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
 			"name": "Human (Keldon)",
 			"source": "PSD",
 			"entryData": {
@@ -19,6 +369,58 @@
 		}
 	],
 	"raceFeature": [
+		{
+			"name": "Adrenaline Rush",
+			"source": "XPHB",
+			"raceName": "Orc",
+			"raceSource": "XPHB",
+			"system": {
+				"uses.max": "@prof",
+				"uses.recovery": [
+					{
+						"period": "sr",
+						"type": "recoverAll"
+					}
+				]
+			},
+			"activities": [
+				{
+					"name": "Adrenaline Rush: Dash",
+					"type": "heal",
+					"activation": {
+						"type": "bonus"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"healing": {
+						"types": [
+							"temphp"
+						],
+						"custom": {
+							"enabled": true,
+							"formula": "@prof"
+						},
+						"scaling": {
+							"number": 1
+						}
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
 		{
 			"name": "Animal Enhancement",
 			"source": "GGR",
@@ -59,6 +461,175 @@
 							"key": "system.attributes.ac.formula",
 							"mode": "OVERRIDE",
 							"value": "13 + @abilities.dex.mod"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Azerite Surge",
+			"source": "WoW",
+			"raceName": "Earthen",
+			"raceSource": "WoW",
+			"system": {
+				"uses.max": "@prof",
+				"uses.recovery": [
+					{
+						"period": "lr",
+						"type": "recoverAll"
+					}
+				]
+			},
+			"activities": [
+				{
+					"type": "heal",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "cone",
+							"size": "15"
+						},
+						"affects": {
+							"choice": true,
+							"type": "creature"
+						}
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"custom": {
+							"enabled": true,
+							"formula": "(@details.tier)d10"
+						},
+						"scaling": {
+							"number": 1
+						}
+					}
+				},
+				{
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "cone",
+							"size": "15"
+						},
+						"affects": {
+							"choice": true,
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "(@details.tier)d10"
+								},
+								"types": [
+									"radiant"
+								]
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						},
+						"visible": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Azeroth Elven Lineage (Night Elf)",
+			"source": "WoW",
+			"raceName": "Elf; Night Elf Lineage",
+			"raceSource": "WoW",
+			"identifier": "night-elf-lineage",
+			"activities": [
+				{
+					"name": "Hide",
+					"type": "utility",
+					"activation": {
+						"type": "bonus",
+						"condition": "While in Dim Light or Darkness"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Bloodied Frenzy",
+			"source": "WoW",
+			"raceName": "Troll",
+			"raceSource": "WoW",
+			"effects": [
+				{
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "attack",
+							"value": 1,
+							"conditions": {
+								"k": "statuses.bloodied",
+								"v": 1
+							},
+							"mode": "dnd5e.advantage"
+						}
+					],
+					"descriptionEntries": [
+						"While &Reference[Bloodied], you have Advantage on attack rolls."
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Bouncy",
+			"source": "WoW",
+			"raceName": "Pandaren",
+			"raceSource": "WoW",
+			"effects": [
+				{
+					"transfer": true,
+					"changes": [
+						{
+							"key": "system.traits.dr.value",
+							"mode": "ADD",
+							"value": "falling"
 						}
 					]
 				}
@@ -2151,6 +2722,1572 @@
 			"migrationVersion": 3
 		},
 		{
+			"name": "Breath Weapon",
+			"source": "XPHB",
+			"raceName": "Dragonborn (Black)",
+			"raceSource": "XPHB",
+			"system": {
+				"uses.max": "@prof"
+			},
+			"activities": [
+				{
+					"name": "Breath Weapon (Cone)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "cone",
+							"size": "15"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-black.breath"
+								},
+								"types": [
+									"acid"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				},
+				{
+					"name": "Breath Weapon (Line)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "line",
+							"size": "30",
+							"width": "5"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-black.breath"
+								},
+								"types": [
+									"acid"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Breath Weapon",
+			"source": "XPHB",
+			"raceName": "Dragonborn (Blue)",
+			"raceSource": "XPHB",
+			"system": {
+				"uses.max": "@prof"
+			},
+			"activities": [
+				{
+					"name": "Breath Weapon (Cone)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "cone",
+							"size": "15"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-blue.breath"
+								},
+								"types": [
+									"lightning"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				},
+				{
+					"name": "Breath Weapon (Line)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "line",
+							"size": "30",
+							"width": "5"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-blue.breath"
+								},
+								"types": [
+									"lightning"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Breath Weapon",
+			"source": "XPHB",
+			"raceName": "Dragonborn (Brass)",
+			"raceSource": "XPHB",
+			"system": {
+				"uses.max": "@prof"
+			},
+			"activities": [
+				{
+					"name": "Breath Weapon (Cone)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "cone",
+							"size": "15"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-brass.breath"
+								},
+								"types": [
+									"fire"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				},
+				{
+					"name": "Breath Weapon (Line)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "line",
+							"size": "30",
+							"width": "5"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-brass.breath"
+								},
+								"types": [
+									"fire"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Breath Weapon",
+			"source": "XPHB",
+			"raceName": "Dragonborn (Bronze)",
+			"raceSource": "XPHB",
+			"system": {
+				"uses.max": "@prof"
+			},
+			"activities": [
+				{
+					"name": "Breath Weapon (Cone)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "cone",
+							"size": "15"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-bronze.breath"
+								},
+								"types": [
+									"lightning"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				},
+				{
+					"name": "Breath Weapon (Line)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "line",
+							"size": "30",
+							"width": "5"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-bronze.breath"
+								},
+								"types": [
+									"lightning"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Breath Weapon",
+			"source": "XPHB",
+			"raceName": "Dragonborn (Copper)",
+			"raceSource": "XPHB",
+			"system": {
+				"uses.max": "@prof"
+			},
+			"activities": [
+				{
+					"name": "Breath Weapon (Cone)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "cone",
+							"size": "15"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-copper.breath"
+								},
+								"types": [
+									"acid"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				},
+				{
+					"name": "Breath Weapon (Line)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "line",
+							"size": "30",
+							"width": "5"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-copper.breath"
+								},
+								"types": [
+									"acid"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Breath Weapon",
+			"source": "XPHB",
+			"raceName": "Dragonborn (Gold)",
+			"raceSource": "XPHB",
+			"system": {
+				"uses.max": "@prof"
+			},
+			"activities": [
+				{
+					"name": "Breath Weapon (Cone)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "cone",
+							"size": "15"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-gold.breath"
+								},
+								"types": [
+									"fire"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				},
+				{
+					"name": "Breath Weapon (Line)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "line",
+							"size": "30",
+							"width": "5"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-gold.breath"
+								},
+								"types": [
+									"fire"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Breath Weapon",
+			"source": "XPHB",
+			"raceName": "Dragonborn (Green)",
+			"raceSource": "XPHB",
+			"system": {
+				"uses.max": "@prof"
+			},
+			"activities": [
+				{
+					"name": "Breath Weapon (Cone)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "cone",
+							"size": "15"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-green.breath"
+								},
+								"types": [
+									"poison"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				},
+				{
+					"name": "Breath Weapon (Line)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "line",
+							"size": "30",
+							"width": "5"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-green.breath"
+								},
+								"types": [
+									"poison"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Breath Weapon",
+			"source": "XPHB",
+			"raceName": "Dragonborn (Red)",
+			"raceSource": "XPHB",
+			"system": {
+				"uses.max": "@prof"
+			},
+			"activities": [
+				{
+					"name": "Breath Weapon (Cone)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "cone",
+							"size": "15"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-red.breath"
+								},
+								"types": [
+									"fire"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				},
+				{
+					"name": "Breath Weapon (Line)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "line",
+							"size": "30",
+							"width": "5"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-red.breath"
+								},
+								"types": [
+									"fire"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Breath Weapon",
+			"source": "XPHB",
+			"raceName": "Dragonborn (Silver)",
+			"raceSource": "XPHB",
+			"system": {
+				"uses.max": "@prof"
+			},
+			"activities": [
+				{
+					"name": "Breath Weapon (Cone)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "cone",
+							"size": "15"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-silver.breath"
+								},
+								"types": [
+									"cold"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				},
+				{
+					"name": "Breath Weapon (Line)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "line",
+							"size": "30",
+							"width": "5"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-silver.breath"
+								},
+								"types": [
+									"cold"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Breath Weapon",
+			"source": "XPHB",
+			"raceName": "Dragonborn (White)",
+			"raceSource": "XPHB",
+			"system": {
+				"uses.max": "@prof"
+			},
+			"activities": [
+				{
+					"name": "Breath Weapon (Cone)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "cone",
+							"size": "15"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-white.breath"
+								},
+								"types": [
+									"cold"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				},
+				{
+					"name": "Breath Weapon (Line)",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "line",
+							"size": "30",
+							"width": "5"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.dragonborn-white.breath"
+								},
+								"types": [
+									"cold"
+								]
+							}
+						],
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Built for Success",
+			"source": "WoW",
+			"raceName": "Mechagnome",
+			"raceSource": "WoW",
+			"system": {
+				"uses.max": "@prof",
+				"uses.recovery": [
+					{
+						"period": "lr",
+						"type": "recoverAll"
+					}
+				]
+			},
+			"activities": [
+				{
+					"type": "utility",
+					"activation": {
+						"type": "special",
+						"condition": "When you make a D20 Test"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"roll": {
+						"name": "Test Increase",
+						"formula": "1d4"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Celestial Revelation",
+			"source": "XPHB",
+			"raceName": "Aasimar",
+			"raceSource": "XPHB",
+			"activities": [
+				{
+					"name": "Heavenly Wings",
+					"type": "utility",
+					"img": "systems/dnd5e/icons/svg/trait-damage-immunities.svg",
+					"description": "Two spectral wings sprout from your back temporarily. Until the transformation ends, you have a Fly Speed equal to your &Reference[Speed].",
+					"activation": {
+						"type": "bonus"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "1"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "celestialRevelat"
+						}
+					]
+				},
+				{
+					"name": "Inner Radiance",
+					"type": "damage",
+					"description": "Searing light temporarily radiates from your eyes and mouth. For the duration, you shed &Reference[Bright Light] in a 10-foot radius and &Reference[Dim Light] for an additional 10 feet, and at the end of each of your turns, each creature within 10 feet of you takes Radiant damage equal to your Proficiency Bonus.",
+					"activation": {
+						"type": "bonus"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "1"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "radius",
+							"size": "10"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@prof"
+								},
+								"types": [
+									"radiant"
+								]
+							}
+						]
+					},
+					"effects": [
+						{
+							"foundryId": "celestialRevela1"
+						}
+					]
+				},
+				{
+					"name": "Necrotic Shroud",
+					"type": "save",
+					"description": "Your eyes briefly become pools of darkness, and flightless wings sprout from your back temporarily. Creatures other than your allies within 10 feet of you must succeed on a Charisma saving throw (DC 8 plus your Charisma modifier and Proficiency Bonus) or have the &Reference[Frightened apply=false] condition until the end of your next turn.",
+					"activation": {
+						"type": "bonus"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "1"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "radius",
+							"size": "10"
+						},
+						"affects": {
+							"type": "enemy"
+						}
+					},
+					"damage": {
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"cha"
+						],
+						"dc": {
+							"calculation": "cha"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "celestialRevela2"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "celestialRevelat",
+					"name": "Heavenly Wings",
+					"duration": {
+						"seconds": 60
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.fly",
+							"mode": "UPGRADE",
+							"value": 1
+						},
+						{
+							"key": "system.attributes.movement.speeds.fly",
+							"value": "@attributes.movement.speed",
+							"mode": "OVERRIDE"
+						}
+					]
+				},
+				{
+					"foundryId": "celestialRevela1",
+					"name": "Searing Radiance",
+					"duration": {
+						"seconds": 60
+					},
+					"changes": [
+						{
+							"key": "token.light.bright",
+							"value": 10,
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "token.light.dim",
+							"value": 20,
+							"mode": "OVERRIDE"
+						}
+					]
+				},
+				{
+					"foundryId": "celestialRevela2",
+					"name": "Necrotic Shroud",
+					"duration": {
+						"seconds": 60
+					},
+					"statuses": [
+						"frightened"
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Darkflight",
+			"source": "WoW",
+			"raceName": "Worgen",
+			"raceSource": "WoW",
+			"system": {
+				"uses.max": "@prof",
+				"uses.recovery": [
+					{
+						"period": "lr",
+						"type": "recoverAll"
+					}
+				]
+			},
+			"activities": [
+				{
+					"foundryId": "darkflight",
+					"name": "Shape-Shift",
+					"type": "transform",
+					"description": "As a Bonus Action, you can shape-shift to assume a more bestial appearance. This transformation lasts for 1 minute or until you revert to your normal appearance as a Bonus Action.",
+					"activation": {
+						"type": "bonus"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "1"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"transform": {
+						"formless": true,
+						"mode": "form"
+					},
+					"effects": [
+						{
+							"foundryId": "darkflight"
+						}
+					]
+				},
+				{
+					"name": "Temp HP",
+					"type": "heal",
+					"description": "When you enter your bestial form, you gain Temporary Hit Points equal to 2 times your Proficiency Bonus.",
+					"activation": {
+						"type": "special",
+						"condition": "When you enter your bestial form"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"healing": {
+						"types": [
+							"temphp"
+						],
+						"custom": {
+							"enabled": true,
+							"formula": "@prof * 2"
+						},
+						"scaling": {
+							"number": 1
+						}
+					}
+				},
+				{
+					"name": "Instinctual Shift",
+					"type": "forward",
+					"description": "When you roll Initiative while you have one or more uses of your Darkflight species trait remaining, you can immediately use that trait to shape-shift (no action required).",
+					"activation": {
+						"type": "encounter"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"activity": {
+						"foundryId": "darkflight"
+					}
+				},
+				{
+					"name": "Reactive Movement",
+					"type": "utility",
+					"description": "You can take a Reaction to move up to 10 feet when a creature ends its turn within 5 feet of you. This reactive movement doesn't provoke &Reference[Opportunity Attacks].",
+					"activation": {
+						"type": "reaction",
+						"condition": "When a creature ends its turn within 5 feet of you"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "darkflight",
+					"name": "Bestial Form",
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.bonus",
+							"value": 10,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "necrotic",
+							"mode": "ADD"
+						}
+					],
+					"description": "In your bestial form, you gain the following benefits:"
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Draconic Flight",
+			"source": "WoW",
+			"raceName": "Dracthyr",
+			"raceSource": "WoW",
+			"system": {
+				"uses.max": "1",
+				"uses.recovery": [
+					{
+						"period": "lr",
+						"type": "recoverAll"
+					}
+				]
+			},
+			"activities": [
+				{
+					"name": "Leap",
+					"type": "utility",
+					"activation": {
+						"type": "bonus",
+						"condition": "While in your natural form"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "10"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "draconicFlight"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "draconicFlight",
+					"name": "Fly Speed",
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.speeds.fly",
+							"value": "@attributes.movement.speed",
+							"mode": "UPGRADE"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Draconic Flight",
+			"source": "XPHB",
+			"raceName": "Dragonborn",
+			"raceSource": "XPHB",
+			"activities": [
+				{
+					"name": "Draconic Flight",
+					"type": "utility",
+					"activation": {
+						"type": "bonus"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "10"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"visibility": {
+						"requireMagic": true
+					},
+					"effects": [
+						{
+							"foundryId": "draconicFlight"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "draconicFlight",
+					"duration": {
+						"seconds": 600
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
 			"name": "Dwarven Toughness",
 			"source": "PHB",
 			"raceName": "Dwarf (Hill)",
@@ -2166,6 +4303,391 @@
 							"value": "1"
 						}
 					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Dwarven Toughness",
+			"source": "XPHB",
+			"raceName": "Dwarf",
+			"raceSource": "XPHB",
+			"effects": [
+				{
+					"transfer": true,
+					"changes": [
+						{
+							"key": "system.attributes.hp.bonuses.level",
+							"mode": "ADD",
+							"value": 1
+						}
+					]
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Eerie Token",
+			"source": "RHW",
+			"raceName": "Hexblood",
+			"raceSource": "RHW",
+			"activities": [
+				{
+					"name": "Distant Message",
+					"type": "utility",
+					"img": "systems/dnd5e/icons/svg/trait-languages.svg",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1",
+							"special": "holding the Magical Token"
+						}
+					},
+					"range": {
+						"units": "mi",
+						"value": "10"
+					},
+					"visibility": {
+						"requireMagic": true
+					}
+				},
+				{
+					"name": "Remote Viewing",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "1"
+					},
+					"target": {
+						"affects": {
+							"type": "object",
+							"count": "1",
+							"special": "the Magical Token"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "10"
+					},
+					"visibility": {
+						"requireMagic": true
+					},
+					"effects": [
+						{
+							"foundryId": "eerieToken"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "eerieToken",
+					"name": "Token Created",
+					"type": "enchantment",
+					"disabled": true,
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "name",
+							"value": "{} (Created)",
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "activities[enchant].name",
+							"value": "Destroy Token",
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "activities[enchant].activation.type",
+							"value": "longRest",
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "activities[enchant].consumption.targets",
+							"value": null,
+							"mode": "OVERRIDE"
+						}
+					]
+				},
+				{
+					"foundryId": "eerieToken",
+					"name": "Remote Viewing (Incapacitated)",
+					"disabled": true,
+					"transfer": true,
+					"duration": {
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
+					},
+					"statuses": [
+						"incapacitated"
+					],
+					"showIcon": 2
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Emergency Fail-Safe",
+			"source": "WoW",
+			"raceName": "Mechagnome",
+			"raceSource": "WoW",
+			"system": {
+				"uses.max": "1",
+				"uses.recovery": [
+					{
+						"period": "sr",
+						"type": "recoverAll"
+					}
+				]
+			},
+			"activities": [
+				{
+					"type": "heal",
+					"activation": {
+						"type": "reaction",
+						"condition": "When you become Bloodied"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							},
+							{
+								"type": "hitDice",
+								"value": "1",
+								"target": "largest"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"custom": {
+							"enabled": true,
+							"formula": "max(1, @consumed.hd + @abilities.con.mod)"
+						},
+						"scaling": {
+							"number": 1
+						}
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Escaped Death",
+			"source": "RHW",
+			"raceName": "Reborn",
+			"raceSource": "RHW",
+			"effects": [
+				{
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.death.roll.mode",
+							"value": 1,
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Everlasting",
+			"source": "WoW",
+			"raceName": "Forsaken",
+			"raceSource": "WoW",
+			"effects": [
+				{
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.traits.ci.value",
+							"value": "dehydration",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.ci.value",
+							"value": "malnutrition",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.ci.value",
+							"value": "suffocation",
+							"mode": "ADD"
+						}
+					],
+					"description": "You don't gain &Reference[Exhaustion apply=false] levels from dehydration, malnutrition, or suffocation."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Fury of the Small",
+			"source": "WoW",
+			"raceName": "Goblin",
+			"raceSource": "WoW",
+			"system": {
+				"uses.max": "@prof",
+				"uses.recovery": [
+					{
+						"period": "lr",
+						"type": "recoverAll"
+					}
+				]
+			},
+			"activities": [
+				{
+					"name": "Extra Damage",
+					"type": "damage",
+					"activation": {
+						"type": "special",
+						"condition": "When you damage a creature with an attack or spell"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							},
+							{
+								"type": "activityUses",
+								"value": "1"
+							}
+						]
+					},
+					"uses": {
+						"recovery": [
+							{
+								"period": "turn",
+								"type": "recoverAll"
+							}
+						],
+						"max": "1"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1",
+							"special": "Creature's size is larger than yours"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@prof"
+								},
+								"types": [
+									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"poison",
+									"psychic",
+									"radiant",
+									"thunder"
+								]
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Gnomish Cunning",
+			"source": "XPHB",
+			"raceName": "Gnome",
+			"raceSource": "XPHB",
+			"effects": [
+				{
+					"transfer": true,
+					"changes": [
+						{
+							"key": "system.abilities.int.save.roll.mode",
+							"mode": "ADD",
+							"value": 1
+						},
+						{
+							"key": "system.abilities.wis.save.roll.mode",
+							"mode": "ADD",
+							"value": 1
+						},
+						{
+							"key": "system.abilities.cha.save.roll.mode",
+							"mode": "ADD",
+							"value": 1
+						}
+					],
+					"description": "You have Advantage on Intelligence, Wisdom, and Charisma saving throws."
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Goring Rush",
+			"source": "WoW",
+			"raceName": "Tauren",
+			"raceSource": "WoW",
+			"activities": [
+				{
+					"name": "Unarmed Strike",
+					"type": "utility",
+					"activation": {
+						"type": "bonus",
+						"condition": "When you take the Dash action on your turn and move at least 20 feet"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "5"
+					}
 				}
 			],
 			"migrationVersion": 3
@@ -2219,6 +4741,46 @@
 				"raceName": "Goblin (Zendikar; Grotag Tribe)",
 				"raceSource": "PSZ"
 			},
+			"migrationVersion": 3
+		},
+		{
+			"name": "Hammering Horns",
+			"source": "WoW",
+			"raceName": "Tauren",
+			"raceSource": "WoW",
+			"activities": [
+				{
+					"name": "Shove",
+					"type": "save",
+					"activation": {
+						"type": "bonus",
+						"condition": "When you hit a creature with a melee attack as part of the Attack action on your turn"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "5"
+					},
+					"damage": {
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"str",
+							"dex"
+						],
+						"dc": {
+							"calculation": "str"
+						},
+						"visible": true
+					}
+				}
+			],
 			"migrationVersion": 3
 		},
 		{
@@ -2292,6 +4854,69 @@
 			"migrationVersion": 3
 		},
 		{
+			"name": "Healing Hands",
+			"source": "XPHB",
+			"raceName": "Aasimar",
+			"raceSource": "XPHB",
+			"activities": [
+				{
+					"type": "heal",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "touch"
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"custom": {
+							"enabled": true,
+							"formula": "(@prof)d4"
+						},
+						"scaling": {
+							"number": 1
+						}
+					},
+					"visibility": {
+						"requireMagic": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Heroic Presence",
+			"source": "WoW",
+			"raceName": "Draenei",
+			"raceSource": "WoW",
+			"system": {
+				"uses.max": "1",
+				"uses.recovery": [
+					{
+						"period": "sr",
+						"type": "recoverAll"
+					}
+				]
+			},
+			"migrationVersion": 3
+		},
+		{
 			"name": "Hooves",
 			"source": "GGR",
 			"raceName": "Centaur",
@@ -2303,6 +4928,181 @@
 						"type": "action",
 						"value": 1
 					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Horns",
+			"source": "WoW",
+			"raceName": "Tauren",
+			"raceSource": "WoW",
+			"activities": [
+				{
+					"name": "Horns Attack",
+					"type": "attack",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "5"
+					},
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "unarmed"
+						}
+					},
+					"damage": {
+						"includeBase": true,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"bonus": "@mod",
+								"types": [
+									"piercing"
+								]
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Howl",
+			"source": "RHW",
+			"raceName": "Lupin",
+			"raceSource": "RHW",
+			"system": {
+				"uses.max": "@prof"
+			},
+			"activities": [
+				{
+					"type": "save",
+					"activation": {
+						"type": "bonus"
+					},
+					"duration": {
+						"units": "round",
+						"value": "1"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"stationary": true,
+							"units": "ft",
+							"type": "radius",
+							"size": "15"
+						},
+						"affects": {
+							"choice": true,
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "con"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "howl"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "howl",
+					"name": "Attack and Save Disadvantage",
+					"duration": {
+						"value": 1,
+						"units": "rounds",
+						"expiry": "turnStart"
+					},
+					"changes": [
+						{
+							"key": "system.abilities.str.save.roll.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.abilities.dex.save.roll.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.abilities.con.save.roll.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.abilities.int.save.roll.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.abilities.wis.save.roll.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.abilities.cha.save.roll.mode",
+							"value": -1,
+							"mode": "ADD"
+						}
+					],
+					"descriptionEntries": [
+						"",
+						"Howl",
+						"",
+						"{@i Disadvantage on attack rolls is not automated.}"
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Ingest Minerals",
+			"source": "WoW",
+			"raceName": "Earthen",
+			"raceSource": "WoW",
+			"effects": [
+				{
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.traits.ci.value",
+							"value": "malnutrition",
+							"mode": "ADD"
+						}
+					],
+					"description": "You don't gain &Reference[Exhaustion apply=false] levels from malnutrition."
 				}
 			],
 			"migrationVersion": 3
@@ -2321,6 +5121,159 @@
 							"key": "system.attributes.ac.bonus",
 							"mode": "ADD",
 							"value": "1"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Knowledge from a Past Life",
+			"source": "RHW",
+			"raceName": "Reborn",
+			"raceSource": "RHW",
+			"system": {
+				"uses.max": "@prof"
+			},
+			"activities": [
+				{
+					"name": "Past Aids Present",
+					"type": "utility",
+					"activation": {
+						"type": "special",
+						"condition": "you fail an ability check"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"roll": {
+						"name": "D20 Bonus",
+						"formula": "1d6"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Large Form",
+			"source": "XPHB",
+			"raceName": "Goliath",
+			"raceSource": "XPHB",
+			"activities": [
+				{
+					"name": "Enlarge",
+					"type": "utility",
+					"activation": {
+						"type": "bonus"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "10"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "largeForm"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "largeForm",
+					"duration": {
+						"seconds": 600
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.bonus",
+							"value": 10,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.abilities.str.check.roll.mode",
+							"value": 1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.size",
+							"value": "large",
+							"mode": "UPGRADE"
+						}
+					],
+					"description": "For the duration, you have Advantage on Strength checks, and your Speed increases by 10 feet. Once you use this trait, you can't use it again until you finish a Long Rest."
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Luck",
+			"source": "XPHB",
+			"raceName": "Halfling",
+			"raceSource": "XPHB",
+			"effects": [
+				{
+					"transfer": true,
+					"changes": [
+						{
+							"key": "flags.dnd5e.halflingLucky",
+							"mode": "OVERRIDE",
+							"value": true
+						}
+					]
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Mechanical Nature",
+			"source": "WoW",
+			"raceName": "Mechagnome",
+			"raceSource": "WoW",
+			"effects": [
+				{
+					"transfer": true,
+					"changes": [
+						{
+							"key": "system.traits.ci.value",
+							"mode": "ADD",
+							"value": "dehydration"
+						},
+						{
+							"key": "system.traits.ci.value",
+							"mode": "ADD",
+							"value": "malnutrition"
+						},
+						{
+							"key": "system.traits.ci.value",
+							"mode": "ADD",
+							"value": "suffocation"
 						}
 					]
 				}
@@ -2468,6 +5421,134 @@
 			"migrationVersion": 3
 		},
 		{
+			"name": "Natural Weaponry",
+			"source": "WoW",
+			"raceName": "Dracthyr",
+			"raceSource": "WoW",
+			"activities": [
+				{
+					"name": "Shove",
+					"type": "save",
+					"description": "On a failed save, choose whether to push the target 5 feet away or knock it &Reference[Prone apply=false]. Apply the Prone effect only if you choose to knock it Prone. The target must be no more than one size larger than you.",
+					"activation": {
+						"type": "bonus",
+						"condition": "While in your natural form"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "5"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"str",
+							"dex"
+						],
+						"dc": {
+							"formula": "8 + @abilities.str.mod + @prof"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "naturalWeaponry"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "naturalWeaponry",
+					"name": "Prone",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"prone"
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Nimble Escape",
+			"source": "WoW",
+			"raceName": "Goblin",
+			"raceSource": "WoW",
+			"activities": [
+				{
+					"name": "Disengage",
+					"type": "utility",
+					"activation": {
+						"type": "bonus"
+					}
+				},
+				{
+					"name": "Hide",
+					"type": "utility",
+					"activation": {
+						"type": "bonus"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Nose for Trouble",
+			"source": "WoW",
+			"raceName": "Vulpera",
+			"raceSource": "WoW",
+			"activities": [
+				{
+					"name": "Reduce Damage",
+					"type": "utility",
+					"activation": {
+						"type": "",
+						"condition": "First time you take damage after you roll Initiative"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"roll": {
+						"name": "Damage Reduction",
+						"formula": "@details.level"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Powerful Build",
+			"source": "XPHB",
+			"raceName": "Goliath",
+			"raceSource": "XPHB",
+			"effects": [
+				{
+					"transfer": true,
+					"changes": [
+						{
+							"key": "flags.dnd5e.powerfulBuild",
+							"mode": "OVERRIDE",
+							"value": true
+						}
+					]
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
 			"name": "Radiant Soul",
 			"source": "VGM",
 			"raceName": "Aasimar (Protector)",
@@ -2481,6 +5562,47 @@
 					}
 				}
 			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Relentless Endurance",
+			"source": "XPHB",
+			"raceName": "Orc",
+			"raceSource": "XPHB",
+			"activities": [
+				{
+					"name": "Relentlessly Endure",
+					"type": "heal",
+					"activation": {
+						"type": "",
+						"condition": "When you are reduced to 0 Hit Points but not killed outright"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"bonus": "1"
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
 			"migrationVersion": 3
 		},
 		{
@@ -2519,6 +5641,429 @@
 							"key": "system.attributes.ac.bonus",
 							"mode": "ADD",
 							"value": "1"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Stonecunning",
+			"source": "XPHB",
+			"raceName": "Dwarf",
+			"raceSource": "XPHB",
+			"system": {
+				"uses.max": "@prof",
+				"uses.recovery": [
+					{
+						"period": "lr",
+						"type": "recoverAll"
+					}
+				]
+			},
+			"activities": [
+				{
+					"name": "Stonecunning",
+					"type": "utility",
+					"activation": {
+						"type": "bonus"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "10"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "stonecunning"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "stonecunning",
+					"duration": {
+						"seconds": 600
+					},
+					"changes": [
+						{
+							"key": "system.attributes.senses.ranges.tremorsense",
+							"value": 60,
+							"mode": "UPGRADE"
+						}
+					]
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Tauren Lineage (Highmountain Tauren)",
+			"source": "WoW",
+			"raceName": "Tauren; Highmountain Lineage",
+			"raceSource": "WoW",
+			"identifier": "highmountain-tauren-lineage",
+			"activities": [
+				{
+					"name": "Move",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"special": "Medium or smaller"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@prof + @abilities.str.mod"
+								},
+								"types": [
+									"bludgeoning"
+								]
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"formula": "8 + max(@abilities.str.mod, @abilities.con.mod, @abilities.wis.mod) + @prof"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "highmountainTaur"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "highmountainTaur",
+					"name": "Prone",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"prone"
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Tauren Lineage (Mulgore Tauren)",
+			"source": "WoW",
+			"raceName": "Tauren; Mulgore Lineage",
+			"raceSource": "WoW",
+			"identifier": "mulgore-tauren-lineage",
+			"activities": [
+				{
+					"name": "Stomp",
+					"type": "save",
+					"activation": {
+						"type": "special",
+						"condition": "When you take the Attack action on your turn"
+					},
+					"duration": {
+						"expiry": "turnEnd"
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "radius",
+							"size": "5"
+						},
+						"affects": {
+							"choice": true,
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"formula": "8 + max(@abilities.str.mod, @abilities.con.mod, @abilities.wis.mod) + @prof"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "mulgoreTauren"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "mulgoreTauren",
+					"name": "Stunned",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"stunned"
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Tauren Lineage (Taunka)",
+			"source": "WoW",
+			"raceName": "Tauren; Taunka Lineage",
+			"raceSource": "WoW",
+			"identifier": "taunka-lineage",
+			"effects": [
+				{
+					"name": "Taunka Lineage",
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.ac.bonus",
+							"value": 1,
+							"mode": "ADD"
+						}
+					],
+					"description": "Your shaggy hide gives you a +1 bonus to Armor Class."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Touch of the Grave",
+			"source": "WoW",
+			"raceName": "Forsaken",
+			"raceSource": "WoW",
+			"system": {
+				"uses.max": "1",
+				"uses.recovery": [
+					{
+						"period": "lr",
+						"type": "recoverAll"
+					}
+				]
+			},
+			"activities": [
+				{
+					"name": "Extra Damage",
+					"type": "damage",
+					"activation": {
+						"type": "special",
+						"condition": "When you deal damage to a creature"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "(@prof)d4"
+								},
+								"types": [
+									"necrotic"
+								]
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Troll Lineage (Amani Troll)",
+			"source": "WoW",
+			"raceName": "Troll; Amani Lineage",
+			"raceSource": "WoW",
+			"identifier": "amani-troll-lineage",
+			"activities": [
+				{
+					"name": "Regain Hit Point Die",
+					"type": "utility",
+					"activation": {
+						"type": "",
+						"condition": "When you spend Heroic Inspiration"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "hitDice",
+								"value": "-1",
+								"target": "largest"
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Troll Lineage (Darkspear Troll)",
+			"source": "WoW",
+			"raceName": "Troll; Darkspear Lineage",
+			"raceSource": "WoW",
+			"identifier": "darkspear-troll-lineage",
+			"activities": [
+				{
+					"name": "Dash",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"duration": {
+						"expiry": "turnEnd"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "darkspearTroll"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "darkspearTroll",
+					"name": "Ignore Difficult Terrain",
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.ignoredDifficultTerrain",
+							"value": "ice",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attributes.movement.ignoredDifficultTerrain",
+							"value": "rocks",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attributes.movement.ignoredDifficultTerrain",
+							"value": "snow",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attributes.movement.ignoredDifficultTerrain",
+							"value": "plants",
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Visage",
+			"source": "WoW",
+			"raceName": "Dracthyr",
+			"raceSource": "WoW",
+			"activities": [
+				{
+					"type": "transform",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"visibility": {
+						"requireMagic": true
+					},
+					"transform": {
+						"formless": true,
+						"mode": "form"
+					},
+					"effects": [
+						{
+							"foundryId": "visage"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "visage",
+					"duration": {
+						"units": "seconds"
+					},
+					"description": "As a &Reference[Magic] action, you can shape-shift into a humanoid form called your visage, or back to your natural form. Your visage has a specific appearance that you choose when you select this species, including your coloration, height and weight, hair length, and sex. Changing shape with this trait doesn't change your clothing, equipment, or game statistics."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Vulpera Nimbleness",
+			"source": "WoW",
+			"raceName": "Vulpera",
+			"raceSource": "WoW",
+			"effects": [
+				{
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "flags.dnd5e.halflingNimbleness",
+							"value": true,
+							"mode": "OVERRIDE"
 						}
 					]
 				}

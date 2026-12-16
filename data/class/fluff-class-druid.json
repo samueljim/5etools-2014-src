@@ -1433,6 +1433,94 @@
 					"height": 999
 				}
 			]
+		},
+		{
+			"name": "Druid",
+			"source": "XPHB",
+			"entries": [
+				{
+					"type": "section",
+					"name": "Druid",
+					"source": "XPHB",
+					"page": 78,
+					"entries": [
+						"Druids belong to ancient orders that call on the forces of nature. Harnessing the magic of animals, plants, and the four elements, Druids heal, transform into animals, and wield elemental destruction.",
+						"Revering nature above all, individual Druids gain their magic from nature, a nature deity, or both, and they typically unite with other Druids to perform rites that mark the passage of the seasons and other natural cycles.",
+						"Druids are concerned with the delicate ecological balance that sustains plant and animal life and with the need for people to live in harmony with nature. Druids often guard sacred sites or watch over regions of unspoiled nature, but when a significant danger arises, Druids take a more active role as adventurers who combat the threat."
+					]
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Druid.webp"
+					},
+					"width": 1700,
+					"height": 2170,
+					"title": "A Nature Priest of Primal Power",
+					"credit": "Alexander Mokhov"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/057-03-033.druid-in-nature.webp"
+					},
+					"width": 2226,
+					"height": 1440,
+					"title": "A Druid channels the power of nature through their magic",
+					"credit": "Jessica Fong"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/060-03-036.wolf-form-druid.webp"
+					},
+					"width": 1500,
+					"height": 1350,
+					"title": "A Druid in wolf form howls at the moon",
+					"credit": "John Grello"
+				}
+			]
+		},
+		{
+			"name": "Druid",
+			"source": "WoW",
+			"entries": [
+				{
+					"type": "section",
+					"name": "Druid",
+					"entries": [
+						"The first druids learned the secrets of nature magic from the demigod Cenarius, who tutored the yaungol (ancestors of the tauren) and then the night elves in druidic ways.",
+						"Druids harness the vast powers of nature to preserve balance and protect life. They unleash nature's raw energy against their enemies, raining celestial fury on them from a distance, binding them with enchanted vines, or ensnaring them in unrelenting cyclones. Druids are also accomplished shape-shifters, choosing different beast forms to fill a variety of roles in and out of combat."
+					]
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/WoW/Druid.webp"
+					},
+					"width": 1700,
+					"height": 2433,
+					"title": "Night Elf Druid",
+					"credit": "James Ryman, Blizzard Artist"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/WoW/Druid Crest.webp"
+					},
+					"width": 1700,
+					"height": 643
+				}
+			]
 		}
 	],
 	"subclassFluff": [
@@ -1532,6 +1620,86 @@
 					},
 					"width": 1200,
 					"height": 832
+				}
+			]
+		},
+		{
+			"name": "Circle of the Land",
+			"shortName": "Land",
+			"source": "XPHB",
+			"className": "Druid",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Land Druid.webp"
+					},
+					"width": 850,
+					"height": 2513,
+					"title": "Circle of the Land Subclass",
+					"credit": "Polar Engine"
+				}
+			]
+		},
+		{
+			"name": "Circle of the Moon",
+			"shortName": "Moon",
+			"source": "XPHB",
+			"className": "Druid",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Moon Druid.webp"
+					},
+					"width": 850,
+					"height": 2358,
+					"title": "Circle of the Moon Subclass",
+					"credit": "John Grello"
+				}
+			]
+		},
+		{
+			"name": "Circle of the Sea",
+			"shortName": "Sea",
+			"source": "XPHB",
+			"className": "Druid",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Sea Druid.webp"
+					},
+					"width": 970,
+					"height": 1440,
+					"title": "Circle of the Sea Subclass",
+					"credit": "Ricardo Moscatello"
+				}
+			]
+		},
+		{
+			"name": "Circle of the Stars",
+			"shortName": "Stars",
+			"source": "XPHB",
+			"className": "Druid",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Stars Druid.webp"
+					},
+					"width": 850,
+					"height": 2197,
+					"title": "Circle of the Stars Subclass",
+					"credit": "Marcela Medeiros"
 				}
 			]
 		}

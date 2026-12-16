@@ -1,4 +1,6 @@
 import {TOOLTIP_NOTHING} from "./lootgen-const.js";
+import {VetoolsConfig} from "../utils-config/utils-config-config.js";
+import {SITE_STYLE__ONE} from "../consts.js";
 
 class _LootGenMagicItemSpellUtils {
 	static getBindEles (
@@ -369,7 +371,16 @@ export class LootGenMagicItem extends BaseComponent {
 		nameOrUid = nameOrUid.replace(/{@item ([^}]+)}/g, (...m) => m[1]);
 		const uid = (nameOrUid.includes("|") ? nameOrUid : `${nameOrUid}|${Parser.SRC_DMG}`).toLowerCase();
 		const [name, source] = uid.split("|");
-		return DataLoader.pCacheAndGet(UrlUtil.PG_ITEMS, source, UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_ITEMS]({name, source}));
+		const hash = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_ITEMS]({name, source});
+
+		if (VetoolsConfig.get("styleSwitcher", "style") === SITE_STYLE__ONE) {
+			const redirectMeta = await Renderer.redirect.pGetRedirectByHash(UrlUtil.PG_ITEMS, hash);
+			if (redirectMeta) {
+				return DataLoader.pCacheAndGet(UrlUtil.PG_ITEMS, redirectMeta.source, redirectMeta.hash);
+			}
+		}
+
+		return DataLoader.pCacheAndGet(UrlUtil.PG_ITEMS, source, hash);
 	}
 
 	/**

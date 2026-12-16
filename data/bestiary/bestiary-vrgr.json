@@ -11,6 +11,9 @@
 			"name": "Bodytaker Plant",
 			"source": "VRGR",
 			"page": 226,
+			"reprintedAs": [
+				"Bodytaker Plant|RHW"
+			],
 			"size": [
 				"H"
 			],
@@ -138,6 +141,9 @@
 			"referenceSources": [
 				"HoL"
 			],
+			"reprintedAs": [
+				"Boneless|RHW"
+			],
 			"size": [
 				"M"
 			],
@@ -254,6 +260,9 @@
 			],
 			"referenceSources": [
 				"IDRotF"
+			],
+			"reprintedAs": [
+				"Brain in a Jar|RHW"
 			],
 			"size": [
 				"S"
@@ -420,6 +429,9 @@
 			"name": "Carrion Stalker",
 			"source": "VRGR",
 			"page": 230,
+			"reprintedAs": [
+				"Carrion Stalker|RHW"
+			],
 			"size": [
 				"T"
 			],
@@ -511,6 +523,9 @@
 			"page": 231,
 			"referenceSources": [
 				"HoL"
+			],
+			"reprintedAs": [
+				"Carrionette|RHW"
 			],
 			"size": [
 				"S"
@@ -608,6 +623,9 @@
 			"referenceSources": [
 				"HoL"
 			],
+			"reprintedAs": [
+				"Death's Head|RHW"
+			],
 			"size": [
 				"T"
 			],
@@ -703,6 +721,9 @@
 			"name": "Dullahan",
 			"source": "VRGR",
 			"page": 233,
+			"reprintedAs": [
+				"Dullahan|RHW"
+			],
 			"size": [
 				"M"
 			],
@@ -994,6 +1015,9 @@
 			"name": "Gallows Speaker",
 			"source": "VRGR",
 			"page": 234,
+			"reprintedAs": [
+				"Gallows Speaker|RHW"
+			],
 			"size": [
 				"M"
 			],
@@ -1118,6 +1142,9 @@
 			"name": "Greater Star Spawn Emissary",
 			"source": "VRGR",
 			"page": 245,
+			"reprintedAs": [
+				"Greater Star Spawn Emissary|RHW"
+			],
 			"size": [
 				"H"
 			],
@@ -1276,6 +1303,9 @@
 			"referenceSources": [
 				"HoL"
 			],
+			"reprintedAs": [
+				"Gremishka|RHW"
+			],
 			"size": [
 				"T"
 			],
@@ -1367,6 +1397,9 @@
 			"name": "Inquisitor of the Mind Fire",
 			"source": "VRGR",
 			"page": 248,
+			"reprintedAs": [
+				"Inquisitor of the Mind Fire|RHW"
+			],
 			"size": [
 				"M"
 			],
@@ -1513,6 +1546,9 @@
 			"name": "Inquisitor of the Sword",
 			"source": "VRGR",
 			"page": 249,
+			"reprintedAs": [
+				"Inquisitor of the Sword|RHW"
+			],
 			"size": [
 				"M"
 			],
@@ -1657,6 +1693,9 @@
 			"page": 249,
 			"referenceSources": [
 				"VEoR"
+			],
+			"reprintedAs": [
+				"Inquisitor of the Tome|RHW"
 			],
 			"size": [
 				"M"
@@ -1992,6 +2031,9 @@
 			"name": "Jiangshi",
 			"source": "VRGR",
 			"page": 236,
+			"reprintedAs": [
+				"Jiangshi|RHW"
+			],
 			"size": [
 				"M"
 			],
@@ -2112,6 +2154,9 @@
 			"name": "Lesser Star Spawn Emissary",
 			"source": "VRGR",
 			"page": 245,
+			"reprintedAs": [
+				"Lesser Star Spawn Emissary|RHW"
+			],
 			"size": [
 				"M"
 			],
@@ -2278,6 +2323,9 @@
 			],
 			"source": "VRGR",
 			"page": 237,
+			"reprintedAs": [
+				"Loup Garou|RHW"
+			],
 			"size": [
 				"M"
 			],
@@ -2452,6 +2500,9 @@
 			"referenceSources": [
 				"AATM"
 			],
+			"reprintedAs": [
+				"Necrichor|RHW"
+			],
 			"size": [
 				"M"
 			],
@@ -2596,6 +2647,9 @@
 			"name": "Nosferatu",
 			"source": "VRGR",
 			"page": 239,
+			"reprintedAs": [
+				"Vampire Nosferatu|RHW"
+			],
 			"size": [
 				"M"
 			],
@@ -2734,6 +2788,9 @@
 			"name": "Podling",
 			"source": "VRGR",
 			"page": 227,
+			"reprintedAs": [
+				"Bodytaker Podling|RHW"
+			],
 			"size": [
 				"M"
 			],
@@ -2816,6 +2873,9 @@
 			"referenceSources": [
 				"HoL",
 				"VEoR"
+			],
+			"reprintedAs": [
+				"Priest of Osybus|RHW"
 			],
 			"size": [
 				"M"
@@ -3145,6 +3205,9 @@
 			"name": "Relentless Juggernaut",
 			"source": "VRGR",
 			"page": 243,
+			"reprintedAs": [
+				"Relentless Juggernaut|RHW"
+			],
 			"size": [
 				"L"
 			],
@@ -3304,6 +3367,9 @@
 			"name": "Relentless Slasher",
 			"source": "VRGR",
 			"page": 242,
+			"reprintedAs": [
+				"Relentless Slasher|RHW"
+			],
 			"size": [
 				"M"
 			],
@@ -3423,6 +3489,9 @@
 			"name": "Strigoi",
 			"source": "VRGR",
 			"page": 246,
+			"reprintedAs": [
+				"Strigoi|RHW"
+			],
 			"size": [
 				"M"
 			],
@@ -3533,6 +3602,9 @@
 			"name": "Swarm of Gremishkas",
 			"source": "VRGR",
 			"page": 235,
+			"reprintedAs": [
+				"Swarm of Gremishkas|RHW"
+			],
 			"size": [
 				"M"
 			],
@@ -3850,6 +3922,9 @@
 			"name": "Swarm of Zombie Limbs",
 			"source": "VRGR",
 			"page": 254,
+			"reprintedAs": [
+				"Swarm of Zombie Limbs|RHW"
+			],
 			"size": [
 				"M"
 			],
@@ -4013,6 +4088,9 @@
 			"name": "Unspeakable Horror",
 			"source": "VRGR",
 			"page": 250,
+			"reprintedAs": [
+				"Unspeakable Horror|RHW"
+			],
 			"size": [
 				"H"
 			],
@@ -4321,6 +4399,9 @@
 			"name": "Vampiric Mind Flayer",
 			"source": "VRGR",
 			"page": 252,
+			"reprintedAs": [
+				"Vampire Mind Flayer|RHW"
+			],
 			"size": [
 				"M"
 			],
@@ -4484,6 +4565,9 @@
 				"CoS",
 				"HoL"
 			],
+			"reprintedAs": [
+				"Wereraven|RHW"
+			],
 			"size": [
 				"M"
 			],
@@ -4605,6 +4689,9 @@
 			"name": "Zombie Clot",
 			"source": "VRGR",
 			"page": 255,
+			"reprintedAs": [
+				"Zombie Clot|RHW"
+			],
 			"size": [
 				"H"
 			],
@@ -4733,6 +4820,9 @@
 			"page": 255,
 			"referenceSources": [
 				"HoL"
+			],
+			"reprintedAs": [
+				"Zombie Plague Spreader|RHW"
 			],
 			"size": [
 				"M"

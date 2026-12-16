@@ -316,6 +316,46 @@
 					"height": 1000
 				}
 			]
+		},
+		{
+			"name": "Fighter",
+			"source": "XPHB",
+			"entries": [
+				{
+					"type": "section",
+					"name": "Fighter",
+					"source": "XPHB",
+					"page": 90,
+					"entries": [
+						"Fighters rule many battlefields. Questing knights, royal champions, elite soldiers, and hardened mercenaries\u2014as Fighters, they all share an unparalleled prowess with weapons and armor. And they are well acquainted with death, both meting it out and defying it.",
+						"Fighters master various weapon techniques, and a well-equipped Fighter always has the right tool at hand for any combat situation. Likewise, a Fighter is adept with every form of armor. Beyond that basic degree of familiarity, each Fighter specializes in certain styles of combat. Some concentrate on archery, some on fighting with two weapons at once, and some on augmenting their martial skills with magic. This combination of broad ability and extensive specialization makes Fighters superior combatants."
+					]
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Fighter.webp"
+					},
+					"width": 1700,
+					"height": 2242,
+					"title": "A Master of All Arms and Armor",
+					"credit": "Nèstor Ossandón Leal"
+				},
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/064-03-040.fighter-v-black-dragon.webp"
+					},
+					"width": 2184,
+					"height": 1440,
+					"title": "A Fighter stands between an ally and the onslaught of a black dragon",
+					"credit": "Campbell White"
+				}
+			]
 		}
 	],
 	"subclassFluff": [
@@ -487,6 +527,134 @@
 					},
 					"width": 800,
 					"height": 1693
+				}
+			]
+		},
+		{
+			"name": "Battle Master",
+			"shortName": "Battle Master",
+			"source": "XPHB",
+			"className": "Fighter",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Battle Master Fighter.webp"
+					},
+					"width": 850,
+					"height": 2015,
+					"title": "Battle Master Subclass",
+					"credit": "Ignarius Budi"
+				}
+			]
+		},
+		{
+			"name": "Champion",
+			"shortName": "Champion",
+			"source": "XPHB",
+			"className": "Fighter",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Champion Fighter.webp"
+					},
+					"width": 850,
+					"height": 2000,
+					"title": "Champion Subclass",
+					"credit": "Katerina Ladon"
+				}
+			]
+		},
+		{
+			"name": "Eldritch Knight",
+			"shortName": "Eldritch Knight",
+			"source": "XPHB",
+			"className": "Fighter",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Eldritch Knight Fighter.webp"
+					},
+					"width": 850,
+					"height": 999,
+					"title": "Eldritch Knight Subclass",
+					"credit": "Hocheol Ryu"
+				}
+			]
+		},
+		{
+			"name": "Psi Warrior",
+			"shortName": "Psi Warrior",
+			"source": "XPHB",
+			"className": "Fighter",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/XPHB/Psi Warrior Fighter.webp"
+					},
+					"width": 850,
+					"height": 2204,
+					"title": "Psi Warrior Subclass",
+					"credit": "Javier Charro"
+				}
+			]
+		},
+		{
+			"name": "Banneret",
+			"shortName": "Banneret",
+			"source": "FRHoF",
+			"className": "Fighter",
+			"classSource": "XPHB",
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/FRHoF/Banneret Fighter.webp"
+					},
+					"width": 850,
+					"height": 2622,
+					"credit": "Leroy Steinmann"
+				}
+			]
+		},
+		{
+			"name": "Arcane Archer",
+			"shortName": "Arcane Archer",
+			"source": "AU",
+			"className": "Fighter",
+			"classSource": "XPHB",
+			"entries": [
+				{
+					"type": "quote",
+					"entries": [
+						"When Mystra guides your arrows, they seldom miss."
+					],
+					"by": "Alustriel"
+				}
+			],
+			"images": [
+				{
+					"type": "image",
+					"href": {
+						"type": "internal",
+						"path": "classes/AU/Arcane Archer Fighter.webp"
+					},
+					"width": 850,
+					"height": 1880,
+					"title": "Arcane Archer Fighter",
+					"credit": "Swatches Studio"
 				}
 			]
 		}

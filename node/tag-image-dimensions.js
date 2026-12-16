@@ -104,6 +104,7 @@ async function main (
 				files.push("./data/decks.json");
 
 				files.push("./data/fluff-backgrounds.json");
+				files.push("./data/fluff-bastions.json");
 				files.push("./data/fluff-charcreationoptions.json");
 				files.push("./data/fluff-conditionsdiseases.json");
 				files.push("./data/fluff-feats.json");

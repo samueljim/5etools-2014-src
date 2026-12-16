@@ -1,3 +1,4 @@
+import {SITE_STYLE__CLASSIC, SITE_STYLE__ONE} from "../consts.js";
 import {VetoolsConfig} from "../utils-config/utils-config-config.js";
 import {ConverterTaggerInitializable} from "./converterutils-tagger-base.js";
 import {WALKER_CONVERTER, WALKER_CONVERTER_KEY_BLOCKLIST} from "./converterutils-walker.js";
@@ -263,6 +264,8 @@ export class TagCondition extends ConverterTaggerInitializable {
 		"concentrating": "concentration",
 	};
 
+	static _conditionMatcherCore = null;
+	static _statusMatcherCore = null;
 	static _conditionMatcher = null;
 	static _conditionSourceMapBrew = null;
 
@@ -272,6 +275,14 @@ export class TagCondition extends ConverterTaggerInitializable {
 
 	static async _pInit_conditions ({conditionsBrew}) {
 		const conditionData = await DataUtil.condition.loadJSON();
+
+		const conditionsXphb = conditionData.condition
+			.filter(cond => cond.source === Parser.SRC_XPHB);
+		const statusesXphb = conditionData.status
+			.filter(cond => cond.source === Parser.SRC_XPHB);
+
+		this._conditionMatcherCore = new RegExp(`\\b(?<name>${conditionsXphb.map(it => it.name).join("|")})\\b`, "g");
+		this._statusMatcherCore = new RegExp(`\\b(?<name>${statusesXphb.map(it => it.name).join("|")})\\b`, "g");
 
 		const conditionsPhb = conditionData.condition
 			.filter(cond => cond.source === Parser.SRC_PHB);
@@ -321,14 +332,40 @@ export class TagCondition extends ConverterTaggerInitializable {
 			})
 			.replace(this._STATUS_MATCHER, (...m) => {
 				const name = m[1];
+
 				if (blocklistNames?.isBlocked(name)) return m[0];
-				return `{@status ${name}}`;
+
+				if (styleHint === SITE_STYLE__CLASSIC) return `{@status ${name}}`;
+
+				if (name === "surprised") return `{@status ${name}|${Parser.SRC_XPHB}}`; // Surprised is never capitalized
+				return `{@status ${name.toTitleCase()}|${Parser.SRC_XPHB}}`;
 			})
 			.replace(this._STATUS_MATCHER_ALT, (...m) => {
 				const displayText = m[1];
 				const name = this._STATUS_MATCHER_ALT_REPLACEMENTS[m[1].toLowerCase()];
+
 				if (blocklistNames?.isBlocked(name)) return m[0];
-				return `{@status ${name}||${displayText}}`;
+
+				if (styleHint === SITE_STYLE__CLASSIC) return `{@status ${name}||${displayText}}`;
+				return `{@status ${name.toTitleCase()}|${Parser.SRC_XPHB}|${displayText.toTitleCase()}}`;
+			})
+		;
+	}
+
+	static _fnTagStrict ({strMod, blocklistNames, context}) {
+		if (blocklistNames?.isBlocked(strMod)) return strMod;
+
+		return strMod
+			.replace(this._conditionMatcherCore, (...m) => {
+				const {name} = m.at(-1);
+				if (blocklistNames?.isBlocked(name)) return name;
+				if (this._isContextPlainText({name, str: context.str, ixStart: context.ixStart + m.at(-3)})) return m[0];
+				return `{@condition ${name}|${Parser.SRC_XPHB}}`;
+			})
+			.replace(this._statusMatcherCore, (...m) => {
+				const {name} = m.at(-1);
+				if (blocklistNames?.isBlocked(name)) return name;
+				return `{@status ${name}|${Parser.SRC_XPHB}}`;
 			})
 		;
 	}
@@ -357,6 +394,26 @@ export class TagCondition extends ConverterTaggerInitializable {
 		return out;
 	}
 
+	static _walkerStringHandlerStrict ({styleHint, str, inflictedSet = null, inflictedAllowlist = null, blocklistNames = null}) {
+		const ptrStack = {_: ""};
+
+		TaggerUtils.walkerStringHandlerStrictCapsWords(
+			["@condition", "@status"],
+			ptrStack,
+			str,
+			{
+				fnTag: (strMod, context) => this._fnTagStrict({strMod, blocklistNames, styleHint, context}),
+			},
+		);
+
+		const out = ptrStack._;
+
+		// Collect inflicted conditions for tagging
+		if (inflictedSet) this._collectInflictedConditions(out, {inflictedSet, inflictedAllowlist});
+
+		return out;
+	}
+
 	/* -------------------------------------------- */
 
 	static _handleProp ({ent, prop, inflictedSet, inflictedAllowlist, styleHint, blocklistNames} = {}) {
@@ -372,6 +429,7 @@ export class TagCondition extends ConverterTaggerInitializable {
 						(str) => {
 							if (nameStack.includes("Antimagic Susceptibility")) return str;
 							if (nameStack.includes("Sneak Attack (1/Turn)")) return str;
+							str = this._walkerStringHandlerStrict({styleHint, str, inflictedSet, inflictedAllowlist, blocklistNames});
 							return this._walkerStringHandler({styleHint, str, inflictedSet, inflictedAllowlist, blocklistNames});
 						},
 					],
@@ -428,7 +486,11 @@ export class TagCondition extends ConverterTaggerInitializable {
 	}
 
 	static _collectInflictedConditions_withAllowlist ({inflictedAllowlist, inflictedSet, cond}) {
-		if (!inflictedAllowlist || inflictedAllowlist.has(cond)) inflictedSet.add(cond);
+		// Treat XPHB conditions as base
+		const [name, source] = cond.toLowerCase().split("|");
+		const condClean = !source || [Parser.SRC_PHB.toLowerCase(), Parser.SRC_XPHB.toLowerCase()].includes(source) ? name : `${name}|${source}`;
+
+		if (!inflictedAllowlist || inflictedAllowlist.has(cond)) inflictedSet.add(condClean);
 		return "";
 	}
 
@@ -485,11 +547,27 @@ export class TagCondition extends ConverterTaggerInitializable {
 			},
 		);
 	}
+
+	static _tryRunStrictCapsWords (ent, {styleHint = null, blocklistNames = null} = {}) {
+		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
+
+		if (blocklistNames && ent.name) blocklistNames = blocklistNames.getWithBlocklistIgnore([ent.name]);
+
+		return WALKER_CONVERTER.walk(
+			ent,
+			{
+				string: (str) => {
+					return this._walkerStringHandlerStrict({styleHint, str, blocklistNames});
+				},
+			},
+		);
+	}
 	// endregion
 }
 // Each should have one group which matches the condition name.
 //   A comma/and part is appended to the end to handle chains of conditions.
 TagCondition.__TGT = `(?:target|wielder)`;
+TagCondition.__CONDITION_INFLICTED_MODERN_TAIL = `(?= condition\\b|(?:, {@condition [^}]+})*,? (?:and|or) {@condition [^}]+} conditions?\\b)`;
 TagCondition._CONDITION_INFLICTED_MATCHERS = [
 	`(?:creature|enemy|target) is \\w+ {@condition ([^}]+)}`, // "is knocked prone"
 	`(?:creature|enemy|target) becomes (?:\\w+ )?{@condition ([^}]+)}`,
@@ -512,6 +590,7 @@ TagCondition._CONDITION_INFLICTED_MATCHERS = [
 	`a[^.!?]+?(?:creature|enemy)[^.!?]+?to the[^.!?]+?is (?:also )?{@condition ([^}]+)}`, // MM :: Mimic :: Adhesive
 	`(?:creature|enemy) gains? \\w+ levels? of {@condition (exhaustion)}`, // MM :: Myconid Adult :: Euphoria Spores
 	`(?:saving throw|failed save)[^.!?]+? gains? \\w+ levels? of {@condition (exhaustion)}`, // ERLW :: Belashyrra :: Rend Reality
+	`(?:creature|enemy|target) gains? \\w+ {@condition (exhaustion(?:\\|[^}]+)?)} levels?`, // XMM :: Fomorian :: Warping Hex
 	`(?:on a successful save|if the saving throw is successful), (?:the ${TagCondition.__TGT} |(?:a|the )creature |(?:an |the )enemy )[^.!?]*?isn't {@condition ([^}]+)}`,
 	`or take[^.!?]+?damage and (?:becomes?|is|be) {@condition ([^}]+)}`, // MM :: Quasit || Claw
 	`the (?:${TagCondition.__TGT}|creature|enemy) [^.!?]+? and is {@condition ([^}]+)}`, // MM :: Satyr :: Gentle Lullaby
@@ -531,8 +610,8 @@ TagCondition._CONDITION_INFLICTED_MATCHERS = [
 	`magically (?:become|turn)s? {@condition (invisible)}`, // MM :: Will-o'-Wisp :: Invisibility
 	{re: `The (?!(?:[^.]+) can sense)(?:[^.]+) is {@condition (invisible)}`, flags: "g"}, // MM :: Invisible Stalker :: Invisibility
 	`succeed\\b[^.!?]+\\bsaving throw\\b[^.!?]+\\. (?:It|The (?:creature|target)) is {@condition ([^}]+)}`, // MM :: Beholder :: 6. Telekinetic Ray
-	{re: `\\bhave the {@condition ([^}]+)}\\b`, flags: "g"}, // XPHB :: Animal Friendship
-	{re: `(?<!while [^.!?]+? |can't use this trait if [^.!?]+? |unless [^.!?]+? |suppressed while [^.!?]+? )has the {@condition ([^}]+)} condition\\b`, flags: "g"}, // XPHB :: Constrictor Snake
+	`(?:can )?gives? (?:it|itself|herself|himself|the target) the {@condition ([^}]+)} condition`, // XMM :: Animated Rug of Smothering :: Smother; XMM :: Poltergeist :: Vanish
+	{re: `(?<!while [^.!?]+? |can't use this trait if [^.!?]+? |unless [^.!?]+? |suppressed while [^.!?]+? |doesn't |that )ha(?:s|ve) the {@condition ([^}]+)}${TagCondition.__CONDITION_INFLICTED_MODERN_TAIL}`, flags: "gi"}, // XPHB :: Animal Friendship; XPHB :: Constrictor Snake
 ]
 	.map(it => typeof it === "object" ? it : ({re: it, flags: "gi"}))
 	.map(({re, flags}) => new RegExp(`${re}((?:, {@condition [^}]+})*)(,? (?:and|or) {@condition [^}]+})?`, flags));
@@ -647,10 +726,10 @@ export class ArtifactPropertiesTag {
 				const mode = m[0].trim().toLowerCase();
 
 				switch (mode) {
-					case "major beneficial": return `{@table Artifact Properties; Major Beneficial Properties|dmg|${m[0]}}`;
-					case "minor beneficial": return `{@table Artifact Properties; Minor Beneficial Properties|dmg|${m[0]}}`;
-					case "major detrimental": return `{@table Artifact Properties; Major Detrimental Properties|dmg|${m[0]}}`;
-					case "minor detrimental": return `{@table Artifact Properties; Minor Detrimental Properties|dmg|${m[0]}}`;
+					case "major beneficial": return `{@table Artifact Properties; Major Beneficial Properties|${opts.styleHint === SITE_STYLE__CLASSIC ? Parser.SRC_DMG : Parser.SRC_XDMG}|${m[0]}}`;
+					case "minor beneficial": return `{@table Artifact Properties; Minor Beneficial Properties|${opts.styleHint === SITE_STYLE__CLASSIC ? Parser.SRC_DMG : Parser.SRC_XDMG}|${m[0]}}`;
+					case "major detrimental": return `{@table Artifact Properties; Major Detrimental Properties|${opts.styleHint === SITE_STYLE__CLASSIC ? Parser.SRC_DMG : Parser.SRC_XDMG}|${m[0]}}`;
+					case "minor detrimental": return `{@table Artifact Properties; Minor Detrimental Properties|${opts.styleHint === SITE_STYLE__CLASSIC ? Parser.SRC_DMG : Parser.SRC_XDMG}|${m[0]}}`;
 				}
 			}),
 		});
@@ -658,15 +737,21 @@ export class ArtifactPropertiesTag {
 }
 
 export class SkillTag extends ConverterTaggerInitializable {
+	static _RE_BASIC_XPHB = null;
 	static _RE_BASIC = /^(?<name>Acrobatics|Animal Handling|Arcana|Athletics|Deception|History|Insight|Intimidation|Investigation|Medicine|Nature|Perception|Performance|Persuasion|Religion|Sleight of Hand|Stealth|Survival)$/g;
 
 	static async _pInit () {
-		/* No-op */
+		const skillData = await DataLoader.pCacheAndGetAllSite("skill");
+
+		const coreSKills = [...skillData]
+			.filter(skill => skill.source === Parser.SRC_XPHB);
+
+		this._RE_BASIC_XPHB = new RegExp(`^(?<name>${(coreSKills.map(skill => skill.name).join("|"))})$`, "g");
 	}
 
 	/**
 	 * @param ent
-	 * @param {"classic" | null} styleHint
+	 * @param {"classic" | "one" | null} styleHint
 	 */
 	static _tryRunStrictCapsWords (ent, {styleHint = null} = {}) {
 		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
@@ -676,6 +761,20 @@ export class SkillTag extends ConverterTaggerInitializable {
 			{
 				string: (str) => {
 					const ptrStack = {_: ""};
+
+					if (styleHint === SITE_STYLE__ONE) {
+						TaggerUtils.walkerStringHandlerStrictCapsWords(
+							["@skill"],
+							ptrStack,
+							str,
+							{
+								fnTag: strMod => this._fnTagStrict_one(strMod),
+							},
+						);
+
+						str = ptrStack._;
+						ptrStack._ = "";
+					}
 
 					TaggerUtils.walkerStringHandlerStrictCapsWords(
 						["@skill"],
@@ -690,6 +789,24 @@ export class SkillTag extends ConverterTaggerInitializable {
 				},
 			},
 		);
+	}
+
+	static _getStrStrictReplaced_one (str) {
+		return str
+			.replace(this._RE_BASIC_XPHB, (...m) => `{@skill ${m.at(-1).name}|${Parser.SRC_XPHB}}`);
+	}
+
+	static _fnTagStrict_one (strMod) {
+		const strModOut = this._getStrStrictReplaced_one(strMod);
+
+		if (strMod !== strModOut) return strModOut;
+
+		const pts = this._getCapsWordConjunctionTokens(strMod);
+		if (pts.length === 1) return strMod;
+
+		return pts
+			.map(pt => this._getStrStrictReplaced_one(pt))
+			.join(" ");
 	}
 
 	static _getStrStrictReplaced_classic (str) {
@@ -715,10 +832,16 @@ export class SkillTag extends ConverterTaggerInitializable {
 }
 
 export class ActionTag extends ConverterTaggerInitializable {
+	static _RE_BASIC_XPHB = null;
 	static _RE_BASIC_CLASSIC = /^(Attack|Dash|Disengage|Dodge|Help|Hide|Ready|Search|Use an Object|shove a creature)$/g;
 
 	static async _pInit () {
-		/* No-op */
+		const actionData = await DataUtil.action.loadJSON();
+
+		const coreActions = [...actionData.action]
+			.filter(action => action.source === Parser.SRC_XPHB);
+
+		this._RE_BASIC_XPHB = new RegExp(`^(?<name>${(coreActions.map(action => action.name).join("|"))})$`, "g");
 	}
 
 	static _tryRunStrictCapsWords (it, {styleHint = null} = {}) {
@@ -747,25 +870,59 @@ export class ActionTag extends ConverterTaggerInitializable {
 
 	static _fnTagStrict ({strMod, context, styleHint}) {
 		if (strMod === "Attack" && /^ (?:and|or) damage rolls?\b/.test(context.str.slice(context.ixStart + strMod.length))) return strMod;
-		if (strMod === "Opportunity Attacks") return `{@action Opportunity Attack||${strMod}}`;
+		if (strMod === "Opportunity Attacks") return `{@action Opportunity Attack|${styleHint === SITE_STYLE__ONE ? Parser.SRC_XPHB : ""}|${strMod}}`;
 
+		if (styleHint === SITE_STYLE__ONE) {
+			const out = strMod.replace(this._RE_BASIC_XPHB, (...m) => `{@action ${m.at(-1).name}|${Parser.SRC_XPHB}}`);
+			if (out !== strMod) return out;
+		}
 		return strMod.replace(this._RE_BASIC_CLASSIC, (full, name) => name === "shove a creature" ? "{@action shove} a creature" : `{@action ${name}}`);
 	}
 }
 
 export class SenseTag extends ConverterTaggerInitializable {
+	static _RE_BASIC_XPHB = null;
 	static _RE_BASIC = /\b(?<name>tremorsense|blindsight|truesight|darkvision)\b/ig;
 
 	static async _pInit () {
-		/* No-op */
+		const senseData = await DataLoader.pCacheAndGetAllSite("sense");
+
+		const coreSenses = [...senseData]
+			.filter(skill => skill.source === Parser.SRC_XPHB);
+
+		this._RE_BASIC_XPHB = new RegExp(`\\b(?<name>${(coreSenses.map(sense => sense.name).join("|"))})\\b`, "g");
 	}
 
-	static _tryRun (ent, {blocklistNames = null} = {}) {
+	/**
+	 * @param ent
+	 * @param {"classic" | "one" | null} styleHint
+	 * @param {?ConverterStringBlocklist} blocklistNames
+	 */
+	static _tryRun (ent, {styleHint = null, blocklistNames = null} = {}) {
+		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
+
 		return WALKER_CONVERTER.walk(
 			ent,
 			{
 				string: (str) => {
 					const ptrStack = {_: ""};
+
+					if (styleHint === SITE_STYLE__ONE) {
+						TaggerUtils.walkerStringHandler(
+							["@sense"],
+							ptrStack,
+							0,
+							0,
+							str,
+							{
+								fnTag: strMod => this._fnTag_one({strMod, blocklistNames}),
+							},
+						);
+
+						str = ptrStack._;
+						ptrStack._ = "";
+					}
+
 					TaggerUtils.walkerStringHandler(
 						["@sense"],
 						ptrStack,
@@ -773,16 +930,29 @@ export class SenseTag extends ConverterTaggerInitializable {
 						0,
 						str,
 						{
-							fnTag: strMod => this._fnTag({strMod, blocklistNames}),
+							fnTag: strMod => this._fnTag_classic({strMod, blocklistNames}),
 						},
 					);
+
 					return ptrStack._;
 				},
 			},
 		);
 	}
 
-	static _fnTag ({strMod, blocklistNames}) {
+	static _fnTag_one ({strMod, blocklistNames}) {
+		return strMod
+			.replace(this._RE_BASIC_XPHB, (...m) => {
+				const {name} = m.at(-1);
+
+				if (blocklistNames?.isBlocked(name)) return m[0];
+
+				return `{@sense ${name}|${Parser.SRC_XPHB}}`;
+			})
+		;
+	}
+
+	static _fnTag_classic ({strMod, blocklistNames}) {
 		return strMod.replace(this._RE_BASIC, (...m) => {
 			const {name} = m.at(-1);
 

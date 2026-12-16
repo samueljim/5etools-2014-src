@@ -349,7 +349,14 @@
 													"{@dice d20}",
 													"10½"
 												]
-											]
+											],
+											"data": {
+												"genTables": {
+													"reprintedAs": [
+														"Parts of a Stat Block; Hit Dice by Size|XMM"
+													]
+												}
+											}
 										}
 									]
 								},
@@ -772,7 +779,14 @@
 															"30",
 															"155,000"
 														]
-													]
+													],
+													"data": {
+														"genTables": {
+															"reprintedAs": [
+																"Experience Points by Challenge Rating|XMM"
+															]
+														}
+													}
 												}
 											]
 										}

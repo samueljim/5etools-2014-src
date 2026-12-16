@@ -165,3 +165,60 @@ export class LootGenGeneratorFindTreasure extends LootGenGeneratorFindTreasureBa
 		return `{@b Hoard} for Challenge Rating {@b ${this.constructor._CHALLENGE_RATING_RANGES[this._state.ft_challenge]}}`;
 	}
 }
+
+export class LootGenGeneratorFindTreasure24 extends LootGenGeneratorFindTreasureBase {
+	static _CHARACTER_LEVEL_RANGES = {
+		1: {label: "1\u20134", identifier: "1-4"},
+		5: {label: "5\u201310", identifier: "5-10"},
+		11: {label: "11\u201316", identifier: "11-16"},
+		17: {label: "17\u201320", identifier: "17-20"},
+	};
+
+	identifier = "findTreasure24";
+	_source = Parser.SRC_XDMG;
+
+	_getHtmlBasedOn () {
+		return this._rendererWrapped.er(`Based on the tables and rules in the {@book ${Parser.sourceJsonToFull(Parser.SRC_XDMG)}|XDMG} page 120 (&quot;{@book Adventure Rewards|XDMG|3|Adventure Rewards}&quot;) and page 218 (&quot;{@book Random Magic Item Rarity|XDMG|6|Random Magic Item Rarity}&quot;).`);
+	}
+
+	_render_getStgHoardAdditional () {
+		const selCharacterLevel = ComponentUiUtil.getSelEnum(
+			this,
+			"ft_characterLevel",
+			{
+				values: Object.keys(this.constructor._CHARACTER_LEVEL_RANGES).map(it => Number(it)),
+				fnDisplay: it => this.constructor._CHARACTER_LEVEL_RANGES[it].label,
+			},
+		);
+
+		const stg = veT`<div class="ve-flex-col ve-w-100">
+			<label class="ve-split-v-center ve-mb-2">
+				<div class="ve-mr-2 ve-w-66 ve-no-shrink">Character Level</div>
+				${selCharacterLevel}
+			</label>
+		</div>`;
+
+		this._addHookBase("ft_isHoard", () => stg.vee.toggle(!!this._state.ft_isHoard))();
+
+		return stg;
+	}
+
+	async _pGetMagicItemsFromTableRow ({row}) {
+		return this._doHandleClickRollLoot_hoard_pMagicItems({row, characterLevelRange: this.constructor._CHARACTER_LEVEL_RANGES[this._state.ft_characterLevel].identifier});
+	}
+
+	_getHoardLootOutputType () {
+		return `Treasure Hoard: ${this.constructor._CHALLENGE_RATING_RANGES[this._state.ft_challenge]}, Character Level ${this.constructor._CHARACTER_LEVEL_RANGES[this._state.ft_characterLevel].label}`;
+	}
+
+	_getHoardLootOutputName () {
+		return `{@b Hoard} for Challenge Rating {@b ${this.constructor._CHALLENGE_RATING_RANGES[this._state.ft_challenge]}} and Character Level {@b ${this.constructor._CHARACTER_LEVEL_RANGES[this._state.ft_characterLevel].label}}`;
+	}
+
+	_getDefaultState () {
+		return {
+			...super._getDefaultState(),
+			ft_characterLevel: 1,
+		};
+	}
+}
