@@ -2,14 +2,16 @@
 --
 -- BEFORE APPLYING TO PRODUCTION, back up:
 --   npx wrangler d1 export 5etools-characters --remote --output=backup-before-passkeys.sql
--- (D1 Time Travel can also restore to any point in the last 30 days.)
+-- NOTE: `d1 export` output is NOT directly restorable (it creates `characters` before the `users`
+-- table it references). Prefer D1 Time Travel, which restores to any point in the last 30 days:
+--   npx wrangler d1 time-travel restore 5etools-characters --timestamp=<ISO time before migrating>
 --
 -- Apply:
 --   npx wrangler d1 migrations apply 5etools-characters --remote
 --
 -- Effects:
---   * users: password_hash/salt dropped, email dropped (was a dummy "<name>@example.com"),
---     username made case-insensitively unique, random WebAuthn user handle added
+--   * users: password_hash/salt dropped, dummy emails cleared, username made
+--     case-insensitively unique, random WebAuthn user handle added
 --   * characters: rebuilt without the FOREIGN KEY to `sources` (users without a sources row
 --     could not save); timestamps normalised to ISO-8601 UTC; updated_at trigger removed
 --     (the worker sets updated_at itself and returns the stored value)
@@ -70,21 +72,18 @@ CREATE INDEX idx_characters_user ON characters (user_id);
 DROP TABLE IF EXISTS sources;
 
 -- ---------------------------------------------------------------- users (remove passwords)
-CREATE TABLE users_new (
-	id INTEGER PRIMARY KEY AUTOINCREMENT,
-	username TEXT NOT NULL UNIQUE COLLATE NOCASE,
-	webauthn_user_id TEXT NOT NULL UNIQUE, -- random opaque user handle given to authenticators
-	created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-	updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-	last_login DATETIME
-);
-
-INSERT INTO users_new (id, username, webauthn_user_id, created_at, updated_at, last_login)
-SELECT id, username, lower(hex(randomblob(32))), created_at, updated_at, last_login
-FROM users;
-
-DROP TABLE users;
-ALTER TABLE users_new RENAME TO users;
+-- Altered in place: D1 rejects DROP TABLE on `users` while other tables reference it.
+ALTER TABLE users DROP COLUMN password_hash;
+ALTER TABLE users DROP COLUMN salt;
+-- email was always a dummy "<name>@example.com"; the column has a UNIQUE constraint so it can't be
+-- dropped in place — clear it instead (no longer read or written).
+UPDATE users SET email = NULL;
+-- Random opaque WebAuthn user handle (ALTER can't add UNIQUE; enforced by the index below)
+ALTER TABLE users ADD COLUMN webauthn_user_id TEXT;
+UPDATE users SET webauthn_user_id = lower(hex(randomblob(32)));
+CREATE UNIQUE INDEX idx_users_webauthn_user_id ON users (webauthn_user_id);
+-- Usernames are compared case-insensitively by the client; prevent "sam" vs "Sam" lookalikes
+CREATE UNIQUE INDEX idx_users_username_nocase ON users (username COLLATE NOCASE);
 
 -- ---------------------------------------------------------------- passkeys
 CREATE TABLE passkey_credentials (
@@ -107,7 +106,8 @@ CREATE TABLE auth_challenges (
 	challenge TEXT NOT NULL,
 	purpose TEXT NOT NULL, -- "register" | "login" | "add" | "setup"
 	user_id INTEGER,
-	username TEXT,
+	username TEXT, -- requested username (register)
+	user_handle TEXT, -- WebAuthn user handle issued with the options (register)
 	setup_code_hash TEXT,
 	expires_at TEXT NOT NULL
 );

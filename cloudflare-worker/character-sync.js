@@ -4,7 +4,6 @@
  */
 import { RoomManager } from "./room-manager.js";
 import { handleCharacterAPI } from "./character-api.js";
-import { handleSourceAPI } from "./password-utils.js";
 import { handleAuthAPI } from "./auth-api.js";
 
 export { RoomManager };
@@ -18,10 +17,6 @@ export default {
 		// Handle API endpoints
 		if (pathname.startsWith("/api/characters")) {
 			return handleCharacterAPI(request, env);
-		}
-
-		if (pathname.startsWith("/api/sources")) {
-			return handleSourceAPI(request, env);
 		}
 
 		if (pathname.startsWith("/api/auth")) {
@@ -56,9 +51,8 @@ export default {
 				endpoints: {
 					websocket: "ws://" + request.headers.get("host") + "/?room=character-sync",
 				api: {
-					auth: ["/api/auth/register", "/api/auth/login", "/api/auth/logout", "/api/auth/me"],
-					characters: ["/api/characters/save", "/api/characters/get", "/api/characters/list", "/api/characters/delete"],
-					sources: ["/api/sources/create", "/api/sources/list", "/api/sources/validate"]
+					auth: ["/api/auth/passkey/{register,login,add,setup}/{options,verify}", "/api/auth/passkeys", "/api/auth/logout", "/api/auth/me"],
+					characters: ["/api/characters/save", "/api/characters/get", "/api/characters/list", "/api/characters/delete"]
 				}
 				},
 				status: "ready"

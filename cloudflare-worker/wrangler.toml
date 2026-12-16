@@ -2,11 +2,17 @@ name = "5etools-character-sync"
 main = "character-sync.js"
 compatibility_date = "2024-01-01"
 
+# Page origins allowed to use passkeys (comma-separated). The passkey RP ID is the origin's hostname.
+# For local dev, override in .dev.vars: WEBAUTHN_ORIGINS="http://localhost:5050"
+[vars]
+WEBAUTHN_ORIGINS = "https://5e.bne.sh"
+
 # D1 Database binding
 [[d1_databases]]
 binding = "DB"
 database_name = "5etools-characters"
 database_id = "f2ed23f5-e012-45e2-98b0-7d00fdd6be00"
+migrations_dir = "migrations"
 
 # Durable Object bindings
 [[durable_objects.bindings]]
@@ -21,6 +27,9 @@ new_sqlite_classes = ["RoomManager"]
 [env.production]
 name = "5etools-character-sync"
 
+[env.production.vars]
+WEBAUTHN_ORIGINS = "https://5e.bne.sh"
+
 # D1 Database binding for production
 [[env.production.d1_databases]]
 binding = "DB"
@@ -32,8 +41,11 @@ database_id = "f2ed23f5-e012-45e2-98b0-7d00fdd6be00"
 name = "ROOM_MANAGER"
 class_name = "RoomManager"
 
-[env.development] 
+[env.development]
 name = "5etools-character-sync-dev"
+
+[env.development.vars]
+WEBAUTHN_ORIGINS = "http://localhost:5050"
 
 # D1 Database binding for development
 [[env.development.d1_databases]]

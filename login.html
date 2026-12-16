@@ -68,7 +68,7 @@
 	<header class="hidden-xs hidden-sm page__header">
 		<div class="container ve-flex-v-baseline">
 			<h1 class="page__title no-wrap my-0" id="page__title">User Authentication</h1>
-			<p class="page__subtitle no-wrap my-0" id="page__subtitle">Login or register to manage your characters.</p>
+			<p class="page__subtitle no-wrap my-0" id="page__subtitle">Sign in with a passkey to create and edit your characters.</p>
 		</div>
 	</header>
 
@@ -78,59 +78,74 @@
 	</nav>
 
 	<div class="container">
-		<!-- Login Section -->
-		<div class="ve-flex-col mb-4 p-3" style=" border: 1px solid #dee2e6; border-radius: 6px;">
-			<h2 class="mb-3">Login to your account</h2>
-			<div class="ve-flex-h mb-3 align-items-end">
-				<div class="mr-3">
-					<label for="login-source-name" class="form-label"><strong>Username:</strong></label>
-					<input type="text" id="login-source-name" class="form-control" placeholder="Enter your username" style="width: 250px;">
-				</div>
-				<div class="mr-3 mb-3">
-					<label for="login-source-password" class="form-label"><strong>Password:</strong></label>
-					<input type="password" id="login-source-password" class="form-control" placeholder="Enter password" style="width: 250px;">
-				</div>
-				<div class="mb-3">
-					<button class="ve-btn ve-btn-primary" id="login-source-btn">Login</button>
-				</div>
-			</div>
-			<div id="login-message" class="mt-2" style="font-weight: bold;"></div>
+		<div id="auth-unsupported" class="alert alert-danger ve-hidden" role="alert">
+			This browser doesn't support passkeys. Use an up-to-date Chrome, Edge, Firefox or Safari to sign in.
+		</div>
+		<div id="auth-offline" class="alert alert-warning ve-hidden" role="status">
+			You're offline. Signing in needs a connection; your characters still work offline.
 		</div>
 
-		<!-- Create New Account Section -->
-		<div class="ve-flex-col mb-4 p-3" style=" border: 1px solid #dee2e6; border-radius: 6px;">
-			<h2 class="mb-3">Create New Account</h2>
-			<div class="mb-3">
-				<label for="new-source-name" class="form-label"><strong>Username:</strong></label>
-				<input type="text" id="new-source-name" class="form-control" placeholder="Choose a username (3+ characters)" style="max-width: 400px;">
-				<small class="form-text text-muted">Username must be at least 3 characters long.</small>
-			</div>
-			<div class="mb-3">
-				<label for="new-source-password" class="form-label"><strong>Password:</strong></label>
-				<input type="password" id="new-source-password" class="form-control" placeholder="Set a secure password (6+ characters)" style="max-width: 400px;">
-				<small class="form-text text-muted">Password must be at least 6 characters long.</small>
-			</div>
-			<div class="mb-3">
-				<label for="confirm-source-password" class="form-label"><strong>Confirm Password:</strong></label>
-				<input type="password" id="confirm-source-password" class="form-control" placeholder="Re-enter the password" style="max-width: 400px;">
-			</div>
-			<div class="mb-3">
-				<button class="ve-btn ve-btn-primary" id="create-source-btn">Create Account</button>
-			</div>
-			<div id="create-message" class="mt-2" style="font-weight: bold;"></div>
+		<!-- Account setup (single-use link) -->
+		<section id="auth-setup" class="auth__card ve-hidden" aria-labelledby="auth-setup-title">
+			<h2 id="auth-setup-title" class="mt-0 mb-2">Set up your passkey</h2>
+			<p class="mb-3">This link adds a passkey to the account <strong id="auth-setup-username">…</strong>. You'll use it to sign in from now on — no password needed.</p>
+			<button class="ve-btn ve-btn-primary" id="auth-setup-btn">Create passkey</button>
+			<div id="auth-setup-message" class="auth__message" role="status" aria-live="polite"></div>
+		</section>
+
+		<!-- Signed out -->
+		<div id="auth-signed-out" class="ve-hidden">
+			<section class="auth__card" aria-labelledby="auth-signin-title">
+				<h2 id="auth-signin-title" class="mt-0 mb-2">Sign in</h2>
+				<p class="mb-3">Sign in with the passkey saved on this device, your phone, or your password manager.</p>
+				<button class="ve-btn ve-btn-primary" id="auth-signin-btn">Sign in with a passkey</button>
+				<div id="auth-signin-message" class="auth__message" role="status" aria-live="polite"></div>
+			</section>
+
+			<section class="auth__card" aria-labelledby="auth-signup-title">
+				<h2 id="auth-signup-title" class="mt-0 mb-2">Create an account</h2>
+				<p class="mb-3">Pick a username, then create a passkey. Your username is also the <em>source</em> shown on your characters.</p>
+				<form id="auth-signup-form" class="ve-flex-v-center ve-flex-wrap" style="gap: 8px;" novalidate>
+					<label for="auth-signup-username" class="sr-only">Username</label>
+					<input type="text" id="auth-signup-username" class="form-control" style="max-width: 260px;"
+						placeholder="Username" autocomplete="username webauthn" autocapitalize="off" spellcheck="false"
+						minlength="3" maxlength="32" pattern="[A-Za-z0-9_-]{3,32}" required>
+					<button type="submit" class="ve-btn ve-btn-success" id="auth-signup-btn">Create account with a passkey</button>
+				</form>
+				<small class="text-muted d-block mt-1">3–32 characters: letters, numbers, - or _.</small>
+				<div id="auth-signup-message" class="auth__message" role="status" aria-live="polite"></div>
+			</section>
 		</div>
 
+		<!-- Signed in -->
+		<div id="auth-signed-in" class="ve-hidden">
+			<section class="auth__card" aria-labelledby="auth-account-title">
+				<h2 id="auth-account-title" class="mt-0 mb-2">Signed in as <span id="auth-username"></span></h2>
+				<div class="ve-flex-v-center ve-flex-wrap" style="gap: 8px;">
+					<a class="ve-btn ve-btn-primary" id="auth-create-character" href="charactereditor.html">Create character</a>
+					<a class="ve-btn ve-btn-default" href="characters.html">My characters</a>
+					<button class="ve-btn ve-btn-danger" id="auth-logout-btn">Sign out</button>
+				</div>
+			</section>
 
-
-		<!-- Login Status Section -->
-		<div class="ve-flex-col mb-4 p-3" style=" border: 1px solid #dee2e6; border-radius: 6px;">
-			<h2 class="mb-3">Login Status</h2>
-			<p class="text-muted mb-3">Your current login status and character management options.</p>
-			<div id="cached-sources-list">
-				<p class="text-muted"><em>Please log in or create an account to manage characters</em></p>
-			</div>
+			<section class="auth__card" aria-labelledby="auth-passkeys-title">
+				<h2 id="auth-passkeys-title" class="mt-0 mb-2">Your passkeys</h2>
+				<p class="mb-3">Add a passkey on each device you use (or keep one in a password manager that syncs), so you can't get locked out.</p>
+				<ul id="auth-passkey-list" class="list-group mb-3"></ul>
+				<button class="ve-btn ve-btn-default" id="auth-add-passkey-btn">Add a passkey</button>
+				<div id="auth-passkeys-message" class="auth__message" role="status" aria-live="polite"></div>
+			</section>
 		</div>
 	</div>
+
+	<style>
+		.auth__card { border: 1px solid var(--rgb-border-grey, #dee2e6); border-radius: 6px; padding: 16px; margin-bottom: 16px; }
+		.auth__message { margin-top: 8px; font-weight: bold; min-height: 1.2em; }
+		.auth__message--error { color: #c9302c; }
+		.auth__message--ok { color: #3c763d; }
+		.auth__message--info { color: inherit; opacity: 0.8; }
+		.auth__passkey { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+	</style>
 </div>
 
 <!--5ETOOLS_SCRIPT_ANCHOR-->

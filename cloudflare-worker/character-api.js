@@ -1,6 +1,6 @@
 /**
  * Character API handlers using Cloudflare D1 database
- * Updated to use user authentication instead of source-based passwords
+ * Writes require a passkey-authenticated session and are restricted to the owner
  */
 
 import { getUserFromSession, setCORSHeaders } from "./auth-api.js";
@@ -171,13 +171,7 @@ export async function handleCharacterSave(request, env) {
 		const dbUserId = user.id;
 		const dbUsername = user.username;
 
-		// characters.source_name has a FOREIGN KEY to the legacy `sources` table, but registration
-		// never creates that row — so users without one got a 500 on every save. Ensure it exists.
-		// "!disabled" is not a valid hash, so it can never pass legacy source-password validation.
-		await env.DB
-			.prepare("INSERT OR IGNORE INTO sources (name, password_hash, salt) VALUES (?, '!disabled', '')")
-			.bind(dbUsername)
-			.run();
+
 		const nowIso = new Date().toISOString();
 		let storedUpdatedAt = nowIso;
 
