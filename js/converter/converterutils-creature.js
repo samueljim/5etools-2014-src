@@ -3,6 +3,7 @@ import {TagCondition, TaggerUtils, TagUtil} from "./converterutils-tags.js";
 import {ConverterConst} from "./converterutils-const.js";
 import {ItemTag} from "./converterutils-entries.js";
 import {VetoolsConfig} from "../utils-config/utils-config-config.js";
+import {ConverterUtils} from "./converterutils-utils.js";
 
 export class AcConvert {
 	static tryPostProcessAc ({mon, cbMan, cbErr, styleHint}) {
@@ -62,9 +63,9 @@ export class AcConvert {
 			//   - `medium armor; includes shield`
 			fromClean = fromClean
 				.replace(/^(?<from>.+); (?:(?<nxtCond>includes .*?))$/i, (...m) => {
-					cur.condition = `(${m.last().nxtCond})`;
+					cur.condition = `(${m.at(-1).nxtCond})`;
 					cur.braces = true;
-					return m.last().from;
+					return m.at(-1).from;
 				});
 			// endregion
 
@@ -72,10 +73,10 @@ export class AcConvert {
 			fromClean = fromClean
 				// FIXME(Future) Find an example of a creature with this AC form to check accuracy of this parse
 				.replace(/(?<nxtVal>\d+)? \((?<nxtCond>in .*? form)\)$/i, (...m) => {
-					if (m.last().nxtVal) {
+					if (m.at(-1).nxtVal) {
 						nuAcTail.push({
-							ac: Number(m.last().nxtVal),
-							condition: m.last().nxtCond,
+							ac: Number(m.at(-1).nxtVal),
+							condition: m.at(-1).nxtCond,
 							braces: true,
 						});
 						return "";
@@ -87,10 +88,10 @@ export class AcConvert {
 				})
 				.trim()
 				.replace(/(?<nxtVal>\d+)? (?<nxtCond>in .*? form)$/i, (...m) => {
-					if (m.last().nxtVal) {
+					if (m.at(-1).nxtVal) {
 						nuAcTail.push({
-							ac: Number(m.last().nxtVal),
-							condition: m.last().nxtCond,
+							ac: Number(m.at(-1).nxtVal),
+							condition: m.at(-1).nxtCond,
 							braces: true,
 						});
 						return "";
@@ -1040,11 +1041,11 @@ export class SenseFilterTag {
 			if (!m.senses.length) delete m.senses;
 			else {
 				const senseTags = new Set();
-				m.senses.map(it => it.trim().toLowerCase())
+				m.senses.map(it => Renderer.stripTags(it).trim().toLowerCase())
 					.forEach(s => {
 						Object.entries(SenseFilterTag.TAGS).forEach(([k, v]) => {
 							if (s.includes(k)) {
-								if (v === "D" && /\d\d\d ft/.exec(s)) senseTags.add("SD");
+								if (v === "D" && /\b\d{3,} (?:ft|feet)\b/.test(s)) senseTags.add("SD");
 								else senseTags.add(v);
 							}
 						});
@@ -1335,15 +1336,15 @@ export class MiscTag {
 
 		this._MELEE_WEAPON_MATCHERS = weaponsBase
 			.filter(it => it.type && DataUtil.itemType.unpackUid(it.type).abbreviation === Parser.ITM_TYP_ABV__MELEE_WEAPON)
-			.map(it => new RegExp(`(^|\\W)(${it.name.escapeRegexp()})(\\W|$)`, "gi"));
+			.map(it => new RegExp(`(^|\\W)(${RegExp.escape(it.name)})(\\W|$)`, "gi"));
 
 		this._RANGED_WEAPON_MATCHERS = weaponsBase
 			.filter(it => it.type && DataUtil.itemType.unpackUid(it.type).abbreviation === Parser.ITM_TYP_ABV__RANGED_WEAPON)
-			.map(it => new RegExp(`(^|\\W)(${it.name.escapeRegexp()})(\\W|$)`, "gi"));
+			.map(it => new RegExp(`(^|\\W)(${RegExp.escape(it.name)})(\\W|$)`, "gi"));
 
 		this._THROWN_WEAPON_MATCHERS = weaponsBase
 			.filter(it => (it.property || []).some(property => DataUtil.itemProperty.unpackUid(property?.uid || property).abbreviation === Parser.ITM_PROP_ABV__THROWN))
-			.map(it => new RegExp(`(^|\\W)(${it.name.escapeRegexp()})(\\W|$)`, "gi"));
+			.map(it => new RegExp(`(^|\\W)(${RegExp.escape(it.name)})(\\W|$)`, "gi"));
 	}
 
 	/* -------------------------------------------- */
@@ -1403,8 +1404,8 @@ export class MiscTag {
 						});
 
 					// - reach
-					str
-						.replace(/reach (\d+) ft\./g, (...m) => {
+					Renderer.stripTags(str)
+						.replace(/\breach (\d+) (?:ft|feet)\b/g, (...m) => {
 							if (Number(m[1]) > 5) this._addTag({tagSet, allowlistTags, tag: "RCH"});
 						});
 				},
@@ -1591,6 +1592,7 @@ export class SpellcastingTraitConvert {
 				line = line.replace(/,\s*\*/g, ",*"); // put asterisks on the correct side of commas
 
 				const entFaux = {entries: [line]};
+
 				const propPathUsage = this.getMutUsagePropPath({entry: entFaux, prop});
 				if (propPathUsage) {
 					line = entFaux.entries[0];
@@ -1728,6 +1730,7 @@ export class SpellcastingTraitConvert {
 		{re: /(?<cnt>\d+)\/week(?<ptEach> each)?/i, prop: "weekly"},
 		{re: /(?<cnt>\d+)\/month(?<ptEach> each)?/i, prop: "monthly"},
 		{re: /(?<cnt>\d+)\/year(?<ptEach> each)?/i, prop: "yearly"},
+		{re: /(?<cnt>\d+) charges?(?<ptEach> each)?/i, prop: "charges"},
 	];
 
 	static _USES_RE_INFOS_ENTRY = this._USES_RE_INFOS_NAME
@@ -2086,7 +2089,7 @@ export class SpeedConvert {
 	static _SPEED_TYPES = new Set(Parser.SPEED_MODES);
 
 	static _splitSpeed (str) {
-		const cSplitter = str.includes(";") ? ";" : ",";
+		let cSplitter = ConverterUtils.isHasCharOutwithParens(str, ";") ? ";" : ",";
 
 		let ret = [];
 		let stack = "";
@@ -2128,6 +2131,13 @@ export class SpeedConvert {
 		if (typeof mon.speed !== "string") return;
 
 		let line = mon.speed.trim().replace(/^speed[:.]?\s*/i, "");
+
+		line = line
+			// E.g. "Battle Familiar" :: AU
+			.replace(
+				/(?<speed>\bfly\s+\d+\s*ft\.?)\s+hover;\s*(?<condition>[^,;]+?\bonly)\b/gi,
+				(...m) => `${m.at(-1).speed} (hover; ${m.at(-1).condition})`,
+			);
 
 		const out = {};
 		let byHand = false;
@@ -2265,7 +2275,7 @@ export class DetectNamedCreature {
 			if (!prop) return;
 			if (typeof it[prop][0] !== "string") return;
 
-			const namePart = (mon.name.split(/[ ,:.!;]/g)[0] || "").trim().escapeRegexp();
+			const namePart = RegExp.escape((mon.name.split(/[ ,:.!;]/g)[0] || "").trim());
 
 			const isNotNamedCreature = new RegExp(`^The ${namePart}`).test(it[prop][0]);
 			const isNamedCreature = new RegExp(`^${namePart}`).test(it[prop][0]);
@@ -2318,7 +2328,7 @@ export class DragonAgeTag {
 		if (type !== "dragon") return;
 
 		mon.name.replace(/\b(?<age>young|adult|wyrmling|greatwyrm|ancient|aspect)\b/i, (...m) => {
-			mon.dragonAge = m.last().age.toLowerCase();
+			mon.dragonAge = m.at(-1).age.toLowerCase();
 		});
 	}
 }
@@ -2417,7 +2427,7 @@ export class CreatureSavingThrowTagger extends _PrimaryLegendarySpellsTaggerBase
 	static _handleString ({m = null, str, outSet}) {
 		str
 			.replace(/{@dc (?<save>[^|}]+)(?:\|[^}]+)?}\s+(?<abil>Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) saving throw/i, (...m) => {
-				outSet.add(m.last().abil.toLowerCase());
+				outSet.add(m.at(-1).abil.toLowerCase());
 				return "";
 			})
 			.replace(/{@actSave (?<abil>str|dex|con|int|wis|cha)}/g, (...m) => {

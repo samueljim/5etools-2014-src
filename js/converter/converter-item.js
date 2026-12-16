@@ -51,6 +51,7 @@ export class ConverterItem extends ConverterBase {
 	 * @param options.isAppend Default output append mode.
 	 * @param options.source Entity source.
 	 * @param options.page Entity page.
+	 * @param [options.isAddPageNumber] Whether to include the page in the output. Defaults to true if a page is provided.
 	 * @param options.titleCaseFields Array of fields to be title-cased in this entity (if enabled).
 	 * @param options.isTitleCase Whether title-case fields should be title-cased in this entity.
 	 * @param options.styleHint
@@ -124,7 +125,19 @@ export class ConverterItem extends ConverterBase {
 		TagCondition.tryTagConditions(stats, {styleHint: options.styleHint});
 		ArtifactPropertiesTag.tryRun(stats);
 		if (stats.entries) {
-			EntryCoalesceEntryLists.mutCoalesce(stats, "entries", {styleHint: options.styleHint});
+			EntryCoalesceEntryLists.mutCoalesce(
+				stats,
+				"entries",
+				{
+					styleHint: options.styleHint,
+
+					isPossibleHangingListItem: ent => {
+						// Artifact-specific; never merge
+						if (/^(?:Random Properties$|Destroying\b)/i.test(ent.name || "")) return false;
+						return true;
+					},
+				},
+			);
 
 			if (/is a (tiny|small|medium|large|huge|gargantuan) object/i.test(JSON.stringify(stats.entries))) options.cbWarning(`${stats.name ? `(${stats.name}) ` : ""}Item may be an object!`);
 		}
@@ -136,7 +149,7 @@ export class ConverterItem extends ConverterBase {
 		const manName = stats.name ? `(${stats.name}) ` : "";
 		TagJsons.mutTagObject(stats, {keySet: new Set(["entries"]), isOptimistic: true, styleHint: options.styleHint});
 		ChargeTag.tryRun(stats);
-		RechargeTypeTag.tryRun(stats, {cbMan: () => options.cbWarning(`${manName}Recharge type requires manual conversion`)});
+		RechargeTypeTag.tryRun(stats, {cbMan: () => options.cbWarning(`${manName}Recharge type may require manual conversion`)});
 		RechargeAmountTag.tryRun(stats, {cbMan: () => options.cbWarning(`${manName}Recharge amount requires manual conversion`)});
 		ItemMiscTag.tryRun(stats);
 		BonusTag.tryRun(stats);
@@ -511,13 +524,20 @@ export class ConverterItem extends ConverterBase {
 		"martial weapon": [{"weaponCategory": "martial"}],
 
 		"simple melee weapon": [{"weaponCategory": "simple", "type": Parser.ITM_TYP__MELEE_WEAPON}],
+		"martial melee weapon": [{"weaponCategory": "martial", "type": Parser.ITM_TYP__MELEE_WEAPON}],
 
-		"bludgeoning": [{"dmgType": "B"}],
-		"weapon that deals bludgeoning damage": [{"dmgType": "B"}],
-		"piercing": [{"dmgType": "P"}],
-		"slashing": [{"dmgType": "S"}],
+		...Object.fromEntries(
+			Object.entries(Parser.DMGTYPE_JSON_TO_FULL)
+				.map(([json, full]) => ([full, [{dmgType: json}]])),
+		),
+		...Object.fromEntries(
+			Object.entries(Parser.DMGTYPE_JSON_TO_FULL)
+				.map(([json, full]) => ([`weapon that deals ${full} damage`, [{dmgType: json}]])),
+		),
 
 		"melee bludgeoning weapon": [{"type": Parser.ITM_TYP__MELEE_WEAPON, "dmgType": "B"}],
+
+		"melee weapon with the finesse property": [{"weaponCategory": "martial", "property": Parser.ITM_PROP__FINESSE}],
 
 		"martial with the ammunition property": [{"weaponCategory": "martial", "property": Parser.ITM_PROP__AMMUNITION}],
 		"martial with the thrown property": [{"weaponCategory": "martial", "property": Parser.ITM_PROP__THROWN}],
@@ -529,9 +549,9 @@ export class ConverterItem extends ConverterBase {
 	};
 
 	static _GENERIC_REQUIRES_LOOKUP_ARMOR = {
-		"light": ({styleHint}) => [{"type": styleHint === SITE_STYLE__ONE ? Parser.ITM_TYP__ODND_LIGHT_ARMOR : Parser.ITM_TYP__LIGHT_ARMOR}],
-		"medium": ({styleHint}) => [{"type": styleHint === SITE_STYLE__ONE ? Parser.ITM_TYP__ODND_MEDIUM_ARMOR : Parser.ITM_TYP__MEDIUM_ARMOR}],
-		"heavy": ({styleHint}) => [{"type": styleHint === SITE_STYLE__ONE ? Parser.ITM_TYP__ODND_HEAVY_ARMOR : Parser.ITM_TYP__HEAVY_ARMOR}],
+		"light": [{"type": Parser.ITM_TYP__LIGHT_ARMOR}],
+		"medium": [{"type": Parser.ITM_TYP__MEDIUM_ARMOR}],
+		"heavy": [{"type": Parser.ITM_TYP__HEAVY_ARMOR}],
 
 		// (Additionally populated during `init`)
 	};
@@ -607,6 +627,8 @@ export class ConverterItem extends ConverterBase {
 		delete cpyStatsQuarterstaff.basicRules;
 		delete cpyStatsQuarterstaff.basicRules2024;
 		delete cpyStatsQuarterstaff.reprintedAs;
+		delete cpyStatsQuarterstaff.hasFluff;
+		delete cpyStatsQuarterstaff.hasFluffImages;
 
 		Object.entries(cpyStatsQuarterstaff)
 			.filter(([k]) => !k.startsWith("_"))

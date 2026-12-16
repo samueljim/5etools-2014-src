@@ -30,30 +30,32 @@ class RacesSublistManager extends SublistManager {
 			new SublistCell({text: sizeShortText, title: sizeText}),
 		];
 
-		const ele = ee`<div class="ve-lst__row ve-lst__row--sublist ve-flex-col">
+		const ele = veT`<div class="ve-lst__row ve-lst__row--sublist ve-flex-col">
 				<a href="#${UrlUtil.autoEncodeHash(race)}" class="ve-lst__row-border ve-lst__row-inner">
 					${this.constructor._getRowCellsHtml({values: cellsText})}
 				</a>
 			</div>
 		`
-			.onn("contextmenu", evt => this._handleSublistItemContextMenu(evt, listItem))
-			.onn("click", evt => this._listSub.doSelect(listItem, evt));
+			.vee.onn("contextmenu", evt => this._handleSublistItemContextMenu(evt, listItem))
+			.vee.onn("click", evt => this._listSub.doSelect(listItem, evt));
 
-		const listItem = new ListItem(
-			hash,
+		const listItem = new ListItem({
+			id: hash,
 			ele,
-			race.name,
-			{
-				hash,
-				page: race.page,
+			name: race.name,
+			values: {
+				...ListItem.getCommonValues(race),
 				ability: race._slAbility,
 				size: sizeText,
 			},
-			{
+			data: {
+				hash,
+				page: race.page,
+				ability: race._srtAbility,
 				entity: race,
 				mdRow: [...cellsText],
 			},
-		);
+		});
 		return listItem;
 	}
 }
@@ -94,58 +96,59 @@ class RacesPage extends ListPage {
 		if (nxtData.length) this._addData({race: Renderer.race.mergeSubraces(nxtData)});
 	}
 
-	getListItem (race, rcI, isExcluded) {
-		const hash = UrlUtil.autoEncodeHash(race);
+	getListItem (race, rcI, isExcluded, hash) {
 		if (this._seenHashes.has(hash)) return null;
 		this._seenHashes.add(hash);
 
+		isExcluded ||= Renderer.race.isExcludedSubrace(race);
+
 		this._pageFilter.mutateAndAddToFilters(race, isExcluded);
 
-		const eleLi = document.createElement("div");
-		eleLi.className = `ve-lst__row ve-flex-col ${isExcluded ? "ve-lst__row--blocklisted" : ""}`;
-
-		const {sizeText, sizeShortText} = PageFilterRaces.getSizeDisplayInfo(race.size);
+		const sizeText = PageFilterRaces.getSizeText(race.size);
 
 		const source = Parser.sourceJsonToAbv(race.source);
 
-		eleLi.innerHTML = `<a href="#${hash}" class="ve-lst__row-border ve-lst__row-inner">
-			<span class="ve-col-0-4 ve-px-0 ve-flex-vh-center ve-lst__btn-toggle-expand ve-self-flex-stretch ve-no-select">[+]</span>
-			<span class="ve-bold ve-col-4-4 ve-pl-0 ve-pr-1">${race.name}</span>
-			<span class="ve-col-3-6 ve-px-1 ${race._slAbility === VeCt.STR_NONE || race._slAbility === "Lineage" ? "ve-italic" : ""}">${race._slAbility}</span>
-			<span class="ve-col-1-6 ve-px-1 ve-text-center" title="${sizeText}">${sizeShortText}</span>
-			<span class="ve-col-2 ve-text-center ${Parser.sourceJsonToSourceClassname(race.source)} ve-pl-1 ve-pr-0" title="${Parser.sourceJsonToFull(race.source)}">${source}</span>
-		</a>
-		<div class="ve-flex ve-hidden ve-relative ve-accordion__wrp-preview">
-			<div class="ve-vr-0 ve-absolute ve-accordion__vr-preview"></div>
-			<div class="ve-flex-col ve-py-3 ve-ml-4 ve-accordion__wrp-preview-inner"></div>
-		</div>`;
+		const fnGetEle = () => this._getListItemEle({
+			listItem,
+			isExcluded,
+			html: `<a href="#${hash}" class="ve-lst__row-border ve-lst__row-inner">
+				<span class="ve-col-0-4 ve-px-0 ve-flex-vh-center ve-lst__btn-toggle-expand ve-self-flex-stretch ve-no-select">[+]</span>
+				<span class="ve-bold ve-col-4-4 ve-pl-0 ve-pr-1">${race.name}</span>
+				<span class="ve-col-3-6 ve-px-1 ${race._slAbility === VeCt.STR_NONE || race._slAbility === "Lineage" ? "ve-italic" : ""}">${race._slAbility}</span>
+				<span class="ve-col-1-6 ve-px-1 ve-text-center" title="${sizeText}">${PageFilterRaces.getSizeShortText(race.size)}</span>
+				<span class="ve-col-2 ve-text-center ${Parser.sourceJsonToSourceClassname(race.source)} ve-pl-1 ve-pr-0" title="${Parser.sourceJsonToFull(race.source)}">${source}</span>
+			</a>
+			<div class="ve-flex ve-hidden ve-relative ve-accordion__wrp-preview">
+				<div class="ve-vr-0 ve-absolute ve-accordion__vr-preview"></div>
+				<div class="ve-flex-col ve-py-3 ve-ml-4 ve-accordion__wrp-preview-inner"></div>
+			</div>`,
+		});
 
-		const listItem = new ListItem(
-			rcI,
-			eleLi,
-			race.name,
-			{
-				hash,
+		const listItem = new ListItem({
+			id: rcI,
+			fnGetEle,
+			name: race.name,
+			values: {
 				source,
-				page: race.page,
+				...ListItem.getCommonValues(race),
 				ability: race._slAbility,
 				size: sizeText,
 				cleanName: PageFilterRaces.getInvertedName(race.name) || "",
 				alias: PageFilterRaces.getListAliases(race),
 			},
-			{
+			data: {
+				hash,
+				page: race.page,
+				ability: race._srtAbility,
 				isExcluded,
 			},
-		);
-
-		eleLi.addEventListener("click", (evt) => this._list.doSelect(listItem, evt));
-		eleLi.addEventListener("contextmenu", (evt) => this._openContextMenu(evt, this._list, listItem));
+		});
 
 		return listItem;
 	}
 
 	_renderStats_doBuildStatsTab ({ent}) {
-		this._pgContent.empty().appends(RenderRaces.getRenderedRace(ent));
+		this._pgContent.vee.empty().vee.appends(RenderRaces.getRenderedRace(ent));
 	}
 }
 

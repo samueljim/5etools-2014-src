@@ -426,7 +426,7 @@
 						{
 							"key": "system.attributes.movement.walk",
 							"mode": "ADD",
-							"value": "+ 10"
+							"value": "10"
 						}
 					]
 				}
@@ -507,12 +507,12 @@
 						{
 							"key": "system.abilities.str.value",
 							"mode": "ADD",
-							"value": "+ 4"
+							"value": "4"
 						},
 						{
 							"key": "system.abilities.con.value",
 							"mode": "ADD",
-							"value": "+ 4"
+							"value": "4"
 						}
 					]
 				}
@@ -696,7 +696,8 @@
 												"bludgeoning"
 											]
 										}
-									]
+									],
+									"includeBase": false
 								}
 							}
 						]
@@ -728,27 +729,27 @@
 						{
 							"key": "system.attributes.movement.walk",
 							"mode": "ADD",
-							"value": "+(sign(@attributes.movement.walk) * @scale.monk.unarmored-movement)"
+							"value": "(sign(@attributes.movement.walk) * @scale.monk.unarmored-movement)"
 						},
 						{
 							"key": "system.attributes.movement.burrow",
 							"mode": "ADD",
-							"value": "+(sign(@attributes.movement.burrow) * @scale.monk.unarmored-movement)"
+							"value": "(sign(@attributes.movement.burrow) * @scale.monk.unarmored-movement)"
 						},
 						{
 							"key": "system.attributes.movement.climb",
 							"mode": "ADD",
-							"value": "+(sign(@attributes.movement.climb) * @scale.monk.unarmored-movement)"
+							"value": "(sign(@attributes.movement.climb) * @scale.monk.unarmored-movement)"
 						},
 						{
 							"key": "system.attributes.movement.fly",
 							"mode": "ADD",
-							"value": "+(sign(@attributes.movement.fly) * @scale.monk.unarmored-movement)"
+							"value": "(sign(@attributes.movement.fly) * @scale.monk.unarmored-movement)"
 						},
 						{
 							"key": "system.attributes.movement.swim",
 							"mode": "ADD",
-							"value": "+(sign(@attributes.movement.swim) * @scale.monk.unarmored-movement)"
+							"value": "(sign(@attributes.movement.swim) * @scale.monk.unarmored-movement)"
 						}
 					]
 				}
@@ -927,6 +928,61 @@
 			"entries": [
 				"You adopt a particular style of fighting as your specialty. You can't take the same Fighting Style option more than once, even if you get to choose again."
 			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Primal Awareness",
+			"source": "TCE",
+			"className": "Ranger",
+			"classSource": "PHB",
+			"level": 3,
+			"entryData": {
+				"additionalSpells": [
+					{
+						"name": "Primeval Awareness"
+					},
+					{
+						"name": "Primal Awareness",
+						"prepared": {
+							"3": {
+								"daily": {
+									"1": [
+										"speak with animals"
+									]
+								}
+							},
+							"5": {
+								"daily": {
+									"1": [
+										"beast sense"
+									]
+								}
+							},
+							"9": {
+								"daily": {
+									"1": [
+										"speak with plants"
+									]
+								}
+							},
+							"13": {
+								"daily": {
+									"1": [
+										"locate creature"
+									]
+								}
+							},
+							"17": {
+								"daily": {
+									"1": [
+										"commune with nature"
+									]
+								}
+							}
+						}
+					}
+				]
+			},
 			"migrationVersion": 3
 		},
 		{
@@ -2030,17 +2086,37 @@
 			"subclassShortName": "Life",
 			"subclassSource": "PHB",
 			"level": 1,
-			"effects": [
+			"activities": [
 				{
-					"name": "Bonus Healing",
-					"transfer": true,
-					"changes": [
-						{
-							"key": "system.bonuses.heal.damage",
-							"mode": "ADD",
-							"value": "+ @item.level + 2"
+					"type": "heal",
+					"activation": {
+						"type": ""
+					},
+					"consumption": {
+						"scaling": {
+							"allowed": true,
+							"max": "9"
 						}
-					]
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature",
+							"special": "Creature you cast a healing spell on"
+						}
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"custom": {
+							"enabled": true,
+							"formula": "@scaling + 2"
+						},
+						"scaling": {
+							"number": 1
+						}
+					}
 				}
 			],
 			"migrationVersion": 3
@@ -3149,9 +3225,14 @@
 					"transfer": true,
 					"changes": [
 						{
-							"key": "flags.dnd5e.remarkableAthlete",
-							"mode": "OVERRIDE",
-							"value": true
+							"key": "system.skills.ath.roll.mode",
+							"mode": "ADD",
+							"value": 1
+						},
+						{
+							"key": "system.attributes.init.roll.mode",
+							"mode": "ADD",
+							"value": 1
 						}
 					]
 				}
@@ -4642,7 +4723,7 @@
 						{
 							"key": "system.attributes.movement.walk",
 							"mode": "ADD",
-							"value": "+ 10"
+							"value": "10"
 						}
 					]
 				}
@@ -4676,7 +4757,7 @@
 						{
 							"key": "system.attributes.hp.bonuses.overall",
 							"mode": "ADD",
-							"value": "+ @classes.sorcerer.levels"
+							"value": "@classes.sorcerer.levels"
 						}
 					]
 				}
@@ -5343,7 +5424,7 @@
 						{
 							"key": "system.attributes.init.total",
 							"mode": "ADD",
-							"value": "+ @abilities.int.mod"
+							"value": "@abilities.int.mod"
 						}
 					]
 				}
@@ -5725,19 +5806,31 @@
 			"level": 3,
 			"activities": [
 				{
-					"type": "damage",
-					"damage": {
-						"parts": [
+					"type": "heal",
+					"activation": {
+						"type": "bonus"
+					},
+					"consumption": {
+						"targets": [
 							{
-								"custom": {
-									"enabled": true,
-									"formula": "@classes.artificer.levels"
-								},
-								"types": [
-									"temphp"
-								]
+								"type": "itemUses",
+								"value": "1"
 							}
 						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"healing": {
+						"types": [
+							"temphp"
+						],
+						"custom": {
+							"enabled": true,
+							"formula": "@classes.artificer.levels"
+						}
 					}
 				}
 			],
@@ -5790,7 +5883,7 @@
 						{
 							"key": "system.attributes.movement.walk",
 							"mode": "ADD",
-							"value": "+ 5"
+							"value": "5"
 						}
 					]
 				}
@@ -5926,12 +6019,12 @@
 						{
 							"key": "system.bonuses.msak.damage",
 							"mode": "ADD",
-							"value": "+ 1d8"
+							"value": "1d8"
 						},
 						{
 							"key": "system.bonuses.rsak.damage",
 							"mode": "ADD",
-							"value": "+ 1d8"
+							"value": "1d8"
 						}
 					]
 				}

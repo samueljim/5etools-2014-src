@@ -15,7 +15,7 @@ class VariantClassFilter extends Filter {
 	set parent (multiFilterClasses) { this._parent = multiFilterClasses; }
 
 	handleVariantSplit (isVariantSplit) {
-		this.__wrpFilter.toggleVe(isVariantSplit);
+		this.__wrpFilter.vee.toggle(isVariantSplit);
 	}
 }
 
@@ -48,7 +48,7 @@ class MultiFilterClasses extends MultiFilter {
 			this,
 			"isVariantSplit",
 			{
-				ele: e_({tag: "button", clazz: "ve-btn ve-btn-default ve-btn-xs", text: "Include Variants"}),
+				ele: veE({tag: "button", clazz: "ve-btn ve-btn-default ve-btn-xs", txt: "Include Variants"}),
 				isInverted: true,
 				stateName: "meta",
 				stateProp: "_meta",
@@ -56,13 +56,13 @@ class MultiFilterClasses extends MultiFilter {
 			},
 		);
 
-		e_({
+		veE({
 			tag: "div",
 			clazz: `ve-btn-group ve-w-100 ve-flex-v-center ve-mobile-sm__m-1 ve-mobile-sm__mb-2`,
 			children: [
 				btnToggleVariantSplit,
 			],
-		}).prependTo(wrpStateBtnsOuter);
+		}).vee.prependTo(wrpStateBtnsOuter);
 	}
 
 	getDefaultMeta () {
@@ -317,7 +317,7 @@ class PageFilterSpells extends PageFilterBase {
 		};
 		if (r.baseName) opts.nest = r.baseName;
 		else opts.nest = "(No Subraces)";
-		return new FilterItem(opts);
+		return new FilterItem(opts).getSerialized();
 	}
 	// endregion
 
@@ -442,12 +442,71 @@ class PageFilterSpells extends PageFilterBase {
 		});
 		this._affectsCreatureTypeFilter = new Filter({
 			header: "Affects Creature Types",
-			items: [...Parser.MON_TYPES],
+			items: [...Parser.MON_TYPES_STANDARD],
 			displayFn: StrUtil.toTitleCase.bind(StrUtil),
 		});
 	}
 
-	static mutateForFilters (s) {
+	/* -------------------------------------------- */
+
+	static _mutateForFilters_classesSubclasses_getCachedClassFilterItem (opts, {cacheClassFilterItems, keyPrefix}) {
+		const fn = keyPrefix === "sc" ? this._getSubclassFilterItem : this._getClassFilterItem;
+		if (!cacheClassFilterItems) return fn.call(this, opts);
+
+		const key = `${keyPrefix}${JSON.stringify(opts)}`;
+		const item = cacheClassFilterItems[key] ??= fn.call(this, opts);
+		return {...item};
+	}
+
+	static _mutateForFilters_classesSubclasses (s, opts) {
+		const cacheClassFilterItems = opts?.cacheClassFilterItems;
+
+		s._fClasses = Renderer.spell.getCombinedClasses(s, "fromClassList").map(c => {
+			return this._mutateForFilters_classesSubclasses_getCachedClassFilterItem(
+				{
+					className: c.name,
+					classSource: c.source,
+				},
+				{
+					cacheClassFilterItems,
+					keyPrefix: "c",
+				},
+			);
+		});
+		s._fSubclasses = Renderer.spell.getCombinedClasses(s, "fromSubclass")
+			.map(c => {
+				return this._mutateForFilters_classesSubclasses_getCachedClassFilterItem(
+					{
+						className: c.class.name,
+						classSource: c.class.source,
+						subclassName: c.subclass.name,
+						subclassShortName: c.subclass.shortName,
+						subclassSource: c.subclass.source,
+						subSubclassName: c.subclass.subSubclass,
+					},
+					{
+						cacheClassFilterItems,
+						keyPrefix: "sc",
+					},
+				);
+			});
+		s._fVariantClasses = Renderer.spell.getCombinedClasses(s, "fromClassListVariant").map(c => {
+			return this._mutateForFilters_classesSubclasses_getCachedClassFilterItem(
+				{
+					className: c.name,
+					definedInSource: c.definedInSource,
+					classSource: c.source,
+					isVariantClass: true,
+				},
+				{
+					cacheClassFilterItems,
+					keyPrefix: "c",
+				},
+			);
+		});
+	}
+
+	static mutateForFilters (s, opts) {
 		Renderer.spell.initBrewSources(s);
 
 		// used for sorting
@@ -457,37 +516,13 @@ class PageFilterSpells extends PageFilterBase {
 		// used for filtering
 		this._mutateForFilters_commonSources(s);
 		PageFilterSpells._mutMetaFilterObj(s);
-		s._fClasses = Renderer.spell.getCombinedClasses(s, "fromClassList").map(c => {
-			return this._getClassFilterItem({
-				className: c.name,
-				definedInSource: c.definedInSource,
-				classSource: c.source,
-				isVariantClass: false,
-			});
-		});
-		s._fSubclasses = Renderer.spell.getCombinedClasses(s, "fromSubclass")
-			.map(c => {
-				return this._getSubclassFilterItem({
-					className: c.class.name,
-					classSource: c.class.source,
-					subclassName: c.subclass.name,
-					subclassShortName: c.subclass.shortName,
-					subclassSource: c.subclass.source,
-					subSubclassName: c.subclass.subSubclass,
-				});
-			});
-		s._fVariantClasses = Renderer.spell.getCombinedClasses(s, "fromClassListVariant").map(c => {
-			return this._getClassFilterItem({
-				className: c.name,
-				definedInSource: c.definedInSource,
-				classSource: c.source,
-				isVariantClass: true,
-			});
-		});
+
+		this._mutateForFilters_classesSubclasses(s, opts);
+
 		s._fClassesAndVariantClasses = [
 			...s._fClasses,
 			...s._fVariantClasses
-				.map(it => (it.definedInSource && !SourceUtil.isNonstandardSource(it.definedInSource)) ? new FilterItem({item: it.equivalentClassName}) : null)
+				.map(it => (it.definedInSource && !SourceUtil.isNonstandardSource(it.definedInSource)) ? new FilterItem({item: it.equivalentClassName}).getSerialized() : null)
 				.filter(Boolean)
 				.filter(it => !s._fClasses.some(itCls => itCls.item === it.item)),
 		];
@@ -504,8 +539,10 @@ class PageFilterSpells extends PageFilterBase {
 		if (s.range.type === "line" && !s._fAreaTags.includes("L")) s._fAreaTags.push("L");
 		if (s.range.type === "emanation" && !s._fAreaTags.includes("E")) s._fAreaTags.push("E");
 
-		s._fAffectsCreatureType = s.affectsCreatureType || [...Parser.MON_TYPES];
+		s._fAffectsCreatureType = s.affectsCreatureType || [...Parser.MON_TYPES_STANDARD];
 	}
+
+	/* ----- */
 
 	static unmutateForFilters (s) {
 		Renderer.spell.uninitBrewSources(s);
@@ -517,6 +554,8 @@ class PageFilterSpells extends PageFilterBase {
 			.filter(it => it.startsWith("_f"))
 			.forEach(it => delete s[it]);
 	}
+
+	/* -------------------------------------------- */
 
 	addToFilters (s, isExcluded) {
 		if (isExcluded) return;
@@ -684,12 +723,11 @@ class ModalFilterSpells extends ModalFilterBase {
 
 		const btnShowHidePreview = eleRow.firstElementChild.children[1].firstElementChild;
 
-		const listItem = new ListItem(
-			spI,
-			eleRow,
-			spell.name,
-			{
-				hash,
+		const listItem = new ListItem({
+			id: spI,
+			ele: eleRow,
+			name: spell.name,
+			values: {
 				source,
 				sourceJson: spell.source,
 				...ListItem.getCommonValues(spell),
@@ -701,11 +739,13 @@ class ModalFilterSpells extends ModalFilterBase {
 				normalisedTime: spell._normalisedTime,
 				normalisedRange: spell._normalisedRange,
 			},
-			{
+			data: {
+				hash,
+				page: spell.page,
 				cbSel: eleRow.firstElementChild.firstElementChild.firstElementChild,
 				btnShowHidePreview,
 			},
-		);
+		});
 
 		this._previewButtonHandler.bindPreviewButton({entity: spell, listItem, btnShowHidePreview});
 

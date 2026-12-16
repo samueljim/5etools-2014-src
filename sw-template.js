@@ -102,15 +102,15 @@ const resetAll = async () => {
 
 addEventListener("message", (event) => {
 	switch (event.data.type) {
-		case "RESET": {
-			console.log("Resetting...");
-			event.waitUntil(resetAll());
-			break;
-		}
-
 		// Sent by the page when the user accepts an update; see `sw-injector-template.js`
 		case "SKIP_WAITING": {
 			self.skipWaiting();
+			break;
+		}
+
+		case "RESET": {
+			console.log("Resetting...");
+			event.waitUntil(resetAll());
 			break;
 		}
 	}
@@ -145,8 +145,16 @@ class RevisionCacheFirst extends Strategy {
 		addEventListener("message", (event) => {
 			switch (event.data.type) {
 				case "CACHE_ROUTES": {
-					this.cacheRoutesAbortController = new AbortController();
-					event.waitUntil(this.cacheRoutes(event.data, this.cacheRoutesAbortController.signal));
+					this.cacheRoutesAbortController?.abort();
+
+					const abortController = new AbortController();
+					this.cacheRoutesAbortController = abortController;
+					event.waitUntil(
+						this.cacheRoutes(event.data, abortController.signal)
+							.finally(() => {
+								if (this.cacheRoutesAbortController === abortController) this.cacheRoutesAbortController = null;
+							}),
+					);
 					break;
 				}
 
@@ -244,6 +252,7 @@ class RevisionCacheFirst extends Strategy {
 	 */
 	async cacheRoutes (data, signal) {
 		const cache = await caches.open(this.cacheName);
+		if (signal.aborted) return;
 
 		// Hack around `failed to execute 'keys' on 'Cache': Operation too large`
 		// See: https://issues.chromium.org/issues/41299331#comment7
@@ -278,6 +287,7 @@ class RevisionCacheFirst extends Strategy {
 		 */
 		const postProgress = async ({frozenFetched}) => {
 			const clients = await self.clients.matchAll({type: "window"});
+			if (signal.aborted) return;
 			for (const client of clients) {
 				client.postMessage({type: "CACHE_ROUTES_PROGRESS", payload: {fetched: frozenFetched, fetchTotal}});
 			}
@@ -286,8 +296,8 @@ class RevisionCacheFirst extends Strategy {
 		// First call, and awaited, so that pages show a loading bar to indicate fetching has started
 		await postProgress({frozenFetched: fetched});
 
-		// early escape if there is no work to do.
-		if (fetchTotal === 0) return;
+		// early escape if there is no work to do, or this job was superseded while resolving clients
+		if (fetchTotal === 0 || signal.aborted) return;
 
 		/**
 		 * The number of fetches to run at the same time
@@ -318,12 +328,17 @@ class RevisionCacheFirst extends Strategy {
 				}
 
 				try {
-					const response = await fetch(fetchUrl, this.constructor._FETCH_OPTIONS_VET);
-					if (!response.ok) throw new Error(`HTTP ${response.status} for ${fetchUrl}`);
+					const response = await fetch(fetchUrl, {...this.constructor._FETCH_OPTIONS_VET, signal});
+					if (!response.ok) throw new Error(`Failed to preload "${fetchUrl}": HTTP ${response.status}`);
+					if (signal.aborted) return;
 					// this await could be omitted to further speed up fetching at risk of failure during error
 					await cache.put(cacheKey, response);
-					console.log(`Cached: ${fetchUrl}`);
+					if (signal.aborted) return;
 				} catch (error) {
+					if (signal.aborted) return;
+					// Out of storage: let it propagate so the page is told (CACHE_ROUTES_ERROR / isQuotaExceeded)
+					if (error?.name === "QuotaExceededError") throw error;
+					// Otherwise skip this URL (e.g. one dead external image) rather than killing this fetch worker
 					console.warn(`Failed to cache ${fetchUrl}:`, error);
 				}
 				fetched++;
@@ -339,12 +354,28 @@ class RevisionCacheFirst extends Strategy {
 
 		// wait for each function to die, or empty the routesToCache
 		const fetchResults = await Promise.allSettled(fetchPromises);
+		if (signal.aborted) return;
 
 		// determine if any functions died and report them
 		const errorResults = fetchResults.filter(fetchResult => fetchResult.status === "rejected");
 		if (errorResults.length > 0) {
+			const errors = errorResults
+				.map(({reason}) => ({
+					name: reason?.name || "Error",
+					message: reason?.message || `${reason}`,
+				}));
+
 			const clients = await self.clients.matchAll({type: "window"});
-			for (const client of clients) client.postMessage({type: "CACHE_ROUTES_ERROR", payload: { errors: errorResults }});
+			for (const client of clients) {
+				client.postMessage({
+					type: "CACHE_ROUTES_ERROR",
+					payload: {
+						errors,
+						isQuotaExceeded: errors
+							.some(error => error.name === "QuotaExceededError"),
+					},
+				});
+			}
 		}
 	}
 }
@@ -364,11 +395,8 @@ const runtimeManifest = new Map(self.__WB_RUNTIME_MANIFEST.map(
 		if (route.startsWith("https://") || route.startsWith("http://")) {
 			return [route, revision];
 		}
-		// Otherwise normalize relative routes against the service worker origin
-		// Using `new URL(route, self.location.origin).href` avoids accidental
-		// double-slashes when `route` already begins with a '/'. This ensures
-		// the keys match `request.url` values used elsewhere.
-		return [new URL(route, self.location.origin).href, revision];
+		// Otherwise resolve relative to the SW scope, so keys match `request.url` (also works when hosted in a sub-directory)
+		return [new URL(route, self.registration.scope).href, revision];
 	},
 ));
 

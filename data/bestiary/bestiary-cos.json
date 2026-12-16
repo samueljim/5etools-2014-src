@@ -1674,17 +1674,6 @@
 					}
 				}
 			},
-			"size": [
-				"S"
-			],
-			"alignment": [
-				"L",
-				"G"
-			],
-			"hp": {
-				"average": 7,
-				"formula": "2d6"
-			},
 			"tokenCredit": "Will O'Brien",
 			"tokenCustom": true,
 			"hasToken": true
@@ -3247,7 +3236,7 @@
 				{
 					"name": "Mask of the Wild",
 					"entries": [
-						"Rahadin can attempt to hide even when he is only lightly obscured by foliage, heavy rain, falling snow, mist, and other natural phenomena."
+						"Rahadin can attempt to {@action hide} even when he is only {@quickref Vision and Light||2||lightly obscured} by foliage, heavy rain, falling snow, mist, and other natural phenomena."
 					]
 				}
 			],
@@ -3803,7 +3792,8 @@
 				"dexterity",
 				"wisdom"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"hasFluffImages": true
 		},
 		{
 			"name": "Stella Wachter",

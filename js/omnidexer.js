@@ -151,8 +151,6 @@ class Omnidexer {
 
 		const {arbiter, index, options} = state;
 
-		if (name) name = name.toAscii();
-
 		const toAdd = await this._pAddToIndex_pGetToAdd(state, ent, {n: name}, ix);
 		if (!toAdd) return;
 
@@ -625,7 +623,7 @@ class IndexableFileMagicVariants extends IndexableFile {
 			additionalIndexes: {
 				item: async (indexer, rawVariants) => {
 					const specVars = await (async () => {
-						const baseItemJson = await DataUtil.loadJSON(`${Renderer.get().baseUrl}data/items-base.json`);
+						const baseItemJson = await DataUtil.item.loadRawJSON();
 						const rawBaseItems = {...baseItemJson, baseitem: [...baseItemJson.baseitem]};
 
 						const prerelease = typeof PrereleaseUtil !== "undefined" ? await PrereleaseUtil.pGetBrewProcessed() : {};
