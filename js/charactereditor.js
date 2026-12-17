@@ -1761,7 +1761,36 @@ class CharacterEditorPage {
 	 * @param mode "home" | "levelup" | "spells" | "details" | "json"
 	 * @returns {Promise<boolean>} false if unavailable (caller falls back to the legacy tools)
 	 */
+	/** Unsaved edits in the guided editor (Level up / Spells / Sheet) or the Advanced JSON screen. */
+	_isEditorDirty () {
+		if (this._isLeavingAfterSave) return false;
+		try {
+			return !!(this._activeGuidedApp?.isDirty?.() || this._fnJsonDirty?.());
+		} catch (e) {
+			return false;
+		}
+	}
+
+	/** Ask before throwing away unsaved edits. True = OK to continue. */
+	_confirmDiscard () {
+		return !this._isEditorDirty() || confirm("You have unsaved changes. Leave without saving them?");
+	}
+
+	_initUnsavedChangesGuard () {
+		if (this._isUnsavedGuardInit) return;
+		this._isUnsavedGuardInit = true;
+		window.addEventListener("beforeunload", (evt) => {
+			if (!this._isEditorDirty()) return;
+			evt.preventDefault();
+			evt.returnValue = "";
+		});
+	}
+
 	async _pOpenCharacterEditor (mode = "home") {
+		if (!this._confirmDiscard()) return true;
+		this._activeGuidedApp = null;
+		this._fnJsonDirty = null;
+		this._initUnsavedChangesGuard();
 		for (let i = 0; i < 100 && !globalThis.CharacterLevelUpApp; i++) await new Promise(r => setTimeout(r, 50));
 		if (!globalThis.CharacterLevelUpApp) return false;
 		let character;
@@ -1790,10 +1819,11 @@ class CharacterEditorPage {
 			character,
 			mode,
 			onSwitchMode: (m) => this._pOpenCharacterEditor(m),
-			onCancel: () => { window.location.href = sheetUrl(); },
+			onCancel: () => { if (this._confirmDiscard()) { this._isLeavingAfterSave = true; window.location.href = sheetUrl(); } },
 			onSave: (updated) => this._pSaveFromGuidedEditor(updated, mode, () => `characters.html${this.generateCharacterAnchor(updated.name, updated.source, updated.id)}`),
 		});
 		globalThis.__cbEditorApp = app; // debugging handle
+		this._activeGuidedApp = app;
 		await app.pMount();
 		return true;
 	}
@@ -1809,6 +1839,7 @@ class CharacterEditorPage {
 			JqueryUtil.doToast({type: "danger", content: res.message || "Couldn't save your changes."});
 			return {ok: false};
 		}
+		this._isLeavingAfterSave = true; // saved: no "unsaved changes" prompt on the way out
 		updateCurrentCharacterData(updated);
 		localStorage.setItem("editingCharacter", JSON.stringify(updated));
 		this._safeSetAceValue(JSON.stringify(updated, null, 2));
@@ -1842,7 +1873,7 @@ class CharacterEditorPage {
 		header.appendChild(tabs);
 		const btnCancel = el("button", "ve-btn ve-btn-default ve-btn-sm cb__btn-cancel", "Cancel");
 		btnCancel.style.marginLeft = "auto";
-		btnCancel.addEventListener("click", () => { window.location.href = sheetUrl(); });
+		btnCancel.addEventListener("click", () => { if (this._confirmDiscard()) { this._isLeavingAfterSave = true; window.location.href = sheetUrl(); } });
 		header.appendChild(btnCancel);
 		const body = el("div", "cb__body cb__body--json");
 		root.append(header, body);
@@ -2091,6 +2122,7 @@ class CharacterEditorPage {
 		const editor = await EditorUtil.pInitEditor("cb-json-editor", {mode: "ace/mode/json"});
 		editor.setValue(original, -1);
 		this._jsonEditorAdvanced = editor;
+		this._fnJsonDirty = () => editor.getValue() !== original;
 
 		const validate = () => {
 			const txt = editor.getValue();
@@ -9532,7 +9564,8 @@ class CharacterEditorPage {
 			}
 			const isQueued = wasOffline || CharacterManager.isOffline?.();
 
-			// Clear local editor state
+			// Clear local editor state (and leave without an "unsaved changes" prompt)
+			this._isLeavingAfterSave = true;
 			currentCharacterData = null;
 			currentCharacterId = null;
 			isEditMode = false;

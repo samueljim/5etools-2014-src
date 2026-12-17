@@ -1694,6 +1694,25 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		this._onCancel?.();
 	}
 
+	/* -------------------------------------------- unsaved changes */
+
+	/** State that reflects the player's edits (not navigation or view settings). */
+	_getEditSnapshot () {
+		const {step, bookScope, _spellsInit, ...rest} = this._state;
+		return JSON.stringify([rest, this._sheet || null]);
+	}
+
+	_render () {
+		super._render();
+		// The clean baseline is taken after the first full render (which fills in defaults and current spells)
+		if (this._data && this._cleanSnapshot == null) this._cleanSnapshot = this._getEditSnapshot();
+	}
+
+	/** True if the player changed anything since the editor opened. */
+	isDirty () {
+		return this._cleanSnapshot != null && this._getEditSnapshot() !== this._cleanSnapshot;
+	}
+
 	_getSubclassOptionsForAuto () { return this._getSubclassOptions(this.target.cls); }
 
 	async _pAutoFillSpells () {
