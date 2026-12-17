@@ -11976,26 +11976,34 @@ Renderer.character = class {
 	}
 
 	/**
-	 * Add trackers to a character sheet. "Conditions & effects" (default): pick any number of conditions/effects,
-	 * a duration, and add them all at once (active). "Uses counter": counters with class-aware presets and recharge.
+	 * Add trackers to a character sheet, in two simple tabs:
+	 * - "Conditions & effects": tap any number of conditions/effects, choose how long, Add (they start active).
+	 * - "Limited uses": a named counter (Rage, Ki…) with uses and when it recharges.
 	 */
 	static async _pOpenAddTrackerModal (character, managerId) {
 		const E = Renderer.character._el;
 		const RC = Renderer.character;
-		const {inner: root, footer, doClose} = RC._getModalParts({title: "Add to trackers", hasFooter: true});
+		const {inner: root, footer, doClose} = RC._getModalParts({title: "Add a tracker", hasFooter: true});
 		root.classList.add("sheet-dlg");
 
 		const existing = new Set((character.customTrackers || []).map(t => String(t.name || "").toLowerCase()));
-		let type = "condition";
-		const picked = new Set();
+		let tab = "condition";
+		const picked = [];
+		let howLong = "";
 		const btnAdd = E("button", {class: "ve-btn ve-btn-primary", type: "button"}, "Add");
+		const summary = E("div", {class: "sheet-dlg__summary", role: "status"});
 
-		const typeBtns = [["condition", "⚑", "Conditions & effects", "Poisoned, Prone, Concentrating…"], ["counter", "🔢", "Uses counter", "Rage, Ki, potions, ammo…"]]
-			.map(([t, icon, title, sub]) => E("button", {class: "sheet-dlg__type", type: "button", "data-type": t, role: "radio", onClick: () => setType(t)},
-				E("span", {class: "sheet-dlg__type-icon"}, icon), E("span", {class: "sheet-dlg__type-title"}, title), E("span", {class: "sheet-dlg__type-sub"}, sub)));
+		// ---- tabs
+		const tabs = [["condition", "Conditions & effects"], ["uses", "Limited uses"]].map(([t, label]) => E("button", {
+			class: "sheet-dlg__tab",
+			type: "button",
+			role: "tab",
+			"data-tab": t,
+			onClick: () => setTab(t),
+		}, label));
 
 		// ---- conditions & effects
-		const chip = (name, {isCondition = false} = {}) => {
+		const toggleChip = (name, {isCondition = false} = {}) => {
 			const already = existing.has(name.toLowerCase());
 			return E("button", {
 				class: `sheet-dlg__chip ${isCondition ? "sheet-dlg__chip--cond" : ""}`,
@@ -12004,111 +12012,110 @@ Renderer.character = class {
 				disabled: already,
 				title: already ? "Already on this sheet" : "",
 				onClick: (e) => {
-					const on = !picked.has(name);
-					if (on) picked.add(name); else picked.delete(name);
-					e.currentTarget.classList.toggle("sheet-dlg__chip--on", on);
-					e.currentTarget.setAttribute("aria-pressed", String(on));
-					updateSubmit();
+					const ix = picked.indexOf(name);
+					if (ix >= 0) picked.splice(ix, 1); else picked.push(name);
+					e.currentTarget.classList.toggle("sheet-dlg__chip--on", ix < 0);
+					e.currentTarget.setAttribute("aria-pressed", String(ix < 0));
+					update();
 				},
 			}, name);
 		};
-		const exhaustion = RC._stepper({value: 0, min: 0, label: "exhaustion level"});
-		exhaustion.input.max = 6;
-		exhaustion.input.addEventListener("input", () => updateSubmit());
-		const customCond = E("input", {class: "form-control", placeholder: "Something else? e.g. Cursed, Polymorphed", autocomplete: "off"});
-		customCond.addEventListener("input", () => updateSubmit());
-		const duration = E("input", {class: "form-control", placeholder: "Optional", autocomplete: "off"});
 		const durationChips = E("div", {class: "sheet-dlg__chips"}, RC._TRACKER_DURATIONS.map(d => E("button", {
-			class: "sheet-dlg__chip",
+			class: `sheet-dlg__chip ${d === "Until removed" ? "sheet-dlg__chip--on" : ""}`,
 			type: "button",
 			onClick: (e) => {
-				const on = duration.value !== d;
-				duration.value = on ? d : "";
-				[...durationChips.children].forEach(c => c.classList.toggle("sheet-dlg__chip--on", on && c === e.currentTarget));
+				howLong = d === "Until removed" ? "" : d;
+				[...durationChips.children].forEach(c => c.classList.toggle("sheet-dlg__chip--on", c === e.currentTarget));
+				update();
 			},
 		}, d)));
-		const condNotes = E("input", {class: "form-control", placeholder: "Optional — source, save DC, how it ends…", autocomplete: "off"});
-		const paneCond = E("div", {class: "sheet-dlg__pane"},
+		const customCond = E("input", {class: "form-control", placeholder: "e.g. Cursed, Polymorphed, Marked", autocomplete: "off"});
+		customCond.addEventListener("input", () => update());
+		const condNotes = E("input", {class: "form-control", placeholder: "e.g. DC 13 Con save at end of each turn", autocomplete: "off"});
+		const paneCond = E("div", {class: "sheet-dlg__pane", role: "tabpanel"},
+			E("p", {class: "sheet-dlg__help"}, "Tap everything affecting the character — you can pick several. They're added switched on; tap “Active” on the sheet to turn one off."),
 			E("div", {class: "sheet-dlg__label"}, "Conditions"),
-			E("div", {class: "sheet-dlg__chips sheet-dlg__chips--grid"}, RC._TRACKER_CONDITIONS.map(c => chip(c, {isCondition: true}))),
-			E("div", {class: "sheet-dlg__row sheet-dlg__row--center"},
-				E("span", {class: "sheet-dlg__label sheet-dlg__label--inline"}, "Exhaustion level"),
-				existing.has("exhaustion") ? E("span", {class: "ve-muted"}, "Already on this sheet") : exhaustion.wrap),
+			E("div", {class: "sheet-dlg__chips sheet-dlg__chips--grid"}, [...RC._TRACKER_CONDITIONS, "Exhaustion"].map(c => toggleChip(c, {isCondition: true}))),
 			E("div", {class: "sheet-dlg__label"}, "Effects"),
-			E("div", {class: "sheet-dlg__chips"}, RC._TRACKER_EFFECTS.map(c => chip(c))),
-			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Custom"), customCond),
-			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Duration"), duration),
+			E("div", {class: "sheet-dlg__chips"}, RC._TRACKER_EFFECTS.map(c => toggleChip(c))),
+			E("div", {class: "sheet-dlg__label"}, "How long?"),
 			durationChips,
-			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Notes"), condNotes),
+			E("details", {class: "sheet-dlg__more"},
+				E("summary", {}, "More options"),
+				E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Something else"), customCond),
+				E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Notes"), condNotes)),
 		);
 
-		// ---- uses counter
+		// ---- limited uses
 		const classNames = (character.class || []).map(c => c.name);
 		const presets = RC._TRACKER_PRESETS
 			.map(p => ({...p, mine: !!p.classes?.some(c => classNames.includes(c))}))
 			.filter(p => p.mine || !p.classes)
 			.sort((a, b) => Number(b.mine) - Number(a.mine));
 		const name = E("input", {class: "form-control", id: "tracker-name", placeholder: "e.g. Rage", autocomplete: "off"});
-		name.addEventListener("input", () => { name.classList.remove("sheet-dlg__invalid"); updateSubmit(); });
-		const max = RC._stepper({value: 1, min: 1, label: "maximum uses"});
+		name.addEventListener("input", () => { name.classList.remove("sheet-dlg__invalid"); update(); });
+		const max = RC._stepper({value: 1, min: 1, label: "uses"});
+		max.input.addEventListener("input", () => update());
 		const recharge = E("select", {class: "form-control", "aria-label": "Recharges"}, Object.entries(RC._RECHARGE_LABELS).map(([v, l]) => E("option", {value: v}, l)));
 		recharge.value = "long";
+		recharge.addEventListener("change", () => update());
 		const notes = E("input", {class: "form-control", id: "tracker-desc", placeholder: "Optional — e.g. 1d6 per die", autocomplete: "off"});
-		const paneCounter = E("div", {class: "sheet-dlg__pane"},
-			E("div", {class: "sheet-dlg__label"}, "Quick add"),
-			E("div", {class: "sheet-dlg__chips"}, presets.map(p => E("button", {
-				class: `sheet-dlg__chip ${p.mine ? "sheet-dlg__chip--mine" : ""}`,
-				type: "button",
-				title: p.mine ? "Suggested for your class" : "",
-				onClick: () => { name.value = p.name; max.input.value = p.max; recharge.value = p.recharge; updateSubmit(); name.focus(); },
-			}, p.name))),
+		const presetChips = (list) => list.map(p => E("button", {
+			class: "sheet-dlg__chip",
+			type: "button",
+			onClick: () => { name.value = p.name; max.input.value = p.max; recharge.value = p.recharge; update(); },
+		}, p.name));
+		const mine = presets.filter(p => p.mine);
+		const paneUses = E("div", {class: "sheet-dlg__pane", role: "tabpanel"},
+			E("p", {class: "sheet-dlg__help"}, "Something you can use a limited number of times. Pick one below or type your own."),
+			mine.length ? E("div", {class: "sheet-dlg__label"}, `For your ${classNames.join(" / ")}`) : null,
+			mine.length ? E("div", {class: "sheet-dlg__chips"}, presetChips(mine)) : null,
+			E("div", {class: "sheet-dlg__label"}, "Common"),
+			E("div", {class: "sheet-dlg__chips"}, presetChips(presets.filter(p => !p.mine))),
 			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Name"), name),
 			E("div", {class: "sheet-dlg__row"},
 				E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Uses"), max.wrap),
-				E("label", {class: "sheet-dlg__field sheet-dlg__grow"}, E("span", {class: "sheet-dlg__label"}, "Recharges on"), recharge)),
+				E("label", {class: "sheet-dlg__field sheet-dlg__grow"}, E("span", {class: "sheet-dlg__label"}, "Recharges"), recharge)),
 			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Notes"), notes),
 		);
 
-		const getConditionPayloads = () => {
-			const desc = [duration.value.trim(), condNotes.value.trim()].filter(Boolean).join(" • ");
-			const out = [...picked].map(n => ({type: "condition", name: n, active: true, description: desc}));
-			const custom = customCond.value.trim();
-			if (custom && !existing.has(custom.toLowerCase()) && !picked.has(custom)) out.push({type: "condition", name: custom, active: true, description: desc});
-			const lvl = Math.min(6, exhaustion.get());
-			if (lvl > 0 && !existing.has("exhaustion")) out.push({type: "counter", name: "Exhaustion", current: lvl, max: 6, description: desc || "Exhaustion level"});
-			return out;
-		};
-		function updateSubmit () {
-			if (type === "condition") {
-				const n = getConditionPayloads().length;
-				btnAdd.textContent = n > 1 ? `Add ${n}` : "Add";
-				btnAdd.disabled = !n;
-			} else {
-				btnAdd.textContent = "Add tracker";
-				btnAdd.disabled = !name.value.trim();
-			}
-		}
-		const setType = (t) => {
-			type = t;
-			typeBtns.forEach(b => { b.classList.toggle("sheet-dlg__type--on", b.dataset.type === t); b.setAttribute("aria-checked", String(b.dataset.type === t)); });
-			paneCond.classList.toggle("ve-hidden", t !== "condition");
-			paneCounter.classList.toggle("ve-hidden", t !== "counter");
-			updateSubmit();
-		};
-
-		root.append(E("div", {class: "sheet-dlg__types", role: "radiogroup", "aria-label": "What to add"}, typeBtns), paneCond, paneCounter);
-
-		const submit = async () => {
-			let payloads;
-			if (type === "condition") payloads = getConditionPayloads();
-			else {
+		const getPayloads = () => {
+			if (tab === "uses") {
 				const nm = name.value.trim();
-				if (!nm) { name.classList.add("sheet-dlg__invalid"); name.focus(); return; }
+				if (!nm) return [];
 				const rc = recharge.value;
 				const description = [notes.value.trim(), rc ? `Recharges: ${RC._RECHARGE_LABELS[rc].toLowerCase()}` : ""].filter(Boolean).join(" • ");
-				payloads = [{type: "counter", name: nm, current: max.get(), max: max.get(), description}];
+				return [{type: "counter", name: nm, current: max.get(), max: max.get(), description}];
 			}
-			if (!payloads.length) return;
+			const desc = [howLong, condNotes.value.trim()].filter(Boolean).join(" • ");
+			const names = [...picked];
+			const custom = customCond.value.trim();
+			if (custom && !existing.has(custom.toLowerCase()) && !names.includes(custom)) names.push(custom);
+			return names.map(n => /^exhaustion$/i.test(n)
+				? {type: "counter", name: "Exhaustion", current: 1, max: 6, description: desc || "Exhaustion level (1–6)"}
+				: {type: "condition", name: n, active: true, description: desc});
+		};
+		function update () {
+			const payloads = getPayloads();
+			btnAdd.disabled = !payloads.length;
+			btnAdd.textContent = payloads.length > 1 ? `Add ${payloads.length}` : "Add";
+			if (!payloads.length) summary.textContent = tab === "uses" ? "Give it a name to add it." : "Nothing picked yet.";
+			else if (tab === "uses") summary.textContent = `Will add: ${payloads[0].name} (${payloads[0].max} use${payloads[0].max === 1 ? "" : "s"}${recharge.value ? `, ${RC._RECHARGE_LABELS[recharge.value].toLowerCase()}` : ""})`;
+			else summary.textContent = `Will add: ${payloads.map(p => p.name).join(", ")}${howLong ? ` — ${howLong}` : ""}`;
+		}
+		const setTab = (t) => {
+			tab = t;
+			tabs.forEach(b => { b.classList.toggle("sheet-dlg__tab--on", b.dataset.tab === t); b.setAttribute("aria-selected", String(b.dataset.tab === t)); });
+			paneCond.classList.toggle("ve-hidden", t !== "condition");
+			paneUses.classList.toggle("ve-hidden", t !== "uses");
+			update();
+		};
+
+		root.append(E("div", {class: "sheet-dlg__tabs", role: "tablist"}, tabs), paneCond, paneUses);
+
+		const submit = async () => {
+			const payloads = getPayloads();
+			if (!payloads.length) { if (tab === "uses") { name.classList.add("sheet-dlg__invalid"); name.focus(); } return; }
 			doClose(true);
 			if (!Array.isArray(character.customTrackers)) character.customTrackers = [];
 			for (const payload of payloads) await CharacterManager.updateCharacterArray(managerId, "customTrackers", "push", payload);
@@ -12116,9 +12123,10 @@ Renderer.character = class {
 		btnAdd.addEventListener("click", submit);
 		root.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.tagName === "INPUT" && !btnAdd.disabled) { e.preventDefault(); submit(); } });
 		footer.append(E("div", {class: "sheet-dlg__footer"},
+			summary,
 			E("button", {class: "ve-btn ve-btn-default", type: "button", onClick: () => doClose(false)}, "Cancel"),
 			btnAdd));
-		setType("condition");
+		setTab("condition");
 	}
 
 	/**

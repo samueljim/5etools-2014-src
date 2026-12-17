@@ -1281,3 +1281,65 @@
 		.sheet-dlg__types { grid-template-columns: 1fr; }
 	}
 }
+
+/* Simple tabs + help text for the tracker dialog */
+.sheet-dlg__tabs {
+	display: flex;
+	gap: 0;
+	border-bottom: 2px solid rgba(128, 128, 128, 0.35);
+}
+
+.sheet-dlg__tab {
+	flex: 1;
+	padding: 0.55rem 0.75rem;
+	border: 0;
+	border-bottom: 3px solid transparent;
+	margin-bottom: -2px;
+	background: transparent;
+	color: var(--rgb-font);
+	font-weight: 600;
+	cursor: pointer;
+	opacity: 0.7;
+
+	&:hover { opacity: 1; }
+	&--on {
+		opacity: 1;
+		border-bottom-color: var(--rgb-name);
+		color: var(--rgb-name);
+	}
+}
+
+.sheet-dlg__help {
+	margin: 0;
+	font-size: 0.88rem;
+	opacity: 0.8;
+}
+
+.sheet-dlg__more {
+	summary {
+		cursor: pointer;
+		font-size: 0.85rem;
+		font-weight: 600;
+		opacity: 0.8;
+		list-style: none;
+
+		&::-webkit-details-marker { display: none; }
+		&::before { content: "\25B8\00A0"; }
+	}
+
+	&[open] summary { margin-bottom: 0.5rem; }
+	&[open] summary::before { content: "\25BE\00A0"; }
+	.sheet-dlg__field { margin-bottom: 0.5rem; }
+}
+
+.sheet-dlg__summary {
+	flex: 1;
+	align-self: center;
+	min-width: 0;
+	font-size: 0.85rem;
+	font-style: italic;
+	opacity: 0.85;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}

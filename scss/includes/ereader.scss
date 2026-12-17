@@ -50,6 +50,10 @@
 		& .toast,
 		& .ve-toast,
 		& .character-tag-ac__dropdown,
+		& .rollbox,
+		& .rollbox *,
+		& .rollbox-min,
+		& .rollbox-panel,
 		& .page__nav,
 		& nav,
 		& .navbar,
@@ -152,6 +156,7 @@
 		& .cb__eq-option--on,
 		& .cb__rail-step--active,
 		& .sheet-dlg__type--on,
+		& .sheet-dlg__tab--on,
 		& .sheet-dlg__chip--on,
 		& .sheet-dlg__chip--mine {
 			outline: 3px solid #000 !important;
@@ -181,7 +186,9 @@
 		& .ve-hwin,
 		& .popover,
 		& .tooltip-inner,
-		& .character-tag-ac__dropdown {
+		& .character-tag-ac__dropdown,
+		& .rollbox,
+		& .rollbox-min {
 			background-color: #fff !important;
 			border: 2px solid #000 !important;
 		}
