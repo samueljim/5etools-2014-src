@@ -1640,13 +1640,26 @@
 	color: var(--cb-warn);
 }
 
+.cb__picker-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 0 0 10px;
+
+	.cb__scope { margin: 0; }
+}
+
 .cb__show-all {
 	display: inline-flex;
-	margin: 0 0 10px;
-	padding: 6px 12px;
-	border: 1px dashed var(--cb-border);
-	border-radius: var(--cb-radius);
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	font-size: 0.82rem;
 	font-weight: 600;
-	font-size: 0.88rem;
+	color: var(--cb-muted);
 	cursor: pointer;
+	white-space: nowrap;
+
+	input { margin: 0; }
 }

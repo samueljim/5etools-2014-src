@@ -1132,7 +1132,9 @@ export class CharacterBuilderApp {
 		const grid = h("div", {class: "cb__cards", role: "listbox", "aria-multiselectable": max > 1 ? "true" : null});
 		const chosen = max > 1 ? h("div", {class: "cb__chosen", "aria-label": "Chosen"}) : null;
 		// (Element.append turns null into the text "null", so drop absent parts)
-		left.append(...[h("div", {class: "cb__picker-tools"}, search, counter), scope, chosen, grid].filter(Boolean));
+		// Filters row: book scope + any extra filter (e.g. "Show every spell")
+		const filters = scope || opts.extraFilter ? h("div", {class: "cb__picker-filters"}, ...[scope, opts.extraFilter?.()].filter(Boolean)) : null;
+		left.append(...[h("div", {class: "cb__picker-tools"}, search, counter), filters, chosen, grid].filter(Boolean));
 		const byUid = new Map(opts.items.map(it => [uidOf(it), it]));
 
 		const showDetail = (ent) => {
@@ -2081,6 +2083,7 @@ export class CharacterBuilderApp {
 			excluded,
 			scopeKey: "spells",
 			alwaysShown: this._alwaysShownSpells,
+			extraFilter: opts.extraFilter,
 			card: (sp) => ({
 				subtitle: `${sp.level === 0 ? "Cantrip" : `Level ${sp.level}`} • ${Parser.spSchoolAbvToFull(sp.school)}`,
 				tags: [
