@@ -345,6 +345,29 @@ export class CharacterBuilderApp {
 		return [...out];
 	}
 
+	/** Known/prepared spell picks; for spellbook casters only those still in the spellbook count. */
+	get _preparedSpellPicks () {
+		const sp = this._state.spellPicks || {};
+		return this.spellCounts.spellbook ? (sp.spells || []).filter(u => (sp.spellbook || []).includes(u)) : (sp.spells || []);
+	}
+
+	/** Copy of a picks map without the groups from one source (ids are prefixed: class0, race0, bg0, fg:…, dupe). */
+	_dropPicks (picks, prefixes) {
+		return Object.fromEntries(Object.entries(picks || {}).filter(([id]) => !prefixes.some(p => id.startsWith(p))));
+	}
+
+	/** Proficiency picks that depend on a source — cleared when that race/class/background changes. */
+	_getProficiencyResetPatch (prefixes) {
+		const st = this._state;
+		return {skillPicks: this._dropPicks(st.skillPicks, prefixes), languages: this._dropPicks(st.languages, prefixes), tools: this._dropPicks(st.tools, prefixes)};
+	}
+
+	/** Expertise picks that are still valid (you must be proficient in the skill or thieves' tools). */
+	get validExpertise () {
+		const ok = new Set([...this.skills, ...(this.tools.some(t => /thieves/i.test(t)) ? ["thieves' tools"] : [])]);
+		return (this._state.expertise || []).filter(e => ok.has(e));
+	}
+
 	_getExpertiseCount () {
 		const feats = [...R().getClassFeaturesAtLevel(this.cls, 1), ...R().getSubclassFeaturesAtLevel(this.subclass, 1)];
 		return feats.some(R().isExpertiseFeature) ? 2 : 0;
@@ -640,7 +663,15 @@ export class CharacterBuilderApp {
 		const feats = [];
 		for (const ch of this._getFeatureChoicesSafe()) {
 			if (ch.kind === "feat") (this._state.featPicks[ch.id] || []).forEach(uid => { const f = this._data.findFeat(uid); if (f) feats.push(f); });
-			if (ch.kind === "fixedFeat") ch.feats.forEach(uid => { const f = this._data.findFeat(uid); if (f) feats.push(f); });
+			if (ch.kind === "fixedFeat") {
+				ch.feats.forEach(uid => {
+					const f = this._data.findFeat(uid);
+					if (!f) return;
+					// "magic initiate; cleric|xphb": the granting background fixes the spell list
+					const hint = /;\s*([^|]+)/.exec(String(uid))?.[1]?.trim().toLowerCase();
+					feats.push(hint ? {...f, _spellListHint: hint} : f);
+				});
+			}
 		}
 		return feats;
 	}
@@ -668,11 +699,6 @@ export class CharacterBuilderApp {
 		return R().getSpellCounts(c, 1, this.scores, this.subclass);
 	}
 
-	get _isSpellStepNeeded () {
-		const n = this.spellCounts;
-		return !!(n.cantrips || n.spells || n.spellbook || this._getExtraSpellGroups().length);
-	}
-
 	/** Cantrips get their own step — they don't count against spell limits. */
 	get _hasCantripChoices () {
 		return !!(this.spellCounts.cantrips || this._getExtraSpellGroups().some(g => this._isCantripFilter(g.filter)));
@@ -697,25 +723,58 @@ export class CharacterBuilderApp {
 
 	/** Spell choices granted by feats/race (e.g. Magic Initiate, High Elf cantrip). */
 	_getExtraSpellGroups () {
+		return this._collectChooseSpellGroups([
+			...this._getChosenFeats().map(f => ({ent: f, label: f.name})),
+			{ent: this.race, label: this.race?.name},
+			{ent: this.subclass, label: this.subclass?.name},
+		], 1);
+	}
+
+	/**
+	 * "Choose a spell" groups from additionalSpells (feats like Magic Initiate, species, subclasses).
+	 * Entities with several spell lists (Magic Initiate: Bard, Cleric, …) use the list picked in `spellListPicks`.
+	 * Only choices unlocked by `level` (character level keys) are included.
+	 */
+	_collectChooseSpellGroups (sources, level) {
 		const groups = [];
-		const fromAdditional = (ent, label) => {
-			const blk = ent?.additionalSpells?.[0];
-			if (!blk) return;
-			const walk = (obj, prefix) => {
+		for (const {ent, label} of sources) {
+			const blocks = ent?.additionalSpells;
+			if (!label || !blocks?.length) continue;
+			const hintIx = ent._spellListHint ? blocks.findIndex(b => String(b.name || "").toLowerCase().startsWith(ent._spellListHint)) : -1;
+			const ix = hintIx >= 0 ? hintIx : Math.min(Number(this._state.spellListPicks?.[label]) || 0, blocks.length - 1);
+			const listChoice = blocks.length > 1 && hintIx < 0 ? {label, names: blocks.map((b, i) => b.name || `List ${i + 1}`), ix} : null;
+			const walk = (obj, prefix, depth) => {
 				for (const [k, v] of Object.entries(obj || {})) {
+					if (depth === 0 && k === "expanded") continue;
+					if (depth === 1 && /^\d+$/.test(k) && Number(k) > level) continue; // unlocked at a later character level
 					if (Array.isArray(v)) {
-						v.forEach((it, i) => {
-							if (it && typeof it === "object" && it.choose) groups.push({id: `${label}:${prefix}${k}:${i}`, label, filter: it.choose, count: it.count || 1});
-						});
-					} else if (v && typeof v === "object") walk(v, `${prefix}${k}.`);
+						v.forEach((it, i) => { if (it && typeof it === "object" && it.choose) groups.push({id: `${label}:${ix}:${prefix}${k}:${i}`, label, filter: it.choose, count: it.count || 1, listChoice}); });
+					} else if (v && typeof v === "object") walk(v, `${prefix}${k}.`, depth + 1);
 				}
 			};
-			walk(blk, "");
-		};
-		this._getChosenFeats().forEach(f => fromAdditional(f, f.name));
-		fromAdditional(this.race, this.race?.name);
-		fromAdditional(this.subclass, this.subclass?.name);
+			walk(blocks[ix], "", 0);
+		}
 		return groups;
+	}
+
+	/** Spell-list picker (e.g. Magic Initiate: Bard / Cleric / …), shown once per entity on each spell step. */
+	_renderSpellListChoice (main, g, shown) {
+		if (!g.listChoice || shown.has(g.label)) return;
+		const isCantripStep = this._spellPart === "cantrips";
+		if (this._spellPart && this._isCantripFilter(g.filter) !== isCantripStep) return;
+		shown.add(g.label);
+		const {label, names, ix} = g.listChoice;
+		main.appendChild(h("div", {class: "cb__field-label"}, `${label}: choose a spell list`));
+		main.appendChild(h("div", {class: "cb__segmented cb__segmented--sm"}, names.map((n, i) => h("button", {
+			class: `cb__seg ${i === ix ? "cb__seg--active" : ""}`,
+			type: "button",
+			onClick: () => {
+				if (i === ix) return;
+				// Picks from the previous list no longer apply
+				const spellPicks = Object.fromEntries(Object.entries(this._state.spellPicks || {}).filter(([k]) => !k.startsWith(`${label}:`)));
+				this._set({spellListPicks: {...(this._state.spellListPicks || {}), [label]: i}, spellPicks});
+			},
+		}, n))));
 	}
 
 	/* -------------------------------------------- step status */
@@ -762,7 +821,7 @@ export class CharacterBuilderApp {
 				for (const g of this._getLanguageSources().groups) if ((st.languages[g.id] || []).length < g.count) return `${g.label}: choose ${g.count}`;
 				for (const g of this._getToolSources().groups) if ((st.tools[g.id] || []).length < g.count) return `${g.label}: choose ${g.count}`;
 				const nExp = this._getExpertiseCount();
-				if (nExp && st.expertise.length < nExp) return `Expertise: choose ${nExp}`;
+				if (nExp && this.validExpertise.length < nExp) return `Expertise: choose ${nExp}`;
 				return null;
 			}
 			case "features": {
@@ -786,7 +845,7 @@ export class CharacterBuilderApp {
 				const n = this.spellCounts;
 				const sp = st.spellPicks;
 				if (n.spellbook && (sp.spellbook || []).length < n.spellbook) return `Choose ${n.spellbook} spells for your spellbook`;
-				if ((sp.spells || []).length < n.spells) return `Choose ${n.spells} ${n.mode === "known" ? "known" : "prepared"} spells`;
+				if (this._preparedSpellPicks.length < n.spells) return `Choose ${n.spells} ${n.mode === "known" ? "known" : "prepared"} spells`;
 				for (const g of this._getExtraSpellGroups()) if (!this._isCantripFilter(g.filter) && (sp[g.id] || []).length < g.count) return `${g.label}: choose ${g.count} spell${g.count === 1 ? "" : "s"}`;
 				return null;
 			}
@@ -1406,7 +1465,7 @@ export class CharacterBuilderApp {
 				};
 			},
 			detail: (r) => renderStatsBlock(RenderRaces.getRenderedRace(r)),
-			onChange: ([uid]) => this._set({race: uid, raceAbilitySet: 0, raceAbilityPicks: [], skillPicks: {}, languages: {}, featPicks: {}}),
+			onChange: ([uid]) => this._set({race: uid, raceAbilitySet: 0, raceAbilityPicks: [], ...this._getProficiencyResetPatch(["race", "dupe"]), featPicks: {}}),
 		});
 	}
 
@@ -1433,7 +1492,7 @@ export class CharacterBuilderApp {
 				};
 			},
 			detail: (c) => this._renderClassDetail(c),
-			onChange: ([uid]) => this._set({cls: uid, subclass: null, skillPicks: {}, expertise: [], optFeaturePicks: {}, featPicks: {}, featureOptionPicks: {}, featGrantPicks: {}, featAbilityPicks: {}, masteries: [], spellPicks: {cantrips: [], spells: [], spellbook: []}, equipment: {...this._getInitialState().equipment}}),
+			onChange: ([uid]) => this._set({cls: uid, subclass: null, subSubclass: null, ...this._getProficiencyResetPatch(["class", "fg:", "fe:"]), expertise: [], optFeaturePicks: {}, featPicks: {}, featureOptionPicks: {}, featGrantPicks: {}, featAbilityPicks: {}, masteries: [], spellPicks: {cantrips: [], spells: [], spellbook: []}, equipment: {...this._getInitialState().equipment}}),
 		});
 
 		// Classes that choose their subclass at level 1 (2014 Cleric, Sorcerer, Warlock) pick it here
@@ -1448,7 +1507,7 @@ export class CharacterBuilderApp {
 				selected: this._state.subclass ? [this._state.subclass] : [],
 				card: (sc) => ({subtitle: R().getSubclassFeaturesAtLevel(sc, 1).map(f => f.name).filter(n => n !== sc.name).slice(0, 3).join(", ")}),
 				detail: (sc) => this._renderSubclassDetail(sc),
-				onChange: ([uid]) => this._set({subclass: uid, subSubclass: null, skillPicks: {}, languages: {}, tools: {}, expertise: [], spellPicks: {cantrips: [], spells: [], spellbook: []}}),
+				onChange: ([uid]) => this._set({subclass: uid, subSubclass: null, ...this._getProficiencyResetPatch(["fg:", "fe:"]), expertise: [], spellPicks: {cantrips: [], spells: [], spellbook: []}}),
 			});
 			if (this.subclass) this._renderSubclassOptionPicker(sec, this.subclass);
 		}
@@ -1514,7 +1573,7 @@ export class CharacterBuilderApp {
 				};
 			},
 			detail: (b) => renderStatsBlock(RenderBackgrounds.getRenderedBackground(b)),
-			onChange: ([uid]) => this._set({background: uid, bgAbilitySet: 0, bgAbilityPicks: [], skillPicks: {}, languages: {}, tools: {}, featPicks: {}}),
+			onChange: ([uid]) => this._set({background: uid, bgAbilitySet: 0, bgAbilityPicks: [], ...this._getProficiencyResetPatch(["bg", "dupe"]), featPicks: {}}),
 		});
 	}
 
@@ -1701,13 +1760,14 @@ export class CharacterBuilderApp {
 		const nExp = this._getExpertiseCount();
 		if (nExp) {
 			const options = [...this.skills, ...(this.tools.some(t => /thieves/i.test(t)) ? ["thieves' tools"] : [])];
-			main.appendChild(h("h3", {class: "cb__subhead"}, "Expertise", h("span", {class: "cb__count"}, ` ${st.expertise.length}/${nExp}`)));
+			const cur = this.validExpertise; // picks for skills you no longer have are dropped
+			main.appendChild(h("h3", {class: "cb__subhead"}, "Expertise", h("span", {class: "cb__count"}, ` ${cur.length}/${nExp}`)));
 			main.appendChild(h("p", {class: "cb__muted"}, "Double your proficiency bonus for these."));
 			main.appendChild(h("div", {class: "cb__skill-grid"}, options.map(sk => {
-				const on = st.expertise.includes(sk);
+				const on = cur.includes(sk);
 				return h("button", {class: `cb__skill ${on ? "cb__skill--on" : ""}`,
-					disabled: !on && st.expertise.length >= nExp,
-					onClick: () => this._set({expertise: on ? st.expertise.filter(s => s !== sk) : [...st.expertise, sk]})}, h("span", {class: "cb__skill-name"}, R().titleCase(sk)));
+					disabled: !on && cur.length >= nExp,
+					onClick: () => this._set({expertise: on ? cur.filter(s => s !== sk) : [...cur, sk]})}, h("span", {class: "cb__skill-name"}, R().titleCase(sk)));
 			})));
 		}
 
@@ -1894,7 +1954,7 @@ export class CharacterBuilderApp {
 
 			if (n.cantrips) this._renderSpellGroup(main, "Cantrips", cantrips, n.cantrips, st.spellPicks.cantrips, (u) => upd("cantrips", u), "cantrips");
 			if (n.spellbook) {
-				this._renderSpellGroup(main, "Spellbook", leveled, n.spellbook, st.spellPicks.spellbook, (u) => upd("spellbook", u.length ? u : []), "spellbook");
+				this._renderSpellGroup(main, "Spellbook", leveled, n.spellbook, st.spellPicks.spellbook, (u) => this._set({spellPicks: {...this._state.spellPicks, spellbook: u, spells: (this._state.spellPicks.spells || []).filter(x => u.includes(x))}}), "spellbook");
 				const inBook = leveled.filter(sp => (st.spellPicks.spellbook || []).includes(uidOf(sp)));
 				this._renderSpellGroup(main, "Prepared (from your spellbook)", inBook, n.spells, (st.spellPicks.spells || []).filter(u => inBook.some(sp => uidOf(sp) === u)), (u) => upd("spells", u), "spells");
 			} else if (n.spells) {
@@ -1907,10 +1967,11 @@ export class CharacterBuilderApp {
 				main.appendChild(h("div", {class: "cb__chips"}, sub.map(s => h("span", {class: "cb__chip cb__chip--fixed", html: renderTags(`{@spell ${s}}`)}))));
 			}
 			// Feat / species spell choices
+			const all = await this._data.pGetSpells();
+			const shownLists = new Set();
 			for (const g of this._getExtraSpellGroups()) {
-				const all = await this._data.pGetSpells();
-				const items = this._filterSpellsByChoose(all, g.filter);
-				this._renderSpellGroup(main, `${g.label}`, items, g.count, st.spellPicks[g.id] || [], (u) => upd(g.id, u), g.id);
+				this._renderSpellListChoice(main, g, shownLists);
+				this._renderSpellGroup(main, `${g.label}`, this._filterSpellsByChoose(all, g.filter), g.count, st.spellPicks[g.id] || [], (u) => upd(g.id, u), g.id);
 			}
 		});
 	}
@@ -2289,9 +2350,9 @@ export class CharacterBuilderApp {
 			scores: sc,
 			saves: [...new Set([...(c?.proficiency || []), ...grants.saves])],
 			skills: [...new Set([...this.skills, ...grants.skills])],
-			expertise: [...new Set([...this._state.expertise.filter(e => R().SKILLS[e]), ...grants.expertise])],
+			expertise: [...new Set([...this.validExpertise.filter(e => R().SKILLS[e]), ...grants.expertise])],
 			languages: [...new Set([...this.languages, ...grants.languages])],
-			tools: [...new Set([...this.tools, ...grants.tools, ...this._state.expertise.filter(e => !R().SKILLS[e]).map(e => `${R().titleCase(e)} (expertise)`)])],
+			tools: [...new Set([...this.tools, ...grants.tools, ...this.validExpertise.filter(e => !R().SKILLS[e]).map(e => `${R().titleCase(e)} (expertise)`)])],
 			armorProfs: [...new Set([...(c?.startingProficiencies?.armor || []).map(a => typeof a === "object" ? a.proficiency : R().proficiencyText(a)).filter(Boolean), ...grants.armor.map(a => a.replace(/ armor$/, "").replace(/^shields$/, "shield"))])],
 			weaponProfs: [...new Set([...(c?.startingProficiencies?.weapons || []).map(R().proficiencyText).filter(Boolean), ...grants.weapons.map(w => w.replace(/ weapons$/, ""))])],
 			extraResist: grants.resist,
@@ -2300,7 +2361,7 @@ export class CharacterBuilderApp {
 			optionalFeatures: this._getChosenOptionalFeatures(),
 			chosenFeatureOptions: optPicks,
 			masteries: this._state.masteries,
-			spells: {cantrips: byUid(this._state.spellPicks.cantrips), spells: byUid(this._state.spellPicks.spells), spellbook: byUid(this._state.spellPicks.spellbook), extra},
+			spells: {cantrips: byUid(this._state.spellPicks.cantrips), spells: byUid(this._preparedSpellPicks), spellbook: byUid(this._state.spellPicks.spellbook), extra},
 			equipment: items,
 			goldGp,
 			details: this._state.details,

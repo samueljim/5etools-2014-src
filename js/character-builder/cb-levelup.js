@@ -73,6 +73,34 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 
 	get _isNameEditable () { return false; }
 
+	/** Everything chosen for a particular class level — cleared when the level-up target class changes. */
+	_getTargetResetPatch () {
+		this._preparedNeed = null;
+		return {
+			subclass: null,
+			subSubclass: null,
+			hpMethod: "average",
+			hpRoll: null,
+			asiMode: "asi",
+			asiPicks: [],
+			asiFeat: null,
+			asiFeatPicks: [],
+			optFeaturePicks: {},
+			featPicks: {},
+			featureOptionPicks: {},
+			featGrantPicks: {},
+			featAbilityPicks: {},
+			expertise: [],
+			masteries: [],
+			mcSkillPicks: [],
+			spellPicks: {cantrips: [], spells: [], spellbook: []},
+			preparedAll: [],
+			_spellsInit: false,
+			swapOut: null,
+			cantripOut: null,
+		};
+	}
+
 	_getInitialState () {
 		const det = this._getExistingDetails?.() || {};
 		return {
@@ -122,7 +150,24 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			return;
 		}
 		this._data.pGetSpells();
+		try { await this._pInitManagedPool(); } catch (e) { console.warn("Couldn't load class spell lists", e); }
 		this._render();
+	}
+
+	/**
+	 * Every spell the character's (first) caster class could have — its class list plus subclass/feat expanded spells.
+	 * Only these sheet spells are managed (counted, removable) by the spell tools; anything else on the sheet
+	 * (another class's spells, feat or item spells, homebrew) is left alone and kept on save.
+	 */
+	async _pInitManagedPool () {
+		for (const e of (this._character.class || [])) {
+			const cls = this._resolveClass(e);
+			const subclass = this._resolveSubclass(cls, e.subclass);
+			if (!cls || !R().getCasterInfo(cls, subclass)) continue;
+			const pool = await this._pGetSpellPool({cls, subclass, classLevel: 20, maxLvl: 9});
+			this._managedPool = {cls: `${cls.name}|${cls.source}`, uids: new Set(pool.map(uidOf))};
+			return;
+		}
 	}
 
 	/** Class entity for a character class entry (exact source first, so 2014 characters keep 2014 rules). */
@@ -275,11 +320,6 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		};
 	}
 
-	get _isSpellStepNeeded () {
-		const n = this.spellCounts;
-		return !!(n.cantrips || n.spells || n.spellbook || this._getExtraSpellGroups().length || this._canSwapSpell || this._canSwapCantrip || (this._useFullPreparedList && n.totalPrepared));
-	}
-
 	get _hasCantripChoices () {
 		return !!(this.spellCounts.cantrips || this._canSwapCantrip || this._getExtraSpellGroups().some(g => this._isCantripFilter(g.filter)));
 	}
@@ -312,20 +352,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 	}
 
 	_getExtraSpellGroups () {
-		const groups = [];
-		const fromAdditional = (ent, label) => {
-			const blk = ent?.additionalSpells?.[0];
-			if (!blk) return;
-			const walk = (obj, prefix) => {
-				for (const [k, v] of Object.entries(obj || {})) {
-					if (Array.isArray(v)) v.forEach((it, i) => { if (it && typeof it === "object" && it.choose) groups.push({id: `${label}:${prefix}${k}:${i}`, label, filter: it.choose, count: it.count || 1}); });
-					else if (v && typeof v === "object") walk(v, `${prefix}${k}.`);
-				}
-			};
-			walk(blk, "");
-		};
-		this._getChosenFeats().forEach(f => fromAdditional(f, f.name));
-		return groups;
+		return this._collectChooseSpellGroups(this._getChosenFeats().map(f => ({ent: f, label: f.name})), totalLevel(this._character) + 1);
 	}
 
 	_existingSpellUids () {
@@ -490,7 +517,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 	_hpGain () {
 		const t = this.target;
 		if (!t?.cls) return null;
-		const bonus = R().getHpBonusPerLevel({race: this.race, feats: [...this._getChosenFeats(), ...(this._character.feats || [])], features: this._gainedFeatures().sub});
+		const bonus = this._hpBonusThisLevel(t);
 		const conMod = R().mod(this.scores.con);
 		// Raising Constitution also raises HP for every previous level
 		const retroCon = (R().mod(this.scores.con) - R().mod(this._baseScores.con)) * totalLevel(this._character);
@@ -498,6 +525,26 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		const die = this._state.hpMethod === "roll" ? this._state.hpRoll : Math.floor(faces / 2) + 1;
 		if (die == null) return null;
 		return Math.max(1, die + conMod) + bonus + retroCon;
+	}
+
+	/**
+	 * Extra HP from per-level bonuses for this level-up. Bonuses gained just now also apply to earlier levels:
+	 * Tough taken now gives +2 per character level; Draconic Resilience gained now gives +1 per Sorcerer level.
+	 */
+	_hpBonusThisLevel (t) {
+		const isNamed = (re) => (f) => re.test(f?.name || "");
+		const newTotal = totalLevel(this._character) + 1;
+		let bonus = 0;
+		if ((this.race?.entries || []).some(isNamed(/^dwarven toughness$/i))) bonus += 1;
+		const isTough = isNamed(/^tough$/i);
+		if ((this._character.feats || []).some(isTough)) bonus += 2;
+		else if (this._getChosenFeats().some(isTough)) bonus += 2 * newTotal;
+		if (t.subclass) {
+			const isResilience = isNamed(/^draconic resilience$/i);
+			if (this._gainedFeatures().sub.some(isResilience)) bonus += t.newLevel;
+			else if (t.hadSubclass && JSON.stringify(this._character.entries || []).match(/"name":"Draconic Resilience"/i)) bonus += 1;
+		}
+		return bonus;
 	}
 
 	/* -------------------------------------------- step: class */
@@ -515,7 +562,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			const next = entry.level + 1;
 			const feats = cls ? R().getClassFeaturesAtLevel(cls, next).map(f => f.name) : [];
 			const id = `existing:${ix}`;
-			grid.appendChild(h("button", {class: `cb__card ${st.target === id ? "cb__card--selected" : ""}`, disabled: next > 20, onClick: () => this._set({target: id, subclass: null, asiPicks: [], asiFeat: null, optFeaturePicks: {}, featPicks: {}, featureOptionPicks: {}, spellPicks: {cantrips: [], spells: [], spellbook: []}, masteries: [], expertise: []})},
+			grid.appendChild(h("button", {class: `cb__card ${st.target === id ? "cb__card--selected" : ""}`, disabled: next > 20, onClick: () => { if (st.target !== id) this._set({target: id, ...this._getTargetResetPatch()}); }},
 				h("div", {class: "cb__card-top"}, h("span", {class: "cb__card-title"}, `${entry.name} ${entry.level} → ${next}`), h("span", {class: "cb__card-src"}, srcAbv(entry.source))),
 				entry.subclass?.name ? h("div", {class: "cb__card-sub"}, entry.subclass.name) : null,
 				h("div", {class: "cb__card-tags"}, (feats.length ? feats : ["No new class features"]).slice(0, 5).map(f => h("span", {class: "cb__tag"}, f))),
@@ -540,7 +587,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				};
 			},
 			detail: (c) => this._renderClassDetail(c),
-			onChange: ([uid]) => this._set({target: `new:${uid}`, subclass: null, asiPicks: [], asiFeat: null, optFeaturePicks: {}, featPicks: {}, featureOptionPicks: {}, spellPicks: {cantrips: [], spells: [], spellbook: []}, masteries: [], expertise: [], mcSkillPicks: []}),
+			onChange: ([uid]) => this._set({target: `new:${uid}`, ...this._getTargetResetPatch()}),
 		});
 	}
 
@@ -801,23 +848,29 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		const always = this._alwaysPreparedNames(ctx);
 		const cantrips = [];
 		const leveled = [];
+		const pool = this._managedPool?.cls === `${ctx?.cls?.name}|${ctx?.cls?.source}` ? this._managedPool.uids : null;
 		for (const [lvl, v] of Object.entries(this._character.spells?.levels || {})) {
 			for (const ref of (v.spells || [])) {
 				if (always.has(String(ref).split("|")[0].toLowerCase())) continue;
-				(Number(lvl) === 0 ? cantrips : leveled).push(this._refToUid(ref));
+				const uid = this._refToUid(ref);
+				if (pool && !pool.has(uid)) continue; // not this class's spell: leave it alone
+				(Number(lvl) === 0 ? cantrips : leveled).push(uid);
 			}
 		}
 		return {cantrips, leveled, always};
 	}
 
-	/** Casters that prepare from their whole class list (2014 Cleric/Druid/Paladin, most 2024 casters) re-pick the full list. */
+	/**
+	 * Casters that prepare from their whole class list (2014 Cleric/Druid/Paladin, 2024 Cleric/Druid/Paladin/Ranger/Wizard)
+	 * re-pick the full list. 2024 Bard/Sorcerer/Warlock (preparedSpellsChange "level") swap one spell per level instead.
+	 */
 	get _useFullPreparedList () {
 		const t = this.target;
 		const ctx = this._getSpellCtx();
 		if (!ctx || t?.isNew) return false;
 		const n = R().getSpellCounts(ctx.cls, ctx.level, ctx.scores, ctx.subclass);
 		const casterClasses = (this._character.class || []).filter(e => { const c = this._resolveClass(e); return c && R().getCasterInfo(c, this._resolveSubclass(c, e.subclass)); });
-		return n.mode === "prepared" && casterClasses.length <= 1;
+		return n.mode === "prepared" && ctx.cls.preparedSpellsChange !== "level" && casterClasses.length <= 1;
 	}
 
 	_initManagedSpellPicks () {
@@ -1041,20 +1094,22 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		/* Tag-list editor used by proficiencies + defenses */
 		const tagList = (parent, label, key, {suggestions = [], placeholder = "Add…", lower = false} = {}) => {
 			const toArr = (v) => Array.isArray(v) ? v : v && typeof v === "object" ? Object.values(v) : v ? [v] : [];
-			const items = toArr(S[key]).map(x => typeof x === "string" ? x : (x?.name || String(x)));
+			// Strings are editable tags; structured entries (e.g. conditional resistances) are kept as they are
+			const items = toArr(S[key]);
 			const write = () => { if (items.length) S[key] = [...items]; else delete S[key]; };
+			const tagText = (it) => typeof it === "string" ? it : (it?.name || it?.special || [].concat(it?.resist || it?.immune || it?.vulnerable || it?.conditionImmune || []).filter(x => typeof x === "string").join(", ") + (it?.note ? ` (${it.note})` : "") || "Special");
 			const wrap = h("div", {class: "cb__sheet-tags"});
 			const listId = `cb-sheet-dl-${key}`;
 			const chips = h("div", {class: "cb__chips"});
 			const paint = () => chips.replaceChildren(...(items.length ? items.map((it, ix) => h("span", {class: "cb__chip cb__chip--on cb__sheet-tag"},
-				h("span", {html: renderTags(it)}),
-				h("button", {class: "cb__sheet-tag-x", type: "button", title: `Remove ${Renderer.stripTags(it)}`, "aria-label": `Remove ${Renderer.stripTags(it)}`, onClick: () => { items.splice(ix, 1); write(); paint(); }}, "×"))) : [h("span", {class: "cb__muted"}, "None")]));
+				h("span", {html: renderTags(tagText(it))}),
+				h("button", {class: "cb__sheet-tag-x", type: "button", title: `Remove ${Renderer.stripTags(tagText(it))}`, "aria-label": `Remove ${Renderer.stripTags(tagText(it))}`, onClick: () => { items.splice(ix, 1); write(); paint(); }}, "×"))) : [h("span", {class: "cb__muted"}, "None")]));
 			const input = h("input", {class: "form-control", placeholder, list: suggestions.length ? listId : null, onKeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); add(); } }});
 			const add = () => {
 				let v = input.value.trim();
 				if (!v) return;
 				if (lower) v = v.toLowerCase();
-				if (!items.some(x => Renderer.stripTags(x).toLowerCase() === v.toLowerCase())) items.push(v);
+				if (!items.some(x => typeof x === "string" && Renderer.stripTags(x).toLowerCase() === v.toLowerCase())) items.push(v);
 				input.value = "";
 				write();
 				paint();
@@ -1255,9 +1310,11 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				this._renderAlwaysPrepared(main, ctx);
 			} else if (n.spellbook) this._renderSpellGroup(main, "Spellbook additions", fresh.filter(sp => sp.level > 0), n.spellbook, st.spellPicks.spellbook, (u) => upd("spellbook", u), "spellbook");
 			else if (n.spells) this._renderSpellGroup(main, n.mode === "known" ? "New spells known" : "New prepared spells", fresh.filter(sp => sp.level > 0), n.spells, st.spellPicks.spells, (u) => upd("spells", u), "spells");
+			const all = await this._data.pGetSpells();
+			const shownLists = new Set();
 			for (const g of this._getExtraSpellGroups()) {
-				const items = this._filterSpellsByChoose(await this._data.pGetSpells(), g.filter).filter(sp => !known.has(uidOf(sp)));
-				this._renderSpellGroup(main, g.label, items, g.count, st.spellPicks[g.id] || [], (u) => upd(g.id, u), g.id);
+				this._renderSpellListChoice(main, g, shownLists);
+				this._renderSpellGroup(main, g.label, this._filterSpellsByChoose(all, g.filter).filter(sp => !known.has(uidOf(sp))), g.count, st.spellPicks[g.id] || [], (u) => upd(g.id, u), g.id);
 			}
 			if (this._canSwapSpell) {
 				this._renderSwap(main, {
@@ -1397,7 +1454,8 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		// Spells
 		const spellsAll = await this._data.pGetSpells();
 		const byUid = (uids) => (uids || []).map(u => spellsAll.find(sp => uidOf(sp) === u)).filter(Boolean);
-		const newSpells = [...byUid(this._state.spellPicks.cantrips), ...byUid(this._state.spellPicks.spells), ...byUid(this._state.spellPicks.spellbook),
+		// Full-list preparers choose `preparedAll` instead of "new spells" (applied below)
+		const newSpells = [...byUid(this._state.spellPicks.cantrips), ...(this._useFullPreparedList ? [] : byUid(this._state.spellPicks.spells)), ...byUid(this._state.spellPicks.spellbook),
 			...this._getExtraSpellGroups().flatMap(g => byUid(this._state.spellPicks[g.id])),
 			// Domain/oath spells at this class level (and the full list so far if the subclass was just chosen),
 			// plus racial spells unlocked at this character level

@@ -314,14 +314,22 @@
 		return out;
 	}
 
+	/** Total known at `level` from a progression: an array indexed by level-1, or a {level: total} object (running totals). */
+	function progressionTotal (prog, level) {
+		if (level < 1 || !prog) return 0;
+		if (Array.isArray(prog)) return Number(prog[level - 1] || 0);
+		let n = 0;
+		for (const [lvl, v] of Object.entries(prog)) if (Number(lvl) <= level) n = Math.max(n, Number(v) || 0);
+		return n;
+	}
+
+	const progressionGained = (prog, level) => progressionTotal(prog, level) - progressionTotal(prog, level - 1);
+
 	/** Optional-feature picks (2014 Fighting Style, Invocations, Metamagic, ...) gained exactly at `level`. */
 	function getOptionalFeatureGrants (clsOrSub, level) {
 		const out = [];
 		for (const p of (clsOrSub?.optionalfeatureProgression || [])) {
-			const prog = p.progression;
-			let gained = 0;
-			if (Array.isArray(prog)) gained = (prog[level - 1] || 0) - (level > 1 ? (prog[level - 2] || 0) : 0);
-			else if (prog && typeof prog === "object") gained = Number(prog[String(level)] || 0);
+			const gained = progressionGained(p.progression, level);
 			if (gained > 0) out.push({name: p.name, featureType: p.featureType || [], count: gained});
 		}
 		return out;
@@ -331,10 +339,7 @@
 	function getFeatGrants (clsOrSub, level) {
 		const out = [];
 		for (const p of (clsOrSub?.featProgression || [])) {
-			const prog = p.progression || {};
-			const gained = Array.isArray(prog)
-				? (prog[level - 1] || 0) - (level > 1 ? (prog[level - 2] || 0) : 0)
-				: Number(prog[String(level)] || 0);
+			const gained = progressionGained(p.progression, level);
 			if (gained > 0) out.push({name: p.name, category: p.category || [], count: gained});
 		}
 		return out;
@@ -342,14 +347,7 @@
 
 	/** 2024 Weapon Mastery: number of masteries known at `level`. */
 	function getWeaponMasteryCount (cls, level) {
-		const prog = cls?.itemMasteriesProgression || cls?.weaponMasteriesProgression;
-		if (Array.isArray(prog)) return prog[level - 1] || 0;
-		if (prog && typeof prog === "object") {
-			let n = 0;
-			for (const [lvl, v] of Object.entries(prog)) if (Number(lvl) <= level) n = Math.max(n, Number(v) || 0);
-			return n;
-		}
-		return 0;
+		return progressionTotal(cls?.itemMasteriesProgression || cls?.weaponMasteriesProgression, level);
 	}
 
 	/** Feature entries offering a choice ({type: "options", entries: [refClassFeature...]}). */
@@ -507,13 +505,6 @@
 
 	/** Race traits that are just descriptive (shown in the race panel, not as features on the sheet). */
 	const GENERIC_RACE_ENTRIES = /^(age|alignment|size|speed|languages?|creature type|type)$/i;
-
-	/** Hit points gained on a level-up: average (rounded up) or a roll, plus CON (minimum 1). */
-	function hpGainForLevel (cls, scores, {roll = null} = {}) {
-		const faces = getHitDieFaces(cls);
-		const base = roll != null ? roll : Math.floor(faces / 2) + 1;
-		return Math.max(1, base + mod(scores.con));
-	}
 
 	/* ------------------------------------------------------------------ recommendations ("choose for me") */
 
@@ -782,7 +773,6 @@
 		computeAc,
 		getWeaponAction,
 		averageHpAtLevel1,
-		hpGainForLevel,
 		getHpBonusPerLevel,
 		proficiencyText,
 		GENERIC_RACE_ENTRIES,

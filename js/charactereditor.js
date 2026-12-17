@@ -2087,6 +2087,7 @@ class CharacterEditorPage {
 		root.appendChild(footer);
 
 		const original = JSON.stringify(character, null, 2);
+		this._jsonEditorAdvanced?.destroy?.();
 		const editor = await EditorUtil.pInitEditor("cb-json-editor", {mode: "ace/mode/json"});
 		editor.setValue(original, -1);
 		this._jsonEditorAdvanced = editor;
@@ -9494,15 +9495,11 @@ class CharacterEditorPage {
 		const characterName = currentCharacterData.name || "Unknown Character";
 
 		// First confirmation
-		if (!confirm(`Are you sure you want to delete "${characterName}"? This action cannot be undone.`)) {
+		if (!confirm(`Are you sure you want to delete "${characterName}"? You can restore it later from Characters \u2192 Recently deleted.`)) {
 			return;
 		}
 
 		// Second confirmation
-		if (!confirm(`This will permanently delete "${characterName}". Are you absolutely sure?`)) {
-			return;
-		}
-
 		// Third confirmation - require typing the character name
 		const typedName = prompt(`To confirm deletion, please type the character name exactly: "${characterName}"`);
 		if (typedName !== characterName) {

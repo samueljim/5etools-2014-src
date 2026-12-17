@@ -114,7 +114,7 @@ export class CbData {
 
 	findFeat (uidOrName) {
 		const [name, source] = String(uidOrName).split("|");
-		const lc = name.toLowerCase();
+		const lc = name.replace(/;.*$/, "").trim().toLowerCase(); // "magic initiate; wizard" -> "magic initiate"
 		return this.feats.find(f => f.name.toLowerCase() === lc && (!source || f.source.toLowerCase() === source.toLowerCase()))
 			|| this.feats.find(f => f.name.toLowerCase() === lc)
 			|| null;
