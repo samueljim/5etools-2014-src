@@ -11495,8 +11495,8 @@ Renderer.character = class {
 				}
 
 				const nameHtml = canEdit
-					? ed(`customTrackers.${index}.name`, trackerName, {editMode: "text", title: "Double-click to edit tracker name"})
-					: `<strong>${String(trackerName).qq()}</strong>`;
+					? ed(`customTrackers.${index}.name`, trackerName, {editMode: "text", display: Renderer.character._getTrackerNameHtml(trackerName), title: "Double-click to edit tracker name"})
+					: `<strong>${Renderer.character._getTrackerNameHtml(trackerName)}</strong>`;
 
 				const noteRaw = tracker.description || (tracker.type === "condition" && tracker.duration ? tracker.duration : "") || "";
 				const notesCell = (hasNotes || canEdit)
@@ -11918,12 +11918,25 @@ Renderer.character = class {
 		{name: "Sorcery Points", max: 2, recharge: "long", classes: ["Sorcerer"]},
 		{name: "Arcane Recovery", max: 1, recharge: "long", classes: ["Wizard"]},
 		{name: "Hit Dice", max: 1, recharge: "long"},
-		{name: "Inspiration", max: 1, recharge: ""},
+		{name: "Heroic Inspiration", max: 1, recharge: ""},
 		{name: "Potion of Healing", max: 1, recharge: ""},
-		{name: "Concentrating", condition: true},
-		{name: "Blessed", condition: true},
-		{name: "Raging", condition: true, classes: ["Barbarian"]},
+		{name: "Spell Scroll", max: 1, recharge: ""},
+		{name: "Ammunition", max: 20, recharge: ""},
 	];
+
+	/** Quick-add conditions (shown with rules links) and common effects for the Add Tracker dialog. */
+	static _TRACKER_CONDITIONS = ["Blinded", "Charmed", "Deafened", "Frightened", "Grappled", "Incapacitated", "Invisible", "Paralyzed", "Petrified", "Poisoned", "Prone", "Restrained", "Stunned", "Unconscious"];
+
+	static _TRACKER_EFFECTS = ["Concentrating", "Raging", "Blessed", "Baned", "Hasted", "Slowed", "Dodging", "Hidden", "Inspired", "Hexed", "Hunter's Mark", "Shield of Faith", "Mage Armor", "Bloodied"];
+
+	static _TRACKER_DURATIONS = ["Until removed", "1 round", "1 minute", "10 minutes", "1 hour", "8 hours", "Until a long rest", "Concentration"];
+
+	/** Display for a tracker name: known conditions link to their rules. */
+	static _getTrackerNameHtml (name) {
+		const nm = String(name || "");
+		if (Renderer.character._TRACKER_CONDITIONS.some(c => c.toLowerCase() === nm.toLowerCase()) || /^exhaustion$/i.test(nm)) return Renderer.get().render(`{@condition ${nm}}`);
+		return nm.includes("{@") ? Renderer.get().render(nm) : nm.qq();
+	}
 
 	static _RECHARGE_LABELS = {"": "Doesn't recharge", "short": "Short or long rest", "long": "Long rest", "dawn": "Each dawn"};
 
@@ -11954,81 +11967,158 @@ Renderer.character = class {
 		return {wrap, input, get: () => Math.max(min, Math.floor(Number(input.value)) || 0)};
 	}
 
+	/** Modal parts as plain elements (the jQuery wrappers aren't there on every page, e.g. the DM screen). */
+	static _getModalParts (opts) {
+		const m = UiUtil.getShowModal(opts);
+		const inner = m.eleModalInner || m.$modalInner?.[0];
+		const footer = m.eleModalFooter || m.$modalFooter?.[0];
+		return {inner, footer, doClose: m.doClose};
+	}
+
 	/**
-	 * Add a custom tracker (uses counter or on/off effect) to a character sheet:
-	 * one-click presets for common class resources, steppers, and a recharge picker.
+	 * Add trackers to a character sheet. "Conditions & effects" (default): pick any number of conditions/effects,
+	 * a duration, and add them all at once (active). "Uses counter": counters with class-aware presets and recharge.
 	 */
 	static async _pOpenAddTrackerModal (character, managerId) {
 		const E = Renderer.character._el;
-		const {$modalInner, $modalFooter, doClose} = UiUtil.getShowModal({title: "Add a tracker", hasFooter: true});
-		const root = $modalInner[0];
+		const RC = Renderer.character;
+		const {inner: root, footer, doClose} = RC._getModalParts({title: "Add to trackers", hasFooter: true});
 		root.classList.add("sheet-dlg");
 
-		let type = "counter";
+		const existing = new Set((character.customTrackers || []).map(t => String(t.name || "").toLowerCase()));
+		let type = "condition";
+		const picked = new Set();
+		const btnAdd = E("button", {class: "ve-btn ve-btn-primary", type: "button"}, "Add");
+
+		const typeBtns = [["condition", "⚑", "Conditions & effects", "Poisoned, Prone, Concentrating…"], ["counter", "🔢", "Uses counter", "Rage, Ki, potions, ammo…"]]
+			.map(([t, icon, title, sub]) => E("button", {class: "sheet-dlg__type", type: "button", "data-type": t, role: "radio", onClick: () => setType(t)},
+				E("span", {class: "sheet-dlg__type-icon"}, icon), E("span", {class: "sheet-dlg__type-title"}, title), E("span", {class: "sheet-dlg__type-sub"}, sub)));
+
+		// ---- conditions & effects
+		const chip = (name, {isCondition = false} = {}) => {
+			const already = existing.has(name.toLowerCase());
+			return E("button", {
+				class: `sheet-dlg__chip ${isCondition ? "sheet-dlg__chip--cond" : ""}`,
+				type: "button",
+				"aria-pressed": "false",
+				disabled: already,
+				title: already ? "Already on this sheet" : "",
+				onClick: (e) => {
+					const on = !picked.has(name);
+					if (on) picked.add(name); else picked.delete(name);
+					e.currentTarget.classList.toggle("sheet-dlg__chip--on", on);
+					e.currentTarget.setAttribute("aria-pressed", String(on));
+					updateSubmit();
+				},
+			}, name);
+		};
+		const exhaustion = RC._stepper({value: 0, min: 0, label: "exhaustion level"});
+		exhaustion.input.max = 6;
+		exhaustion.input.addEventListener("input", () => updateSubmit());
+		const customCond = E("input", {class: "form-control", placeholder: "Something else? e.g. Cursed, Polymorphed", autocomplete: "off"});
+		customCond.addEventListener("input", () => updateSubmit());
+		const duration = E("input", {class: "form-control", placeholder: "Optional", autocomplete: "off"});
+		const durationChips = E("div", {class: "sheet-dlg__chips"}, RC._TRACKER_DURATIONS.map(d => E("button", {
+			class: "sheet-dlg__chip",
+			type: "button",
+			onClick: (e) => {
+				const on = duration.value !== d;
+				duration.value = on ? d : "";
+				[...durationChips.children].forEach(c => c.classList.toggle("sheet-dlg__chip--on", on && c === e.currentTarget));
+			},
+		}, d)));
+		const condNotes = E("input", {class: "form-control", placeholder: "Optional — source, save DC, how it ends…", autocomplete: "off"});
+		const paneCond = E("div", {class: "sheet-dlg__pane"},
+			E("div", {class: "sheet-dlg__label"}, "Conditions"),
+			E("div", {class: "sheet-dlg__chips sheet-dlg__chips--grid"}, RC._TRACKER_CONDITIONS.map(c => chip(c, {isCondition: true}))),
+			E("div", {class: "sheet-dlg__row sheet-dlg__row--center"},
+				E("span", {class: "sheet-dlg__label sheet-dlg__label--inline"}, "Exhaustion level"),
+				existing.has("exhaustion") ? E("span", {class: "ve-muted"}, "Already on this sheet") : exhaustion.wrap),
+			E("div", {class: "sheet-dlg__label"}, "Effects"),
+			E("div", {class: "sheet-dlg__chips"}, RC._TRACKER_EFFECTS.map(c => chip(c))),
+			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Custom"), customCond),
+			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Duration"), duration),
+			durationChips,
+			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Notes"), condNotes),
+		);
+
+		// ---- uses counter
 		const classNames = (character.class || []).map(c => c.name);
-		const presets = Renderer.character._TRACKER_PRESETS
+		const presets = RC._TRACKER_PRESETS
 			.map(p => ({...p, mine: !!p.classes?.some(c => classNames.includes(c))}))
 			.filter(p => p.mine || !p.classes)
 			.sort((a, b) => Number(b.mine) - Number(a.mine));
-
-		const typeBtns = [["counter", "🔢", "Uses counter", "Rage, Ki, spell slots from items, potions…"], ["condition", "⚑", "On / off effect", "Concentrating, Blessed, Raging…"]]
-			.map(([t, icon, title, sub]) => E("button", {class: "sheet-dlg__type", type: "button", "data-type": t, onClick: () => setType(t)},
-				E("span", {class: "sheet-dlg__type-icon"}, icon), E("span", {class: "sheet-dlg__type-title"}, title), E("span", {class: "sheet-dlg__type-sub"}, sub)));
 		const name = E("input", {class: "form-control", id: "tracker-name", placeholder: "e.g. Rage", autocomplete: "off"});
-		const max = Renderer.character._stepper({value: 1, min: 1, label: "maximum uses"});
-		const recharge = E("select", {class: "form-control", "aria-label": "Recharges"}, Object.entries(Renderer.character._RECHARGE_LABELS).map(([v, l]) => E("option", {value: v}, l)));
+		name.addEventListener("input", () => { name.classList.remove("sheet-dlg__invalid"); updateSubmit(); });
+		const max = RC._stepper({value: 1, min: 1, label: "maximum uses"});
+		const recharge = E("select", {class: "form-control", "aria-label": "Recharges"}, Object.entries(RC._RECHARGE_LABELS).map(([v, l]) => E("option", {value: v}, l)));
 		recharge.value = "long";
-		const notes = E("input", {class: "form-control", id: "tracker-desc", placeholder: "Optional — e.g. 1d6 per die, ends after 1 minute", autocomplete: "off"});
-		const counterFields = E("div", {class: "sheet-dlg__row"},
-			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Uses"), max.wrap),
-			E("label", {class: "sheet-dlg__field sheet-dlg__grow"}, E("span", {class: "sheet-dlg__label"}, "Recharges on"), recharge));
-		const chips = E("div", {class: "sheet-dlg__chips"});
-		const drawChips = () => chips.replaceChildren(...presets.filter(p => !!p.condition === (type === "condition")).map(p => E("button", {
-			class: `sheet-dlg__chip ${p.mine ? "sheet-dlg__chip--mine" : ""}`,
-			type: "button",
-			title: p.mine ? "Suggested for your class" : "",
-			onClick: () => {
-				name.value = p.name;
-				if (!p.condition) { max.input.value = p.max; recharge.value = p.recharge; }
-				name.focus();
-			},
-		}, p.name)));
-		const setType = (t) => {
-			type = t;
-			typeBtns.forEach(b => b.classList.toggle("sheet-dlg__type--on", b.dataset.type === t));
-			counterFields.classList.toggle("ve-hidden", t !== "counter");
-			name.placeholder = t === "counter" ? "e.g. Rage" : "e.g. Concentrating";
-			drawChips();
-		};
-
-		root.append(
-			E("div", {class: "sheet-dlg__types", role: "radiogroup", "aria-label": "Tracker type"}, typeBtns),
+		const notes = E("input", {class: "form-control", id: "tracker-desc", placeholder: "Optional — e.g. 1d6 per die", autocomplete: "off"});
+		const paneCounter = E("div", {class: "sheet-dlg__pane"},
 			E("div", {class: "sheet-dlg__label"}, "Quick add"),
-			chips,
+			E("div", {class: "sheet-dlg__chips"}, presets.map(p => E("button", {
+				class: `sheet-dlg__chip ${p.mine ? "sheet-dlg__chip--mine" : ""}`,
+				type: "button",
+				title: p.mine ? "Suggested for your class" : "",
+				onClick: () => { name.value = p.name; max.input.value = p.max; recharge.value = p.recharge; updateSubmit(); name.focus(); },
+			}, p.name))),
 			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Name"), name),
-			counterFields,
+			E("div", {class: "sheet-dlg__row"},
+				E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Uses"), max.wrap),
+				E("label", {class: "sheet-dlg__field sheet-dlg__grow"}, E("span", {class: "sheet-dlg__label"}, "Recharges on"), recharge)),
 			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Notes"), notes),
 		);
-		setType("counter");
+
+		const getConditionPayloads = () => {
+			const desc = [duration.value.trim(), condNotes.value.trim()].filter(Boolean).join(" • ");
+			const out = [...picked].map(n => ({type: "condition", name: n, active: true, description: desc}));
+			const custom = customCond.value.trim();
+			if (custom && !existing.has(custom.toLowerCase()) && !picked.has(custom)) out.push({type: "condition", name: custom, active: true, description: desc});
+			const lvl = Math.min(6, exhaustion.get());
+			if (lvl > 0 && !existing.has("exhaustion")) out.push({type: "counter", name: "Exhaustion", current: lvl, max: 6, description: desc || "Exhaustion level"});
+			return out;
+		};
+		function updateSubmit () {
+			if (type === "condition") {
+				const n = getConditionPayloads().length;
+				btnAdd.textContent = n > 1 ? `Add ${n}` : "Add";
+				btnAdd.disabled = !n;
+			} else {
+				btnAdd.textContent = "Add tracker";
+				btnAdd.disabled = !name.value.trim();
+			}
+		}
+		const setType = (t) => {
+			type = t;
+			typeBtns.forEach(b => { b.classList.toggle("sheet-dlg__type--on", b.dataset.type === t); b.setAttribute("aria-checked", String(b.dataset.type === t)); });
+			paneCond.classList.toggle("ve-hidden", t !== "condition");
+			paneCounter.classList.toggle("ve-hidden", t !== "counter");
+			updateSubmit();
+		};
+
+		root.append(E("div", {class: "sheet-dlg__types", role: "radiogroup", "aria-label": "What to add"}, typeBtns), paneCond, paneCounter);
 
 		const submit = async () => {
-			const nm = name.value.trim();
-			if (!nm) { name.focus(); name.classList.add("sheet-dlg__invalid"); return; }
-			const rc = type === "counter" ? recharge.value : "";
-			const description = [notes.value.trim(), rc ? `Recharges: ${Renderer.character._RECHARGE_LABELS[rc].toLowerCase()}` : ""].filter(Boolean).join(" • ");
-			const payload = type === "condition"
-				? {type: "condition", name: nm, active: false, description}
-				: {type: "counter", name: nm, current: max.get(), max: max.get(), description};
+			let payloads;
+			if (type === "condition") payloads = getConditionPayloads();
+			else {
+				const nm = name.value.trim();
+				if (!nm) { name.classList.add("sheet-dlg__invalid"); name.focus(); return; }
+				const rc = recharge.value;
+				const description = [notes.value.trim(), rc ? `Recharges: ${RC._RECHARGE_LABELS[rc].toLowerCase()}` : ""].filter(Boolean).join(" • ");
+				payloads = [{type: "counter", name: nm, current: max.get(), max: max.get(), description}];
+			}
+			if (!payloads.length) return;
 			doClose(true);
 			if (!Array.isArray(character.customTrackers)) character.customTrackers = [];
-			await CharacterManager.updateCharacterArray(managerId, "customTrackers", "push", payload);
+			for (const payload of payloads) await CharacterManager.updateCharacterArray(managerId, "customTrackers", "push", payload);
 		};
-		root.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); submit(); } });
-		name.addEventListener("input", () => name.classList.remove("sheet-dlg__invalid"));
-		$modalFooter.append(E("div", {class: "sheet-dlg__footer"},
+		btnAdd.addEventListener("click", submit);
+		root.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.tagName === "INPUT" && !btnAdd.disabled) { e.preventDefault(); submit(); } });
+		footer.append(E("div", {class: "sheet-dlg__footer"},
 			E("button", {class: "ve-btn ve-btn-default", type: "button", onClick: () => doClose(false)}, "Cancel"),
-			E("button", {class: "ve-btn ve-btn-primary", type: "button", onClick: submit}, "Add tracker")));
-		name.focus();
+			btnAdd));
+		setType("condition");
 	}
 
 	/**
@@ -12038,8 +12128,7 @@ Renderer.character = class {
 	static async _pOpenAddItemModal (character, managerId) {
 		Renderer.character._ensureStructuredEquipment(character);
 		const E = Renderer.character._el;
-		const {$modalInner, $modalFooter, doClose} = UiUtil.getShowModal({title: "Add an item", hasFooter: true});
-		const root = $modalInner[0];
+		const {inner: root, footer: modalFooter, doClose} = Renderer.character._getModalParts({title: "Add an item", hasFooter: true});
 		root.classList.add("sheet-dlg");
 
 		let picked = null; // compendium item
@@ -12060,10 +12149,22 @@ Renderer.character = class {
 			},
 		}, n)));
 
+		const quick = E("div", {class: "sheet-dlg__chips"}, ["Potion of Healing", "Rations (1 day)", "Torch", "Rope, Hempen (50 feet)", "Arrows (20)", "Crossbow Bolts (20)", "Healer's Kit", "Holy Water (flask)", "Oil (flask)", "Caltrops (bag of 20)", "Spell Scroll", "Gold Piece"].map(n => E("button", {
+			class: "sheet-dlg__chip",
+			type: "button",
+			onClick: () => {
+				const base = n.replace(/\s*\(.*\)$/, "").toLowerCase();
+				const it = items.find(x => x.name.toLowerCase() === n.toLowerCase()) || items.find(x => x.name.toLowerCase() === base) || items.find(x => x.name.toLowerCase().startsWith(base));
+				if (it) choose(it);
+				else { search.value = n; picked = null; search.focus(); }
+			},
+		}, n.replace(/ \(.*\)$/, ""))));
 		root.append(
 			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Item"), search),
 			results,
 			preview,
+			E("div", {class: "sheet-dlg__label"}, "Common gear"),
+			quick,
 			E("div", {class: "sheet-dlg__row"},
 				E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Quantity"), qty.wrap),
 				E("label", {class: "sheet-dlg__field sheet-dlg__grow"}, E("span", {class: "sheet-dlg__label"}, "Notes"), notes)),
@@ -12094,7 +12195,12 @@ Renderer.character = class {
 			results.replaceChildren();
 			search.setAttribute("aria-expanded", "false");
 			preview.classList.remove("ve-hidden");
-			preview.replaceChildren(E("div", {class: "sheet-dlg__preview-title", html: Renderer.get().render(`{@item ${it.name}|${it.source}}`)}), E("div", {class: "ve-muted"}, `${itemMeta(it)}${itemMeta(it) ? " • " : ""}${Parser.sourceJsonToAbv(it.source)}`));
+			const firstText = (it.entries || []).find(e => typeof e === "string");
+			preview.replaceChildren(
+				E("div", {class: "sheet-dlg__preview-title", html: Renderer.get().render(`{@item ${it.name}|${it.source}}`)}),
+				E("div", {class: "ve-muted"}, `${itemMeta(it)}${itemMeta(it) ? " • " : ""}${Parser.sourceJsonToAbv(it.source)}`),
+				firstText ? E("div", {class: "sheet-dlg__preview-text", html: Renderer.get().render(firstText)}) : null,
+			);
 			qty.input.focus();
 		};
 		const draw = () => {
@@ -12136,7 +12242,7 @@ Renderer.character = class {
 		};
 		root.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.tagName === "INPUT" && !e.defaultPrevented) { e.preventDefault(); submit(); } });
 		search.addEventListener("input", () => search.classList.remove("sheet-dlg__invalid"));
-		$modalFooter.append(E("div", {class: "sheet-dlg__footer"},
+		modalFooter.append(E("div", {class: "sheet-dlg__footer"},
 			E("button", {class: "ve-btn ve-btn-default", type: "button", onClick: () => doClose(false)}, "Cancel"),
 			E("button", {class: "ve-btn ve-btn-primary", type: "button", onClick: submit}, "Add item")));
 		search.focus();

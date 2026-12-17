@@ -278,17 +278,20 @@ class Board {
 	}
 
 	async _pRefreshCharacterPanel (panel) {
-		const {p: page, s: source, u: hash} = panel.contentMeta;
+		const {p: page, u: hash} = panel.contentMeta;
 		const id = decodeURIComponent(hash);
-		const character = CharacterManager.getCharacterById(id);
 		// The active tab's own content (a panel can hold several tabs)
 		const tabContent = panel.tabDatas?.[panel.tabIndex]?.eleContent;
 		const table = (tabContent?.querySelector ? tabContent : panel.pnl)?.querySelector?.(".character-sheet-stats");
-		if (!character || !table) {
-			// Not rendered yet (or not in memory): fall back to a normal populate
-			const currentTitle = panel.getTabTitle(panel.tabIndex);
-			return panel.doPopulate_Stats(page, source, hash, false, currentTitle);
+		// Nothing rendered yet: the panel's own populate will show the latest data. Never re-populate here —
+		// that adds a new tab and loses the scroll position.
+		if (!table) return;
+		// The live copy (remote updates replace it); the edit-data copy can be stale
+		let character = CharacterManager.getCharacterById(id) || CharacterManager.resolveCharacter?.(id);
+		if (!character || CharacterManager._isCharacterStub?.(character)) {
+			try { character = await CharacterManager.ensureFullCharacter(id); } catch (e) { return; }
 		}
+		if (!character) return;
 		const fingerprint = JSON.stringify(character);
 		if (panel._characterFingerprint === fingerprint) return; // nothing changed for this character
 		panel._characterFingerprint = fingerprint;

@@ -4632,9 +4632,10 @@ class CharacterManager {
 				if (this.isOffline()) break;
 				const local = fullCharMap.get(blob.id);
 				if (local?._isLocallyModified) continue;
-				const isStale = !local || this._isCharacterStub(local)
-					|| (blob.updated_at && local._serverUpdatedAt && String(local._serverUpdatedAt) !== String(blob.updated_at))
-					|| (blob.updated_at && !local._serverUpdatedAt);
+				// Only fetch when the server copy is newer than ours (a cached list can lag behind our own saves)
+				const serverMs = blob.updated_at ? this._toTimestampMs(blob.updated_at) : 0;
+				const localMs = local?._serverUpdatedAt ? this._toTimestampMs(local._serverUpdatedAt) : 0;
+				const isStale = !local || this._isCharacterStub(local) || (serverMs && serverMs > localMs);
 				if (!isStale) continue;
 				try {
 					await this.ensureFullCharacter(blob.id, {forceNetwork: !!local});

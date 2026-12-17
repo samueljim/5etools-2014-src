@@ -1242,3 +1242,42 @@
 
 	.ve-btn { min-width: 6.5rem; }
 }
+
+.sheet-dlg__pane {
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+}
+
+.sheet-dlg__chips--grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+	margin-top: -0.35rem;
+
+	.sheet-dlg__chip { text-align: center; padding: 0.35rem 0.5rem; }
+}
+
+.sheet-dlg__chip {
+	&:disabled { opacity: 0.45; cursor: not-allowed; text-decoration: line-through; }
+}
+
+.sheet-dlg__row--center { align-items: center; }
+
+.sheet-dlg__label--inline { margin: 0; }
+
+.sheet-dlg__preview-text {
+	margin-top: 0.35rem;
+	font-size: 0.85rem;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.sheet-dlg {
+	// Long option lists scroll inside the modal; keep comfortable spacing on phones
+	@media (max-width: 600px) {
+		min-width: 0;
+		.sheet-dlg__types { grid-template-columns: 1fr; }
+	}
+}
