@@ -11863,6 +11863,47 @@ Renderer.character = class {
 		});
 	}
 
+	/**
+	 * Re-render a character sheet in place (after an inline edit or a remote update) without jumping:
+	 * keeps the window and every scrolling ancestor where it was, holds the height while swapping
+	 * content, and keeps collapsed sections collapsed.
+	 * @param container element (or jQuery) whose content is replaced
+	 * @param fnRender () => void — replaces the content
+	 */
+	static replaceContentPreservingScroll (container, fnRender) {
+		const el = container?.jquery ? container[0] : container;
+		if (!el) return fnRender();
+		const scrollers = [];
+		for (let p = el.parentElement; p && p !== document.documentElement; p = p.parentElement) {
+			if (p.scrollTop > 0) scrollers.push([p, p.scrollTop]);
+		}
+		const winX = window.scrollX;
+		const winY = window.scrollY;
+		const toggleSel = Renderer.events?._HEADER_TOGGLE_CLICK_SELECTORS || [];
+		const headingKey = (btn) => btn.closest(".ve-rd__h")?.textContent.replace(/\[[+\u2212]\]/g, "").trim() || null;
+		const collapsed = toggleSel.flatMap(sel => [...el.querySelectorAll(sel)].filter(b => b.innerHTML.includes("+")).map(b => ({sel, key: headingKey(b)}))).filter(c => c.key);
+
+		const prevMinHeight = el.style.minHeight;
+		el.style.minHeight = `${el.offsetHeight}px`;
+		try {
+			fnRender();
+		} finally {
+			for (const {sel, key} of collapsed) {
+				const btn = [...el.querySelectorAll(sel)].find(b => headingKey(b) === key && !b.innerHTML.includes("+"));
+				if (btn) Renderer.events._handleClick_headerToggleButton_doToggleEle(btn, {selector: sel, force: false});
+			}
+			const restore = () => {
+				scrollers.forEach(([p, top]) => { p.scrollTop = top; });
+				if (window.scrollY !== winY) window.scrollTo(winX, winY);
+			};
+			restore();
+			requestAnimationFrame(() => {
+				el.style.minHeight = prevMinHeight;
+				restore();
+			});
+		}
+	}
+
 	/** Common limited-use features, offered as one-click presets in the Add Tracker dialog. */
 	static _TRACKER_PRESETS = [
 		{name: "Rage", max: 2, recharge: "long", classes: ["Barbarian"]},

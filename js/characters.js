@@ -525,11 +525,16 @@ class CharactersPage extends ListPageMultiSource {
 
 		// We have a full character - render it (compact renderer already returns full table rows)
 		const fn = Renderer.hover.getFnRenderCompact(UrlUtil.PG_CHARACTERS);
-		this._pgContent.empty().html(fn(ent));
-
-		// Bind listeners for interactive elements
 		const fnBind = Renderer.hover.getFnBindListenersCompact(UrlUtil.PG_CHARACTERS);
-		if (fnBind) fnBind(ent, this._pgContent);
+		const render = () => {
+			this._pgContent.empty().html(fn(ent));
+			if (fnBind) fnBind(ent, this._pgContent);
+		};
+		// Same character re-rendered (inline edit, remote update): update in place without scrolling
+		const curId = (c) => c && (c.id || CharacterManager._generateCompositeId(c.name, c.source));
+		if (this._renderedCharacterId && this._renderedCharacterId === curId(ent)) Renderer.character.replaceContentPreservingScroll(this._pgContent, render);
+		else render();
+		this._renderedCharacterId = curId(ent);
 
 		// Show Edit button and store current character
 		this._currentCharacter = ent;

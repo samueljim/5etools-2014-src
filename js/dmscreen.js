@@ -267,24 +267,35 @@ class Board {
 		}
 	}
 
+	/**
+	 * Refresh character panels after a change. Only panels whose character actually changed are updated,
+	 * in place, keeping their scroll position (remote updates are just content updates).
+	 */
 	refreshCharacterPanels () {
-		// Find all panels that display character stats
-		Object.values(this.panels).forEach(panel => {
-			if (panel.type === PANEL_TYP_STATS && panel.contentMeta && panel.contentMeta.p === UrlUtil.PG_CHARACTERS) {
-				// Re-populate the panel with updated character data
-				const {p: page, s: source, u: hash} = panel.contentMeta;
-				const currentTitle = panel.getTabTitle(panel.tabIndex);
-				panel.doPopulate_Stats(page, source, hash, false, currentTitle);
-			}
-		});
+		const panels = [...Object.values(this.panels), ...this.exiledPanels]
+			.filter(panel => panel.type === PANEL_TYP_STATS && panel.contentMeta && panel.contentMeta.p === UrlUtil.PG_CHARACTERS);
+		panels.forEach(panel => this._pRefreshCharacterPanel(panel).catch(e => console.warn("DM screen: character refresh failed", e)));
+	}
 
-		// Also refresh any exiled character panels (skip saved error stubs)
-		this.exiledPanels.forEach(panel => {
-			if (panel.type === PANEL_TYP_STATS && panel.contentMeta && panel.contentMeta.p === UrlUtil.PG_CHARACTERS) {
-				const {p: page, s: source, u: hash} = panel.contentMeta;
-				const currentTitle = panel.getTabTitle(panel.tabIndex);
-				panel.doPopulate_Stats(page, source, hash, false, currentTitle);
-			}
+	async _pRefreshCharacterPanel (panel) {
+		const {p: page, s: source, u: hash} = panel.contentMeta;
+		const id = decodeURIComponent(hash);
+		const character = CharacterManager.getCharacterById(id);
+		// The active tab's own content (a panel can hold several tabs)
+		const tabContent = panel.tabDatas?.[panel.tabIndex]?.eleContent;
+		const table = (tabContent?.querySelector ? tabContent : panel.pnl)?.querySelector?.(".character-sheet-stats");
+		if (!character || !table) {
+			// Not rendered yet (or not in memory): fall back to a normal populate
+			const currentTitle = panel.getTabTitle(panel.tabIndex);
+			return panel.doPopulate_Stats(page, source, hash, false, currentTitle);
+		}
+		const fingerprint = JSON.stringify(character);
+		if (panel._characterFingerprint === fingerprint) return; // nothing changed for this character
+		panel._characterFingerprint = fingerprint;
+		Renderer.character.replaceContentPreservingScroll(table, () => {
+			table.innerHTML = Renderer.hover.getFnRenderCompact(page)(character);
+			const fnBind = Renderer.hover.getFnBindListenersCompact(page);
+			if (fnBind) fnBind(character, table);
 		});
 	}
 
