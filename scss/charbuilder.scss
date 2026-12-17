@@ -1566,3 +1566,39 @@
 .cb__cards:has(.cb__card--multi) {
 	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
 }
+
+// History & backups
+.cb__history { max-height: none; }
+.cb__history-list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	max-width: 980px;
+}
+.cb__history-item {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 14px;
+	border: 1px solid var(--cb-border);
+	border-radius: var(--cb-radius);
+	background: var(--cb-panel);
+	box-shadow: var(--cb-shadow);
+}
+.cb__history-info { min-width: 0; }
+.cb__history-when { font-weight: 700; }
+.cb__history-diff {
+	margin: 8px 0 0;
+	padding-left: 18px;
+	font-size: 0.88rem;
+}
+.cb__history-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	flex-shrink: 0;
+}
+@media (max-width: 720px) {
+	.cb__history-item { flex-direction: column; }
+}

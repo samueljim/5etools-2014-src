@@ -58,8 +58,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 
 	_headerExtras () {
 		if (!this._onSwitchMode) return null;
-		const tabs = [["levelup", "⬆ Level up"], ["spells", "\ud83d\udd2e Spells"], ["details", "\ud83d\udcdd Sheet"], ["json", "{ } Advanced: JSON"]];
-		return h("div", {class: "cb__modes", role: "tablist"}, tabs
+		return h("div", {class: "cb__modes", role: "tablist"}, CharacterLevelUpApp.MODE_TABS
 			.filter(([m]) => m !== "levelup" || totalLevel(this._character) < 20)
 			.map(([m, label]) => h("button", {
 				class: `cb__mode ${this._mode === m ? "cb__mode--on" : ""}`,
@@ -68,6 +67,9 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				onClick: () => { if (m !== this._mode) this._onSwitchMode(m); },
 			}, label)));
 	}
+
+	/** Editor mode tabs, shared with the Advanced/History screens in charactereditor.js. */
+	static MODE_TABS = [["levelup", "⬆ Level up"], ["spells", "\ud83d\udd2e Spells"], ["details", "\ud83d\udcdd Sheet"], ["history", "\ud83d\udd58 History"], ["json", "{ } Advanced: JSON"]];
 
 	get _isNameEditable () { return false; }
 

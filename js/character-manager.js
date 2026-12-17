@@ -3904,6 +3904,50 @@ class CharacterManager {
 		this._notifyOfflineSaveOnce();
 	}
 
+	/* -------------------------------------------- history / backups */
+
+	/** GET a history endpoint as the logged-in owner. Throws with a readable message on failure. */
+	static async _pHistoryApi (path) {
+		const sessionToken = localStorage.getItem("sessionToken");
+		if (!sessionToken) throw new Error("Log in to see your character history.");
+		if (this.isOffline()) throw new Error("History needs an internet connection.");
+		const response = await fetch(`${API_BASE_URL}/characters/${path}`, {
+			headers: {"X-Session-Token": sessionToken},
+			signal: this._getTimeoutSignal(this._SAVE_TIMEOUT_MS),
+		});
+		this._markReachable();
+		const json = await response.json().catch(() => ({}));
+		if (!response.ok) throw new Error(json.error || `Request failed (${response.status})`);
+		return json;
+	}
+
+	/** Saved versions of a character, newest first (no data blobs). */
+	static async pGetCharacterHistory (characterId) {
+		return (await this._pHistoryApi(`history?id=${encodeURIComponent(characterId)}`)).versions || [];
+	}
+
+	/** Full character data for one saved version. */
+	static async pGetCharacterVersion (versionId) {
+		return this._pHistoryApi(`version?versionId=${encodeURIComponent(versionId)}`);
+	}
+
+	/** Your deleted characters that can still be restored. */
+	static async pListDeletedCharacters () {
+		return (await this._pHistoryApi("deleted")).characters || [];
+	}
+
+	/**
+	 * Restore a saved version. The server snapshots the current version first, so a restore can itself be undone.
+	 * @param versionData character JSON from pGetCharacterVersion
+	 * @param characterId the character's server id
+	 */
+	static async pRestoreCharacterVersion (versionData, characterId) {
+		const current = this.getCharacterById(characterId);
+		const data = {...MiscUtil.copyFast(versionData), id: characterId};
+		if (current?._serverUpdatedAt) data._serverUpdatedAt = current._serverUpdatedAt;
+		return this.pSaveCharacterWithStatus(data, !!current);
+	}
+
 	/**
 	 * Delete a character from server and purge all local caches.
 	 * @param {string} characterId - Preferred character ID

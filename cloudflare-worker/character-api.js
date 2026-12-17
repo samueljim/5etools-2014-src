@@ -109,6 +109,33 @@ async function getAuthenticatedUser(request, db) {
     return await getUserFromSession(sessionToken, db);
 }
 
+const VERSIONS_KEPT = 50;
+
+/**
+ * Snapshot a stored character row into character_versions (history / backups) and trim old versions.
+ * Never throws: history must not block saves or deletes.
+ */
+async function snapshotVersion(env, row, userId, reason) {
+	try {
+		if (!row?.character_data) return;
+		let meta = {};
+		try { meta = _extractCharacterMetadata(JSON.parse(row.character_data)); } catch (e) { /* keep empty */ }
+		await env.DB.batch([
+			env.DB.prepare(`
+				INSERT INTO character_versions
+				(character_id, user_id, character_name, character_level, character_class, character_data, reason, version_updated_at, created_at)
+				VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+			`).bind(row.character_id, userId, row.character_name || meta.name || row.character_id, meta.level ?? null, meta.primaryClass ?? null, row.character_data, reason, row.updated_at ?? null, new Date().toISOString()),
+			env.DB.prepare(`
+				DELETE FROM character_versions
+				WHERE character_id = ? AND id NOT IN (SELECT id FROM character_versions WHERE character_id = ? ORDER BY id DESC LIMIT ?)
+			`).bind(row.character_id, row.character_id, VERSIONS_KEPT),
+		]);
+	} catch (e) {
+		console.error("[CHAR_API] Failed to snapshot version:", e?.message);
+	}
+}
+
 /**
  * Save or update a character
  * POST /api/characters/save
@@ -158,7 +185,7 @@ export async function handleCharacterSave(request, env) {
 		// Load existing row by ID (IDs are globally unique), then enforce ownership.
 		// Without the ownership check here, a user could INSERT-collide or overwrite another user's row.
 		const existingCharacter = await env.DB
-			.prepare("SELECT character_id, created_at, updated_at, user_id, source_name, character_data FROM characters WHERE character_id = ?")
+			.prepare("SELECT character_id, character_name, created_at, updated_at, user_id, source_name, character_data FROM characters WHERE character_id = ?")
 			.bind(finalCharacterId)
 			.first();
 		if (existingCharacter && String(existingCharacter.user_id) !== String(user.id)) {
@@ -249,6 +276,11 @@ export async function handleCharacterSave(request, env) {
 					characterData: currentData,
 				}, 409);
 			}
+			// History: keep the version we just replaced (skipped when nothing changed)
+			if (existingCharacter.character_data !== JSON.stringify(normalizedCharacterData)) {
+				await snapshotVersion(env, existingCharacter, user.id, "update");
+			}
+
 			// The production schema has an AFTER UPDATE trigger that rewrites updated_at to
 			// CURRENT_TIMESTAMP, so read back what was actually stored. Clients send this back
 			// as baseUpdatedAt; returning nowIso instead made every following save a 409.
@@ -507,7 +539,7 @@ export async function handleCharacterDelete(request, env) {
 
         // Check if character exists and verify user ownership
         const character = await env.DB
-            .prepare("SELECT character_id, character_name, user_id, source_name FROM characters WHERE character_id = ?")
+            .prepare("SELECT character_id, character_name, user_id, source_name, character_data, updated_at FROM characters WHERE character_id = ?")
             .bind(id)
             .first();
 
@@ -528,6 +560,9 @@ export async function handleCharacterDelete(request, env) {
                 error: "Access denied: You can only delete your own characters."
             }, 403);
         }
+
+        // Keep the final version so the character can be restored later
+        if (!isPlaceholderStub) await snapshotVersion(env, character, user.id, "delete");
 
         // Delete the character (owner match by user_id, or placeholder stub by source_name)
         if (isOwnerById) {
@@ -726,6 +761,96 @@ function _normalizeCharacterData(characterData) {
 /**
  * Route character API requests based on path
  */
+/**
+ * Version history for one of your characters (newest first), without the data blobs
+ * GET /api/characters/history?id=character-id
+ */
+export async function handleCharacterHistory(request, env) {
+	if (request.method === "OPTIONS") return handleOptions();
+	if (request.method !== "GET") return jsonResponse({ error: "Method not allowed" }, 405);
+	try {
+		const user = await getAuthenticatedUser(request, env.DB);
+		if (!user) return jsonResponse({ error: "Authentication required." }, 401);
+		const id = new URL(request.url).searchParams.get("id");
+		if (!id) return jsonResponse({ error: "Character ID is required" }, 400);
+		const { results } = await env.DB
+			.prepare(`
+				SELECT id, character_name, character_level, character_class, reason, version_updated_at, created_at, LENGTH(character_data) AS size
+				FROM character_versions
+				WHERE character_id = ? AND CAST(user_id AS TEXT) = ?
+				ORDER BY id DESC
+				LIMIT ?
+			`)
+			.bind(id, String(user.id), VERSIONS_KEPT)
+			.all();
+		return jsonResponse({ success: true, characterId: id, versions: results || [] });
+	} catch (error) {
+		console.error("History error:", error);
+		return jsonResponse({ error: "Failed to load history", details: error.message }, 500);
+	}
+}
+
+/**
+ * Full data for one saved version (owner only)
+ * GET /api/characters/version?versionId=123
+ */
+export async function handleCharacterVersion(request, env) {
+	if (request.method === "OPTIONS") return handleOptions();
+	if (request.method !== "GET") return jsonResponse({ error: "Method not allowed" }, 405);
+	try {
+		const user = await getAuthenticatedUser(request, env.DB);
+		if (!user) return jsonResponse({ error: "Authentication required." }, 401);
+		const versionId = Number(new URL(request.url).searchParams.get("versionId"));
+		if (!Number.isInteger(versionId) || versionId <= 0) return jsonResponse({ error: "versionId is required" }, 400);
+		const row = await env.DB
+			.prepare("SELECT id, character_id, character_data, reason, version_updated_at, created_at FROM character_versions WHERE id = ? AND CAST(user_id AS TEXT) = ?")
+			.bind(versionId, String(user.id))
+			.first();
+		if (!row) return jsonResponse({ error: "Version not found" }, 404);
+		return jsonResponse({
+			success: true,
+			versionId: row.id,
+			characterId: row.character_id,
+			reason: row.reason,
+			versionUpdatedAt: row.version_updated_at,
+			createdAt: row.created_at,
+			characterData: JSON.parse(row.character_data),
+		});
+	} catch (error) {
+		console.error("Version error:", error);
+		return jsonResponse({ error: "Failed to load version", details: error.message }, 500);
+	}
+}
+
+/**
+ * Your deleted characters that can be restored (latest deletion snapshot per character)
+ * GET /api/characters/deleted
+ */
+export async function handleCharacterDeleted(request, env) {
+	if (request.method === "OPTIONS") return handleOptions();
+	if (request.method !== "GET") return jsonResponse({ error: "Method not allowed" }, 405);
+	try {
+		const user = await getAuthenticatedUser(request, env.DB);
+		if (!user) return jsonResponse({ error: "Authentication required." }, 401);
+		const { results } = await env.DB
+			.prepare(`
+				SELECT v.id, v.character_id, v.character_name, v.character_level, v.character_class, v.created_at AS deleted_at
+				FROM character_versions v
+				WHERE CAST(v.user_id AS TEXT) = ? AND v.reason = 'delete'
+				  AND v.id = (SELECT MAX(id) FROM character_versions WHERE character_id = v.character_id AND reason = 'delete')
+				  AND NOT EXISTS (SELECT 1 FROM characters c WHERE c.character_id = v.character_id)
+				ORDER BY v.id DESC
+				LIMIT 100
+			`)
+			.bind(String(user.id))
+			.all();
+		return jsonResponse({ success: true, characters: results || [] });
+	} catch (error) {
+		console.error("Deleted list error:", error);
+		return jsonResponse({ error: "Failed to load deleted characters", details: error.message }, 500);
+	}
+}
+
 export async function handleCharacterAPI(request, env) {
 	const url = new URL(request.url);
 	const path = url.pathname;
@@ -738,10 +863,16 @@ export async function handleCharacterAPI(request, env) {
 		return handleCharacterList(request, env);
 	} else if (path.endsWith("/delete")) {
 		return handleCharacterDelete(request, env);
+	} else if (path.endsWith("/history")) {
+		return handleCharacterHistory(request, env);
+	} else if (path.endsWith("/version")) {
+		return handleCharacterVersion(request, env);
+	} else if (path.endsWith("/deleted")) {
+		return handleCharacterDeleted(request, env);
 	} else {
 		return jsonResponse({
 			error: "Not found",
-			availableEndpoints: ["/save", "/get", "/list", "/delete"]
+			availableEndpoints: ["/save", "/get", "/list", "/delete", "/history", "/version", "/deleted"]
 		}, 404);
 	}
 }

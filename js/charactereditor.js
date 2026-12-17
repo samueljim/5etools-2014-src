@@ -101,7 +101,9 @@ class CharacterEditorPage {
 			const level = urlParams.get("level");
 			const source = urlParams.get("source");
 
-			if (level === "0" && source) {
+			if (urlParams.get("deleted") === "1") {
+				await this._pRenderDeletedCharacters();
+			} else if (level === "0" && source) {
 				// New guided character builder; fall back to the legacy wizard if it can't load
 				if (!(await this._pMountCharacterBuilder(source))) await this.createLevel0Character(source);
 			} else {
@@ -1780,6 +1782,7 @@ class CharacterEditorPage {
 		window.scrollTo(0, 0);
 
 		if (mode === "json") return await this._pRenderAdvancedJson(root, character, sheetUrl), true;
+		if (mode === "history") return await this._pRenderHistory(root, character, sheetUrl), true;
 		if (mode === "home" || (mode === "levelup" && !character.class?.length)) return this._renderEditorHome(root, character, sheetUrl), true;
 
 		const app = new globalThis.CharacterLevelUpApp({
@@ -1810,30 +1813,30 @@ class CharacterEditorPage {
 		localStorage.setItem("editingCharacter", JSON.stringify(updated));
 		this._safeSetAceValue(JSON.stringify(updated, null, 2));
 		const lvl = (updated.class || []).reduce((s, c) => s + (c.level || 0), 0);
-		const msg = mode === "levelup" ? `${updated.name} is now level ${lvl}!` : "Changes saved.";
+		const msg = `${mode === "levelup" ? `${updated.name} is now level ${lvl}!` : "Changes saved."} Made a mistake? Undo it from History.`;
 		JqueryUtil.doToast({type: res.status === "saved" ? "success" : "warning", content: res.status === "saved" ? msg : res.message});
 		setTimeout(() => { window.location.href = sheetUrl(); }, 700);
 		return {ok: true};
 	}
 
-	/** Advanced: raw JSON editor, styled like the other guided editor screens (same header, tabs and footer). */
-	async _pRenderAdvancedJson (root, character, sheetUrl) {
+	/** Shared header (title, mode tabs, cancel) + body for guided editor screens built here (Advanced, History). */
+	_buildGuidedChrome (root, character, {mode, title, sheetUrl}) {
 		const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 		const lvl = (character.class || []).reduce((s, c) => s + (c.level || 0), 0);
 		root.classList.add("cb", "cb--single", "cb--json");
 		root.innerHTML = "";
-
 		const header = el("div", "cb__header");
-		header.appendChild(el("div", "cb__title", `Advanced \u2014 ${character.name}`));
+		header.appendChild(el("div", "cb__title", title));
 		const tabs = el("div", "cb__modes");
 		tabs.setAttribute("role", "tablist");
-		[["levelup", "\u2B06 Level up"], ["spells", "\ud83d\udd2e Spells"], ["details", "\ud83d\udcdd Sheet"], ["json", "{ } Advanced: JSON"]]
+		globalThis.CharacterLevelUpApp.MODE_TABS
 			.filter(([m]) => m !== "levelup" || lvl < 20)
+			.filter(([m]) => m !== "spells" || character.spells)
 			.forEach(([m, label]) => {
-				const b = el("button", `cb__mode ${m === "json" ? "cb__mode--on" : ""}`, label);
+				const b = el("button", `cb__mode ${m === mode ? "cb__mode--on" : ""}`, label);
 				b.setAttribute("role", "tab");
-				b.setAttribute("aria-selected", m === "json" ? "true" : "false");
-				b.addEventListener("click", () => { if (m !== "json") this._pOpenCharacterEditor(m); });
+				b.setAttribute("aria-selected", m === mode ? "true" : "false");
+				b.addEventListener("click", () => { if (m !== mode) this._pOpenCharacterEditor(m); });
 				tabs.appendChild(b);
 			});
 		header.appendChild(tabs);
@@ -1841,7 +1844,211 @@ class CharacterEditorPage {
 		btnCancel.style.marginLeft = "auto";
 		btnCancel.addEventListener("click", () => { window.location.href = sheetUrl(); });
 		header.appendChild(btnCancel);
+		const body = el("div", "cb__body cb__body--json");
+		root.append(header, body);
+		return {el, main: body};
+	}
 
+	static _downloadJson (obj, filename) {
+		const blob = new Blob([JSON.stringify(obj, null, 2)], {type: "application/json"});
+		const a = document.createElement("a");
+		a.href = URL.createObjectURL(blob);
+		a.download = filename.replace(/[^\w.-]+/g, "_");
+		document.body.appendChild(a);
+		a.click();
+		setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+	}
+
+	/** Human summary of what differs between two versions of a character. */
+	static _summarizeCharacterDiff (from, to) {
+		const out = [];
+		const lvl = (c) => (c?.class || []).reduce((s, x) => s + (Number(x.level) || 0), 0);
+		const cls = (c) => (c?.class || []).map(x => `${x.name} ${x.level}${x.subclass?.name ? ` (${x.subclass.shortName || x.subclass.name})` : ""}`).join(" / ");
+		const spells = (c) => Object.values(c?.spells?.levels || {}).flatMap(l => l.spells || []).map(String);
+		const items = (c) => (c?.equipment || []).map(e => `${Renderer.stripTags(String(e.name || ""))}${e.quantity > 1 ? ` \u00d7${e.quantity}` : ""}`);
+		const cmp = (label, a, b) => { if (String(a ?? "") !== String(b ?? "")) out.push(`${label}: ${a ?? "\u2014"} \u2192 ${b ?? "\u2014"}`); };
+		const setDiff = (label, a, b) => {
+			const A = new Set(a); const B = new Set(b);
+			const add = [...B].filter(x => !A.has(x)).map(x => String(x).split("|")[0]);
+			const rem = [...A].filter(x => !B.has(x)).map(x => String(x).split("|")[0]);
+			if (add.length || rem.length) out.push(`${label}: ${[add.length ? `+ ${add.join(", ")}` : "", rem.length ? `\u2212 ${rem.join(", ")}` : ""].filter(Boolean).join("; ")}`);
+		};
+		cmp("Level", lvl(from), lvl(to));
+		if (cls(from) !== cls(to)) out.push(`Class: ${cls(from) || "\u2014"} \u2192 ${cls(to) || "\u2014"}`);
+		cmp("Max HP", from?.hp?.max, to?.hp?.max);
+		cmp("AC", from?.ac?.[0]?.ac ?? from?.ac?.[0], to?.ac?.[0]?.ac ?? to?.ac?.[0]);
+		["str", "dex", "con", "int", "wis", "cha"].forEach(ab => cmp(ab.toUpperCase(), from?.[ab], to?.[ab]));
+		setDiff("Spells", spells(from), spells(to));
+		setDiff("Feats", (from?.feats || []).map(f => f.name), (to?.feats || []).map(f => f.name));
+		setDiff("Equipment", items(from), items(to));
+		setDiff("Skills", from?.skillProficiencies || [], to?.skillProficiencies || []);
+		if (JSON.stringify(from?.alignment) !== JSON.stringify(to?.alignment)) out.push("Alignment changed");
+		if (JSON.stringify(from?.entries) !== JSON.stringify(to?.entries)) out.push("Features or story text changed");
+		if (JSON.stringify(from?.currency) !== JSON.stringify(to?.currency)) out.push("Money changed");
+		if (!out.length) {
+			const keys = [...new Set([...Object.keys(from || {}), ...Object.keys(to || {})])].filter(k => !k.startsWith("_") && JSON.stringify(from?.[k]) !== JSON.stringify(to?.[k]));
+			if (keys.length) out.push(`Changed: ${keys.slice(0, 8).join(", ")}`);
+		}
+		return out;
+	}
+
+	static _fmtWhen (iso) {
+		const d = new Date(iso);
+		if (isNaN(d)) return String(iso || "");
+		const mins = Math.round((Date.now() - d) / 60000);
+		const rel = mins < 1 ? "just now" : mins < 60 ? `${mins} min ago` : mins < 1440 ? `${Math.round(mins / 60)} h ago` : `${Math.round(mins / 1440)} d ago`;
+		return `${d.toLocaleString(undefined, {dateStyle: "medium", timeStyle: "short"})} (${rel})`;
+	}
+
+	/** History & backups: every save keeps the previous version on the server. */
+	async _pRenderHistory (root, character, sheetUrl) {
+		const {el, main: body} = this._buildGuidedChrome(root, character, {mode: "history", title: `History \u2014 ${character.name}`, sheetUrl});
+		const main = el("main", "cb__main cb__history");
+		body.appendChild(main);
+		const head = el("div", "cb__step-head");
+		head.appendChild(el("h2", "cb__step-title", "History & backups"));
+		const btnDownload = el("button", "ve-btn ve-btn-default ve-btn-sm", "\u2B07 Download current version");
+		btnDownload.addEventListener("click", () => CharacterEditorPage._downloadJson(character, `${character.name}.json`));
+		head.appendChild(btnDownload);
+		main.appendChild(head);
+		main.appendChild(el("p", "cb__lead", "Every time you save, the version you replaced is kept (the last 50). Restoring a version saves it as your character \u2014 the version it replaces is kept too, so you can always undo."));
+		const list = el("div", "cb__history-list");
+		list.appendChild(el("div", "cb__muted", "Loading history\u2026"));
+		main.appendChild(list);
+
+		const id = character.id || CharacterManager._generateCompositeId(character.name, character.source);
+		let versions;
+		try {
+			versions = await CharacterManager.pGetCharacterHistory(id);
+		} catch (e) {
+			list.replaceChildren(el("div", "cb__notice cb__notice--warn", e.message));
+			return;
+		}
+		if (!versions.length) {
+			list.replaceChildren(el("div", "cb__empty", "No earlier versions yet. They'll appear here after your next save."));
+			return;
+		}
+		const canEdit = CharacterManager.canEditCharacter(character);
+		list.replaceChildren(...versions.map((v, ix) => {
+			const row = el("div", "cb__history-item");
+			const info = el("div", "cb__history-info");
+			info.appendChild(el("div", "cb__history-when", CharacterEditorPage._fmtWhen(v.version_updated_at || v.created_at)));
+			info.appendChild(el("div", "cb__muted", `${v.reason === "delete" ? "Before it was deleted" : ix === 0 ? "Before your latest save" : "Earlier save"} \u2022 Level ${v.character_level ?? "?"} ${v.character_class || ""}`));
+			const diff = el("ul", "cb__history-diff ve-hidden");
+			info.appendChild(diff);
+			const actions = el("div", "cb__history-actions");
+			let data = null;
+			const pLoad = async () => (data ||= (await CharacterManager.pGetCharacterVersion(v.id)).characterData);
+			const btnCompare = el("button", "ve-btn ve-btn-default ve-btn-sm", "What's different?");
+			btnCompare.addEventListener("click", async () => {
+				if (!diff.classList.contains("ve-hidden")) { diff.classList.add("ve-hidden"); btnCompare.textContent = "What's different?"; return; }
+				btnCompare.disabled = true;
+				try {
+					const changes = CharacterEditorPage._summarizeCharacterDiff(character, await pLoad());
+					diff.replaceChildren(...(changes.length ? changes : ["Identical to your current version."]).map(c => el("li", "", c)));
+					diff.classList.remove("ve-hidden");
+					btnCompare.textContent = "Hide differences";
+				} catch (e) { JqueryUtil.doToast({type: "danger", content: e.message}); }
+				btnCompare.disabled = false;
+			});
+			const btnGet = el("button", "ve-btn ve-btn-default ve-btn-sm", "\u2B07 Download");
+			btnGet.addEventListener("click", async () => {
+				try { CharacterEditorPage._downloadJson(await pLoad(), `${character.name} ${v.version_updated_at || v.created_at}.json`); } catch (e) { JqueryUtil.doToast({type: "danger", content: e.message}); }
+			});
+			const btnRestore = el("button", "ve-btn ve-btn-primary ve-btn-sm", "\u21BA Restore");
+			btnRestore.disabled = !canEdit;
+			btnRestore.addEventListener("click", async () => {
+				if (!confirm(`Restore ${character.name} to the version from ${CharacterEditorPage._fmtWhen(v.version_updated_at || v.created_at)}? Your current version will be kept in History.`)) return;
+				btnRestore.disabled = true;
+				btnRestore.textContent = "Restoring\u2026";
+				try {
+					const res = await CharacterManager.pRestoreCharacterVersion(await pLoad(), id);
+					if (res.status !== "saved" && res.status !== "queued") throw new Error(res.message || "Couldn't restore this version.");
+					const restored = {...data, id};
+					updateCurrentCharacterData(restored);
+					localStorage.setItem("editingCharacter", JSON.stringify(restored));
+					this._safeSetAceValue(JSON.stringify(restored, null, 2));
+					JqueryUtil.doToast({type: res.status === "saved" ? "success" : "warning", content: res.status === "saved" ? "Version restored." : res.message});
+					setTimeout(() => { window.location.href = sheetUrl(); }, 700);
+				} catch (e) {
+					JqueryUtil.doToast({type: "danger", content: e.message});
+					btnRestore.disabled = false;
+					btnRestore.textContent = "\u21BA Restore";
+				}
+			});
+			actions.append(btnCompare, btnGet, btnRestore);
+			row.append(info, actions);
+			return row;
+		}));
+	}
+
+	/** Recently deleted characters (charactereditor.html?deleted=1). */
+	async _pRenderDeletedCharacters () {
+		const root = document.getElementById("cb-root");
+		document.querySelector(".view-col-wrapper")?.classList.add("ve-hidden");
+		document.getElementById("ce-toolbar")?.classList.add("ve-hidden");
+		root.classList.remove("ve-hidden");
+		root.classList.add("cb", "cb--single", "cb--json");
+		root.innerHTML = "";
+		const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+		const header = el("div", "cb__header");
+		header.appendChild(el("div", "cb__title", "Recently deleted characters"));
+		const back = el("a", "ve-btn ve-btn-default ve-btn-sm", "Back to characters");
+		back.href = "characters.html";
+		back.style.marginLeft = "auto";
+		header.appendChild(back);
+		const main = el("main", "cb__main cb__history");
+		main.appendChild(el("p", "cb__lead", "Deleted characters can be brought back here. Restoring puts the character back exactly as it was when it was deleted."));
+		const list = el("div", "cb__history-list");
+		list.appendChild(el("div", "cb__muted", "Loading\u2026"));
+		main.appendChild(list);
+		const body = el("div", "cb__body cb__body--json");
+		body.appendChild(main);
+		root.append(header, body);
+		let rows;
+		try {
+			rows = await CharacterManager.pListDeletedCharacters();
+		} catch (e) {
+			list.replaceChildren(el("div", "cb__notice cb__notice--warn", e.message));
+			return;
+		}
+		if (!rows.length) { list.replaceChildren(el("div", "cb__empty", "Nothing here \u2014 you haven't deleted any characters.")); return; }
+		list.replaceChildren(...rows.map(r => {
+			const row = el("div", "cb__history-item");
+			const info = el("div", "cb__history-info");
+			info.appendChild(el("div", "cb__history-when", r.character_name));
+			info.appendChild(el("div", "cb__muted", `Level ${r.character_level ?? "?"} ${r.character_class || ""} \u2022 deleted ${CharacterEditorPage._fmtWhen(r.deleted_at)}`));
+			const actions = el("div", "cb__history-actions");
+			const btnGet = el("button", "ve-btn ve-btn-default ve-btn-sm", "\u2B07 Download");
+			btnGet.addEventListener("click", async () => {
+				try { CharacterEditorPage._downloadJson((await CharacterManager.pGetCharacterVersion(r.id)).characterData, `${r.character_name}.json`); } catch (e) { JqueryUtil.doToast({type: "danger", content: e.message}); }
+			});
+			const btnRestore = el("button", "ve-btn ve-btn-primary ve-btn-sm", "\u21BA Restore");
+			btnRestore.addEventListener("click", async () => {
+				btnRestore.disabled = true;
+				btnRestore.textContent = "Restoring\u2026";
+				try {
+					const {characterData} = await CharacterManager.pGetCharacterVersion(r.id);
+					const res = await CharacterManager.pRestoreCharacterVersion(characterData, r.character_id);
+					if (res.status !== "saved" && res.status !== "queued") throw new Error(res.message || "Couldn't restore this character.");
+					JqueryUtil.doToast({type: "success", content: `${r.character_name} is back!`});
+					row.remove();
+					if (!list.children.length) list.appendChild(el("div", "cb__empty", "All restored."));
+				} catch (e) {
+					JqueryUtil.doToast({type: "danger", content: e.message});
+					btnRestore.disabled = false;
+					btnRestore.textContent = "\u21BA Restore";
+				}
+			});
+			actions.append(btnGet, btnRestore);
+			row.append(info, actions);
+			return row;
+		}));
+	}
+
+	/** Advanced: raw JSON editor, styled like the other guided editor screens (same header, tabs and footer). */
+	async _pRenderAdvancedJson (root, character, sheetUrl) {
+		const {el, main: body} = this._buildGuidedChrome(root, character, {mode: "json", title: `Advanced \u2014 ${character.name}`, sheetUrl});
 		const main = el("main", "cb__main cb__json-main");
 		const head = el("div", "cb__step-head");
 		head.appendChild(el("h2", "cb__step-title", "Character JSON"));
@@ -1876,8 +2083,8 @@ class CharacterEditorPage {
 		});
 		footer.append(btnBack, btnDelete, msg, btnSave);
 
-		root.append(header, el("div", "cb__body cb__body--json"), footer);
-		root.querySelector(".cb__body--json").appendChild(main);
+		body.appendChild(main);
+		root.appendChild(footer);
 
 		const original = JSON.stringify(character, null, 2);
 		const editor = await EditorUtil.pInitEditor("cb-json-editor", {mode: "ace/mode/json"});
@@ -1954,6 +2161,7 @@ class CharacterEditorPage {
 			card("⬆", lvl >= 20 ? "Max level" : `Level up to ${lvl + 1}`, "Hit points, new features, choices and spells — step by step.", () => this._pOpenCharacterEditor("levelup"), lvl >= 20 || !character.class?.length),
 			card("🔮", "Spells", isCaster ? "Change your cantrips and known or prepared spells." : "This character doesn't cast spells.", () => this._pOpenCharacterEditor("spells"), !isCaster),
 			card("📝", "Edit sheet", "HP, AC, ability scores, skills, proficiencies, defenses, equipment, money, trackers and story.", () => this._pOpenCharacterEditor("details")),
+			card("\ud83d\udd58", "History & backups", "See earlier versions, undo changes, or download a backup.", () => this._pOpenCharacterEditor("history")),
 			card("{ }", "Advanced: JSON", "Edit the raw character data. For power users.", () => this._pOpenCharacterEditor("json")),
 		);
 		main.appendChild(grid);

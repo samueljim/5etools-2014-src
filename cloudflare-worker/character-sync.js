@@ -52,7 +52,7 @@ export default {
 					websocket: "ws://" + request.headers.get("host") + "/?room=character-sync",
 				api: {
 					auth: ["/api/auth/passkey/{register,login,add,setup}/{options,verify}", "/api/auth/passkeys", "/api/auth/logout", "/api/auth/me"],
-					characters: ["/api/characters/save", "/api/characters/get", "/api/characters/list", "/api/characters/delete"]
+					characters: ["/api/characters/save", "/api/characters/get", "/api/characters/list", "/api/characters/delete", "/api/characters/history", "/api/characters/version", "/api/characters/deleted"]
 				}
 				},
 				status: "ready"
