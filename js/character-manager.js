@@ -1716,6 +1716,9 @@ class CharacterManager {
 
 			console.log(`CharacterManager: Loaded ${summaries.length} character summaries`);
 
+			// Keep a full copy of every character for offline use (DM screen embeds, viewing, editing)
+			this._pSyncAllForOffline(blobs, fullCharMap);
+
 			// Apply source filter if requested
 			if (sources) {
 				const sourceList = Array.isArray(sources) ? sources : [sources];
@@ -4609,10 +4612,41 @@ class CharacterManager {
 			console.warn("CharacterManager: Failed to restart realtime sync:", e);
 		}
 
-		// Reconcile drains the offline queue first, then pulls server changes
-		this.reconcileWithServer().catch(err => {
-			console.warn("CharacterManager: Online reconcile failed:", err);
-		});
+		// Reconcile drains the offline queue first, then pulls server changes (and refreshes the offline copies)
+		this.reconcileWithServer()
+			.catch(err => console.warn("CharacterManager: Online reconcile failed:", err))
+			.finally(() => this.loadCharacterSummaries(null, true).catch(() => {}));
+	}
+
+	/**
+	 * Download the full data of every listed character that's missing or out of date locally, so characters
+	 * can be viewed and embedded (e.g. in the DM screen) offline like the rest of the site's content.
+	 * Characters with unsynced local edits are left alone (the offline queue owns them).
+	 */
+	static async _pSyncAllForOffline (blobs, fullCharMap) {
+		if (this._offlineSyncRunning || this.isOffline() || !blobs?.length) return;
+		this._offlineSyncRunning = true;
+		let fetched = 0;
+		try {
+			for (const blob of blobs) {
+				if (this.isOffline()) break;
+				const local = fullCharMap.get(blob.id);
+				if (local?._isLocallyModified) continue;
+				const isStale = !local || this._isCharacterStub(local)
+					|| (blob.updated_at && local._serverUpdatedAt && String(local._serverUpdatedAt) !== String(blob.updated_at))
+					|| (blob.updated_at && !local._serverUpdatedAt);
+				if (!isStale) continue;
+				try {
+					await this.ensureFullCharacter(blob.id, {forceNetwork: !!local});
+					fetched++;
+				} catch (e) {
+					console.warn(`CharacterManager: Offline copy of ${blob.id} failed:`, e?.message);
+				}
+			}
+			if (fetched) console.log(`CharacterManager: Updated ${fetched} offline character cop${fetched === 1 ? "y" : "ies"}`);
+		} finally {
+			this._offlineSyncRunning = false;
+		}
 	}
 
 	static _scheduleProbe () {

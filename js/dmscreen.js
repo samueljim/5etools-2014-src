@@ -410,7 +410,7 @@ class Board {
 					this.addField("s");
 					this.setRef("id");
 				});
-				SearchUtil.removeStemmer(this.availContent.Character);
+				SearchUtil.initSearchIndex(this.availContent.Character);
 			}
 
 			// Add each character summary to the search indices
