@@ -105,7 +105,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		const det = this._getExistingDetails?.() || {};
 		return {
 			v: 1,
-			step: this._mode === "spells" ? "ed_cantrips" : this._mode === "details" ? "ed_details" : "lu_class",
+			step: this._mode === "spells" ? "ed_spells" : this._mode === "details" ? "ed_details" : "lu_class",
 			alignment: this._character?.alignment || null,
 			details: det,
 			name: this._character?.name,
@@ -836,11 +836,36 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 
 	/** Lower-cased names of spells that are always prepared/known (domain, oath, racial) — not managed by the player. */
 	_alwaysPreparedNames (ctx) {
-		const out = new Set();
-		if (!ctx) return out;
-		for (let l = 1; l <= ctx.level; l++) R().getFixedAdditionalSpells(ctx.subclass, l, this._getSubclassOption()).forEach(n => out.add(String(n).split("|")[0].toLowerCase()));
-		for (let l = 1; l <= totalLevel(this._character) + (this._mode === "levelup" ? 1 : 0); l++) R().getFixedAdditionalSpells(this.race, l).forEach(n => out.add(String(n).split("|")[0].toLowerCase()));
-		return out;
+		return new Set(this._getGrantedSpells(ctx).map(g => g.name));
+	}
+
+	/**
+	 * Spells the character simply has (don't count against limits): subclass (incl. the chosen option, e.g. Genie
+	 * Marid), species, background and feats. [{name (lower-case), ref, origin}]
+	 */
+	_getGrantedSpells (ctx) {
+		const out = new Map();
+		if (!ctx) return [];
+		const charLevel = totalLevel(this._character) + (this._mode === "levelup" ? 1 : 0);
+		const add = (refs, origin) => refs.forEach(ref => {
+			const name = String(ref).split("|")[0].toLowerCase();
+			if (!out.has(name)) out.set(name, {name, ref: String(ref), origin});
+		});
+		const opt = this._getSubclassOption();
+		for (let l = 1; l <= ctx.level; l++) add(R().getFixedAdditionalSpells(ctx.subclass, l, opt), `${ctx.subclass?.shortName || ctx.subclass?.name || "Subclass"}${opt ? ` (${opt})` : ""}`);
+		for (let l = 1; l <= charLevel; l++) {
+			add(R().getFixedAdditionalSpells(this.race, l), this.race?.name || "Species");
+			add(R().getFixedAdditionalSpells(this.background, l), this.background?.name || "Background");
+		}
+		for (const f of (this._character.feats || []).map(f => this._data.findFeat(`${f.name}|${f.source}`)).filter(Boolean)) {
+			for (let l = 1; l <= charLevel; l++) add(R().getFixedAdditionalSpells(f, l), f.name);
+		}
+		return [...out.values()];
+	}
+
+	/** Uids of spells the player added as extras (items, DM gifts…): kept on the sheet, outside class limits. */
+	_getExtraSheetUids () {
+		return new Set((this._character.spells?.extra || []).map(r => this._refToUid(r)));
 	}
 
 	/** The player-managed spells currently on the sheet: {cantrips: [uid], leveled: [uid]} */
@@ -849,11 +874,13 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		const cantrips = [];
 		const leveled = [];
 		const pool = this._managedPool?.cls === `${ctx?.cls?.name}|${ctx?.cls?.source}` ? this._managedPool.uids : null;
+		const extras = this._getExtraSheetUids();
 		for (const [lvl, v] of Object.entries(this._character.spells?.levels || {})) {
 			for (const ref of (v.spells || [])) {
 				if (always.has(String(ref).split("|")[0].toLowerCase())) continue;
 				const uid = this._refToUid(ref);
 				if (pool && !pool.has(uid)) continue; // not this class's spell: leave it alone
+				if (extras.has(uid)) continue; // an extra spell (outside the limits)
 				(Number(lvl) === 0 ? cantrips : leveled).push(uid);
 			}
 		}
@@ -885,7 +912,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			: leveled;
 		const sp = this._state.spellPicks;
 		if (this._mode === "spells") {
-			this._state.spellPicks = {...sp, cantrips, spells: prepared, spellbook: n.spellbook ? leveled : []};
+			this._state.spellPicks = {...sp, cantrips, spells: prepared, spellbook: n.spellbook ? leveled : [], extra: [...this._getExtraSheetUids()]};
 		} else {
 			this._state.preparedAll = prepared;
 		}
@@ -894,11 +921,11 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 
 	_renderAlwaysPrepared (main, ctx) {
 		if (this._spellPart === "cantrips") return;
-		const names = [...this._alwaysPreparedNames(ctx)];
-		if (!names.length) return;
-		main.appendChild(h("h3", {class: "cb__subhead"}, "Always prepared"));
-		main.appendChild(h("p", {class: "cb__muted"}, "Granted by your subclass or species — these don't count against your limits."));
-		main.appendChild(h("div", {class: "cb__chips"}, names.map(n => h("span", {class: "cb__chip cb__chip--fixed", html: renderTags(`{@spell ${n}}`)}))));
+		const granted = this._getGrantedSpells(ctx);
+		if (!granted.length) return;
+		main.appendChild(h("h3", {class: "cb__subhead"}, "Granted spells"));
+		main.appendChild(h("p", {class: "cb__muted"}, "You always have these from your subclass, species, background or feats. They don't count against your limits and are kept on your sheet."));
+		main.appendChild(h("div", {class: "cb__chips"}, granted.map(g => h("span", {class: "cb__chip cb__chip--fixed", title: `From ${g.origin}`}, h("span", {html: renderTags(`{@spell ${g.ref.split("|")[0]}|${g.ref.split("|")[1] || ""}|${g.ref.split("|")[0].toTitleCase()}}`)}), h("span", {class: "cb__muted"}, ` \u2022 ${g.origin}`)))));
 	}
 
 	_renderStep_ed_cantrips (main) { this._renderStep_ed_spells(main); }
@@ -937,7 +964,19 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				this._renderSpellGroup(main, n.mode === "known" ? "Spells known" : "Prepared spells", pool.filter(sp => sp.level > 0), n.spells, st.spellPicks.spells, (u) => upd("spells", u), "spells");
 			}
 			this._renderAlwaysPrepared(main, ctx);
+			this._renderExtraSpells(main, ctx);
 		});
+	}
+
+	/** Any spell from any list (magic items, DM gifts, other features) — no limit, not counted. Spells step only. */
+	async _renderExtraSpells (main, ctx) {
+		if (this._spellPart === "cantrips") return;
+		const holder = h("div");
+		main.appendChild(holder);
+		const granted = this._alwaysPreparedNames(ctx);
+		const all = (await this._data.pGetSpells()).filter(sp => !granted.has(sp.name.toLowerCase()));
+		holder.appendChild(h("p", {class: "cb__muted cb__extra-help"}, "Extra spells: anything else your character can cast \u2014 from a magic item, a DM's gift, another feature. Any spell, any level; they don't count against your limits."));
+		this._renderSpellGroup(holder, "Extra spells", all, 999, this._state.spellPicks.extra || [], (u) => this._set({spellPicks: {...this._state.spellPicks, extra: u}}), "extra");
 	}
 
 	/* -------------------------------------------- sheet editor (everything on the character sheet) */
@@ -1249,6 +1288,28 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		};
 	}
 
+	/** Sync extra spells (added/removed) and make sure every granted spell is on the sheet. */
+	async _pApplyExtraAndGrantedSpells (ch, ctx, extraUids) {
+		const spellsAll = await this._data.pGetSpells();
+		ch.spells ||= {levels: {}};
+		ch.spells.levels ||= {};
+		const refOf = (sp) => `${sp.name}|${sp.source}`;
+		const addSpell = (sp) => {
+			const lvl = (ch.spells.levels[String(sp.level)] ||= {spells: []});
+			lvl.spells ||= [];
+			if (!lvl.spells.some(r => this._refToUid(r) === uidOf(sp) || String(r).split("|")[0].toLowerCase() === sp.name.toLowerCase())) lvl.spells.push(refOf(sp));
+		};
+		const prev = this._getExtraSheetUids();
+		const next = new Set(extraUids);
+		const dropped = new Set([...prev].filter(u => !next.has(u)));
+		if (dropped.size) for (const lvl of Object.values(ch.spells.levels)) lvl.spells = (lvl.spells || []).filter(r => !dropped.has(this._refToUid(r)));
+		const extras = [...next].map(u => spellsAll.find(sp => uidOf(sp) === u)).filter(Boolean);
+		extras.forEach(addSpell);
+		if (extras.length) ch.spells.extra = extras.map(refOf);
+		else delete ch.spells.extra;
+		for (const sp of await this._pResolveSpellRefs(this._getGrantedSpells(ctx).map(g => g.ref))) addSpell(sp);
+	}
+
 	/** Replace the player-managed spells on the sheet with `uids` (keeping always-prepared spells). */
 	async _pApplyManagedSpells (ch, ctx, {cantrips, leveled, prepared}) {
 		const spellsAll = await this._data.pGetSpells();
@@ -1547,6 +1608,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		const sp = this._state.spellPicks;
 		if (n.spellbook) await this._pApplyManagedSpells(ch, ctx, {cantrips: sp.cantrips, leveled: sp.spellbook, prepared: (sp.spells || []).filter(u => (sp.spellbook || []).includes(u))});
 		else await this._pApplyManagedSpells(ch, ctx, {cantrips: sp.cantrips, leveled: sp.spells});
+		await this._pApplyExtraAndGrantedSpells(ch, ctx, sp.extra || []);
 		return ch;
 	}
 

@@ -1130,7 +1130,7 @@ export class CharacterBuilderApp {
 			const q = search.value.trim().toLowerCase();
 			grid.innerHTML = "";
 			const vis = items.filter(it => !q || it.name.toLowerCase().includes(q) || srcAbv(it.source).toLowerCase().includes(q));
-			if (counter) counter.textContent = `${selected.length} / ${max} chosen`;
+			if (counter) counter.textContent = max >= 999 ? `${selected.length} chosen` : `${selected.length} / ${max} chosen`;
 			if (chosen) {
 				chosen.innerHTML = "";
 				selected.forEach(uid => {
@@ -2041,7 +2041,7 @@ export class CharacterBuilderApp {
 		const excluded = new Set(Object.entries(sp).filter(([k]) => k !== groupKey && !(groupKey === "spells" && k === "spellbook") && !(groupKey === "spellbook" && k === "spells")).flatMap(([, v]) => v || []));
 		const sec = h("section", {class: "cb__feature-choice"});
 		main.appendChild(sec);
-		sec.appendChild(h("h3", {class: "cb__subhead"}, label, h("span", {class: "cb__count"}, ` ${(selected || []).length}/${count}`)));
+		sec.appendChild(h("h3", {class: "cb__subhead"}, label, h("span", {class: "cb__count"}, count >= 999 ? ` (${(selected || []).length})` : ` ${(selected || []).length}/${count}`)));
 		this._renderPicker(sec, {
 			items: spells,
 			max: count,
