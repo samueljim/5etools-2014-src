@@ -782,6 +782,7 @@ export class CharacterBuilderApp {
 		const cur = steps[ixStep];
 
 		const scrollY = this._elMain?.scrollTop || 0;
+		this._pickerIx = 0; // pickers are keyed by their order within the step (see _renderPicker)
 		this._root.innerHTML = "";
 
 		const header = h("div", {class: "cb__header"},
@@ -853,7 +854,24 @@ export class CharacterBuilderApp {
 			this._elMain.appendChild(h("div", {class: "cb__error"}, `Something went wrong rendering this step: ${e.message}`));
 		}
 		this._renderSummary();
-		this._elMain.scrollTop = scrollY;
+		this._restoreScroll(scrollY);
+	}
+
+	/** Keep the page where it was across a re-render, waiting briefly for async content to fill in. */
+	_restoreScroll (y) {
+		const main = this._elMain;
+		if (!main || !y) return;
+		let cancelled = false;
+		const cancel = () => { cancelled = true; };
+		main.addEventListener("wheel", cancel, {once: true, passive: true});
+		main.addEventListener("touchstart", cancel, {once: true, passive: true});
+		const t0 = Date.now();
+		const tick = () => {
+			if (cancelled || !main.isConnected) return;
+			main.scrollTop = y;
+			if (Math.abs(main.scrollTop - y) > 2 && Date.now() - t0 < 3000) requestAnimationFrame(tick);
+		};
+		tick();
 	}
 
 	_goto (stepId) {
@@ -978,6 +996,10 @@ export class CharacterBuilderApp {
 			: [...opts.items].sort((a, b) => Number(this._data.isCoreSource(b.source)) - Number(this._data.isCoreSource(a.source))));
 		const excluded = opts.excluded || new Set();
 		const selected = [...(opts.selected || [])];
+		// Per-picker memory (scroll position + card being viewed) that survives re-renders
+		const memoKey = opts.memoKey || `${this._state.step}:${this._pickerIx = (this._pickerIx || 0) + 1}`;
+		const memo = ((this._pickerMemo ||= {})[memoKey] ||= {scroll: null, view: null});
+		const isMulti = max > 1;
 		const wrap = h("div", {class: "cb__picker"});
 		const left = h("div", {class: "cb__picker-list"});
 		const right = h("div", {class: "cb__picker-detail"});
@@ -999,6 +1021,9 @@ export class CharacterBuilderApp {
 
 		const showDetail = (ent) => {
 			this._detailEnt = ent;
+			memo.view = ent ? uidOf(ent) : null;
+			grid.querySelectorAll(".cb__card--viewing").forEach(el => el.classList.remove("cb__card--viewing"));
+			if (ent) grid.querySelector(`[data-uid="${CSS.escape(uidOf(ent))}"]`)?.classList.add("cb__card--viewing");
 			right.innerHTML = "";
 			if (!ent) {
 				right.appendChild(h("div", {class: "cb__detail-empty"}, "Select a card to see the full rules."));
@@ -1034,26 +1059,35 @@ export class CharacterBuilderApp {
 				const meta = excluded.has(uid) && !selected.includes(uid) ? {...card(ent), disabledReason: "Already chosen elsewhere"} : card(ent);
 				const isSel = selected.includes(uid);
 				const isDisabled = !!meta.disabledReason && !isSel;
-				const el = h("button", {
-					class: `cb__card ${isSel ? "cb__card--selected" : ""} ${isDisabled ? "cb__card--disabled" : ""}`,
+				const toggleSelected = () => {
+					if (isDisabled) return;
+					if (max === 1) {
+						selected.splice(0, selected.length, uid);
+					} else if (isSel) {
+						selected.splice(selected.indexOf(uid), 1);
+					} else if (selected.length < max) {
+						selected.push(uid);
+					} else {
+						JqueryUtil.doToast({type: "warning", content: `You can choose ${max}. Remove one first.`});
+						return;
+					}
+					onChange([...selected]);
+				};
+				// Single choice: clicking a card picks it. Multiple choice: clicking a card only shows its
+				// details; the Add/Added button picks it (so you can read options without choosing them).
+				const onActivate = () => {
+					showDetail(ent);
+					if (!isMulti) toggleSelected();
+				};
+				const el = h("div", {
+					class: `cb__card ${isSel ? "cb__card--selected" : ""} ${isDisabled ? "cb__card--disabled" : ""} ${memo.view === uid ? "cb__card--viewing" : ""}`,
 					role: "option",
+					tabindex: "0",
+					dataset: {uid},
 					"aria-selected": isSel ? "true" : "false",
-					title: meta.disabledReason || "",
-					onClick: () => {
-						showDetail(ent);
-						if (isDisabled) return;
-						if (max === 1) {
-							selected.splice(0, selected.length, uid);
-						} else if (isSel) {
-							selected.splice(selected.indexOf(uid), 1);
-						} else if (selected.length < max) {
-							selected.push(uid);
-						} else {
-							JqueryUtil.doToast({type: "warning", content: `You can choose ${max}. Deselect one first.`});
-							return;
-						}
-						onChange([...selected]);
-					},
+					title: meta.disabledReason || (isMulti ? "Click to read; use Add to choose" : ""),
+					onClick: onActivate,
+					onKeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onActivate(); } },
 				},
 				h("div", {class: "cb__card-top"},
 					h("span", {class: "cb__card-title"}, meta.title || ent.name),
@@ -1062,16 +1096,34 @@ export class CharacterBuilderApp {
 				meta.subtitle ? h("div", {class: "cb__card-sub"}, meta.subtitle) : null,
 				meta.tags?.length ? h("div", {class: "cb__card-tags"}, meta.tags.filter(Boolean).map(t => h("span", {class: "cb__tag"}, t))) : null,
 				meta.disabledReason ? h("div", {class: "cb__card-warn"}, meta.disabledReason) : null,
-				isSel ? h("span", {class: "cb__card-check", "aria-hidden": "true"}, "✓") : null,
+				isMulti
+					? h("button", {
+						class: `cb__card-toggle ${isSel ? "cb__card-toggle--on" : ""}`,
+						type: "button",
+						disabled: isDisabled || (!isSel && selected.length >= max),
+						"aria-label": `${isSel ? "Remove" : "Add"} ${ent.name}`,
+						onClick: (e) => { e.stopPropagation(); showDetail(ent); toggleSelected(); },
+					}, isSel ? "✓ Added" : "+ Add")
+					: (isSel ? h("span", {class: "cb__card-check", "aria-hidden": "true"}, "✓") : null),
 				);
 				grid.appendChild(el);
 			}
 		};
 		search.addEventListener("input", draw);
+		grid.addEventListener("scroll", () => { memo.scroll = grid.scrollTop; });
 		draw();
-		// Bring the current selection into view
-		requestAnimationFrame(() => grid.querySelector(".cb__card--selected")?.scrollIntoView({block: "nearest"}));
-		const initial = items.find(it => selected.includes(uidOf(it))) || (this._detailEnt && items.includes(this._detailEnt) ? this._detailEnt : null);
+		requestAnimationFrame(() => {
+			if (memo.scroll != null) {
+				grid.scrollTop = memo.scroll; // keep your place after choosing something
+			} else {
+				// First time: bring the current selection into view within the list only (don't scroll the page)
+				const sel = grid.querySelector(".cb__card--selected");
+				if (sel) grid.scrollTop = Math.max(0, sel.offsetTop - grid.offsetTop - 8);
+			}
+		});
+		const initial = (memo.view && items.find(it => uidOf(it) === memo.view))
+			|| items.find(it => selected.includes(uidOf(it)))
+			|| (this._detailEnt && items.includes(this._detailEnt) ? this._detailEnt : null);
 		showDetail(initial);
 		return wrap;
 	}

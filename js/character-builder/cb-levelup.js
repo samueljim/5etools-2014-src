@@ -36,23 +36,28 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		this._mode = opts.mode || "levelup";
 		this._onSwitchMode = opts.onSwitchMode;
 		this._state = this._getInitialState();
+		if (this._mode === "details") {
+			// Working copy of the whole sheet — every field on the Sheet tab edits this directly
+			this._sheet = MiscUtil.copyFast(opts.character);
+			Renderer.character?._ensureStructuredEquipment?.(this._sheet);
+		}
 	}
 
 	get _title () {
 		if (this._mode === "spells") return `Spells — ${this._character.name}`;
-		if (this._mode === "details") return `Details — ${this._character.name}`;
+		if (this._mode === "details") return `Edit sheet — ${this._character.name}`;
 		return `Level up ${this._character.name}`;
 	}
 
 	get _finishLabel () {
 		if (this._mode === "spells") return "Save spells";
-		if (this._mode === "details") return "Save details";
+		if (this._mode === "details") return "Save changes";
 		return `Reach level ${totalLevel(this._character) + 1}`;
 	}
 
 	_headerExtras () {
 		if (!this._onSwitchMode) return null;
-		const tabs = [["levelup", "⬆ Level up"], ["spells", "\ud83d\udd2e Spells"], ["details", "\ud83d\udd8b Details"], ["json", "{ } Advanced: JSON"]];
+		const tabs = [["levelup", "⬆ Level up"], ["spells", "\ud83d\udd2e Spells"], ["details", "\ud83d\udcdd Sheet"], ["json", "{ } Advanced: JSON"]];
 		return h("div", {class: "cb__modes", role: "tablist"}, tabs
 			.filter(([m]) => m !== "levelup" || totalLevel(this._character) < 20)
 			.map(([m, label]) => h("button", {
@@ -325,7 +330,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 
 	_steps () {
 		if (this._mode === "spells") return [{id: "ed_spells", label: "Spells"}];
-		if (this._mode === "details") return [{id: "ed_details", label: "Details"}];
+		if (this._mode === "details") return [{id: "ed_details", label: "Sheet"}];
 		return LU_STEPS.filter(s => {
 			if (s.id === "lu_choices") return !this.cls || this._hasAsi || this._getFeatureChoicesSafe().length > 0 || this._getBenefitGroups().length > 0 || this._needsSubclassOption;
 			if (s.id === "lu_spells") return !this.cls || this._isSpellStepNeeded;
@@ -406,10 +411,10 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		const el = this._elSummary;
 		if (!el) return;
 		el.innerHTML = "";
-		const ch = this._character;
+		const ch = (this._mode !== "levelup" && this._sheet) || this._character;
 		if (this._mode !== "levelup") {
-			// Spells / Details: the character as it is (no level-up deltas)
-			const sc = this._baseScores;
+			// Spells / Sheet: the character as it is (no level-up deltas)
+			const sc = this._sheet ? Object.fromEntries(R().ABILITIES.map(ab => [ab, Number(this._sheet[ab]) || 10])) : this._baseScores;
 			el.appendChild(h("div", {class: "cb__sum-head"},
 				h("div", {class: "cb__sum-avatar"}, ch.name.charAt(0).toUpperCase()),
 				h("div", {},
@@ -853,15 +858,295 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		});
 	}
 
+	/* -------------------------------------------- sheet editor (everything on the character sheet) */
+
 	_renderStep_ed_details (main) {
-		super._renderStep_details(main);
-		// Renaming would create a duplicate character (the name is part of its id)
-		const nameInput = main.querySelector(".cb__field input");
-		if (nameInput) {
-			nameInput.disabled = true;
-			nameInput.title = "Names can't be changed here (it would create a duplicate character).";
+		const S = this._sheet;
+		const touch = () => this._renderSummary();
+		const sec = (id, title, lead) => {
+			const el = h("section", {class: "cb__sheet-sec", id: `cb-sheet-${id}`}, h("h3", {class: "cb__sheet-title"}, title), lead ? h("p", {class: "cb__muted cb__sheet-lead"}, lead) : null);
+			main.appendChild(el);
+			return el;
+		};
+		const SECTIONS = [["vitals", "Combat"], ["abilities", "Abilities"], ["skills", "Skills"], ["profs", "Proficiencies"], ["defenses", "Senses & defenses"], ["gear", "Equipment & money"], ["trackers", "Trackers"], ["story", "Story"]];
+		main.appendChild(h("p", {class: "cb__lead"}, "Edit anything on your sheet. Level-ups and spells have their own tabs; changes here are saved when you press Save changes."));
+		main.appendChild(h("nav", {class: "cb__sheet-nav"}, SECTIONS.map(([id, label]) => h("button", {
+			class: "cb__chip cb__chip--btn",
+			type: "button",
+			onClick: () => {
+				const el = main.querySelector(`#cb-sheet-${id}`);
+				const scroller = this._elMain || main;
+				if (el) scroller.scrollTo({top: el.offsetTop - scroller.offsetTop - 8, behavior: "smooth"});
+			},
+		}, label))));
+
+		const numField = (label, get, set, {min = null, max = null, placeholder = "", hint = "", step = 1} = {}) => h("label", {class: "cb__field cb__field--num"},
+			h("span", {}, label),
+			h("input", {
+				class: "form-control",
+				type: "number",
+				...(min != null ? {min} : {}),
+				...(max != null ? {max} : {}),
+				step,
+				placeholder,
+				value: get() ?? "",
+				onInput: (e) => {
+					const raw = e.target.value.trim();
+					let v = raw === "" ? null : Number(raw);
+					if (v != null && !Number.isFinite(v)) return;
+					if (v != null && min != null) v = Math.max(min, v);
+					if (v != null && max != null) v = Math.min(max, v);
+					set(v);
+					touch();
+				},
+			}),
+			hint ? h("small", {class: "cb__muted"}, hint) : null);
+		const textField = (label, get, set, {placeholder = "", rows = 0, hint = ""} = {}) => h("label", {class: "cb__field"},
+			h("span", {}, label),
+			rows
+				? h("textarea", {class: "form-control", rows, placeholder, onInput: (e) => { set(e.target.value); touch(); }}, get() || "")
+				: h("input", {class: "form-control", placeholder, value: get() || "", onInput: (e) => { set(e.target.value); touch(); }}),
+			hint ? h("small", {class: "cb__muted"}, hint) : null);
+
+		/* Combat */
+		{
+			const el = sec("vitals", "Combat");
+			S.hp ||= {};
+			S.ac = Array.isArray(S.ac) && S.ac.length ? S.ac : [{ac: 10}];
+			const ac0 = typeof S.ac[0] === "object" ? S.ac[0] : (S.ac[0] = {ac: Number(S.ac[0]) || 10});
+			S.speed = typeof S.speed === "object" && S.speed ? S.speed : {walk: Number(S.speed) || 30};
+			el.appendChild(h("div", {class: "cb__sheet-grid"},
+				numField("Max HP", () => S.hp.max, v => { S.hp.max = v ?? 1; S.hp.average = S.hp.max; }, {min: 1}),
+				numField("Current HP", () => S.hp.current ?? S.hp.max, v => { S.hp.current = v ?? 0; }, {min: 0}),
+				numField("Temp HP", () => S.hp.temp || 0, v => { S.hp.temp = v || 0; }, {min: 0}),
+				numField("Armor Class", () => ac0.ac, v => { ac0.ac = v ?? 10; }, {min: 0}),
+				numField("Initiative bonus", () => S.initiative, v => { if (v == null) delete S.initiative; else S.initiative = v; }, {placeholder: "Dex", hint: "Blank = Dex modifier"}),
+				h("label", {class: "cb__field cb__field--num"},
+					h("span", {}, "Size"),
+					h("select", {class: "form-control", onChange: (e) => { S.size = e.target.value || undefined; }},
+						h("option", {value: ""}, "—"),
+						["T", "S", "M", "L", "H", "G"].map(sz => h("option", {value: sz, selected: [].concat(S.size || [])[0] === sz}, Parser.sizeAbvToFull(sz))))),
+			));
+			el.appendChild(textField("AC comes from", () => (ac0.from || []).map(x => Renderer.stripTags(String(x))).join(", "), v => { const parts = v.split(",").map(x => x.trim()).filter(Boolean); if (parts.length) ac0.from = parts; else delete ac0.from; }, {placeholder: "e.g. chain mail, shield"}));
+			el.appendChild(h("div", {class: "cb__field-label"}, "Speed (ft.)"));
+			el.appendChild(h("div", {class: "cb__sheet-grid"}, ["walk", "fly", "swim", "climb", "burrow"].map(k => numField(R().titleCase(k), () => S.speed[k], v => { if (v == null || (k !== "walk" && !v)) delete S.speed[k]; else S.speed[k] = v; }, {min: 0, step: 5}))));
+			const classes = S.class || [];
+			if (classes.length) {
+				el.appendChild(h("div", {class: "cb__field-label"}, "Hit dice remaining"));
+				el.appendChild(h("div", {class: "cb__sheet-grid"}, classes.map(c => numField(`${c.name} (${c.hitDie || "d?"})`, () => c.currentHitDice ?? c.level, v => { c.currentHitDice = v ?? 0; }, {min: 0, max: Number(c.level) || 20}))));
+			}
+			el.appendChild(h("div", {class: "cb__sheet-grid"},
+				textField("Proficiency bonus", () => S.proficiencyBonus || `+${R().profBonus(totalLevel(S))}`, v => { S.proficiencyBonus = v.trim() || `+${R().profBonus(totalLevel(S))}`; }),
+				numField("Age", () => S.age, v => { if (v == null) delete S.age; else S.age = v; }, {min: 0}),
+			));
 		}
-		main.querySelector(".cb__field .cb__suggest")?.remove();
+
+		/* Abilities + saves */
+		{
+			const el = sec("abilities", "Ability scores & saving throws", "Enter final scores (including species, feat and item bonuses).");
+			const saves = new Set((S.saveProficiencies || []).map(x => String(x).toLowerCase().slice(0, 3)));
+			const prof = () => parseInt(String(S.proficiencyBonus || "").replace("+", "")) || R().profBonus(totalLevel(S));
+			el.appendChild(h("div", {class: "cb__sheet-abilities"}, R().ABILITIES.map(ab => {
+				const modEl = h("span", {class: "cb__sheet-ab-mod"}, R().fmtMod(R().mod(Number(S[ab]) || 10)));
+				return h("div", {class: "cb__sheet-ab"},
+					h("div", {class: "cb__sheet-ab-label", title: R().ABILITY_NAMES[ab]}, ab.toUpperCase()),
+					h("input", {class: "form-control",
+						type: "number",
+						min: 1,
+						max: 30,
+						value: S[ab] ?? 10,
+						"aria-label": R().ABILITY_NAMES[ab],
+						onInput: (e) => {
+							const v = Math.max(1, Math.min(30, Number(e.target.value) || 10));
+							S[ab] = v;
+							modEl.textContent = R().fmtMod(R().mod(v));
+							touch();
+						}}),
+					modEl,
+					h("button", {
+						class: `cb__chip cb__chip--btn cb__sheet-save ${saves.has(ab) ? "cb__chip--on" : ""}`,
+						type: "button",
+						title: "Proficient in this saving throw",
+						onClick: (e) => {
+							if (saves.has(ab)) saves.delete(ab); else saves.add(ab);
+							S.saveProficiencies = R().ABILITIES.filter(a => saves.has(a));
+							e.currentTarget.classList.toggle("cb__chip--on", saves.has(ab));
+							e.currentTarget.textContent = saves.has(ab) ? `✓ Save +${prof()}` : "Save";
+						},
+					}, saves.has(ab) ? `✓ Save +${prof()}` : "Save"));
+			})));
+		}
+
+		/* Skills */
+		{
+			const el = sec("skills", "Skills", "Click to cycle: not proficient → proficient → expertise.");
+			const norm = (x) => String(x).toLowerCase().replace(/[_\s]+/g, "");
+			const has = (arr, sk) => (arr || []).some(x => norm(x) === norm(sk));
+			el.appendChild(h("div", {class: "cb__skill-grid"}, Object.keys(R().SKILLS).map(sk => {
+				const state = () => has(S.expertise, sk) ? 2 : has(S.skillProficiencies, sk) ? 1 : 0;
+				const btn = h("button", {type: "button",
+					onClick: () => {
+						const next = (state() + 1) % 3;
+						S.skillProficiencies = (S.skillProficiencies || []).filter(x => norm(x) !== norm(sk));
+						S.expertise = (S.expertise || []).filter(x => norm(x) !== norm(sk));
+						if (next >= 1) S.skillProficiencies.push(sk);
+						if (next === 2) S.expertise.push(sk);
+						paint();
+					}});
+				const paint = () => {
+					const st = state();
+					const pb = parseInt(String(S.proficiencyBonus || "").replace("+", "")) || R().profBonus(totalLevel(S));
+					const bonus = R().mod(Number(S[R().SKILLS[sk]]) || 10) + pb * st;
+					btn.className = `cb__skill ${st ? "cb__skill--on" : ""} ${st === 2 ? "cb__skill--expert" : ""}`;
+					btn.title = ["Not proficient", "Proficient", "Expertise"][st];
+					btn.replaceChildren(
+						h("span", {class: "cb__skill-name"}, `${st === 2 ? "★ " : ""}${R().titleCase(sk)}`),
+						h("span", {class: "cb__skill-ab"}, R().SKILLS[sk].toUpperCase()),
+						h("span", {class: "cb__skill-bonus"}, R().fmtMod(bonus)));
+				};
+				paint();
+				return btn;
+			})));
+		}
+
+		/* Tag-list editor used by proficiencies + defenses */
+		const tagList = (parent, label, key, {suggestions = [], placeholder = "Add…", lower = false} = {}) => {
+			const toArr = (v) => Array.isArray(v) ? v : v && typeof v === "object" ? Object.values(v) : v ? [v] : [];
+			const items = toArr(S[key]).map(x => typeof x === "string" ? x : (x?.name || String(x)));
+			const write = () => { if (items.length) S[key] = [...items]; else delete S[key]; };
+			const wrap = h("div", {class: "cb__sheet-tags"});
+			const listId = `cb-sheet-dl-${key}`;
+			const chips = h("div", {class: "cb__chips"});
+			const paint = () => chips.replaceChildren(...(items.length ? items.map((it, ix) => h("span", {class: "cb__chip cb__chip--on cb__sheet-tag"},
+				h("span", {html: renderTags(it)}),
+				h("button", {class: "cb__sheet-tag-x", type: "button", title: `Remove ${Renderer.stripTags(it)}`, "aria-label": `Remove ${Renderer.stripTags(it)}`, onClick: () => { items.splice(ix, 1); write(); paint(); }}, "×"))) : [h("span", {class: "cb__muted"}, "None")]));
+			const input = h("input", {class: "form-control", placeholder, list: suggestions.length ? listId : null, onKeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); add(); } }});
+			const add = () => {
+				let v = input.value.trim();
+				if (!v) return;
+				if (lower) v = v.toLowerCase();
+				if (!items.some(x => Renderer.stripTags(x).toLowerCase() === v.toLowerCase())) items.push(v);
+				input.value = "";
+				write();
+				paint();
+			};
+			paint();
+			wrap.append(
+				h("div", {class: "cb__field-label"}, label),
+				chips,
+				h("div", {class: "cb__sheet-add"}, input, h("button", {class: "ve-btn ve-btn-default ve-btn-sm", type: "button", onClick: add}, "+ Add")),
+				suggestions.length ? h("datalist", {id: listId}, suggestions.map(sg => h("option", {value: sg}))) : null,
+			);
+			parent.appendChild(wrap);
+		};
+
+		{
+			const el = sec("profs", "Proficiencies & languages");
+			tagList(el, "Languages", "languages", {suggestions: (Parser.LANGUAGES_ALL || []), placeholder: "e.g. Elvish"});
+			tagList(el, "Tools", "toolProficiencies", {placeholder: "e.g. thieves' tools", lower: true, suggestions: ["thieves' tools", "herbalism kit", "smith's tools", "disguise kit", "forgery kit", "navigator's tools", "poisoner's kit", "tinker's tools", "alchemist's supplies", "calligrapher's supplies", "cook's utensils", "playing card set", "dice set", "lute", "flute", "vehicles (land)", "vehicles (water)"]});
+			tagList(el, "Armor, weapons & other", "bonusProficiencies", {placeholder: "e.g. light armor, martial weapons", lower: true, suggestions: ["light armor", "medium armor", "heavy armor", "shields", "simple weapons", "martial weapons"]});
+		}
+		{
+			const el = sec("defenses", "Senses & defenses");
+			tagList(el, "Senses", "senses", {placeholder: "e.g. Darkvision 60 ft.", suggestions: ["Darkvision 60 ft.", "Darkvision 120 ft.", "Blindsight 10 ft.", "Tremorsense 30 ft.", "Truesight 30 ft."]});
+			tagList(el, "Resistances", "resist", {suggestions: Parser.DMG_TYPES, lower: true, placeholder: "e.g. fire"});
+			tagList(el, "Immunities", "immune", {suggestions: Parser.DMG_TYPES, lower: true, placeholder: "e.g. poison"});
+			tagList(el, "Vulnerabilities", "vulnerable", {suggestions: Parser.DMG_TYPES, lower: true, placeholder: "e.g. cold"});
+			tagList(el, "Condition immunities", "conditionImmune", {suggestions: Parser.CONDITIONS, lower: true, placeholder: "e.g. frightened"});
+		}
+
+		/* Equipment + currency */
+		{
+			const el = sec("gear", "Equipment & money");
+			S.equipment = Array.isArray(S.equipment) ? S.equipment : [];
+			const table = h("div", {class: "cb__sheet-items"});
+			const paint = () => {
+				table.replaceChildren(...(S.equipment.length ? S.equipment.map((it, ix) => h("div", {class: "cb__sheet-item"},
+					h("input", {class: "form-control cb__sheet-qty", type: "number", min: 0, value: it.quantity ?? 1, "aria-label": "Quantity", onInput: (e) => { it.quantity = Math.max(0, Number(e.target.value) || 0); }}),
+					h("div", {class: "cb__sheet-item-name", html: renderTags(it.name || "")}),
+					h("input", {class: "form-control cb__sheet-item-note", placeholder: "Notes (equipped, attuned…)", value: it.description || "", onInput: (e) => { it.description = e.target.value; }}),
+					h("button", {class: "ve-btn ve-btn-default ve-btn-xs", type: "button", title: "Remove item", "aria-label": `Remove ${Renderer.stripTags(it.name || "item")}`, onClick: () => { S.equipment.splice(ix, 1); paint(); }}, "×"),
+				)) : [h("div", {class: "cb__muted"}, "No items yet.")]));
+			};
+			paint();
+			el.appendChild(table);
+			const dl = h("datalist", {id: "cb-sheet-dl-items"});
+			const addInput = h("input", {class: "form-control", placeholder: "Add an item — start typing (e.g. Longsword, Potion of Healing)", list: "cb-sheet-dl-items", onKeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); addItem(); } }});
+			let items = [];
+			this._data.pGetItems().then(list => {
+				items = list;
+				const seen = new Set();
+				dl.replaceChildren(...list.filter(it => !seen.has(it.name.toLowerCase()) && seen.add(it.name.toLowerCase())).map(it => h("option", {value: it.name})));
+			});
+			const addItem = () => {
+				const v = addInput.value.trim();
+				if (!v) return;
+				const it = items.find(x => x.name.toLowerCase() === v.toLowerCase());
+				const name = it ? `{@item ${it.name}|${String(it.source).toLowerCase()}}` : v;
+				const existing = S.equipment.find(e => e.name === name);
+				if (existing) existing.quantity = (Number(existing.quantity) || 0) + 1;
+				else S.equipment.push({name, quantity: 1});
+				addInput.value = "";
+				paint();
+			};
+			el.appendChild(h("div", {class: "cb__sheet-add"}, addInput, h("button", {class: "ve-btn ve-btn-default ve-btn-sm", type: "button", onClick: addItem}, "+ Add item")));
+			el.appendChild(dl);
+			S.currency = (S.currency && typeof S.currency === "object") ? S.currency : {};
+			el.appendChild(h("div", {class: "cb__field-label"}, "Money"));
+			el.appendChild(h("div", {class: "cb__sheet-grid cb__sheet-grid--coins"}, ["pp", "gp", "ep", "sp", "cp"].map(c => numField(c.toUpperCase(), () => S.currency[c] || 0, v => { if (v) S.currency[c] = v; else delete S.currency[c]; }, {min: 0}))));
+		}
+
+		/* Trackers (limited-use features, conditions) */
+		{
+			const el = sec("trackers", "Trackers", "Track limited-use features (Rage, Ki, Channel Divinity…) and ongoing effects. They appear on your sheet.");
+			S.customTrackers = Array.isArray(S.customTrackers) ? S.customTrackers : [];
+			const list = h("div", {class: "cb__sheet-items"});
+			const paint = () => {
+				list.replaceChildren(...(S.customTrackers.length ? S.customTrackers.map((t, ix) => h("div", {class: "cb__sheet-item cb__sheet-item--tracker"},
+					h("input", {class: "form-control", value: t.name || "", placeholder: "Name", "aria-label": "Tracker name", onInput: (e) => { t.name = e.target.value; }}),
+					t.type === "condition"
+						? h("span", {class: "cb__muted"}, "On/off")
+						: h("span", {class: "cb__sheet-tracker-count"},
+							h("input", {class: "form-control cb__sheet-qty", type: "number", min: 0, value: t.current ?? t.max ?? 1, "aria-label": "Current uses", onInput: (e) => { t.current = Math.max(0, Number(e.target.value) || 0); }}),
+							" / ",
+							h("input", {class: "form-control cb__sheet-qty", type: "number", min: 1, value: t.max ?? 1, "aria-label": "Maximum uses", onInput: (e) => { t.max = Math.max(1, Number(e.target.value) || 1); }})),
+					h("input", {class: "form-control cb__sheet-item-note", value: t.description || "", placeholder: "Notes (e.g. recharges on a long rest)", onInput: (e) => { t.description = e.target.value; }}),
+					h("button", {class: "ve-btn ve-btn-default ve-btn-xs", type: "button", title: "Remove tracker", "aria-label": `Remove ${t.name || "tracker"}`, onClick: () => { S.customTrackers.splice(ix, 1); paint(); }}, "×"),
+				)) : [h("div", {class: "cb__muted"}, "No trackers yet.")]));
+			};
+			paint();
+			el.appendChild(list);
+			el.appendChild(h("div", {class: "cb__sheet-add"},
+				h("button", {class: "ve-btn ve-btn-default ve-btn-sm", type: "button", onClick: () => { S.customTrackers.push({type: "counter", name: "", current: 1, max: 1}); paint(); list.querySelector(".cb__sheet-item:last-child input")?.focus(); }}, "+ Uses counter"),
+				h("button", {class: "ve-btn ve-btn-default ve-btn-sm", type: "button", onClick: () => { S.customTrackers.push({type: "condition", name: "", active: false}); paint(); list.querySelector(".cb__sheet-item:last-child input")?.focus(); }}, "+ On/off effect")));
+		}
+
+		/* Story: alignment, personality, appearance, backstory, notes */
+		{
+			const el = sec("story", "Story");
+			const tmp = h("div");
+			super._renderStep_details(tmp);
+			tmp.querySelector(".cb__lead")?.remove();
+			// Renaming would create a duplicate character (the name is part of its id)
+			const nameInput = tmp.querySelector(".cb__field input");
+			if (nameInput) {
+				nameInput.disabled = true;
+				nameInput.title = "Names can't be changed here (it would create a duplicate character).";
+			}
+			tmp.querySelector(".cb__field .cb__suggest")?.remove();
+			el.append(...tmp.childNodes);
+			el.appendChild(textField("Notes", () => S.customText, v => { if (v) S.customText = v; else delete S.customText; }, {rows: 4, placeholder: "Anything else — allies, quests, reminders. Tags like {@spell fireball} work.", hint: "Shown in the Notes section of your sheet."}));
+		}
+	}
+
+	/** Drop empty optional fields the sheet editor may have created. */
+	_cleanSheet (ch) {
+		for (const k of ["senses", "resist", "immune", "vulnerable", "conditionImmune", "customTrackers"]) if (Array.isArray(ch[k]) && !ch[k].length) delete ch[k];
+		if (ch.currency && !Object.keys(ch.currency).length) delete ch.currency;
+		if (ch.size === undefined) delete ch.size;
+		(ch.customTrackers || []).forEach((t, i) => { if (!String(t.name || "").trim()) t.name = `Tracker ${i + 1}`; });
+		if (Array.isArray(ch.equipment)) ch.equipment = ch.equipment.filter(e => e && String(e.name || "").trim());
+		if (ch.hp && ch.hp.current != null && ch.hp.max != null && ch.hp.current > ch.hp.max) ch.hp.current = ch.hp.max;
 	}
 
 	_getExistingDetails () {
@@ -1174,7 +1459,8 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 	}
 
 	_pBuildDetailsEdit () {
-		const ch = MiscUtil.copyFast(this._character);
+		const ch = MiscUtil.copyFast(this._sheet || this._character);
+		this._cleanSheet(ch);
 		const d = this._state.details || {};
 		if (this._state.alignment) ch.alignment = this._state.alignment;
 		const personality = [];

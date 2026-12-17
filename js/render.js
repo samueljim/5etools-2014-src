@@ -12079,6 +12079,18 @@ Renderer.character = class {
 	 * `character-spell-manager.js` to be loaded on the host page (e.g. characters.html).
 	 */
 	static async _pOpenSpellEditor (character, managerId) {
+		// Fork: use the guided Spells editor (charactereditor.html, Spells mode), which knows the character's full
+		// spell list (class + subclass/option/background/feat expansions) and its limits. New tab off the
+		// Characters page so e.g. the DM screen isn't lost.
+		try {
+			localStorage.setItem("editingCharacter", JSON.stringify(character));
+			const url = "charactereditor.html?edit=true&mode=spells";
+			if (/characters\.html$/i.test(location.pathname) || /characters\.html/i.test(location.pathname)) window.location.href = url;
+			else window.open(url, "_blank", "noopener");
+			return;
+		} catch (e) {
+			console.warn("Couldn't open the guided spell editor; falling back to the spell list", e);
+		}
 		const getMgr = globalThis.getCharacterSpellManager;
 		const Cls = typeof getMgr === "function" ? getMgr() : globalThis.CharacterSpellManager;
 		if (!Cls) {

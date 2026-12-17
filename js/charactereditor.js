@@ -1843,7 +1843,7 @@ class CharacterEditorPage {
 		grid.append(
 			card("⬆", lvl >= 20 ? "Max level" : `Level up to ${lvl + 1}`, "Hit points, new features, choices and spells — step by step.", () => this._pOpenCharacterEditor("levelup"), lvl >= 20 || !character.class?.length),
 			card("🔮", "Spells", isCaster ? "Change your cantrips and known or prepared spells." : "This character doesn't cast spells.", () => this._pOpenCharacterEditor("spells"), !isCaster),
-			card("🖋", "Details", "Alignment, personality, appearance and backstory.", () => this._pOpenCharacterEditor("details")),
+			card("📝", "Edit sheet", "HP, AC, ability scores, skills, proficiencies, defenses, equipment, money, trackers and story.", () => this._pOpenCharacterEditor("details")),
 			card("{ }", "Advanced: JSON", "Edit the raw character data. For power users.", () => this._pOpenCharacterEditor("json")),
 		);
 		main.appendChild(grid);
@@ -8290,6 +8290,11 @@ class CharacterEditorPage {
 	// Shared by the toolbar "Edit Spells" button and the in-sheet button rendered
 	// under the preview's Spells section.
 	openSpellEditor () {
+		// Prefer the guided Spells editor; the legacy spell list modal is the fallback
+		if (globalThis.CharacterLevelUpApp) {
+			this._pOpenCharacterEditor("spells");
+			return;
+		}
 		// Initialize spell manager if not already created
 		if (!this.spellManager) {
 			// Get the CharacterSpellManager class using the factory function
