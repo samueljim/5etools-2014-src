@@ -1169,7 +1169,7 @@ export class CharacterBuilderApp {
 					if (!isMulti) toggleSelected();
 				};
 				const el = h("div", {
-					class: `cb__card ${isMulti ? "cb__card--multi" : ""} ${isSel ? "cb__card--selected" : ""} ${isDisabled ? "cb__card--disabled" : ""} ${memo.view === uid ? "cb__card--viewing" : ""}`,
+					class: `cb__card ${isMulti ? "cb__card--multi" : ""} ${opts.thumb ? "cb__card--thumb" : ""} ${isSel ? "cb__card--selected" : ""} ${isDisabled ? "cb__card--disabled" : ""} ${memo.view === uid ? "cb__card--viewing" : ""}`,
 					role: "option",
 					tabindex: "0",
 					dataset: {uid},
@@ -1178,6 +1178,7 @@ export class CharacterBuilderApp {
 					onClick: onActivate,
 					onKeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onActivate(); } },
 				},
+				opts.thumb ? this._thumbEl(opts.thumb(ent), meta.title || ent.name) : null,
 				h("div", {class: "cb__card-body"},
 					h("div", {class: "cb__card-top"},
 						h("span", {class: "cb__card-title"}, meta.title || ent.name),
@@ -1464,9 +1465,49 @@ export class CharacterBuilderApp {
 					],
 				};
 			},
-			detail: (r) => renderStatsBlock(RenderRaces.getRenderedRace(r)),
+			thumb: (r) => this._pGetEntityImage(r, "race"),
+			detail: (r) => h("div", {}, this._portraitEl(this._pGetEntityImage(r, "race"), r.name), renderStatsBlock(RenderRaces.getRenderedRace(r))),
 			onChange: ([uid]) => this._set({race: uid, raceAbilitySet: 0, raceAbilityPicks: [], ...this._getProficiencyResetPatch(["race", "dupe"]), featPicks: {}}),
 		});
+	}
+
+	/** First fluff image URL for a race/class/background (cached; null if it has none). */
+	_pGetEntityImage (ent, kind) {
+		const cache = (this._imageCache ||= new Map());
+		const key = `${kind}:${uidOf(ent)}`;
+		if (!cache.has(key)) {
+			const pFluff = kind === "race" ? Renderer.race.pGetFluff(ent) : kind === "class" ? Renderer.class.pGetFluff?.(ent) : Renderer.background?.pGetFluff?.(ent);
+			cache.set(key, Promise.resolve(pFluff).then(fluff => {
+				const img = (fluff?.images || []).find(it => it?.href);
+				return img ? Renderer.utils.getEntryMediaUrl(img, "href", "img") : null;
+			}).catch(() => null));
+		}
+		return cache.get(key);
+	}
+
+	/** Small lazy-loaded card image; collapses if there's no art. */
+	_thumbEl (pUrl, alt) {
+		const el = h("div", {class: "cb__card-thumb", "aria-hidden": "true"});
+		pUrl.then(url => {
+			if (!url) { el.classList.add("cb__card-thumb--none"); return; }
+			const img = h("img", {src: url, alt: "", loading: "lazy", decoding: "async"});
+			img.addEventListener("error", () => el.classList.add("cb__card-thumb--none"));
+			el.appendChild(img);
+		});
+		return el;
+	}
+
+	/** Large portrait for the detail panel. */
+	_portraitEl (pUrl, alt) {
+		const el = h("figure", {class: "cb__portrait cb__portrait--loading"});
+		pUrl.then(url => {
+			if (!url) { el.remove(); return; }
+			const img = h("img", {src: url, alt: `Art: ${alt}`, decoding: "async"});
+			img.addEventListener("load", () => el.classList.remove("cb__portrait--loading"));
+			img.addEventListener("error", () => el.remove());
+			el.appendChild(img);
+		});
+		return el;
 	}
 
 	/* -------------------------------------------- step: class */
