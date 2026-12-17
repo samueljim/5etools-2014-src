@@ -1491,8 +1491,12 @@
 .cb__sheet-tracker-count { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 @media (max-width: 720px) {
 	.cb__sheet-abilities { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-	.cb__sheet-item, .cb__sheet-item--tracker { grid-template-columns: 1fr auto; }
-	.cb__sheet-item-note { grid-column: 1 / -1; }
+	// Row 1: qty · name · remove; row 2: notes
+	.cb__sheet-item { grid-template-columns: 64px minmax(0, 1fr) auto; }
+	.cb__sheet-item--tracker { grid-template-columns: minmax(0, 1fr) auto auto; }
+	.cb__sheet-item > button { grid-column: 3; grid-row: 1; width: auto; }
+	.cb__sheet-item-note { grid-column: 1 / -1; grid-row: 2; }
+	.cb__sheet-item-name { text-align: left; min-width: 0; overflow-wrap: anywhere; }
 }
 
 // Multi-select cards: details on the left, Add button on the right
@@ -1662,4 +1666,30 @@
 	white-space: nowrap;
 
 	input { margin: 0; }
+}
+
+// Single-step screens (Sheet, Advanced, History): the summary column is hidden on smaller screens,
+// so don't keep a 280px track for it
+@media (max-width: 1200px) {
+	.cb--single .cb__body { grid-template-columns: minmax(0, 1fr); }
+}
+
+// Sheet editor on phones
+@media (max-width: 600px) {
+	.cb__main { padding: 14px 12px 24px; }
+	.cb__sheet-nav { top: -14px; margin: 0 -12px 8px; padding: 8px 12px; }
+	.cb__sheet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.cb__sheet-grid--coins { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.cb__sheet-ab input { width: 100%; max-width: 64px; }
+	.cb__sheet-add { flex-wrap: wrap; }
+	.cb__sheet-add .form-control { min-width: 0; flex: 1 1 100%; }
+	.cb__align-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.cb__header { gap: 8px; padding: 8px 12px; }
+	.cb__title { white-space: normal; font-size: 1.2rem; }
+}
+
+.cb__message {
+	text-align: center;
+
+	.cb__message-title { font-size: 1.2rem; font-weight: 700; color: var(--cb-text); }
 }

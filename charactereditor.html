@@ -79,8 +79,10 @@
 		<ul class="nav nav-pills page__nav-inner" id="navbar"></ul>
 	</nav>
 
-	<div id="cb-root" class="ve-hidden"></div>
-	<div class="ce-toolbar no-print" id="ce-toolbar">
+	<!-- The character creator/editor renders here; the loading state shows until it's ready -->
+	<div id="cb-root" class="cb"><div class="cb__loading"><div class="cb__spinner"></div><div>Loading the character editor…</div></div></div>
+	<!-- Legacy JSON editor + sheet preview: kept hidden (used internally to hold the character JSON) -->
+	<div class="ce-toolbar no-print ve-hidden" id="ce-toolbar">
 		<div id="char-sync-status" class="alert ve-hidden mb-2 py-2" role="status" aria-live="polite"></div>
 		<div class="ve-flex-v-center ve-flex-wrap" style="gap: 8px; margin-bottom: 10px;">
 			<span id="message" class="mr-auto"></span>
@@ -93,7 +95,7 @@
 			</label>
 		</div>
 	</div>
-	<div class="view-col-wrapper ce--simple" id="ce-columns">
+	<div class="view-col-wrapper ce--simple ve-hidden" id="ce-columns">
 		<div class="view-col no-print" id="wrp-jsoninput">
 			<pre id="jsoninput" class="inputArea ace_editor"></pre>
 			<!-- Source Info Section -->
