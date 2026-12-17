@@ -1866,7 +1866,15 @@ class CharacterEditorPage {
 		const msg = el("div", "cb__footer-msg");
 		msg.setAttribute("role", "status");
 		const btnSave = el("button", "ve-btn ve-btn-success cb__btn-finish", "Save changes");
-		footer.append(btnBack, msg, btnSave);
+		const btnDelete = el("button", "ve-btn ve-btn-danger cb__btn-delete", "\ud83d\uddd1 Delete character");
+		btnDelete.title = "Permanently delete this character";
+		btnDelete.addEventListener("click", async () => {
+			btnDelete.disabled = true;
+			const colors = {red: "var(--cb-danger)", orange: "var(--cb-warn)", green: "var(--cb-ok)"};
+			await this.deleteCharacter({report: (text, color) => { msg.textContent = text; msg.style.color = colors[color] || ""; }});
+			btnDelete.disabled = false;
+		});
+		footer.append(btnBack, btnDelete, msg, btnSave);
 
 		root.append(header, el("div", "cb__body cb__body--json"), footer);
 		root.querySelector(".cb__body--json").appendChild(main);
@@ -9259,11 +9267,19 @@ class CharacterEditorPage {
 		});
 	}
 
-	async deleteCharacter () {
+	/**
+	 * @param [opts.report] (text, color) => void — where to show progress (defaults to the toolbar message)
+	 */
+	async deleteCharacter ({report = null} = {}) {
+		const say = report || ((text, color) => {
+			const el = document.getElementById("message");
+			if (!el) return;
+			el.textContent = text;
+			el.style.color = color;
+		});
 		// Only allow deletion in edit mode
 		if (!isEditMode || !currentCharacterData) {
-			document.getElementById("message").textContent = "Can only delete saved characters";
-			document.getElementById("message").style.color = "red";
+			say("Can only delete saved characters", "red");
 			return;
 		}
 
@@ -9282,8 +9298,7 @@ class CharacterEditorPage {
 		// Third confirmation - require typing the character name
 		const typedName = prompt(`To confirm deletion, please type the character name exactly: "${characterName}"`);
 		if (typedName !== characterName) {
-			document.getElementById("message").textContent = "Character name did not match. Deletion cancelled.";
-			document.getElementById("message").style.color = "orange";
+			say("Character name did not match. Deletion cancelled.", "orange");
 			return;
 		}
 
@@ -9299,13 +9314,11 @@ class CharacterEditorPage {
 			}
 
 			if (!CharacterManager.canEditCharacter(currentCharacterData)) {
-				document.getElementById("message").textContent = "Access denied: Please log in before deleting this character";
-				document.getElementById("message").style.color = "red";
+				say("Access denied: Please log in before deleting this character", "red");
 				return;
 			}
 
-			document.getElementById("message").textContent = "Deleting character...";
-			document.getElementById("message").style.color = "orange";
+			say("Deleting character...", "orange");
 
 			const wasOffline = CharacterManager.isOffline?.();
 			const isDeleted = await CharacterManager.pDeleteCharacter(characterId, currentCharacterData);
@@ -9321,17 +9334,15 @@ class CharacterEditorPage {
 			localStorage.removeItem("editingCharacter");
 			localStorage.removeItem("characterDataLastUpdated");
 
-			document.getElementById("message").textContent = isQueued
+			say(isQueued
 				? `Character "${characterName}" deleted on this device. You're offline, so it'll be removed from the server when you reconnect. Redirecting...`
-				: `Character "${characterName}" deleted successfully. Redirecting...`;
-			document.getElementById("message").style.color = isQueued ? "orange" : "green";
+				: `Character "${characterName}" deleted successfully. Redirecting...`, isQueued ? "orange" : "green");
 
 			// Leave the editor — the character no longer exists
 			setTimeout(() => { window.location.href = "characters.html"; }, isQueued ? 3000 : 0);
 		} catch (error) {
 			console.error("Delete error:", error);
-			document.getElementById("message").textContent = `Delete Error: ${error.message}`;
-			document.getElementById("message").style.color = "red";
+			say(`Delete Error: ${error.message}`, "red");
 		}
 	}
 
