@@ -589,10 +589,28 @@ export class CharacterBuilderApp {
 	 * subclass (and its chosen option), background, species and feats. Also records each extra spell's origin.
 	 */
 	async _pGetSpellPool ({cls, subclass = null, classLevel = 1, maxLvl}) {
-		const list = await this._data.pGetClassSpells(cls, maxLvl);
+		const detailed = await this._data.pGetClassSpellsDetailed(cls, maxLvl, {subclass, subSubclass: subclass ? this._getSubclassOption() : null});
 		const all = await this._data.pGetSpells();
 		this._spellOrigins = new Map();
-		const byUid = new Map(list.map(sp => [uidOf(sp), sp]));
+		const byUid = new Map();
+		for (const {sp, origin} of detailed) {
+			byUid.set(uidOf(sp), sp);
+			if (origin) this._spellOrigins.set(uidOf(sp), origin);
+		}
+		// Bard Magical Secrets: spells from other classes' lists (2014: any class at 10, Lore at 6; 2024: Bard,
+		// Cleric, Druid and Wizard lists at 10)
+		const secretsLevel = cls.name !== "Bard" ? null : (!this._isModern && /^lore$/i.test(subclass?.shortName || "")) ? 6 : 10;
+		if (secretsLevel && classLevel >= secretsLevel) {
+			const lists = this._isModern ? ["Bard", "Cleric", "Druid", "Wizard"] : null;
+			for (const sp of all) {
+				if (sp.level > maxLvl || byUid.has(uidOf(sp))) continue;
+				const classes = Renderer.spell.getCombinedClasses(sp, "fromClassList") || [];
+				if (!classes.length || (lists && !classes.some(c => lists.includes(c.name)))) continue;
+				if (this._isModern ? !classes.some(c => c.source === "XPHB") : !classes.some(c => c.source !== "XPHB")) continue;
+				byUid.set(uidOf(sp), sp);
+				this._spellOrigins.set(uidOf(sp), "Magical Secrets");
+			}
+		}
 		for (const src of this._getExpandedSources({subclass})) {
 			for (const ref of R().getExpandedSpells(src.ent, {classLevel, maxSpellLevel: maxLvl, optionName: src.option})) {
 				const [name, source] = ref.split("|");

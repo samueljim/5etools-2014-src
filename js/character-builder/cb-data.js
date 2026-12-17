@@ -143,12 +143,29 @@ export class CbData {
 
 	/** Spells on a class's list (matching this edition's class source), up to `maxLevel`. */
 	async pGetClassSpells (cls, maxLevel) {
+		return (await this.pGetClassSpellsDetailed(cls, maxLevel)).map(it => it.sp);
+	}
+
+	/**
+	 * Every spell a class (+ subclass, + subclass option like Genie "Marid") can take, from the site's spell lists:
+	 * the class list, the class's optional expanded list (Tasha's), and subclass lists (e.g. Eldritch Knight and
+	 * Arcane Trickster use the Wizard list, Divine Soul the Cleric list). [{sp, origin}] — origin null = class list.
+	 */
+	async pGetClassSpellsDetailed (cls, maxLevel, {subclass = null, subSubclass = null} = {}) {
 		const spells = await this.pGetSpells();
-		return spells.filter(sp => {
-			if (sp.level > maxLevel) return false;
-			const classes = Renderer.spell.getCombinedClasses(sp, "fromClassList") || [];
-			return classes.some(c => c.name === cls.name && (c.source || "PHB") === cls.source);
-		}).sort((a, b) => a.level - b.level || SortUtil.ascSortLower(a.name, b.name));
+		const isCls = (c) => c?.name === cls.name && (c.source || "PHB") === cls.source;
+		const isSub = (e) => subclass && isCls(e.class)
+			&& (e.subclass?.shortName === subclass.shortName || e.subclass?.name === subclass.name)
+			&& (!e.subclass?.subSubclass || e.subclass.subSubclass === subSubclass);
+		const out = [];
+		for (const sp of spells) {
+			if (sp.level > maxLevel) continue;
+			if ((Renderer.spell.getCombinedClasses(sp, "fromClassList") || []).some(isCls)) { out.push({sp, origin: null}); continue; }
+			const variant = (Renderer.spell.getCombinedClasses(sp, "fromClassListVariant") || []).find(isCls);
+			if (variant) { out.push({sp, origin: `Optional${variant.definedInSource ? ` (${Parser.sourceJsonToAbv(variant.definedInSource)})` : ""}`}); continue; }
+			if ((Renderer.spell.getCombinedClasses(sp, "fromSubclass") || []).some(isSub)) out.push({sp, origin: `${subclass.shortName || subclass.name}${subSubclass ? ` (${subSubclass})` : ""}`});
+		}
+		return out.sort((a, b) => a.sp.level - b.sp.level || SortUtil.ascSortLower(a.sp.name, b.sp.name));
 	}
 
 	async pGetItems () {

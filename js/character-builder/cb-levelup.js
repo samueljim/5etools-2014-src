@@ -160,14 +160,14 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 	 * (another class's spells, feat or item spells, homebrew) is left alone and kept on save.
 	 */
 	async _pInitManagedPool () {
+		const uids = new Set();
 		for (const e of (this._character.class || [])) {
 			const cls = this._resolveClass(e);
 			const subclass = this._resolveSubclass(cls, e.subclass);
 			if (!cls || !R().getCasterInfo(cls, subclass)) continue;
-			const pool = await this._pGetSpellPool({cls, subclass, classLevel: 20, maxLvl: 9});
-			this._managedPool = {cls: `${cls.name}|${cls.source}`, uids: new Set(pool.map(uidOf))};
-			return;
+			(await this._pGetSpellPool({cls, subclass, classLevel: 20, maxLvl: 9})).forEach(sp => uids.add(uidOf(sp)));
 		}
+		if (uids.size) this._managedPool = {uids};
 	}
 
 	/** Class entity for a character class entry (exact source first, so 2014 characters keep 2014 rules). */
@@ -371,7 +371,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 	_steps () {
 		if (this._mode === "spells") {
 			const ctx = this._getSpellCtx();
-			const hasCantrips = ctx && R().getSpellCounts(ctx.cls, ctx.level, ctx.scores, ctx.subclass).cantrips > 0;
+			const hasCantrips = ctx && this._getCtxSpellCounts(ctx).cantrips > 0;
 			return [...(hasCantrips ? [{id: "ed_cantrips", label: "Cantrips"}] : []), {id: "ed_spells", label: "Spells"}];
 		}
 		if (this._mode === "details") return [{id: "ed_details", label: "Sheet"}];
@@ -821,12 +821,49 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			const t = this.target;
 			return t?.cls ? {cls: t.cls, subclass: t.subclass, level: t.newLevel, scores: this.scores} : null;
 		}
+		// Spells/Sheet modes: every caster class together (multiclass spells are one mixed list)
+		const all = [];
 		for (const e of (this._character.class || [])) {
 			const cls = this._resolveClass(e);
 			const sub = this._resolveSubclass(cls, e.subclass);
-			if (cls && R().getCasterInfo(cls, sub)) return {cls, subclass: sub, level: e.level, scores: this._baseScores};
+			if (cls && R().getCasterInfo(cls, sub)) all.push({cls, subclass: sub, level: e.level, scores: this._baseScores});
 		}
-		return null;
+		return all.length ? {...all[0], all} : null;
+	}
+
+	/** Spell counts for a context; several caster classes add together (one mixed list, no spellbook split). */
+	_getCtxSpellCounts (ctx) {
+		if (!(ctx?.all?.length > 1)) return R().getSpellCounts(ctx.cls, ctx.level, ctx.scores, ctx.subclass);
+		const out = {cantrips: 0, spells: 0, spellbook: 0, mode: "known", isCombined: true};
+		for (const c of ctx.all) {
+			const n = R().getSpellCounts(c.cls, c.level, c.scores, c.subclass);
+			out.cantrips += n.cantrips || 0;
+			out.spells += n.spellbook ? Math.max(n.spellbook, n.spells || 0) : (n.spells || 0);
+		}
+		return out;
+	}
+
+	_getCtxMaxSpellLevel (ctx) {
+		return Math.max(1, ...(ctx?.all || [ctx]).map(c => R().getMaxSpellLevel(c.cls, c.level, c.subclass)));
+	}
+
+	/** The spell pool for a context: every caster class's list (each up to its own max level), mixed together. */
+	async _pGetCtxSpellPool (ctx) {
+		const parts = ctx?.all?.length > 1 ? ctx.all : [ctx];
+		const byUid = new Map();
+		const origins = new Map();
+		for (const c of parts) {
+			const maxLvl = Math.max(1, R().getMaxSpellLevel(c.cls, c.level, c.subclass));
+			const list = await this._pGetSpellPool({cls: c.cls, subclass: c.subclass, classLevel: c.level, maxLvl});
+			for (const sp of list) {
+				if (!byUid.has(uidOf(sp))) byUid.set(uidOf(sp), sp);
+				const o = this._spellOrigins.get(uidOf(sp)) || (parts.length > 1 ? c.cls.name : null);
+				if (o && !origins.has(uidOf(sp))) origins.set(uidOf(sp), o);
+			}
+		}
+		this._spellOrigins = origins;
+		this._alwaysShownSpells = new Set(origins.keys());
+		return [...byUid.values()].sort((a, b) => a.level - b.level || SortUtil.ascSortLower(a.name, b.name));
 	}
 
 	_refToUid (ref) {
@@ -852,7 +889,10 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			if (!out.has(name)) out.set(name, {name, ref: String(ref), origin});
 		});
 		const opt = this._getSubclassOption();
-		for (let l = 1; l <= ctx.level; l++) add(R().getFixedAdditionalSpells(ctx.subclass, l, opt), `${ctx.subclass?.shortName || ctx.subclass?.name || "Subclass"}${opt ? ` (${opt})` : ""}`);
+		for (const c of (ctx.all || [ctx])) {
+			const o = c.subclass === ctx.subclass ? opt : null;
+			for (let l = 1; l <= c.level; l++) add(R().getFixedAdditionalSpells(c.subclass, l, o), `${c.subclass?.shortName || c.subclass?.name || "Subclass"}${o ? ` (${o})` : ""}`);
+		}
 		for (let l = 1; l <= charLevel; l++) {
 			add(R().getFixedAdditionalSpells(this.race, l), this.race?.name || "Species");
 			add(R().getFixedAdditionalSpells(this.background, l), this.background?.name || "Background");
@@ -873,7 +913,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		const always = this._alwaysPreparedNames(ctx);
 		const cantrips = [];
 		const leveled = [];
-		const pool = this._managedPool?.cls === `${ctx?.cls?.name}|${ctx?.cls?.source}` ? this._managedPool.uids : null;
+		const pool = this._managedPool?.uids || null;
 		const extras = this._getExtraSheetUids();
 		for (const [lvl, v] of Object.entries(this._character.spells?.levels || {})) {
 			for (const ref of (v.spells || [])) {
@@ -895,7 +935,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		const t = this.target;
 		const ctx = this._getSpellCtx();
 		if (!ctx || t?.isNew) return false;
-		const n = R().getSpellCounts(ctx.cls, ctx.level, ctx.scores, ctx.subclass);
+		const n = this._getCtxSpellCounts(ctx);
 		const casterClasses = (this._character.class || []).filter(e => { const c = this._resolveClass(e); return c && R().getCasterInfo(c, this._resolveSubclass(c, e.subclass)); });
 		return n.mode === "prepared" && ctx.cls.preparedSpellsChange !== "level" && casterClasses.length <= 1;
 	}
@@ -905,7 +945,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		const ctx = this._getSpellCtx();
 		if (!ctx) return;
 		const {cantrips, leveled} = this._getManagedSheetSpells(ctx);
-		const n = R().getSpellCounts(ctx.cls, ctx.level, ctx.scores, ctx.subclass);
+		const n = this._getCtxSpellCounts(ctx);
 		const preparedRefs = this._character.spells?.prepared;
 		const prepared = n.spellbook
 			? (preparedRefs?.length ? preparedRefs.map(r => this._refToUid(r)) : leveled.slice(0, n.spells))
@@ -938,30 +978,37 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		}
 		this._initManagedSpellPicks();
 		const st = this._state;
-		const n = R().getSpellCounts(ctx.cls, ctx.level, ctx.scores, ctx.subclass);
-		const maxLvl = Math.max(1, R().getMaxSpellLevel(ctx.cls, ctx.level, ctx.subclass));
+		const n = this._getCtxSpellCounts(ctx);
+		const maxLvl = this._getCtxMaxSpellLevel(ctx);
 		if (ctx.subclass && R().getSpellOptionNames(ctx.subclass).length && this._spellPart !== "cantrips") {
 			const sec = h("section", {class: "cb__feature-choice"});
 			main.appendChild(sec);
 			this._renderSubclassOptionPicker(sec, ctx.subclass);
 		}
-		if (this._spellPart === "cantrips") main.appendChild(h("p", {class: "cb__lead"}, `As a level ${ctx.level} ${ctx.cls.name} you know ${n.cantrips} cantrip${n.cantrips === 1 ? "" : "s"}. Cantrips can be cast at will and don't count toward your spell limit.`));
+		const who = n.isCombined ? `Together your ${ctx.all.map(c => `${c.cls.name} ${c.level}`).join(" / ")} levels give` : null;
+		if (n.isCombined) {
+			main.appendChild(h("p", {class: "cb__lead"}, this._spellPart === "cantrips"
+				? `${who} ${n.cantrips} cantrip${n.cantrips === 1 ? "" : "s"}, chosen from all your classes' lists.`
+				: `${who} about ${n.spells} spells (up to level ${maxLvl}), chosen from all your classes' lists mixed together. Cantrips don't count toward this.`));
+		} else if (this._spellPart === "cantrips") main.appendChild(h("p", {class: "cb__lead"}, `As a level ${ctx.level} ${ctx.cls.name} you know ${n.cantrips} cantrip${n.cantrips === 1 ? "" : "s"}. Cantrips can be cast at will and don't count toward your spell limit.`));
 		else main.appendChild(h("p", {class: "cb__lead"}, `As a level ${ctx.level} ${ctx.cls.name} you ${n.spellbook ? `prepare ${n.spells} spells from your spellbook` : n.mode === "known" ? `know ${n.spells} spells` : `prepare ${n.spells} spells`}, up to level ${maxLvl}. Cantrips don't count toward this.`));
 		const holder = h("div", {class: "cb__muted"}, "Loading spells…");
 		main.appendChild(holder);
 		const always = this._alwaysPreparedNames(ctx);
-		this._pGetSpellPool({cls: ctx.cls, subclass: ctx.subclass, classLevel: ctx.level, maxLvl}).then(list => {
+		this._pGetCtxSpellPool(ctx).then(list => {
 			holder.remove();
 			const pool = list.filter(sp => !always.has(sp.name.toLowerCase()));
 			const upd = (key, uids) => this._set({spellPicks: {...this._state.spellPicks, [key]: uids}});
-			if (n.cantrips) this._renderSpellGroup(main, "Cantrips", pool.filter(sp => sp.level === 0), n.cantrips, st.spellPicks.cantrips, (u) => upd("cantrips", u), "cantrips");
+			if (n.cantrips) this._renderSpellGroup(main, "Cantrips", pool.filter(sp => sp.level === 0), n.isCombined ? Math.max(n.cantrips, (st.spellPicks.cantrips || []).length) : n.cantrips, st.spellPicks.cantrips, (u) => upd("cantrips", u), "cantrips");
 			if (n.spellbook) {
 				const book = st.spellPicks.spellbook || [];
 				this._renderSpellGroup(main, "Spellbook", pool.filter(sp => sp.level > 0), Math.max(n.spellbook, book.length) + 4, book, (u) => upd("spellbook", u), "spellbook");
 				const inBook = pool.filter(sp => sp.level > 0 && book.includes(uidOf(sp)));
 				this._renderSpellGroup(main, "Prepared today (from your spellbook)", inBook, n.spells, (st.spellPicks.spells || []).filter(u => book.includes(u)), (u) => upd("spells", u), "spells");
 			} else if (n.spells) {
-				this._renderSpellGroup(main, n.mode === "known" ? "Spells known" : "Prepared spells", pool.filter(sp => sp.level > 0), n.spells, st.spellPicks.spells, (u) => upd("spells", u), "spells");
+				// (several classes: never below what the sheet already has, so nothing is forced off)
+				const limit = n.isCombined ? Math.max(n.spells, (st.spellPicks.spells || []).length) : n.spells;
+				this._renderSpellGroup(main, n.isCombined ? "Spells" : n.mode === "known" ? "Spells known" : "Prepared spells", pool.filter(sp => sp.level > 0), limit, st.spellPicks.spells, (u) => upd("spells", u), "spells");
 			}
 			this._renderAlwaysPrepared(main, ctx);
 			this._renderExtraSpells(main, ctx);
@@ -1552,7 +1599,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			newSpells.push(...byUid(this._state.spellPicks.swapIn), ...byUid(this._state.spellPicks.cantripIn));
 			if (this._useFullPreparedList && this._state.preparedAll) {
 				const ctx = this._getSpellCtx();
-				const n = R().getSpellCounts(ctx.cls, ctx.level, ctx.scores, ctx.subclass);
+				const n = this._getCtxSpellCounts(ctx);
 				if (n.spellbook) {
 					// Book keeps everything (plus additions, added below); prepared list replaced
 					ch.spells.prepared = byUid(this._state.preparedAll).map(sp => `${sp.name}|${sp.source}`);
@@ -1604,7 +1651,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			if (entry?.subclass) entry.subclass.subSubclass = this._state.subSubclass;
 		}
 		this._initManagedSpellPicks();
-		const n = R().getSpellCounts(ctx.cls, ctx.level, ctx.scores, ctx.subclass);
+		const n = this._getCtxSpellCounts(ctx);
 		const sp = this._state.spellPicks;
 		if (n.spellbook) await this._pApplyManagedSpells(ch, ctx, {cantrips: sp.cantrips, leveled: sp.spellbook, prepared: (sp.spells || []).filter(u => (sp.spellbook || []).includes(u))});
 		else await this._pApplyManagedSpells(ch, ctx, {cantrips: sp.cantrips, leveled: sp.spells});
@@ -1654,7 +1701,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		if (!this._useFullPreparedList) return;
 		this._initManagedSpellPicks();
 		const ctx = this._getSpellCtx();
-		const n = R().getSpellCounts(ctx.cls, ctx.level, ctx.scores, ctx.subclass);
+		const n = this._getCtxSpellCounts(ctx);
 		const maxLvl = Math.max(1, R().getMaxSpellLevel(ctx.cls, ctx.level, ctx.subclass));
 		const always = this._alwaysPreparedNames(ctx);
 		const book = n.spellbook ? new Set([...this._getManagedSheetSpells(ctx).leveled, ...(this._state.spellPicks.spellbook || [])]) : null;
