@@ -1161,7 +1161,10 @@ export class CharacterBuilderApp {
 				});
 			}
 			if (!vis.length) grid.appendChild(h("div", {class: "cb__empty"}, emptyText));
-			for (const ent of vis.slice(0, 300)) {
+			// Draw up to 300 cards, always including chosen ones (long lists: search narrows them down)
+			const CAP = 300;
+			const shown = vis.length <= CAP ? vis : [...vis.slice(0, CAP), ...vis.slice(CAP).filter(ent => selected.includes(uidOf(ent)))];
+			for (const ent of shown) {
 				const uid = uidOf(ent);
 				const meta = excluded.has(uid) && !selected.includes(uid) ? {...card(ent), disabledReason: "Already chosen elsewhere"} : card(ent);
 				const isSel = selected.includes(uid);
@@ -1218,6 +1221,7 @@ export class CharacterBuilderApp {
 				);
 				grid.appendChild(el);
 			}
+			if (vis.length > shown.length) grid.appendChild(h("div", {class: "cb__empty cb__more-hint"}, `Showing ${shown.length} of ${vis.length} \u2014 search to find the rest.`));
 		};
 		search.addEventListener("input", draw);
 		grid.addEventListener("scroll", () => { memo.scroll = grid.scrollTop; });
@@ -2050,7 +2054,10 @@ export class CharacterBuilderApp {
 		}).sort((a, b) => a.level - b.level || SortUtil.ascSortLower(a.name, b.name));
 	}
 
-	_renderSpellGroup (main, label, spells, count, selected, onChange, groupKey = null) {
+	/**
+	 * @param [opts.softLimit] show "n/limit" but allow going over (any spell can be added; the DM decides)
+	 */
+	_renderSpellGroup (main, label, spells, count, selected, onChange, groupKey = null, opts = {}) {
 		// Cantrips and leveled spells are separate steps
 		const isCantripGroup = ["cantrips", "cantripIn"].includes(groupKey) || (spells.length > 0 && spells.every(s => s.level === 0));
 		if ((this._spellPart === "cantrips" && !isCantripGroup) || (this._spellPart === "spells" && isCantripGroup)) return;
@@ -2059,7 +2066,11 @@ export class CharacterBuilderApp {
 		const excluded = new Set(Object.entries(sp).filter(([k]) => k !== groupKey && !(groupKey === "spells" && k === "spellbook") && !(groupKey === "spellbook" && k === "spells")).flatMap(([, v]) => v || []));
 		const sec = h("section", {class: "cb__feature-choice"});
 		main.appendChild(sec);
-		sec.appendChild(h("h3", {class: "cb__subhead"}, label, h("span", {class: "cb__count"}, count >= 999 ? ` (${(selected || []).length})` : ` ${(selected || []).length}/${count}`)));
+		const nSel = (selected || []).length;
+		sec.appendChild(h("h3", {class: "cb__subhead"}, label,
+			h("span", {class: "cb__count"}, opts.softLimit != null ? ` ${nSel}/${opts.softLimit}` : count >= 999 ? ` (${nSel})` : ` ${nSel}/${count}`),
+			opts.softLimit != null && nSel > opts.softLimit ? h("span", {class: "cb__over"}, ` ${nSel - opts.softLimit} over your usual limit`) : null));
+		if (opts.softLimit != null) count = 999;
 		this._renderPicker(sec, {
 			items: spells,
 			max: count,
@@ -2072,6 +2083,7 @@ export class CharacterBuilderApp {
 				subtitle: `${sp.level === 0 ? "Cantrip" : `Level ${sp.level}`} • ${Parser.spSchoolAbvToFull(sp.school)}`,
 				tags: [
 					this._spellOrigins?.get(uidOf(sp)) ? `✦ ${this._spellOrigins.get(uidOf(sp))}` : null,
+					this._spellsNotAllowed?.has(uidOf(sp)) ? "⚠ Not on your lists" : null,
 					sp.time?.[0] ? `${sp.time[0].number} ${sp.time[0].unit}` : null,
 					sp.duration?.[0]?.concentration ? "Concentration" : null,
 					sp.meta?.ritual ? "Ritual" : null,

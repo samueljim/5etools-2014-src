@@ -133,7 +133,8 @@ export class CbData {
 	async pGetSpells () {
 		if (!this._spells) {
 			this._spells = DataUtil.spell.loadJSON().then(d => {
-				const all = (d.spell || []).filter(sp => isOfficialSource(sp.source));
+				// Every published spell (incl. adventures like LLK); only playtest/prerelease and homebrew are left out
+				const all = (d.spell || []).filter(sp => sp.source && !SourceUtil.isPrereleaseSource?.(sp.source));
 				// Classic: 2014-era spells; Modern: drop spells superseded by a 2024 reprint
 				return RS().filterOptions(all, this.ruleset);
 			});
