@@ -281,6 +281,12 @@ Shared UI components
 			&--uncap-width {
 				max-width: calc(100% - 180px);
 				width: initial;
+
+				// Phones: use (almost) the whole screen instead of a 180px-narrower column
+				@media screen and (width <= #{vars.$width-screen-sm}) {
+					max-width: calc(100% - 16px);
+					width: calc(100% - 16px);
+				}
 			}
 
 			&--max-width-640p {

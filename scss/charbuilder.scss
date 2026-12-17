@@ -1621,17 +1621,13 @@
 	&--none { display: none; }
 }
 .cb__portrait {
-	float: right;
-	width: 38%;
-	max-width: 220px;
-	margin: 0 0 10px 14px;
+	display: flex;
+	justify-content: center;
+	margin: 0 0 12px;
+	padding: 10px;
 	border-radius: var(--cb-radius);
-	overflow: hidden;
 	background: var(--cb-panel-2);
 
-	img { width: 100%; height: auto; display: block; }
-	&--loading { min-height: 180px; }
-}
-@media (max-width: 860px) {
-	.cb__portrait { float: none; width: auto; max-width: 260px; margin: 0 auto 10px; }
+	img { display: block; max-width: 100%; max-height: 260px; width: auto; height: auto; object-fit: contain; }
+	&--loading { min-height: 200px; }
 }

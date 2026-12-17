@@ -39,11 +39,17 @@
 		& .form-control,
 		& .ve-ui-modal__inner,
 		& .dropdown-menu,
+		& .ve-dropdown-menu,
+		& .ve-dropdown-menu-filter,
+		& .ve-ui-ctx,
+		& .omni__output,
 		& .hwin,
+		& .ve-hwin,
 		& .popover,
 		& .tooltip-inner,
 		& .toast,
 		& .ve-toast,
+		& .character-tag-ac__dropdown,
 		& .page__nav,
 		& nav,
 		& .navbar,
@@ -164,12 +170,29 @@
 			background-color: rgba(255, 255, 255, 0.85) !important;
 		}
 
+		// Menus and popups: solid white with a heavy frame so they stand off the page
 		& .ve-ui-modal__inner,
 		& .dropdown-menu,
+		& .ve-dropdown-menu,
+		& .ve-dropdown-menu-filter,
+		& .ve-ui-ctx,
+		& .omni__output,
 		& .hwin,
+		& .ve-hwin,
 		& .popover,
-		& .tooltip-inner {
+		& .tooltip-inner,
+		& .character-tag-ac__dropdown {
+			background-color: #fff !important;
 			border: 2px solid #000 !important;
+		}
+
+		// Menu items: hovered/focused item gets an outline (no fill colour)
+		& .ve-dropdown-menu li:hover,
+		& .ve-dropdown-menu a:focus,
+		& .ve-ui-ctx__row:hover,
+		& .dropdown-item:hover {
+			outline: 2px solid #000 !important;
+			outline-offset: -2px;
 		}
 
 		// Table striping/highlights rely on colour; use rules instead
