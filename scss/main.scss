@@ -46,5 +46,7 @@
 @use "includes/util-print";
 // Global, not page-scoped: character sheets also render in hover/popout windows and DM Screen panels
 @use "includes/character-sheet";
+// E-reader (black & white) theme; last so its overrides win
+@use "includes/ereader";
 
 @layer vetools;

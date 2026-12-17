@@ -15,12 +15,14 @@ export class StyleSwitcher {
 	static _STYLE_THEME_NIGHT_ALT = "nightAlt";
 	static _STYLE_THEME_NIGHT_CLEAN = "nightClean";
 	static _STYLE_THEME_NIGHT_OLED = "nightOled";
+	static _STYLE_THEME_EREADER = "eReader";
 
 	static _CLASS_THEME_NIGHT = "ve-night-mode";
 	static _CLASS_THEME_NIGHT_STANDARD = "ve-night-mode--standard";
 	static _CLASS_THEME_NIGHT_ALT = "ve-night-mode--classic";
 	static _CLASS_THEME_NIGHT_CLEAN = "ve-night-mode--clean";
 	static _CLASS_THEME_NIGHT_OLED = "ve-night-mode--oled";
+	static _CLASS_THEME_EREADER = "ve-ereader";
 
 	static _STYLE_ROLLBOX_DEFAULT = "default";
 	static _STYLE_ROLLBOX_RIGHT = "right";
@@ -39,6 +41,7 @@ export class StyleSwitcher {
 		[this._STYLE_THEME_NIGHT_ALT]: "Night Mode (Classic)",
 		[this._STYLE_THEME_NIGHT_CLEAN]: "Night Mode (Clean)",
 		[this._STYLE_THEME_NIGHT_OLED]: "Night Mode (OLED)",
+		[this._STYLE_THEME_EREADER]: "E-reader (black & white)",
 	};
 
 	static _STYLE_ROLLBOX_TO_DISPLAY_NAME = {
@@ -53,6 +56,7 @@ export class StyleSwitcher {
 		this._CLASS_THEME_NIGHT_ALT,
 		this._CLASS_THEME_NIGHT_CLEAN,
 		this._CLASS_THEME_NIGHT_OLED,
+		this._CLASS_THEME_EREADER,
 	];
 
 	static _CLASSES_ROLLBOX = [
@@ -124,7 +128,8 @@ export class StyleSwitcher {
 	}
 
 	getSummary () {
-		return {isNight: this._getResolvedStyleTheme() !== StyleSwitcher.STYLE_THEME_DAY};
+		const theme = this._getResolvedStyleTheme();
+		return {isNight: theme !== StyleSwitcher.STYLE_THEME_DAY && theme !== StyleSwitcher._STYLE_THEME_EREADER};
 	}
 
 	_fnsOnChangeTheme = [];
@@ -185,6 +190,11 @@ export class StyleSwitcher {
 				document.documentElement.classList.add(StyleSwitcher._CLASS_THEME_NIGHT_OLED);
 				break;
 			}
+			// Black-and-white e-ink screens: a day-based theme with no background colours (see scss/includes/ereader.scss)
+			case StyleSwitcher._STYLE_THEME_EREADER: {
+				document.documentElement.classList.add(StyleSwitcher._CLASS_THEME_EREADER);
+				break;
+			}
 		}
 	}
 
@@ -195,6 +205,7 @@ export class StyleSwitcher {
 			case StyleSwitcher._STYLE_THEME_NIGHT_ALT: return [StyleSwitcher._CLASS_THEME_NIGHT, StyleSwitcher._CLASS_THEME_NIGHT_ALT].join(" ");
 			case StyleSwitcher._STYLE_THEME_NIGHT_CLEAN: return [StyleSwitcher._CLASS_THEME_NIGHT, StyleSwitcher._CLASS_THEME_NIGHT_CLEAN].join(" ");
 			case StyleSwitcher._STYLE_THEME_NIGHT_OLED: return [StyleSwitcher._CLASS_THEME_NIGHT, StyleSwitcher._CLASS_THEME_NIGHT_OLED].join(" ");
+			case StyleSwitcher._STYLE_THEME_EREADER: return StyleSwitcher._CLASS_THEME_EREADER;
 		}
 	}
 	// endregion

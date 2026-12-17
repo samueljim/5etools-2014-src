@@ -1,0 +1,192 @@
+// E-reader theme (`.ve-ereader`, Settings → Theme → "E-reader (black & white)").
+// For black-and-white e-ink screens: pure black on white, no background colours, shadows, gradients or
+// animation. Selected/active states use thick outlines and bold text instead of colour.
+
+@layer vetools {
+	:root.ve-ereader {
+		--rgb-font: #000;
+		--rgb-font--muted: #000;
+		--rgb-name: #000;
+		--rgb-bg: #fff;
+		--rgb-bg--alt: #fff;
+		--rgb-border--statblock: #000;
+		color-scheme: light;
+	}
+
+	.ve-ereader {
+		// Everything: no background colour, black ink. (Transparent, not white: the site has invisible
+		// full-screen layers that would otherwise cover the page.)
+		& *,
+		& *::before,
+		& *::after {
+			background-color: transparent !important;
+			background-image: none !important;
+			color: #000 !important;
+			border-color: #000 !important;
+			box-shadow: none !important;
+			text-shadow: none !important;
+			transition: none !important;
+			animation: none !important;
+		}
+
+		// White surfaces: the page, form controls, and anything that floats over content
+		&,
+		& body,
+		& input,
+		& select,
+		& textarea,
+		& .ve-btn,
+		& .form-control,
+		& .ve-ui-modal__inner,
+		& .dropdown-menu,
+		& .hwin,
+		& .popover,
+		& .tooltip-inner,
+		& .toast,
+		& .ve-toast,
+		& .page__nav,
+		& nav,
+		& .navbar,
+		& .ve-ui-search__wrp-results,
+		& .cb__header,
+		& .cb__footer,
+		& .cb__sheet-nav,
+		& .cb__picker-detail,
+		& .sheet-dlg__results,
+		& .content-tab-bar,
+		& .dm-screen-panel,
+		& .ve-lst__wrp-search-glass,
+		& thead th {
+			background-color: #fff !important;
+		}
+
+		// Bootstrap carets are drawn with borders; keep only the top edge
+		& .caret,
+		& .ve-caret {
+			border-left-color: transparent !important;
+			border-right-color: transparent !important;
+			border-bottom-color: transparent !important;
+		}
+
+		// Keep icon glyphs/svgs black, and art readable in greyscale
+		& svg,
+		& svg * {
+			fill: #000 !important;
+			stroke: #000 !important;
+		}
+
+		& img {
+			filter: grayscale(1) contrast(1.15);
+		}
+
+		// Links: underline instead of colour
+		& a,
+		& a:visited {
+			text-decoration: underline !important;
+			text-underline-offset: 2px;
+		}
+
+		// …except where everything is a link (lists, nav, buttons, tabs), which would be noise
+		& .ve-lst a,
+		& .ve-lst__row a,
+		& #listcontainer a,
+		& nav a,
+		& .page__nav a,
+		& .dropdown-menu a,
+		& a.ve-btn,
+		& .ve-btn a,
+		& .cb__card a {
+			text-decoration: none !important;
+		}
+
+		// Muted/secondary text is still black on e-ink; italic keeps the distinction
+		& .ve-muted,
+		& .text-muted,
+		& .cb__muted,
+		& small {
+			opacity: 1 !important;
+			font-style: italic;
+		}
+
+		// Controls get a clear 1px frame
+		& input,
+		& select,
+		& textarea,
+		& .ve-btn,
+		& button.ve-btn,
+		& .form-control {
+			border: 1px solid #000 !important;
+			opacity: 1;
+		}
+
+		& :disabled,
+		& .disabled,
+		& .cb__card--disabled {
+			opacity: 0.55 !important;
+			border-style: dashed !important;
+		}
+
+		& :focus-visible {
+			outline: 3px solid #000 !important;
+			outline-offset: 2px !important;
+		}
+
+		// Selected / active / "on" states: thick outline + bold (no fill colour)
+		& .active,
+		& .ve-btn-primary,
+		& .ve-btn-success,
+		& .cb__card--selected,
+		& .cb__mode--on,
+		& .cb__scope-btn--on,
+		& .cb__seg--active,
+		& .cb__align--on,
+		& .cb__skill--on,
+		& .cb__chip--on,
+		& .cb__card-toggle--on,
+		& .cb__eq-option--on,
+		& .cb__rail-step--active,
+		& .sheet-dlg__type--on,
+		& .sheet-dlg__chip--on,
+		& .sheet-dlg__chip--mine {
+			outline: 3px solid #000 !important;
+			outline-offset: -3px;
+			font-weight: 700 !important;
+		}
+
+		& .ve-btn-danger {
+			border-width: 2px !important;
+			border-style: double !important;
+			font-weight: 700;
+		}
+
+		// Modal backdrop: lighten the page rather than darkening it
+		& .ve-ui-modal__overlay {
+			background-color: rgba(255, 255, 255, 0.85) !important;
+		}
+
+		& .ve-ui-modal__inner,
+		& .dropdown-menu,
+		& .hwin,
+		& .popover,
+		& .tooltip-inner {
+			border: 2px solid #000 !important;
+		}
+
+		// Table striping/highlights rely on colour; use rules instead
+		& table tr,
+		& .ve-tbl-border,
+		& .stats tr {
+			border-color: #000 !important;
+		}
+
+		& .row-alt,
+		& tr:nth-child(odd) {
+			background-color: #fff !important;
+		}
+
+		// Spinners have no animation here; show a static ring
+		& .cb__spinner {
+			border: 3px solid #000 !important;
+		}
+	}
+}
