@@ -294,7 +294,10 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		}
 		const {cls, sub} = this._gainedFeatures();
 		[...cls, ...sub].forEach(f => {
-			R().findFeatureOptionBlocks(f).forEach((blk, i) => out.push({id: `fopt:${f.name}:${i}`, kind: "featureOption", label: f.name, count: blk.count, options: blk.options}));
+			R().findFeatureOptionBlocks(f)
+				// Lists of optional features (e.g. Battle Master's maneuvers) are chosen via their own progression
+				.filter(blk => !blk.options.every(o => o.optionalfeature || (this._data.optionalFeatures || []).some(of => of.name === o.name)))
+				.forEach((blk, i) => out.push({id: `fopt:${f.name}:${i}`, kind: "featureOption", label: blk.label || f.name, count: blk.count, options: blk.options}));
 		});
 		const mastery = R().getWeaponMasteryCount(t.cls, t.newLevel) - R().getWeaponMasteryCount(t.cls, t.oldLevel);
 		if (mastery > 0) out.push({id: "mastery", kind: "mastery", label: "Weapon Mastery", count: mastery});
@@ -749,15 +752,12 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 					onChange: (uids) => this._set({featPicks: {...st.featPicks, [ch.id]: uids}}),
 				});
 			} else if (ch.kind === "featureOption") {
-				const opts = ch.options.map(o => {
-					const [name] = String(o.classFeature || o.subclassFeature || o.optionalfeature || "").split("|");
-					return this._findClassFeatureByName(name) || {name, source: t.cls.source, entries: []};
-				});
+				const opts = ch.options.map(o => this._resolveFeatureOption(o, t.cls)).filter((e, i, a) => a.findIndex(o => o.name === e.name) === i);
 				this._renderPicker(sec, {
 					items: opts,
 					max: ch.count,
 					selected: st.featureOptionPicks[ch.id] || [],
-					card: () => ({}),
+					card: (f) => ({subtitle: String(Renderer.stripTags(JSON.stringify(f.entries?.[0] || ""))).replace(/^"|"$/g, "").slice(0, 90)}),
 					detail: (f) => renderEntriesBlock(f.name, f.entries),
 					onChange: (uids) => this._set({featureOptionPicks: {...st.featureOptionPicks, [ch.id]: uids}}),
 				});
@@ -1040,15 +1040,22 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		const always = this._alwaysPreparedNames(ctx);
 		Promise.all([this._pGetCtxSpellPool(ctx), this._data.pGetSpells()]).then(([list, allSpells]) => {
 			holder.remove();
-			// One list per group: every spell, with the ones the character is allowed first (and tagged with where
-			// they come from). Anything else can still be added (items, DM gifts…) and is marked "Not on your lists".
+			// Guided by default: only spells the character can learn (their lists, up to the spell level they can
+			// cast), plus anything already on the sheet. "Show every spell" adds the rest for item/DM-granted spells,
+			// marked "Not on your lists".
 			const allowed = new Set(list.map(uidOf));
 			this._spellsNotAllowed = new Set(allSpells.filter(sp => !allowed.has(uidOf(sp))).map(uidOf));
+			this._spellMaxLevel = maxLvl;
+			const showAll = !!this._state.showAllSpells;
+			const chosen = new Set([...(st.spellPicks.cantrips || []), ...(st.spellPicks.spells || []), ...(st.spellPicks.spellbook || [])]);
 			const byName = (a, b) => a.level - b.level || SortUtil.ascSortLower(a.name, b.name);
 			const items = (fn) => [
 				...list.filter(sp => fn(sp) && !always.has(sp.name.toLowerCase())).sort(byName),
-				...allSpells.filter(sp => fn(sp) && !allowed.has(uidOf(sp)) && !always.has(sp.name.toLowerCase())).sort(byName),
+				...allSpells.filter(sp => fn(sp) && !allowed.has(uidOf(sp)) && !always.has(sp.name.toLowerCase()) && (showAll || chosen.has(uidOf(sp)))).sort(byName),
 			];
+			main.appendChild(h("label", {class: "cb__toggle cb__show-all", title: "For spells from magic items, your DM, or other features outside your class lists"},
+				h("input", {type: "checkbox", checked: showAll, onChange: (e) => this._set({showAllSpells: e.target.checked})}),
+				showAll ? " Showing every spell \u2014 ones outside your lists are marked" : " Show every spell (for spells from items or your DM)"));
 			const upd = (key, uids) => this._set({spellPicks: {...this._state.spellPicks, [key]: uids}});
 			const isCantrip = (sp) => sp.level === 0;
 			const isLeveled = (sp) => sp.level > 0;
@@ -1582,7 +1589,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		sub.forEach(f => addFeature(f));
 		if (t.subclass && !t.hadSubclass && t.newLevel > 1) R().getSubclassFeaturesAtLevel(t.subclass, t.newLevel).forEach(f => addFeature(f));
 		this._getChosenOptionalFeatures().forEach(of => addFeature(of));
-		Object.entries(this._state.featureOptionPicks).forEach(([, uids]) => uids.forEach(u => { const f = this._findClassFeatureByName(String(u).split("|")[0]); if (f) addFeature(f); }));
+		this._getChosenFeatureOptionEnts().forEach(f => addFeature(f));
 		const feats = this._getChosenFeats();
 		feats.forEach(f => addFeature(f, " (Feat)"));
 		if (feats.length) ch.feats = [...(ch.feats || []), ...feats.map(f => ({name: f.name, source: f.source}))];
@@ -1729,7 +1736,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 
 	/** State that reflects the player's edits (not navigation or view settings). */
 	_getEditSnapshot () {
-		const {step, bookScope, _spellsInit, ...rest} = this._state;
+		const {step, bookScope, _spellsInit, showAllSpells, ...rest} = this._state;
 		return JSON.stringify([rest, this._sheet || null]);
 	}
 

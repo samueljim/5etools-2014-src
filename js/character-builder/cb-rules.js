@@ -353,18 +353,25 @@
 	/** Feature entries offering a choice ({type: "options", entries: [refClassFeature...]}). */
 	function findFeatureOptionBlocks (feature) {
 		const out = [];
-		const walk = (ent) => {
+		const walk = (ent, label = feature?.name) => {
 			if (!ent || typeof ent !== "object") return;
-			if (ent.type === "options" && Array.isArray(ent.entries)) {
-				const opts = ent.entries.filter(e => e && (e.type === "refClassFeature" || e.type === "refSubclassFeature" || e.type === "refOptionalfeature"));
-				if (opts.length) out.push({count: ent.count || 1, options: opts});
+			// Label each choice with the nearest named feature (e.g. "Totem Spirit" inside "Path of the Totem Warrior")
+			if (ent.name && ent !== feature && ent.type !== "options" && !(ent.type === "options")) label = ent.name;
+			// Only blocks with a count are choices; count-less "options" just list what you get (e.g. Path of the
+			// Kensei, Blade Flourish) or what you pick each time you use the feature (The Third Eye)
+			if (ent.type === "options" && Array.isArray(ent.entries) && ent.count != null) {
+				// References, or (in dereferenced class data) the named option entries themselves — e.g. Totem Spirit's
+				// Bear/Eagle/Elk/Tiger/Wolf, Hunter's Prey, Storm Aura environments
+				const opts = ent.entries.filter(e => e && (e.type === "refClassFeature" || e.type === "refSubclassFeature" || e.type === "refOptionalfeature" || ((e.type === "entries" || e.type === "inset") && e.name)));
+				if (opts.length) out.push({count: ent.count, options: opts, label});
+				return; // the options themselves aren't further choices
 			}
 			for (const v of Object.values(ent)) {
-				if (Array.isArray(v)) v.forEach(walk);
-				else if (v && typeof v === "object") walk(v);
+				if (Array.isArray(v)) v.forEach(x => walk(x, label));
+				else if (v && typeof v === "object") walk(v, label);
 			}
 		};
-		(feature?.entries || []).forEach(walk);
+		(feature?.entries || []).forEach(x => walk(x, feature?.name));
 		return out;
 	}
 

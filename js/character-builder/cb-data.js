@@ -157,7 +157,8 @@ export class CbData {
 		const isCls = (c) => c?.name === cls.name && (c.source || "PHB") === cls.source;
 		const isSub = (e) => subclass && isCls(e.class)
 			&& (e.subclass?.shortName === subclass.shortName || e.subclass?.name === subclass.name)
-			&& (!e.subclass?.subSubclass || e.subclass.subSubclass === subSubclass);
+			// Shared entries list several options at once (Circle of the Land: "Arctic/Forest")
+			&& (!e.subclass?.subSubclass || String(e.subclass.subSubclass).split("/").map(x => x.trim()).includes(subSubclass));
 		const out = [];
 		for (const sp of spells) {
 			if (sp.level > maxLevel) continue;

@@ -382,14 +382,20 @@ export class CharacterBuilderApp {
 
 	_getChosenFeatureOptionEnts () {
 		const out = [];
-		for (const [id, uids] of Object.entries(this._state.featureOptionPicks || {})) {
-			if (!this._getFeatureChoicesSafe().some(c => c.id === id)) continue;
-			for (const u of uids) {
-				const f = this._findClassFeatureByName(String(u).split("|")[0]);
-				if (f) out.push(f);
-			}
+		for (const ch of this._getFeatureChoicesSafe()) {
+			if (ch.kind !== "featureOption") continue;
+			const picks = this._state.featureOptionPicks?.[ch.id] || [];
+			if (!picks.length) continue;
+			for (const opt of ch.options.map(o => this._resolveFeatureOption(o))) if (picks.includes(uidOf(opt))) out.push(opt);
 		}
 		return out;
+	}
+
+	/** A feature option as an entity: a reference (class feature) or, in dereferenced data, the named entry itself. */
+	_resolveFeatureOption (o, cls = this.cls) {
+		if (o?.name && Array.isArray(o.entries) && !o.classFeature && !o.subclassFeature && !o.optionalfeature) return {...o, source: o.source || cls?.source};
+		const [name] = String(o?.classFeature || o?.subclassFeature || o?.optionalfeature || "").split("|");
+		return this._findClassFeatureByName(name) || {name, source: cls?.source, entries: [`See the ${cls?.name || "class"} description.`]};
 	}
 
 	/**
@@ -658,7 +664,10 @@ export class CharacterBuilderApp {
 		}
 		// Feature options blocks (e.g. 2024 Divine Order / Primal Order)
 		[...R().getClassFeaturesAtLevel(c, 1), ...R().getSubclassFeaturesAtLevel(this.subclass, 1)].forEach(f => {
-			R().findFeatureOptionBlocks(f).forEach((blk, i) => out.push({id: `fopt:${f.name}:${i}`, kind: "featureOption", label: f.name, count: blk.count, options: blk.options}));
+			R().findFeatureOptionBlocks(f)
+				// Lists of optional features (e.g. Battle Master's maneuvers) are chosen via their own progression
+				.filter(blk => !blk.options.every(o => o.optionalfeature || (this._data.optionalFeatures || []).some(of => of.name === o.name)))
+				.forEach((blk, i) => out.push({id: `fopt:${f.name}:${i}`, kind: "featureOption", label: blk.label || f.name, count: blk.count, options: blk.options}));
 		});
 		// Weapon mastery (2024)
 		const nMastery = R().getWeaponMasteryCount(c, 1);
@@ -1360,8 +1369,7 @@ export class CharacterBuilderApp {
 				const cur = [...(patch.featureOptionPicks[ch.id] || [])];
 				for (const o of ch.options) {
 					if (cur.length >= ch.count) break;
-					const [name] = String(o.classFeature || o.subclassFeature || o.optionalfeature || "").split("|");
-					const f = this._findClassFeatureByName(name);
+					const f = this._resolveFeatureOption(o);
 					if (f && !cur.includes(uidOf(f))) cur.push(uidOf(f));
 				}
 				patch.featureOptionPicks[ch.id] = cur;
@@ -1921,13 +1929,7 @@ export class CharacterBuilderApp {
 					sec.appendChild(f ? renderStatsBlock(RenderFeats.getRenderedFeat(f)) : h("p", {}, R().titleCase(R().stripUid(uid))));
 				}
 			} else if (ch.kind === "featureOption") {
-				const opts = ch.options.map(o => {
-					const ref = o.classFeature || o.subclassFeature || o.optionalfeature || "";
-					const [name] = String(ref).split("|");
-					const ent = [...R().getClassFeaturesAtLevel(this.cls, 1), ...(this.cls.classFeatures || []).flat()].find(f => f?.name === name)
-						|| this._findClassFeatureByName(name) || {name, source: this.cls.source, entries: [`See the ${this.cls.name} class description.`]};
-					return ent;
-				}).filter((e, i, a) => a.findIndex(o => o.name === e.name) === i);
+				const opts = ch.options.map(o => this._resolveFeatureOption(o)).filter((e, i, a) => a.findIndex(o => o.name === e.name) === i);
 				this._renderPicker(sec, {
 					items: opts,
 					max: ch.count,
@@ -2083,7 +2085,7 @@ export class CharacterBuilderApp {
 				subtitle: `${sp.level === 0 ? "Cantrip" : `Level ${sp.level}`} • ${Parser.spSchoolAbvToFull(sp.school)}`,
 				tags: [
 					this._spellOrigins?.get(uidOf(sp)) ? `✦ ${this._spellOrigins.get(uidOf(sp))}` : null,
-					this._spellsNotAllowed?.has(uidOf(sp)) ? "⚠ Not on your lists" : null,
+					this._spellsNotAllowed?.has(uidOf(sp)) ? `⚠ Not on your lists${this._spellMaxLevel != null && sp.level > this._spellMaxLevel ? " \u2022 above your spell level" : ""}` : null,
 					sp.time?.[0] ? `${sp.time[0].number} ${sp.time[0].unit}` : null,
 					sp.duration?.[0]?.concentration ? "Concentration" : null,
 					sp.meta?.ritual ? "Ritual" : null,
@@ -2397,14 +2399,7 @@ export class CharacterBuilderApp {
 			...await this._pResolveSpellRefs([...R().getFixedAdditionalSpells(this.subclass, 1, this._getSubclassOption()), ...R().getFixedAdditionalSpells(this.race, 1)]),
 		];
 
-		const optPicks = Object.entries(this._state.featureOptionPicks).flatMap(([id, uids]) => {
-			const ch = this._getFeatureChoicesSafe().find(c => c.id === id);
-			if (!ch) return [];
-			return uids.map(u => {
-				const name = String(u).split("|")[0];
-				return this._findClassFeatureByName(name) || null;
-			}).filter(Boolean);
-		});
+		const optPicks = this._getChosenFeatureOptionEnts();
 
 		const subFeatures = this.subclass ? R().getSubclassFeaturesAtLevel(this.subclass, 1) : [];
 		const grants = this._getResolvedGrants();
