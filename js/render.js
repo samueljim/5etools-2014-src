@@ -11863,144 +11863,242 @@ Renderer.character = class {
 		});
 	}
 
-	/**
-	 * Single-form modal for adding a custom tracker (counter or condition) to a
-	 * character sheet. Collects every field at once rather than chaining prompts.
-	 */
-	static async _pOpenAddTrackerModal (character, managerId) {
-		const {$modalInner, $modalFooter, doClose} = UiUtil.getShowModal({
-			title: "Add Tracker",
-			hasFooter: true,
-		});
+	/** Common limited-use features, offered as one-click presets in the Add Tracker dialog. */
+	static _TRACKER_PRESETS = [
+		{name: "Rage", max: 2, recharge: "long", classes: ["Barbarian"]},
+		{name: "Bardic Inspiration", max: 3, recharge: "long", classes: ["Bard"]},
+		{name: "Channel Divinity", max: 1, recharge: "short", classes: ["Cleric", "Paladin"]},
+		{name: "Wild Shape", max: 2, recharge: "short", classes: ["Druid"]},
+		{name: "Second Wind", max: 1, recharge: "short", classes: ["Fighter"]},
+		{name: "Action Surge", max: 1, recharge: "short", classes: ["Fighter"]},
+		{name: "Superiority Dice", max: 4, recharge: "short", classes: ["Fighter"]},
+		{name: "Ki Points", max: 2, recharge: "short", classes: ["Monk"]},
+		{name: "Lay on Hands (HP)", max: 5, recharge: "long", classes: ["Paladin"]},
+		{name: "Sorcery Points", max: 2, recharge: "long", classes: ["Sorcerer"]},
+		{name: "Arcane Recovery", max: 1, recharge: "long", classes: ["Wizard"]},
+		{name: "Hit Dice", max: 1, recharge: "long"},
+		{name: "Inspiration", max: 1, recharge: ""},
+		{name: "Potion of Healing", max: 1, recharge: ""},
+		{name: "Concentrating", condition: true},
+		{name: "Blessed", condition: true},
+		{name: "Raging", condition: true, classes: ["Barbarian"]},
+	];
 
-		$modalInner.html(`
-			<div class="form-group">
-				<label><strong>Type</strong></label>
-				<div class="ve-flex ve-mt-1">
-					<label class="ve-flex-v-center ve-mb-0 ve-mr-3"><input type="radio" name="tracker-type" value="counter" class="ve-mr-1" checked> Counter</label>
-					<label class="ve-flex-v-center ve-mb-0"><input type="radio" name="tracker-type" value="condition" class="ve-mr-1"> Condition</label>
-				</div>
-			</div>
-			<div class="form-group">
-				<label for="tracker-name"><strong>Name</strong></label>
-				<input id="tracker-name" class="form-control" placeholder="e.g. Rage Uses">
-			</div>
-			<div id="tracker-counter-fields" class="ve-flex">
-				<div class="form-group ve-flex-1 ve-mr-2">
-					<label for="tracker-max"><strong>Max</strong></label>
-					<input id="tracker-max" class="form-control" type="number" min="0" value="1">
-				</div>
-				<div class="form-group ve-flex-1">
-					<label for="tracker-current"><strong>Current</strong></label>
-					<input id="tracker-current" class="form-control" type="number" min="0" placeholder="Max">
-				</div>
-			</div>
-			<div class="form-group">
-				<label for="tracker-desc"><strong>Notes</strong> <span class="ve-muted">(optional)</span></label>
-				<input id="tracker-desc" class="form-control" placeholder="Description or duration">
-			</div>
-		`);
+	static _RECHARGE_LABELS = {"": "Doesn't recharge", "short": "Short or long rest", "long": "Long rest", "dawn": "Each dawn"};
 
-		const $btnCancel = $(`<button class="ve-btn ve-btn-default mr-2">Cancel</button>`).click(() => doClose(false));
-		const $btnConfirm = $(`<button class="ve-btn ve-btn-primary">Add Tracker</button>`);
-		$modalFooter.append($btnCancel, $btnConfirm);
+	/** Small DOM helper for the sheet dialogs. */
+	static _el (tag, attrs = {}, ...children) {
+		const el = document.createElement(tag);
+		for (const [k, v] of Object.entries(attrs)) {
+			if (v == null || v === false) continue;
+			if (k === "class") el.className = v;
+			else if (k === "text") el.textContent = v;
+			else if (k === "html") el.innerHTML = v;
+			else if (k.startsWith("on")) el.addEventListener(k.slice(2).toLowerCase(), v);
+			else el.setAttribute(k, v === true ? "" : v);
+		}
+		children.flat().filter(c => c != null && c !== false).forEach(c => el.append(c instanceof Node ? c : document.createTextNode(String(c))));
+		return el;
+	}
 
-		const $counterFields = $modalInner.find("#tracker-counter-fields");
-		const hkType = () => {
-			const type = $modalInner.find(`input[name="tracker-type"]:checked`).val();
-			if (type === "counter") $counterFields.show();
-			else $counterFields.hide();
-		};
-		$modalInner.find(`input[name="tracker-type"]`).on("change", hkType);
-		hkType();
-
-		$modalInner.find("#tracker-name").focus();
-
-		$btnConfirm.click(async () => {
-			const type = $modalInner.find(`input[name="tracker-type"]:checked`).val();
-			const name = ($modalInner.find("#tracker-name").val() || "").trim();
-			if (!name) {
-				globalThis.JqueryUtil?.doToast?.({type: "warning", content: "Please enter a tracker name."});
-				return;
-			}
-			const description = ($modalInner.find("#tracker-desc").val() || "").trim();
-
-			let payload;
-			if (type === "condition") {
-				payload = {type: "condition", name, active: false, description};
-			} else {
-				const max = Math.max(1, Math.floor(Number($modalInner.find("#tracker-max").val()) || 1));
-				const currentRaw = $modalInner.find("#tracker-current").val();
-				const current = currentRaw === "" || currentRaw == null
-					? max
-					: Math.max(0, Math.floor(Number(currentRaw) || 0));
-				payload = {type: "counter", name, current, max, description};
-			}
-
-			doClose(true);
-			if (!Array.isArray(character.customTrackers)) character.customTrackers = [];
-			await CharacterManager.updateCharacterArray(managerId, "customTrackers", "push", payload);
-		});
+	/** A number input with − / + buttons. */
+	static _stepper ({value, min = 0, label}) {
+		const E = Renderer.character._el;
+		const input = E("input", {class: "form-control sheet-dlg__step-input", type: "number", min, value, "aria-label": label});
+		const bump = (d) => { input.value = Math.max(min, (Math.floor(Number(input.value)) || 0) + d); input.dispatchEvent(new Event("input")); };
+		const wrap = E("div", {class: "sheet-dlg__stepper"},
+			E("button", {class: "ve-btn ve-btn-default", type: "button", "aria-label": `Decrease ${label}`, onClick: () => bump(-1)}, "−"),
+			input,
+			E("button", {class: "ve-btn ve-btn-default", type: "button", "aria-label": `Increase ${label}`, onClick: () => bump(1)}, "+"));
+		return {wrap, input, get: () => Math.max(min, Math.floor(Number(input.value)) || 0)};
 	}
 
 	/**
-	 * Single-form modal for adding an equipment item to a character sheet. Collects
-	 * name, quantity, and notes at once, with an optional compendium search that
-	 * pre-fills the name field with a renderer tag.
+	 * Add a custom tracker (uses counter or on/off effect) to a character sheet:
+	 * one-click presets for common class resources, steppers, and a recharge picker.
+	 */
+	static async _pOpenAddTrackerModal (character, managerId) {
+		const E = Renderer.character._el;
+		const {$modalInner, $modalFooter, doClose} = UiUtil.getShowModal({title: "Add a tracker", hasFooter: true});
+		const root = $modalInner[0];
+		root.classList.add("sheet-dlg");
+
+		let type = "counter";
+		const classNames = (character.class || []).map(c => c.name);
+		const presets = Renderer.character._TRACKER_PRESETS
+			.map(p => ({...p, mine: !!p.classes?.some(c => classNames.includes(c))}))
+			.filter(p => p.mine || !p.classes)
+			.sort((a, b) => Number(b.mine) - Number(a.mine));
+
+		const typeBtns = [["counter", "🔢", "Uses counter", "Rage, Ki, spell slots from items, potions…"], ["condition", "⚑", "On / off effect", "Concentrating, Blessed, Raging…"]]
+			.map(([t, icon, title, sub]) => E("button", {class: "sheet-dlg__type", type: "button", "data-type": t, onClick: () => setType(t)},
+				E("span", {class: "sheet-dlg__type-icon"}, icon), E("span", {class: "sheet-dlg__type-title"}, title), E("span", {class: "sheet-dlg__type-sub"}, sub)));
+		const name = E("input", {class: "form-control", id: "tracker-name", placeholder: "e.g. Rage", autocomplete: "off"});
+		const max = Renderer.character._stepper({value: 1, min: 1, label: "maximum uses"});
+		const recharge = E("select", {class: "form-control", "aria-label": "Recharges"}, Object.entries(Renderer.character._RECHARGE_LABELS).map(([v, l]) => E("option", {value: v}, l)));
+		recharge.value = "long";
+		const notes = E("input", {class: "form-control", id: "tracker-desc", placeholder: "Optional — e.g. 1d6 per die, ends after 1 minute", autocomplete: "off"});
+		const counterFields = E("div", {class: "sheet-dlg__row"},
+			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Uses"), max.wrap),
+			E("label", {class: "sheet-dlg__field sheet-dlg__grow"}, E("span", {class: "sheet-dlg__label"}, "Recharges on"), recharge));
+		const chips = E("div", {class: "sheet-dlg__chips"});
+		const drawChips = () => chips.replaceChildren(...presets.filter(p => !!p.condition === (type === "condition")).map(p => E("button", {
+			class: `sheet-dlg__chip ${p.mine ? "sheet-dlg__chip--mine" : ""}`,
+			type: "button",
+			title: p.mine ? "Suggested for your class" : "",
+			onClick: () => {
+				name.value = p.name;
+				if (!p.condition) { max.input.value = p.max; recharge.value = p.recharge; }
+				name.focus();
+			},
+		}, p.name)));
+		const setType = (t) => {
+			type = t;
+			typeBtns.forEach(b => b.classList.toggle("sheet-dlg__type--on", b.dataset.type === t));
+			counterFields.classList.toggle("ve-hidden", t !== "counter");
+			name.placeholder = t === "counter" ? "e.g. Rage" : "e.g. Concentrating";
+			drawChips();
+		};
+
+		root.append(
+			E("div", {class: "sheet-dlg__types", role: "radiogroup", "aria-label": "Tracker type"}, typeBtns),
+			E("div", {class: "sheet-dlg__label"}, "Quick add"),
+			chips,
+			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Name"), name),
+			counterFields,
+			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Notes"), notes),
+		);
+		setType("counter");
+
+		const submit = async () => {
+			const nm = name.value.trim();
+			if (!nm) { name.focus(); name.classList.add("sheet-dlg__invalid"); return; }
+			const rc = type === "counter" ? recharge.value : "";
+			const description = [notes.value.trim(), rc ? `Recharges: ${Renderer.character._RECHARGE_LABELS[rc].toLowerCase()}` : ""].filter(Boolean).join(" • ");
+			const payload = type === "condition"
+				? {type: "condition", name: nm, active: false, description}
+				: {type: "counter", name: nm, current: max.get(), max: max.get(), description};
+			doClose(true);
+			if (!Array.isArray(character.customTrackers)) character.customTrackers = [];
+			await CharacterManager.updateCharacterArray(managerId, "customTrackers", "push", payload);
+		};
+		root.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); submit(); } });
+		name.addEventListener("input", () => name.classList.remove("sheet-dlg__invalid"));
+		$modalFooter.append(E("div", {class: "sheet-dlg__footer"},
+			E("button", {class: "ve-btn ve-btn-default", type: "button", onClick: () => doClose(false)}, "Cancel"),
+			E("button", {class: "ve-btn ve-btn-primary", type: "button", onClick: submit}, "Add tracker")));
+		name.focus();
+	}
+
+	/**
+	 * Add an item to a character sheet: type to search the compendium (results show type, rarity and cost),
+	 * or enter anything custom. Quantity stepper and quick notes (equipped, attuned).
 	 */
 	static async _pOpenAddItemModal (character, managerId) {
 		Renderer.character._ensureStructuredEquipment(character);
+		const E = Renderer.character._el;
+		const {$modalInner, $modalFooter, doClose} = UiUtil.getShowModal({title: "Add an item", hasFooter: true});
+		const root = $modalInner[0];
+		root.classList.add("sheet-dlg");
 
-		const {$modalInner, $modalFooter, doClose} = UiUtil.getShowModal({
-			title: "Add Item",
-			hasFooter: true,
+		let picked = null; // compendium item
+		const search = E("input", {class: "form-control", id: "item-name", placeholder: "Search items, or type anything (e.g. Longsword, Rope, Lucky coin)", autocomplete: "off", role: "combobox", "aria-expanded": "false", "aria-controls": "sheet-dlg-results"});
+		const results = E("div", {class: "sheet-dlg__results", id: "sheet-dlg-results", role: "listbox"});
+		const preview = E("div", {class: "sheet-dlg__preview ve-hidden"});
+		const qty = Renderer.character._stepper({value: 1, min: 1, label: "quantity"});
+		const notes = E("input", {class: "form-control", id: "item-desc", placeholder: "Optional", autocomplete: "off"});
+		const noteChips = E("div", {class: "sheet-dlg__chips"}, ["Equipped", "Attuned", "In pack", "On mount"].map(n => E("button", {
+			class: "sheet-dlg__chip",
+			type: "button",
+			onClick: (e) => {
+				const parts = notes.value.split(/\s*,\s*/).filter(Boolean);
+				const ix = parts.indexOf(n);
+				if (ix >= 0) parts.splice(ix, 1); else parts.push(n);
+				notes.value = parts.join(", ");
+				e.currentTarget.classList.toggle("sheet-dlg__chip--on", ix < 0);
+			},
+		}, n)));
+
+		root.append(
+			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Item"), search),
+			results,
+			preview,
+			E("div", {class: "sheet-dlg__row"},
+				E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Quantity"), qty.wrap),
+				E("label", {class: "sheet-dlg__field sheet-dlg__grow"}, E("span", {class: "sheet-dlg__label"}, "Notes"), notes)),
+			noteChips,
+		);
+
+		let items = [];
+		Renderer.item.pBuildList().then(list => {
+			const seen = new Set();
+			// Prefer the character's ruleset edition when an item exists in both
+			const prefer = character.ruleset === "one" ? /^XPHB|XDMG$/ : /^PHB|DMG$/;
+			items = [...list].sort((a, b) => Number(prefer.test(b.source)) - Number(prefer.test(a.source)))
+				.filter(it => { const k = it.name.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+			if (search.value) draw();
 		});
 
-		$modalInner.html(`
-			<div class="form-group">
-				<label for="item-name"><strong>Name</strong></label>
-				<div class="ve-flex">
-					<input id="item-name" class="form-control ve-mr-2" placeholder="e.g. Longsword">
-					<button type="button" id="item-search" class="ve-btn ve-btn-default ve-no-shrink" title="Search the compendium">Search…</button>
-				</div>
-				<small class="ve-muted">Renderer tags supported, e.g. {@item Longsword|phb}.</small>
-			</div>
-			<div class="form-group">
-				<label for="item-qty"><strong>Quantity</strong></label>
-				<input id="item-qty" class="form-control" type="number" min="0" value="1">
-			</div>
-			<div class="form-group">
-				<label for="item-desc"><strong>Notes</strong> <span class="ve-muted">(optional)</span></label>
-				<input id="item-desc" class="form-control" placeholder="Description">
-			</div>
-		`);
+		const itemMeta = (it) => [
+			(() => { try { const d = document.createElement("div"); d.innerHTML = Renderer.item.getTypeRarityAndAttunementHtmlParts(it).typeRarityHtml || ""; return d.textContent; } catch (e) { return ""; } })(),
+			it.value ? Parser.itemValueToFullMultiCurrency?.(it) || "" : "",
+			it.weight ? `${it.weight} lb.` : "",
+		].map(x => Renderer.stripTags(String(x || ""))).filter(Boolean).join(" • ");
 
-		const $btnCancel = $(`<button class="ve-btn ve-btn-default mr-2">Cancel</button>`).click(() => doClose(false));
-		const $btnConfirm = $(`<button class="ve-btn ve-btn-primary">Add Item</button>`);
-		$modalFooter.append($btnCancel, $btnConfirm);
-
-		$modalInner.find("#item-search").click(async () => {
-			if (typeof SearchWidget?.pGetUserItemSearch !== "function") return;
-			await SearchWidget.pDoGlobalInit?.();
-			const picked = await SearchWidget.pGetUserItemSearch();
-			if (picked?.tag) $modalInner.find("#item-name").val(picked.tag);
-		});
-
-		$modalInner.find("#item-name").focus();
-
-		$btnConfirm.click(async () => {
-			const name = ($modalInner.find("#item-name").val() || "").trim();
-			if (!name) {
-				globalThis.JqueryUtil?.doToast?.({type: "warning", content: "Please enter an item name."});
-				return;
+		let activeIx = -1;
+		let shown = [];
+		const choose = (it) => {
+			picked = it;
+			search.value = it.name;
+			results.replaceChildren();
+			search.setAttribute("aria-expanded", "false");
+			preview.classList.remove("ve-hidden");
+			preview.replaceChildren(E("div", {class: "sheet-dlg__preview-title", html: Renderer.get().render(`{@item ${it.name}|${it.source}}`)}), E("div", {class: "ve-muted"}, `${itemMeta(it)}${itemMeta(it) ? " • " : ""}${Parser.sourceJsonToAbv(it.source)}`));
+			qty.input.focus();
+		};
+		const draw = () => {
+			const q = search.value.trim().toLowerCase();
+			picked = picked && picked.name.toLowerCase() === q ? picked : null;
+			if (!picked) preview.classList.add("ve-hidden");
+			if (!q || picked) { results.replaceChildren(); search.setAttribute("aria-expanded", "false"); return; }
+			shown = items.filter(it => it.name.toLowerCase().includes(q))
+				.sort((a, b) => Number(b.name.toLowerCase().startsWith(q)) - Number(a.name.toLowerCase().startsWith(q)) || a.name.length - b.name.length)
+				.slice(0, 8);
+			activeIx = -1;
+			results.replaceChildren(...shown.map((it, ix) => E("button", {class: "sheet-dlg__result", type: "button", role: "option", "data-ix": ix, onClick: () => choose(it)},
+				E("span", {class: "sheet-dlg__result-name"}, it.name),
+				E("span", {class: "sheet-dlg__result-meta"}, itemMeta(it)))),
+			E("div", {class: "sheet-dlg__result-custom ve-muted"}, shown.length ? `Or press Enter to add “${search.value.trim()}” as a custom item` : `No matches — press Enter to add “${search.value.trim()}” as a custom item`));
+			search.setAttribute("aria-expanded", "true");
+		};
+		search.addEventListener("input", draw);
+		search.addEventListener("keydown", (e) => {
+			const opts = [...results.querySelectorAll(".sheet-dlg__result")];
+			if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+				if (!opts.length) return;
+				e.preventDefault();
+				activeIx = (activeIx + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length;
+				opts.forEach((o, i) => o.classList.toggle("sheet-dlg__result--active", i === activeIx));
+			} else if (e.key === "Enter" && activeIx >= 0 && shown[activeIx]) {
+				e.preventDefault();
+				e.stopPropagation();
+				choose(shown[activeIx]);
 			}
-			const qtyRaw = $modalInner.find("#item-qty").val();
-			const quantity = qtyRaw === "" || qtyRaw == null ? 1 : Math.max(0, Math.floor(Number(qtyRaw) || 0));
-			const description = ($modalInner.find("#item-desc").val() || "").trim();
-
-			doClose(true);
-			await CharacterManager.updateCharacterArray(managerId, "equipment", "push", {name, quantity, description});
 		});
+
+		const submit = async () => {
+			const raw = search.value.trim();
+			if (!raw) { search.focus(); search.classList.add("sheet-dlg__invalid"); return; }
+			const name = picked ? `{@item ${picked.name}|${picked.source.toLowerCase()}}` : raw;
+			doClose(true);
+			await CharacterManager.updateCharacterArray(managerId, "equipment", "push", {name, quantity: qty.get(), description: notes.value.trim()});
+		};
+		root.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.tagName === "INPUT" && !e.defaultPrevented) { e.preventDefault(); submit(); } });
+		search.addEventListener("input", () => search.classList.remove("sheet-dlg__invalid"));
+		$modalFooter.append(E("div", {class: "sheet-dlg__footer"},
+			E("button", {class: "ve-btn ve-btn-default", type: "button", onClick: () => doClose(false)}, "Cancel"),
+			E("button", {class: "ve-btn ve-btn-primary", type: "button", onClick: submit}, "Add item")));
+		search.focus();
 	}
 
 	/**
