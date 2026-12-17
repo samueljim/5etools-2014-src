@@ -14,6 +14,7 @@ const LU_STEPS = [
 	{id: "lu_hp", label: "Hit Points"},
 	{id: "lu_new", label: "What's New"},
 	{id: "lu_choices", label: "Choices"},
+	{id: "lu_cantrips", label: "Cantrips"},
 	{id: "lu_spells", label: "Spells"},
 	{id: "lu_review", label: "Review"},
 ];
@@ -74,7 +75,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		const det = this._getExistingDetails?.() || {};
 		return {
 			v: 1,
-			step: this._mode === "spells" ? "ed_spells" : this._mode === "details" ? "ed_details" : "lu_class",
+			step: this._mode === "spells" ? "ed_cantrips" : this._mode === "details" ? "ed_details" : "lu_class",
 			alignment: this._character?.alignment || null,
 			details: det,
 			name: this._character?.name,
@@ -104,6 +105,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 	/* -------------------------------------------- resolution */
 
 	async pMount () {
+		this._root.classList.remove("cb--json");
 		this._root.classList.add("cb");
 		this._root.innerHTML = "";
 		this._root.appendChild(h("div", {class: "cb__loading"}, h("div", {class: "cb__spinner"}), h("div", {text: "Loading the rules…"})));
@@ -276,6 +278,15 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		return !!(n.cantrips || n.spells || n.spellbook || this._getExtraSpellGroups().length || this._canSwapSpell || this._canSwapCantrip || (this._useFullPreparedList && n.totalPrepared));
 	}
 
+	get _hasCantripChoices () {
+		return !!(this.spellCounts.cantrips || this._canSwapCantrip || this._getExtraSpellGroups().some(g => this._isCantripFilter(g.filter)));
+	}
+
+	get _hasLeveledChoices () {
+		const n = this.spellCounts;
+		return !!(n.spells || n.spellbook || this._canSwapSpell || (this._useFullPreparedList && n.totalPrepared) || this._getExtraSpellGroups().some(g => !this._isCantripFilter(g.filter)));
+	}
+
 	/** 2014 known casters and 2024 "change on level" casters may replace one spell when they level up. */
 	get _canSwapSpell () {
 		const c = this.cls;
@@ -329,11 +340,16 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 	/* -------------------------------------------- steps */
 
 	_steps () {
-		if (this._mode === "spells") return [{id: "ed_spells", label: "Spells"}];
+		if (this._mode === "spells") {
+			const ctx = this._getSpellCtx();
+			const hasCantrips = ctx && R().getSpellCounts(ctx.cls, ctx.level, ctx.scores, ctx.subclass).cantrips > 0;
+			return [...(hasCantrips ? [{id: "ed_cantrips", label: "Cantrips"}] : []), {id: "ed_spells", label: "Spells"}];
+		}
 		if (this._mode === "details") return [{id: "ed_details", label: "Sheet"}];
 		return LU_STEPS.filter(s => {
 			if (s.id === "lu_choices") return !this.cls || this._hasAsi || this._getFeatureChoicesSafe().length > 0 || this._getBenefitGroups().length > 0 || this._needsSubclassOption;
-			if (s.id === "lu_spells") return !this.cls || this._isSpellStepNeeded;
+			if (s.id === "lu_cantrips") return !!this.cls && this._hasCantripChoices;
+			if (s.id === "lu_spells") return !this.cls || this._hasLeveledChoices;
 			return true;
 		});
 	}
@@ -379,21 +395,28 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				if (this._needsSubclassOption) return "Choose your subclass option";
 				return this._validateFeatBenefits();
 			}
-			case "lu_spells": {
+			case "lu_cantrips": {
 				const n = this.spellCounts;
 				const sp = st.spellPicks;
 				if ((sp.cantrips || []).length < n.cantrips) return `Choose ${n.cantrips} new cantrip${n.cantrips === 1 ? "" : "s"}`;
+				for (const g of this._getExtraSpellGroups()) if (this._isCantripFilter(g.filter) && (sp[g.id] || []).length < g.count) return `${g.label}: choose ${g.count}`;
+				if (st.cantripOut && !(sp.cantripIn || []).length) return "Choose the cantrip that replaces the one you're swapping out";
+				return null;
+			}
+			case "lu_spells": {
+				const n = this.spellCounts;
+				const sp = st.spellPicks;
 				if (n.spellbook && (sp.spellbook || []).length < n.spellbook) return `Add ${n.spellbook} spells to your spellbook`;
 				if (this._useFullPreparedList) {
 					const need = this._preparedNeed ?? n.totalPrepared;
 					if ((st.preparedAll || []).length < need) return `Choose ${need} prepared spells`;
 					if ((st.preparedAll || []).length > n.totalPrepared) return `You can prepare at most ${n.totalPrepared} spells`;
 				} else if (!n.spellbook && (sp.spells || []).length < n.spells) return `Choose ${n.spells} new spell${n.spells === 1 ? "" : "s"}`;
-				for (const g of this._getExtraSpellGroups()) if ((sp[g.id] || []).length < g.count) return `${g.label}: choose ${g.count}`;
+				for (const g of this._getExtraSpellGroups()) if (!this._isCantripFilter(g.filter) && (sp[g.id] || []).length < g.count) return `${g.label}: choose ${g.count}`;
 				if (st.swapOut && !(sp.swapIn || []).length) return "Choose the spell that replaces the one you're swapping out";
-				if (st.cantripOut && !(sp.cantripIn || []).length) return "Choose the cantrip that replaces the one you're swapping out";
 				return null;
 			}
+			case "ed_cantrips":
 			case "ed_spells":
 			case "ed_details":
 				return null;
@@ -815,12 +838,15 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 	}
 
 	_renderAlwaysPrepared (main, ctx) {
+		if (this._spellPart === "cantrips") return;
 		const names = [...this._alwaysPreparedNames(ctx)];
 		if (!names.length) return;
 		main.appendChild(h("h3", {class: "cb__subhead"}, "Always prepared"));
 		main.appendChild(h("p", {class: "cb__muted"}, "Granted by your subclass or species — these don't count against your limits."));
 		main.appendChild(h("div", {class: "cb__chips"}, names.map(n => h("span", {class: "cb__chip cb__chip--fixed", html: renderTags(`{@spell ${n}}`)}))));
 	}
+
+	_renderStep_ed_cantrips (main) { this._renderStep_ed_spells(main); }
 
 	_renderStep_ed_spells (main) {
 		const ctx = this._getSpellCtx();
@@ -832,12 +858,13 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		const st = this._state;
 		const n = R().getSpellCounts(ctx.cls, ctx.level, ctx.scores, ctx.subclass);
 		const maxLvl = Math.max(1, R().getMaxSpellLevel(ctx.cls, ctx.level, ctx.subclass));
-		if (ctx.subclass && R().getSpellOptionNames(ctx.subclass).length) {
+		if (ctx.subclass && R().getSpellOptionNames(ctx.subclass).length && this._spellPart !== "cantrips") {
 			const sec = h("section", {class: "cb__feature-choice"});
 			main.appendChild(sec);
 			this._renderSubclassOptionPicker(sec, ctx.subclass);
 		}
-		main.appendChild(h("p", {class: "cb__lead"}, `As a level ${ctx.level} ${ctx.cls.name} you know ${n.cantrips} cantrip${n.cantrips === 1 ? "" : "s"} and ${n.spellbook ? `prepare ${n.spells} spells from your spellbook` : n.mode === "known" ? `${n.spells} spells` : `prepare ${n.spells} spells`}, up to level ${maxLvl}.`));
+		if (this._spellPart === "cantrips") main.appendChild(h("p", {class: "cb__lead"}, `As a level ${ctx.level} ${ctx.cls.name} you know ${n.cantrips} cantrip${n.cantrips === 1 ? "" : "s"}. Cantrips can be cast at will and don't count toward your spell limit.`));
+		else main.appendChild(h("p", {class: "cb__lead"}, `As a level ${ctx.level} ${ctx.cls.name} you ${n.spellbook ? `prepare ${n.spells} spells from your spellbook` : n.mode === "known" ? `know ${n.spells} spells` : `prepare ${n.spells} spells`}, up to level ${maxLvl}. Cantrips don't count toward this.`));
 		const holder = h("div", {class: "cb__muted"}, "Loading spells…");
 		main.appendChild(holder);
 		const always = this._alwaysPreparedNames(ctx);
@@ -1185,16 +1212,20 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 
 	/* -------------------------------------------- spells: level up */
 
+	_renderStep_lu_cantrips (main) { this._renderStep_lu_spells(main); }
+
 	_renderStep_lu_spells (main) {
 		const st = this._state;
 		const t = this.target;
 		const n = this.spellCounts;
 		const maxLvl = Math.max(1, R().getMaxSpellLevel(t.cls, t.newLevel, t.subclass));
-		main.appendChild(h("p", {class: "cb__lead"}, n.spellbook
-			? `Add ${n.spellbook} spells of up to level ${maxLvl} to your spellbook.`
-			: n.mode === "prepared"
-				? `You can now prepare ${n.totalPrepared} spells (up to level ${maxLvl}). Pick ${n.spells || "any"} new ones — you can change prepared spells after a long rest.`
-				: `Learn ${n.spells} new spell${n.spells === 1 ? "" : "s"} of up to level ${maxLvl}.`));
+		main.appendChild(h("p", {class: "cb__lead"}, this._spellPart === "cantrips"
+			? (n.cantrips ? `Learn ${n.cantrips} new cantrip${n.cantrips === 1 ? "" : "s"}. Cantrips are cast at will and don't count toward your spell limit.` : "You can swap one cantrip for another as you level up.")
+			: n.spellbook
+				? `Add ${n.spellbook} spells of up to level ${maxLvl} to your spellbook.`
+				: n.mode === "prepared"
+					? `You can now prepare ${n.totalPrepared} spells (up to level ${maxLvl}). Pick ${n.spells || "any"} new ones — you can change prepared spells after a long rest.`
+					: `Learn ${n.spells} new spell${n.spells === 1 ? "" : "s"} of up to level ${maxLvl}.`));
 		const holder = h("div", {class: "cb__muted"}, "Loading spells…");
 		main.appendChild(holder);
 		const known = this._existingSpellUids();
@@ -1250,6 +1281,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 	}
 
 	_renderSwap (main, {title, hint, outKey, inKey, existing, pool}) {
+		if ((this._spellPart === "cantrips") !== (outKey === "cantripOut")) return;
 		const st = this._state;
 		const sec = h("section", {class: "cb__feature-choice"});
 		main.appendChild(sec);

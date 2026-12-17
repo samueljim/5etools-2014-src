@@ -94,7 +94,7 @@ class NavBar {
 		this._addElement_divider({keyPath: [NavBar._CAT_PLAYER]});
 		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "statgen.html", aText: "Stat Generator"});
 		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "characters.html", aText: "Characters"});
-		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "login.html", aText: "Character authentication"});
+		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "login.html", aText: "Create character"});
 		this._addElement_divider({keyPath: [NavBar._CAT_PLAYER]});
 		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "lifegen.html", aText: "This Is Your Life"});
 		this._addElement_li({keyPath: [NavBar._CAT_PLAYER], page: "names.html", aText: "Names"});

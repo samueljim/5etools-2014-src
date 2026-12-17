@@ -1494,3 +1494,75 @@
 	.cb__sheet-item, .cb__sheet-item--tracker { grid-template-columns: 1fr auto; }
 	.cb__sheet-item-note { grid-column: 1 / -1; }
 }
+
+// Multi-select cards: details on the left, Add button on the right
+.cb__card-body {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	flex: 1;
+	min-width: 0;
+}
+.cb__card--multi {
+	flex-direction: row;
+	align-items: center;
+	gap: 10px;
+	.cb__card-toggle {
+		align-self: center;
+		flex-shrink: 0;
+		margin: 0;
+		min-width: 76px;
+		padding: 6px 12px;
+		font-size: 0.85rem;
+	}
+}
+
+// Advanced: JSON screen
+.cb--json .cb__body--json {
+	display: block;
+}
+.cb__json-main {
+	display: flex;
+	flex-direction: column;
+	max-height: none;
+}
+.cb__json-tools {
+	display: flex;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+.cb__json-status {
+	margin: 0 0 8px;
+	padding: 6px 10px;
+	border-radius: var(--cb-radius);
+	background: var(--cb-panel-2);
+	border: 1px solid var(--cb-border);
+	color: var(--cb-muted);
+	font-weight: 600;
+	&--ok { color: var(--cb-ok); border-color: var(--cb-ok); }
+	&--err { color: var(--cb-danger); border-color: var(--cb-danger); }
+}
+.cb__json-editor {
+	height: calc(100vh - 340px);
+	min-height: 360px;
+	margin: 0;
+	border: 1px solid var(--cb-border);
+	border-radius: var(--cb-radius);
+	font-size: 13px;
+}
+
+// Generate backstory
+.cb__generate {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin: 14px 0 4px;
+	padding: 10px 14px;
+	border: 1px dashed var(--cb-accent);
+	border-radius: var(--cb-radius);
+	background: var(--cb-accent-soft);
+}
+.cb__cards:has(.cb__card--multi) {
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}

@@ -1779,7 +1779,7 @@ class CharacterEditorPage {
 		root.classList.remove("ve-hidden");
 		window.scrollTo(0, 0);
 
-		if (mode === "json") return this._showAdvancedJson(), true;
+		if (mode === "json") return await this._pRenderAdvancedJson(root, character, sheetUrl), true;
 		if (mode === "home" || (mode === "levelup" && !character.class?.length)) return this._renderEditorHome(root, character, sheetUrl), true;
 
 		const app = new globalThis.CharacterLevelUpApp({
@@ -1788,29 +1788,130 @@ class CharacterEditorPage {
 			mode,
 			onSwitchMode: (m) => this._pOpenCharacterEditor(m),
 			onCancel: () => { window.location.href = sheetUrl(); },
-			onSave: async (updated) => {
-				if (!CharacterManager.canEditCharacter(updated)) {
-					JqueryUtil.doToast({type: "danger", content: "Sign in as this character's owner to save."});
-					return {ok: false};
-				}
-				const res = await CharacterManager.pSaveCharacterWithStatus(updated, true);
-				if (res.status !== "saved" && res.status !== "queued") {
-					JqueryUtil.doToast({type: "danger", content: res.message || "Couldn't save your changes."});
-					return {ok: false};
-				}
-				updateCurrentCharacterData(updated);
-				localStorage.setItem("editingCharacter", JSON.stringify(updated));
-				this._safeSetAceValue(JSON.stringify(updated, null, 2));
-				const lvl = (updated.class || []).reduce((s, c) => s + (c.level || 0), 0);
-				const msg = mode === "levelup" ? `${updated.name} is now level ${lvl}!` : "Changes saved.";
-				JqueryUtil.doToast({type: res.status === "saved" ? "success" : "warning", content: res.status === "saved" ? msg : res.message});
-				setTimeout(() => { window.location.href = sheetUrl(); }, 700);
-				return {ok: true};
-			},
+			onSave: (updated) => this._pSaveFromGuidedEditor(updated, mode, () => `characters.html${this.generateCharacterAnchor(updated.name, updated.source, updated.id)}`),
 		});
 		globalThis.__cbEditorApp = app; // debugging handle
 		await app.pMount();
 		return true;
+	}
+
+	/** Save from any guided editor screen, then return to the character sheet. */
+	async _pSaveFromGuidedEditor (updated, mode, sheetUrl) {
+		if (!CharacterManager.canEditCharacter(updated)) {
+			JqueryUtil.doToast({type: "danger", content: "Sign in as this character's owner to save."});
+			return {ok: false};
+		}
+		const res = await CharacterManager.pSaveCharacterWithStatus(updated, true);
+		if (res.status !== "saved" && res.status !== "queued") {
+			JqueryUtil.doToast({type: "danger", content: res.message || "Couldn't save your changes."});
+			return {ok: false};
+		}
+		updateCurrentCharacterData(updated);
+		localStorage.setItem("editingCharacter", JSON.stringify(updated));
+		this._safeSetAceValue(JSON.stringify(updated, null, 2));
+		const lvl = (updated.class || []).reduce((s, c) => s + (c.level || 0), 0);
+		const msg = mode === "levelup" ? `${updated.name} is now level ${lvl}!` : "Changes saved.";
+		JqueryUtil.doToast({type: res.status === "saved" ? "success" : "warning", content: res.status === "saved" ? msg : res.message});
+		setTimeout(() => { window.location.href = sheetUrl(); }, 700);
+		return {ok: true};
+	}
+
+	/** Advanced: raw JSON editor, styled like the other guided editor screens (same header, tabs and footer). */
+	async _pRenderAdvancedJson (root, character, sheetUrl) {
+		const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+		const lvl = (character.class || []).reduce((s, c) => s + (c.level || 0), 0);
+		root.classList.add("cb", "cb--single", "cb--json");
+		root.innerHTML = "";
+
+		const header = el("div", "cb__header");
+		header.appendChild(el("div", "cb__title", `Advanced \u2014 ${character.name}`));
+		const tabs = el("div", "cb__modes");
+		tabs.setAttribute("role", "tablist");
+		[["levelup", "\u2B06 Level up"], ["spells", "\ud83d\udd2e Spells"], ["details", "\ud83d\udcdd Sheet"], ["json", "{ } Advanced: JSON"]]
+			.filter(([m]) => m !== "levelup" || lvl < 20)
+			.forEach(([m, label]) => {
+				const b = el("button", `cb__mode ${m === "json" ? "cb__mode--on" : ""}`, label);
+				b.setAttribute("role", "tab");
+				b.setAttribute("aria-selected", m === "json" ? "true" : "false");
+				b.addEventListener("click", () => { if (m !== "json") this._pOpenCharacterEditor(m); });
+				tabs.appendChild(b);
+			});
+		header.appendChild(tabs);
+		const btnCancel = el("button", "ve-btn ve-btn-default ve-btn-sm cb__btn-cancel", "Cancel");
+		btnCancel.style.marginLeft = "auto";
+		btnCancel.addEventListener("click", () => { window.location.href = sheetUrl(); });
+		header.appendChild(btnCancel);
+
+		const main = el("main", "cb__main cb__json-main");
+		const head = el("div", "cb__step-head");
+		head.appendChild(el("h2", "cb__step-title", "Character JSON"));
+		const tools = el("div", "cb__json-tools");
+		const btnFormat = el("button", "ve-btn ve-btn-default ve-btn-sm", "Format");
+		const btnReset = el("button", "ve-btn ve-btn-default ve-btn-sm", "Undo all changes");
+		const btnCopy = el("button", "ve-btn ve-btn-default ve-btn-sm", "Copy");
+		tools.append(btnFormat, btnReset, btnCopy);
+		head.appendChild(tools);
+		main.appendChild(head);
+		main.appendChild(el("p", "cb__lead", "Edit the raw character data. Most things can be changed in the Level up, Spells and Sheet tabs \u2014 use this for anything they don't cover. Invalid JSON can't be saved."));
+		const status = el("div", "cb__json-status");
+		status.setAttribute("role", "status");
+		main.appendChild(status);
+		const pre = el("pre", "cb__json-editor");
+		pre.id = "cb-json-editor";
+		main.appendChild(pre);
+
+		const footer = el("div", "cb__footer");
+		const btnBack = el("button", "ve-btn ve-btn-default", "\u2190 Back");
+		btnBack.addEventListener("click", () => this._pOpenCharacterEditor("home"));
+		const msg = el("div", "cb__footer-msg");
+		msg.setAttribute("role", "status");
+		const btnSave = el("button", "ve-btn ve-btn-success cb__btn-finish", "Save changes");
+		footer.append(btnBack, msg, btnSave);
+
+		root.append(header, el("div", "cb__body cb__body--json"), footer);
+		root.querySelector(".cb__body--json").appendChild(main);
+
+		const original = JSON.stringify(character, null, 2);
+		const editor = await EditorUtil.pInitEditor("cb-json-editor", {mode: "ace/mode/json"});
+		editor.setValue(original, -1);
+		this._jsonEditorAdvanced = editor;
+
+		const validate = () => {
+			const txt = editor.getValue();
+			let parsed = null;
+			let err = null;
+			try {
+				parsed = JSON.parse(txt);
+				if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) err = "The character must be a JSON object.";
+				else if (!parsed.name) err = "The character needs a \"name\".";
+				else if (parsed.name !== character.name) err = "Changing \"name\" would create a separate character \u2014 keep the original name.";
+			} catch (e) { err = `Invalid JSON: ${e.message}`; }
+			const changed = txt !== original;
+			status.className = `cb__json-status ${err ? "cb__json-status--err" : changed ? "cb__json-status--ok" : ""}`;
+			status.textContent = err || (changed ? "\u2713 Valid \u2014 unsaved changes" : "No changes yet");
+			msg.textContent = err ? "Fix the JSON to save" : "";
+			btnSave.disabled = !!err || !changed;
+			return err ? null : parsed;
+		};
+		editor.session.on("change", () => { clearTimeout(this._jsonValidateT); this._jsonValidateT = setTimeout(validate, 200); });
+		validate();
+
+		btnFormat.addEventListener("click", () => {
+			try { editor.setValue(JSON.stringify(JSON.parse(editor.getValue()), null, 2), -1); } catch (e) { JqueryUtil.doToast({type: "warning", content: "Fix the JSON errors before formatting."}); }
+		});
+		btnReset.addEventListener("click", () => { if (editor.getValue() === original || confirm("Discard all your changes to the JSON?")) editor.setValue(original, -1); });
+		btnCopy.addEventListener("click", async () => {
+			try { await navigator.clipboard.writeText(editor.getValue()); JqueryUtil.doToast("Copied the character JSON."); } catch (e) { JqueryUtil.doToast({type: "warning", content: "Couldn't copy to the clipboard."}); }
+		});
+		btnSave.addEventListener("click", async () => {
+			const parsed = validate();
+			if (!parsed) return;
+			btnSave.disabled = true;
+			btnSave.textContent = "Saving\u2026";
+			const res = await this._pSaveFromGuidedEditor(parsed, "json", sheetUrl);
+			if (!res?.ok) { btnSave.disabled = false; btnSave.textContent = "Save changes"; }
+		});
+		setTimeout(() => editor.resize(), 0);
 	}
 
 	/** "What would you like to do?" landing for editing an existing character. */
@@ -1825,6 +1926,7 @@ class CharacterEditorPage {
 			b.addEventListener("click", onClick);
 			return b;
 		};
+		root.classList.remove("cb--single", "cb--json");
 		root.classList.add("cb");
 		root.innerHTML = "";
 		const header = document.createElement("div");

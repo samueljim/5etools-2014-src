@@ -61,6 +61,7 @@ const STEP_DEFS = [
 	{id: "abilities", label: "Abilities", icon: "💪"},
 	{id: "proficiencies", label: "Proficiencies", icon: "🎯"},
 	{id: "features", label: "Features", icon: "✨", optional: true},
+	{id: "cantrips", label: "Cantrips", icon: "🪄", optional: true},
 	{id: "spells", label: "Spells", icon: "🔮", optional: true},
 	{id: "equipment", label: "Equipment", icon: "🎒"},
 	{id: "details", label: "Details", icon: "🖋️"},
@@ -672,6 +673,28 @@ export class CharacterBuilderApp {
 		return !!(n.cantrips || n.spells || n.spellbook || this._getExtraSpellGroups().length);
 	}
 
+	/** Cantrips get their own step — they don't count against spell limits. */
+	get _hasCantripChoices () {
+		return !!(this.spellCounts.cantrips || this._getExtraSpellGroups().some(g => this._isCantripFilter(g.filter)));
+	}
+
+	get _hasLeveledChoices () {
+		const n = this.spellCounts;
+		return !!(n.spells || n.spellbook || this._getExtraSpellGroups().some(g => !this._isCantripFilter(g.filter)));
+	}
+
+	/** True if an additionalSpells "choose" filter only allows cantrips (e.g. "level=0|class=Wizard"). */
+	_isCantripFilter (choose) {
+		const m = String(typeof choose === "string" ? choose : (choose?.fromFilter || "")).match(/(?:^|\|)level=([^|]*)/i);
+		return !!m && m[1].split(";").every(x => x.trim() === "0");
+	}
+
+	/** Which half of the spell UI is being rendered: "cantrips", "spells", or null (both). */
+	get _spellPart () {
+		const id = this._state.step;
+		return /cantrips$/.test(id) ? "cantrips" : /spells$/.test(id) ? "spells" : null;
+	}
+
 	/** Spell choices granted by feats/race (e.g. Magic Initiate, High Elf cantrip). */
 	_getExtraSpellGroups () {
 		const groups = [];
@@ -700,7 +723,8 @@ export class CharacterBuilderApp {
 	_steps () {
 		return STEP_DEFS.filter(s => {
 			if (s.id === "features") return this._getFeatureChoicesSafe().length > 0 || !this.cls;
-			if (s.id === "spells") return !this.cls || this._isSpellStepNeeded;
+			if (s.id === "cantrips") return !!this.cls && this._hasCantripChoices;
+			if (s.id === "spells") return !this.cls || this._hasLeveledChoices;
 			return true;
 		});
 	}
@@ -751,13 +775,19 @@ export class CharacterBuilderApp {
 				}
 				return this._validateFeatBenefits();
 			}
-			case "spells": {
+			case "cantrips": {
 				const n = this.spellCounts;
 				const sp = st.spellPicks;
 				if ((sp.cantrips || []).length < n.cantrips) return `Choose ${n.cantrips} cantrips`;
+				for (const g of this._getExtraSpellGroups()) if (this._isCantripFilter(g.filter) && (sp[g.id] || []).length < g.count) return `${g.label}: choose ${g.count} cantrip${g.count === 1 ? "" : "s"}`;
+				return null;
+			}
+			case "spells": {
+				const n = this.spellCounts;
+				const sp = st.spellPicks;
 				if (n.spellbook && (sp.spellbook || []).length < n.spellbook) return `Choose ${n.spellbook} spells for your spellbook`;
 				if ((sp.spells || []).length < n.spells) return `Choose ${n.spells} ${n.mode === "known" ? "known" : "prepared"} spells`;
-				for (const g of this._getExtraSpellGroups()) if ((sp[g.id] || []).length < g.count) return `${g.label}: choose ${g.count} spell${g.count === 1 ? "" : "s"}`;
+				for (const g of this._getExtraSpellGroups()) if (!this._isCantripFilter(g.filter) && (sp[g.id] || []).length < g.count) return `${g.label}: choose ${g.count} spell${g.count === 1 ? "" : "s"}`;
 				return null;
 			}
 			case "equipment": return null;
@@ -1080,7 +1110,7 @@ export class CharacterBuilderApp {
 					if (!isMulti) toggleSelected();
 				};
 				const el = h("div", {
-					class: `cb__card ${isSel ? "cb__card--selected" : ""} ${isDisabled ? "cb__card--disabled" : ""} ${memo.view === uid ? "cb__card--viewing" : ""}`,
+					class: `cb__card ${isMulti ? "cb__card--multi" : ""} ${isSel ? "cb__card--selected" : ""} ${isDisabled ? "cb__card--disabled" : ""} ${memo.view === uid ? "cb__card--viewing" : ""}`,
 					role: "option",
 					tabindex: "0",
 					dataset: {uid},
@@ -1089,13 +1119,15 @@ export class CharacterBuilderApp {
 					onClick: onActivate,
 					onKeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onActivate(); } },
 				},
-				h("div", {class: "cb__card-top"},
-					h("span", {class: "cb__card-title"}, meta.title || ent.name),
-					h("span", {class: "cb__card-src", title: Parser.sourceJsonToFull(ent.source)}, srcAbv(ent.source)),
+				h("div", {class: "cb__card-body"},
+					h("div", {class: "cb__card-top"},
+						h("span", {class: "cb__card-title"}, meta.title || ent.name),
+						h("span", {class: "cb__card-src", title: Parser.sourceJsonToFull(ent.source)}, srcAbv(ent.source)),
+					),
+					meta.subtitle ? h("div", {class: "cb__card-sub"}, meta.subtitle) : null,
+					meta.tags?.length ? h("div", {class: "cb__card-tags"}, meta.tags.filter(Boolean).map(t => h("span", {class: "cb__tag"}, t))) : null,
+					meta.disabledReason ? h("div", {class: "cb__card-warn"}, meta.disabledReason) : null,
 				),
-				meta.subtitle ? h("div", {class: "cb__card-sub"}, meta.subtitle) : null,
-				meta.tags?.length ? h("div", {class: "cb__card-tags"}, meta.tags.filter(Boolean).map(t => h("span", {class: "cb__tag"}, t))) : null,
-				meta.disabledReason ? h("div", {class: "cb__card-warn"}, meta.disabledReason) : null,
 				isMulti
 					? h("button", {
 						class: `cb__card-toggle ${isSel ? "cb__card-toggle--on" : ""}`,
@@ -1131,7 +1163,7 @@ export class CharacterBuilderApp {
 	/* -------------------------------------------- recommendations / choose for me */
 
 	_canAutoFill (stepId) {
-		return ["proficiencies", "features", "spells", "lu_choices", "lu_spells"].includes(stepId);
+		return ["proficiencies", "features", "cantrips", "spells", "lu_choices", "lu_cantrips", "lu_spells"].includes(stepId);
 	}
 
 	_applyRecommendedAbilities () {
@@ -1211,7 +1243,7 @@ export class CharacterBuilderApp {
 			await this._pAutoFillFeatureChoices();
 			return;
 		}
-		if (stepId === "spells" || stepId === "lu_spells") await this._pAutoFillSpells();
+		if (/^(lu_)?(cantrips|spells)$/.test(stepId)) await this._pAutoFillSpells();
 	}
 
 	async _pAutoFillFeatureChoices () {
@@ -1838,6 +1870,8 @@ export class CharacterBuilderApp {
 
 	/* -------------------------------------------- step: spells */
 
+	_renderStep_cantrips (main) { this._renderStep_spells(main); }
+
 	_renderStep_spells (main) {
 		const st = this._state;
 		const c = this.cls;
@@ -1845,9 +1879,10 @@ export class CharacterBuilderApp {
 		const n = this.spellCounts;
 		const maxLvl = Math.max(1, R().getMaxSpellLevel(c, 1, this.subclass));
 		main.appendChild(h("p", {class: "cb__lead"},
-			n.mode === "known" ? "Choose the spells you know. You can swap one when you level up."
-				: n.spellbook ? "Choose the spells for your spellbook, then which of them you have prepared today. You can change prepared spells after a long rest."
-					: "Choose the spells you have prepared. You can change them after a long rest."));
+			this._spellPart === "cantrips" ? "Cantrips are spells you can cast at will, as often as you like. They don't use spell slots and don't count toward your spell limit."
+				: n.mode === "known" ? "Choose the spells you know. You can swap one when you level up."
+					: n.spellbook ? "Choose the spells for your spellbook, then which of them you have prepared today. You can change prepared spells after a long rest."
+						: "Choose the spells you have prepared. You can change them after a long rest."));
 
 		const holder = h("div", {class: "cb__muted"}, "Loading spells…");
 		main.appendChild(holder);
@@ -1867,7 +1902,7 @@ export class CharacterBuilderApp {
 			}
 			// Always-prepared subclass spells (domain/oath spells)
 			const sub = this.subclass?.additionalSpells?.[0]?.prepared?.["1"] || this.subclass?.additionalSpells?.[0]?.prepared?.[1];
-			if (sub?.length) {
+			if (sub?.length && this._spellPart !== "cantrips") {
 				main.appendChild(h("h3", {class: "cb__subhead"}, `${this.subclass.name} spells (always prepared)`));
 				main.appendChild(h("div", {class: "cb__chips"}, sub.map(s => h("span", {class: "cb__chip cb__chip--fixed", html: renderTags(`{@spell ${s}}`)}))));
 			}
@@ -1896,6 +1931,9 @@ export class CharacterBuilderApp {
 	}
 
 	_renderSpellGroup (main, label, spells, count, selected, onChange, groupKey = null) {
+		// Cantrips and leveled spells are separate steps
+		const isCantripGroup = ["cantrips", "cantripIn"].includes(groupKey) || (spells.length > 0 && spells.every(s => s.level === 0));
+		if ((this._spellPart === "cantrips" && !isCantripGroup) || (this._spellPart === "spells" && isCantripGroup)) return;
 		// A spell can only be chosen once across all groups (e.g. class cantrips vs a racial cantrip)
 		const sp = this._state.spellPicks;
 		const excluded = new Set(Object.entries(sp).filter(([k]) => k !== groupKey && !(groupKey === "spells" && k === "spellbook") && !(groupKey === "spellbook" && k === "spells")).flatMap(([, v]) => v || []));
@@ -2085,6 +2123,30 @@ export class CharacterBuilderApp {
 			return h("button", {class: `cb__align ${on ? "cb__align--on" : ""}`, onClick: () => this._set({alignment: al})}, ALIGNMENT_NAMES[k]);
 		})));
 
+		const gen = globalThis.characterEditorInstance;
+		if (gen?.generateCharacterDepth && gen?.generateBackgroundPersonalitySection) {
+			const fillsAll = Object.values(st.details || {}).some(v => String(v || "").trim());
+			main.appendChild(h("div", {class: "cb__generate"},
+				h("button", {
+					class: "cb__btn-auto",
+					type: "button",
+					title: "Write a backstory, personality, ideal, bond and flaw from your species, class, background and alignment. You can edit everything afterwards.",
+					onClick: async (e) => {
+						if (fillsAll && !confirm("Replace your current personality and backstory with a generated one?")) return;
+						const btn = e.currentTarget;
+						btn.disabled = true;
+						btn.textContent = "Writing…";
+						try { this._set({details: {...this._state.details, ...await this._pGenerateBackstory()}}); } catch (err) {
+							console.error(err);
+							JqueryUtil.doToast({type: "danger", content: `Couldn't generate a backstory: ${err.message}`});
+							btn.disabled = false;
+							btn.textContent = "🎲 Generate backstory";
+						}
+					},
+				}, "🎲 Generate backstory"),
+				h("span", {class: "cb__muted"}, " Based on your species, class, background and alignment — edit it however you like.")));
+		}
+
 		const bgSuggestions = this._getBackgroundCharacteristics();
 		const field = (key, label, placeholder, rows = 2) => {
 			const sugg = bgSuggestions[key];
@@ -2101,6 +2163,34 @@ export class CharacterBuilderApp {
 		field("flaws", "Flaws", "What gets you into trouble?");
 		field("appearance", "Appearance", "Height, build, distinguishing features…");
 		field("backstory", "Backstory", "Where did you come from? Why are you adventuring?", 5);
+	}
+
+	/** Generated backstory + characteristics using the character editor's story generator. */
+	async _pGenerateBackstory () {
+		const gen = globalThis.characterEditorInstance;
+		const ch = this._character || {};
+		const name = (this._state.name || ch.name || "").trim() || "Our hero";
+		const background = this.background || (ch.background ? {...ch.background} : {name: "Wanderer"});
+		const race = this.race || ch.race || {};
+		const classes = this.cls
+			? [{name: this.cls.name, source: this.cls.source, level: 1, ...(this.subclass ? {subclass: {name: this.subclass.name, source: this.subclass.source}} : {})}]
+			: (ch.class || []);
+		const alignment = this._state.alignment || ch.alignment || ["N"];
+		const depth = await gen.generateCharacterDepth(background, race, classes, alignment);
+		const pick = (label, n = 1) => (Array.isArray(depth) ? depth : []).filter(d => d.startsWith(`${label}:`)).slice(0, n).map(d => d.replace(`${label}:`, "").trim());
+		const [backstory, , joinPara] = await gen.generateBackgroundPersonalitySection(name, background, alignment, depth, pick);
+		const out = {backstory: [backstory, joinPara].filter(Boolean).join("\n\n")};
+		const personality = pick("Personality", 2);
+		if (personality.length) out.personality = personality.join(" ");
+		const ideal = pick("Ideal", 1)[0];
+		if (ideal) out.ideals = ideal;
+		const bond = pick("Bond", 1)[0];
+		if (bond) out.bonds = bond;
+		const flaw = pick("Flaw", 1)[0];
+		if (flaw) out.flaws = flaw;
+		const mannerism = pick("Mannerism", 1)[0];
+		if (mannerism && !String(this._state.details?.appearance || "").trim()) out.appearance = mannerism;
+		return out;
 	}
 
 	/** Suggested characteristics from 2014 background tables ("d8 Personality Trait" etc.). */
