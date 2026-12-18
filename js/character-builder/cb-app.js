@@ -11,6 +11,7 @@ import {RenderBackgrounds} from "../render-backgrounds.js";
 import {RenderFeats} from "../render-feats.js";
 import {RenderSpells} from "../render-spells.js";
 import {RenderOptionalFeatures} from "../render-optionalfeatures.js";
+import {attachTagAutocompleteAll} from "./cb-tag-autocomplete.js";
 
 const R = () => globalThis.CbRules;
 
@@ -2338,6 +2339,8 @@ export class CharacterBuilderApp {
 		field("flaws", "Flaws", "What gets you into trouble?");
 		field("appearance", "Appearance", "Height, build, distinguishing features…");
 		field("backstory", "Backstory", "Where did you come from? Why are you adventuring?", 5);
+		// Type @ in any of these to link site content (spells, items, creatures…)
+		attachTagAutocompleteAll(main, {selector: "textarea"});
 	}
 
 	/** Generated backstory + characteristics using the character editor's story generator. */

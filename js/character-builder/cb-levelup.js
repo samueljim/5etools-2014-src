@@ -3,6 +3,7 @@
  * Steps: Class → Hit Points → What's New → Choices → Spells → Review. Only the steps a level needs are shown.
  */
 import {CharacterBuilderApp, h, renderEntriesBlock, renderStatsBlock, renderTags, uidOf, srcAbv} from "./cb-app.js";
+import {attachTagAutocomplete, attachTagAutocompleteAll} from "./cb-tag-autocomplete.js";
 import {CbData} from "./cb-data.js";
 import {RenderFeats} from "../render-feats.js";
 import {RenderOptionalFeatures} from "../render-optionalfeatures.js";
@@ -1084,7 +1085,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			return el;
 		};
 		const SECTIONS = [["vitals", "Combat"], ["abilities", "Abilities"], ["skills", "Skills"], ["profs", "Proficiencies"], ["defenses", "Senses & defenses"], ["gear", "Equipment & money"], ["trackers", "Trackers"], ["story", "Story"]];
-		main.appendChild(h("p", {class: "cb__lead"}, "Edit anything on your sheet. Level-ups and spells have their own tabs; changes here are saved when you press Save changes."));
+		main.appendChild(h("p", {class: "cb__lead"}, "Edit anything on your sheet. Level-ups and spells have their own tabs; changes here are saved when you press Save changes. In notes and story fields, type @ to link a spell, item, creature or condition."));
 		main.appendChild(h("nav", {class: "cb__sheet-nav"}, SECTIONS.map(([id, label]) => h("button", {
 			class: "cb__chip cb__chip--btn",
 			type: "button",
@@ -1281,33 +1282,25 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				table.replaceChildren(...(S.equipment.length ? S.equipment.map((it, ix) => h("div", {class: "cb__sheet-item"},
 					h("input", {class: "form-control cb__sheet-qty", type: "number", min: 0, value: it.quantity ?? 1, "aria-label": "Quantity", onInput: (e) => { it.quantity = Math.max(0, Number(e.target.value) || 0); }}),
 					h("div", {class: "cb__sheet-item-name", html: renderTags(it.name || "")}),
-					h("input", {class: "form-control cb__sheet-item-note", placeholder: "Notes (equipped, attuned…)", value: it.description || "", onInput: (e) => { it.description = e.target.value; }}),
+					h("input", {class: "form-control cb__sheet-item-note", "data-tag-ac": "true", placeholder: "Notes (equipped, attuned…) \u2014 type @ to link", value: it.description || "", onInput: (e) => { it.description = e.target.value; }}),
 					h("button", {class: "ve-btn ve-btn-default ve-btn-xs", type: "button", title: "Remove item", "aria-label": `Remove ${Renderer.stripTags(it.name || "item")}`, onClick: () => { S.equipment.splice(ix, 1); paint(); }}, "×"),
 				)) : [h("div", {class: "cb__muted"}, "No items yet.")]));
+				attachTagAutocompleteAll(table);
 			};
 			paint();
 			el.appendChild(table);
-			const dl = h("datalist", {id: "cb-sheet-dl-items"});
-			const addInput = h("input", {class: "form-control", placeholder: "Add an item — start typing (e.g. Longsword, Potion of Healing)", list: "cb-sheet-dl-items", onKeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); addItem(); } }});
-			let items = [];
-			this._data.pGetItems().then(list => {
-				items = list;
-				const seen = new Set();
-				dl.replaceChildren(...list.filter(it => !seen.has(it.name.toLowerCase()) && seen.add(it.name.toLowerCase())).map(it => h("option", {value: it.name})));
-			});
-			const addItem = () => {
-				const v = addInput.value.trim();
-				if (!v) return;
-				const it = items.find(x => x.name.toLowerCase() === v.toLowerCase());
-				const name = it ? `{@item ${it.name}|${String(it.source).toLowerCase()}}` : v;
-				const existing = S.equipment.find(e => e.name === name);
-				if (existing) existing.quantity = (Number(existing.quantity) || 0) + 1;
-				else S.equipment.push({name, quantity: 1});
-				addInput.value = "";
-				paint();
-			};
-			el.appendChild(h("div", {class: "cb__sheet-add"}, addInput, h("button", {class: "ve-btn ve-btn-default ve-btn-sm", type: "button", onClick: addItem}, "+ Add item")));
-			el.appendChild(dl);
+			// The same "Add an item" dialog as the character sheet (adds to this editor's copy until you save)
+			el.appendChild(h("div", {class: "cb__sheet-add"}, h("button", {class: "ve-btn ve-btn-primary ve-btn-sm",
+				type: "button",
+				onClick: () => Renderer.character._pOpenAddItemModal(S, null, {
+					onAdd: (item) => {
+						const existing = S.equipment.find(e => e.name === item.name && !e.description && !item.description);
+						if (existing) existing.quantity = (Number(existing.quantity) || 0) + (item.quantity || 1);
+						else S.equipment.push(item);
+						paint();
+						touch();
+					},
+				})}, "+ Add item")));
 			S.currency = (S.currency && typeof S.currency === "object") ? S.currency : {};
 			el.appendChild(h("div", {class: "cb__field-label"}, "Money"));
 			el.appendChild(h("div", {class: "cb__sheet-grid cb__sheet-grid--coins"}, ["pp", "gp", "ep", "sp", "cp"].map(c => numField(c.toUpperCase(), () => S.currency[c] || 0, v => { if (v) S.currency[c] = v; else delete S.currency[c]; }, {min: 0}))));
@@ -1327,15 +1320,20 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 							h("input", {class: "form-control cb__sheet-qty", type: "number", min: 0, value: t.current ?? t.max ?? 1, "aria-label": "Current uses", onInput: (e) => { t.current = Math.max(0, Number(e.target.value) || 0); }}),
 							" / ",
 							h("input", {class: "form-control cb__sheet-qty", type: "number", min: 1, value: t.max ?? 1, "aria-label": "Maximum uses", onInput: (e) => { t.max = Math.max(1, Number(e.target.value) || 1); }})),
-					h("input", {class: "form-control cb__sheet-item-note", value: t.description || "", placeholder: "Notes (e.g. recharges on a long rest)", onInput: (e) => { t.description = e.target.value; }}),
+					h("input", {class: "form-control cb__sheet-item-note", "data-tag-ac": "true", value: t.description || "", placeholder: "Notes \u2014 type @ to link", onInput: (e) => { t.description = e.target.value; }}),
 					h("button", {class: "ve-btn ve-btn-default ve-btn-xs", type: "button", title: "Remove tracker", "aria-label": `Remove ${t.name || "tracker"}`, onClick: () => { S.customTrackers.splice(ix, 1); paint(); }}, "×"),
 				)) : [h("div", {class: "cb__muted"}, "No trackers yet.")]));
+				attachTagAutocompleteAll(list);
 			};
 			paint();
 			el.appendChild(list);
+			// The same "Add a tracker" dialog as the character sheet
 			el.appendChild(h("div", {class: "cb__sheet-add"},
-				h("button", {class: "ve-btn ve-btn-default ve-btn-sm", type: "button", onClick: () => { S.customTrackers.push({type: "counter", name: "", current: 1, max: 1}); paint(); list.querySelector(".cb__sheet-item:last-child input")?.focus(); }}, "+ Uses counter"),
-				h("button", {class: "ve-btn ve-btn-default ve-btn-sm", type: "button", onClick: () => { S.customTrackers.push({type: "condition", name: "", active: false}); paint(); list.querySelector(".cb__sheet-item:last-child input")?.focus(); }}, "+ On/off effect")));
+				h("button", {class: "ve-btn ve-btn-primary ve-btn-sm",
+					type: "button",
+					onClick: () => Renderer.character._pOpenAddTrackerModal(S, null, {
+						onAdd: (payloads) => { S.customTrackers.push(...payloads); paint(); touch(); },
+					})}, "+ Add tracker")));
 		}
 
 		/* Story: alignment, personality, appearance, backstory, notes */
@@ -1352,7 +1350,8 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			}
 			tmp.querySelector(".cb__field .cb__suggest")?.remove();
 			el.append(...tmp.childNodes);
-			el.appendChild(textField("Notes", () => S.customText, v => { if (v) S.customText = v; else delete S.customText; }, {rows: 4, placeholder: "Anything else — allies, quests, reminders. Tags like {@spell fireball} work.", hint: "Shown in the Notes section of your sheet."}));
+			el.appendChild(textField("Notes", () => S.customText, v => { if (v) S.customText = v; else delete S.customText; }, {rows: 4, placeholder: "Anything else \u2014 allies, quests, reminders. Type @ to link a spell, item, creature…", hint: "Shown in the Notes section of your sheet."}));
+			attachTagAutocompleteAll(el, {selector: "textarea"});
 		}
 	}
 

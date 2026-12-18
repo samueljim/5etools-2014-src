@@ -11980,7 +11980,8 @@ Renderer.character = class {
 	 * - "Conditions & effects": tap any number of conditions/effects, choose how long, Add (they start active).
 	 * - "Limited uses": a named counter (Rage, Ki…) with uses and when it recharges.
 	 */
-	static async _pOpenAddTrackerModal (character, managerId) {
+	/** @param [opts.onAdd] (payloads) => void — add somewhere else (e.g. the editor's working copy) instead of saving */
+	static async _pOpenAddTrackerModal (character, managerId, {onAdd = null} = {}) {
 		const E = Renderer.character._el;
 		const RC = Renderer.character;
 		const {inner: root, footer, doClose} = RC._getModalParts({title: "Add a tracker", hasFooter: true});
@@ -12117,6 +12118,7 @@ Renderer.character = class {
 			const payloads = getPayloads();
 			if (!payloads.length) { if (tab === "uses") { name.classList.add("sheet-dlg__invalid"); name.focus(); } return; }
 			doClose(true);
+			if (onAdd) return onAdd(payloads);
 			if (!Array.isArray(character.customTrackers)) character.customTrackers = [];
 			for (const payload of payloads) await CharacterManager.updateCharacterArray(managerId, "customTrackers", "push", payload);
 		};
@@ -12133,7 +12135,8 @@ Renderer.character = class {
 	 * Add an item to a character sheet: type to search the compendium (results show type, rarity and cost),
 	 * or enter anything custom. Quantity stepper and quick notes (equipped, attuned).
 	 */
-	static async _pOpenAddItemModal (character, managerId) {
+	/** @param [opts.onAdd] (item) => void — add somewhere else (e.g. the editor's working copy) instead of saving */
+	static async _pOpenAddItemModal (character, managerId, {onAdd = null} = {}) {
 		Renderer.character._ensureStructuredEquipment(character);
 		const E = Renderer.character._el;
 		const {inner: root, footer: modalFooter, doClose} = Renderer.character._getModalParts({title: "Add an item", hasFooter: true});
@@ -12246,7 +12249,9 @@ Renderer.character = class {
 			if (!raw) { search.focus(); search.classList.add("sheet-dlg__invalid"); return; }
 			const name = picked ? `{@item ${picked.name}|${picked.source.toLowerCase()}}` : raw;
 			doClose(true);
-			await CharacterManager.updateCharacterArray(managerId, "equipment", "push", {name, quantity: qty.get(), description: notes.value.trim()});
+			const item = {name, quantity: qty.get(), description: notes.value.trim()};
+			if (onAdd) return onAdd(item);
+			await CharacterManager.updateCharacterArray(managerId, "equipment", "push", item);
 		};
 		root.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.tagName === "INPUT" && !e.defaultPrevented) { e.preventDefault(); submit(); } });
 		search.addEventListener("input", () => search.classList.remove("sheet-dlg__invalid"));
