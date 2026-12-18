@@ -1356,7 +1356,8 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				nameInput.disabled = true;
 				nameInput.title = "Names can't be changed here (it would create a duplicate character).";
 			}
-			tmp.querySelector(".cb__field .cb__suggest")?.remove();
+			// "Random name" / "🎲 Suggest" are for new characters only; here they'd overwrite what's been written
+			tmp.querySelectorAll(".cb__suggest").forEach(el => el.remove());
 			// Generating a whole backstory is for new characters only; here it would overwrite what's been written
 			tmp.querySelector(".cb__generate")?.remove();
 			el.append(...tmp.childNodes);
