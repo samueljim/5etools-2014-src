@@ -1132,7 +1132,10 @@ export class CharacterBuilderApp {
 				onClick: () => this._set({bookScope: {...(this._state.bookScope || {}), [scopeKey]: id}}),
 			}, label))) : null;
 		const grid = h("div", {class: "cb__cards", role: "listbox", "aria-multiselectable": max > 1 ? "true" : null});
-		const chosen = max > 1 ? h("div", {class: "cb__chosen", "aria-label": "Chosen"}) : null;
+		// Spell lists skip the chips: chosen cards are pinned to the top and removed with their own "✓ Added" button
+		const chosen = max > 1 && !opts.isNoChosenChips ? h("div", {class: "cb__chosen", "aria-label": "Chosen"}) : null;
+		// Pin what was chosen when this list was first shown (cards added later stay put instead of jumping)
+		if (opts.isPinChosen && !memo.pinned) memo.pinned = new Set(selected);
 		// (Element.append turns null into the text "null", so drop absent parts)
 		// Filters row: book scope + any extra filter (e.g. "Show every spell")
 		const filters = scope || opts.extraFilter ? h("div", {class: "cb__picker-filters"}, ...[scope, opts.extraFilter?.()].filter(Boolean)) : null;
@@ -1205,7 +1208,8 @@ export class CharacterBuilderApp {
 			if (!vis.length && !hint) grid.appendChild(h("div", {class: "cb__empty"}, emptyText));
 			// Draw up to 300 cards, always including chosen ones (long lists: search narrows them down)
 			const CAP = 300;
-			const shown = vis.length <= CAP ? vis : [...vis.slice(0, CAP), ...vis.slice(CAP).filter(ent => selected.includes(uidOf(ent)))];
+			const ordered = memo.pinned ? [...vis.filter(ent => memo.pinned.has(uidOf(ent))), ...vis.filter(ent => !memo.pinned.has(uidOf(ent)))] : vis;
+			const shown = ordered.length <= CAP ? ordered : [...ordered.slice(0, CAP), ...ordered.slice(CAP).filter(ent => selected.includes(uidOf(ent)))];
 			for (const ent of shown) {
 				const uid = uidOf(ent);
 				const meta = excluded.has(uid) && !selected.includes(uid) ? {...card(ent), disabledReason: "Already chosen elsewhere"} : card(ent);
@@ -2129,6 +2133,8 @@ export class CharacterBuilderApp {
 			alwaysShown: this._alwaysShownSpells,
 			extraFilter: opts.extraFilter,
 			hiddenHint: opts.hiddenHint,
+			isNoChosenChips: true,
+			isPinChosen: true,
 			card: (sp) => ({
 				subtitle: `${sp.level === 0 ? "Cantrip" : `Level ${sp.level}`} • ${Parser.spSchoolAbvToFull(sp.school)}`,
 				tags: [

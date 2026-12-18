@@ -19,7 +19,7 @@
 
 	display: flex;
 	flex-direction: column;
-	min-height: calc(100vh - 110px);
+	min-height: 0;
 	background: var(--cb-bg);
 	color: var(--cb-text);
 	border: 1px solid var(--cb-border);
@@ -1805,4 +1805,40 @@
 	border-radius: var(--cb-radius);
 	background: var(--cb-accent-soft);
 	font-size: 0.95em;
+}
+
+// Fill the page: the editor/creator stretches to the bottom of .viewport-wrapper (a full-height flex
+// column); header and footer stay put and the main/summary columns scroll between them.
+#cb-root.cb {
+	flex: 1 1 auto;
+	min-height: 0;
+	margin-bottom: 4px;
+}
+.cb__body {
+	flex: 1 1 auto;
+	min-height: 0;
+}
+.cb__main,
+.cb__summary,
+.cb__rail {
+	max-height: none;
+	min-height: 0;
+}
+.cb__rail { overflow-y: auto; }
+.cb--json .cb__body--json {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+
+	> .cb__main { flex: 1 1 auto; overflow-y: auto; }
+}
+.cb__json-main .cb__json-editor {
+	flex: 1 1 auto;
+	height: auto;
+	min-height: 320px;
+}
+// Phones/tablets: the page itself scrolls (the wrapper isn't a fixed height there)
+@media (max-width: 991px) {
+	#cb-root.cb { min-height: calc(100dvh - 70px); }
+	.cb__main, .cb__summary { overflow-y: visible; }
 }
