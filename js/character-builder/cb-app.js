@@ -937,7 +937,10 @@ export class CharacterBuilderApp {
 
 		const err = this._validate(cur.id);
 		const footer = h("div", {class: "cb__footer"},
-			h("button", {class: "ve-btn ve-btn-default", disabled: ixStep === 0, onClick: () => this._goto(steps[ixStep - 1].id)}, "← Back"),
+			// On the first step, Back leaves (creator → Characters; editor → its menu)
+			ixStep === 0
+				? h("button", {class: "ve-btn ve-btn-default", type: "button", onClick: () => this._exitFromFirstStep()}, this._firstStepBackLabel)
+				: h("button", {class: "ve-btn ve-btn-default", type: "button", onClick: () => this._goto(steps[ixStep - 1].id)}, "← Back"),
 			h("div", {class: "cb__footer-msg", role: "status"}, err && ixStep !== steps.length - 1 ? err : ""),
 			ixStep === steps.length - 1
 				? h("button", {class: "ve-btn ve-btn-success cb__btn-finish", disabled: !!err, onClick: () => this._pFinish()}, this._finishLabel)
@@ -1001,6 +1004,10 @@ export class CharacterBuilderApp {
 		if (!confirm("Leave the character builder? Your progress is kept as a draft on this device.")) return;
 		this._onCancel?.();
 	}
+
+	get _firstStepBackLabel () { return "\u2190 Characters"; }
+
+	_exitFromFirstStep () { this._cancel(); }
 
 	/* -------------------------------------------- render: summary */
 

@@ -1861,3 +1861,34 @@
 	.cb__sheet-item--companion .cb__sheet-item-note { grid-row: 3; }
 	.cb__sheet-item--companion > button { grid-column: 2; grid-row: 1; }
 }
+
+.cb__btn-menu {
+	margin-left: 12px;
+	font-weight: 600;
+}
+
+// Phones/tablets: the page scrolls, so pin the footer (Back / Next / Save) to the bottom of the screen
+@media (max-width: 991px) {
+	// (overflow on the editor box or the page wrapper would stop the footer sticking to the screen; on these
+	// sizes the page itself scrolls, not the wrapper)
+	#cb-root.cb { overflow: visible; }
+	.viewport-wrapper:has(> #cb-root) { overflow: visible; }
+	.cb__footer {
+		position: sticky;
+		bottom: 0;
+		z-index: 5;
+		box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.12);
+	}
+	.cb__btn-menu { margin-left: 0; }
+}
+
+// Phones: compact header and step row
+@media (max-width: 600px) {
+	.cb__header { flex-wrap: wrap; row-gap: 6px; }
+	.cb__header .cb__title { flex: 1 1 100%; font-size: 1.15em; }
+	.cb__header .cb__ruleset { margin-left: auto; padding: 2px 8px; }
+	.cb__header .ve-btn { padding: 3px 10px; }
+	.cb__rail { padding: 4px 10px; gap: 4px; }
+	.cb__rail-step { padding: 4px 8px; gap: 6px; }
+	.cb__rail-num { flex-basis: 20px; height: 20px; font-size: 0.75em; }
+}

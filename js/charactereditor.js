@@ -1585,24 +1585,15 @@ class CharacterEditorPage {
 	/** Shared header (title, mode tabs, cancel) + body for guided editor screens built here (Advanced, History). */
 	_buildGuidedChrome (root, character, {mode, title, sheetUrl}) {
 		const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-		const lvl = (character.class || []).reduce((s, c) => s + (c.level || 0), 0);
 		root.classList.add("cb", "cb--single", "cb--json");
 		root.innerHTML = "";
 		const header = el("div", "cb__header");
 		header.appendChild(el("div", "cb__title", title));
-		const tabs = el("div", "cb__modes");
-		tabs.setAttribute("role", "tablist");
-		globalThis.CharacterLevelUpApp.MODE_TABS
-			.filter(([m]) => m !== "levelup" || lvl < 20)
-			.filter(([m]) => m !== "spells" || character.spells)
-			.forEach(([m, label]) => {
-				const b = el("button", `cb__mode ${m === mode ? "cb__mode--on" : ""}`, label);
-				b.setAttribute("role", "tab");
-				b.setAttribute("aria-selected", m === mode ? "true" : "false");
-				b.addEventListener("click", () => { if (m !== mode) this._pOpenCharacterEditor(m); });
-				tabs.appendChild(b);
-			});
-		header.appendChild(tabs);
+		// Back to the editor's menu instead of a row of tabs
+		const btnMenu = el("button", "ve-btn ve-btn-default ve-btn-sm cb__btn-menu", "\u2630 Edit menu");
+		btnMenu.title = "Choose something else to edit";
+		btnMenu.addEventListener("click", () => this._pOpenCharacterEditor("home"));
+		header.appendChild(btnMenu);
 		const btnCancel = el("button", "ve-btn ve-btn-default ve-btn-sm cb__btn-cancel", "Cancel");
 		btnCancel.style.marginLeft = "auto";
 		btnCancel.addEventListener("click", () => { if (this._confirmDiscard()) { this._isLeavingAfterSave = true; window.location.href = sheetUrl(); } });

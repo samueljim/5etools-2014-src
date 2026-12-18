@@ -57,20 +57,11 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		return `Reach level ${totalLevel(this._character) + 1}`;
 	}
 
+	/** Back to the editor's menu (Level up / Spells / Sheet / History / Advanced) — instead of a row of tabs. */
 	_headerExtras () {
 		if (!this._onSwitchMode) return null;
-		return h("div", {class: "cb__modes", role: "tablist"}, CharacterLevelUpApp.MODE_TABS
-			.filter(([m]) => m !== "levelup" || totalLevel(this._character) < 20)
-			.map(([m, label]) => h("button", {
-				class: `cb__mode ${this._mode === m ? "cb__mode--on" : ""}`,
-				role: "tab",
-				"aria-selected": this._mode === m ? "true" : "false",
-				onClick: () => { if (m !== this._mode) this._onSwitchMode(m); },
-			}, label)));
+		return h("button", {class: "ve-btn ve-btn-default ve-btn-sm cb__btn-menu", type: "button", title: "Choose something else to edit", onClick: () => this._onSwitchMode("home")}, "\u2630 Edit menu");
 	}
-
-	/** Editor mode tabs, shared with the Advanced/History screens in charactereditor.js. */
-	static MODE_TABS = [["levelup", "⬆ Level up"], ["spells", "\ud83d\udd2e Spells"], ["details", "\ud83d\udcdd Sheet"], ["history", "\ud83d\udd58 History"], ["json", "{ } Advanced: JSON"]];
 
 	get _isNameEditable () { return false; }
 
@@ -1792,6 +1783,13 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 
 	_cancel () {
 		this._onCancel?.();
+	}
+
+	get _firstStepBackLabel () { return this._onSwitchMode ? "\u2190 Edit menu" : "\u2190 Back to sheet"; }
+
+	_exitFromFirstStep () {
+		if (this._onSwitchMode) this._onSwitchMode("home");
+		else this._cancel();
 	}
 
 	/* -------------------------------------------- unsaved changes */
