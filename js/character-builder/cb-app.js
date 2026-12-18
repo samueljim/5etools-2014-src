@@ -1134,7 +1134,31 @@ export class CharacterBuilderApp {
 		// (Element.append turns null into the text "null", so drop absent parts)
 		// Filters row: book scope + any extra filter (e.g. "Show every spell")
 		const filters = scope || opts.extraFilter ? h("div", {class: "cb__picker-filters"}, ...[scope, opts.extraFilter?.()].filter(Boolean)) : null;
-		left.append(...[h("div", {class: "cb__picker-tools"}, search, counter), filters, chosen, grid].filter(Boolean));
+		// Facet filters (e.g. spell level / school / casting time): chips; several values in a facet = any of them
+		memo.facets ||= {};
+		const facetRow = opts.facets?.length ? h("div", {class: "cb__facets"}) : null;
+		const drawFacets = () => {
+			if (!facetRow) return;
+			facetRow.replaceChildren(...opts.facets.map(f => {
+				const cur = memo.facets[f.id] || [];
+				const avail = f.options.filter(o => items.some(it => f.test(it, [o.value])));
+				if (avail.length < 2 && !cur.length) return null;
+				return h("div", {class: "cb__facet", role: "group", "aria-label": f.label},
+					h("span", {class: "cb__facet-label"}, f.label),
+					avail.map(o => h("button", {
+						class: `cb__facet-chip ${cur.includes(o.value) ? "cb__facet-chip--on" : ""}`,
+						type: "button",
+						"aria-pressed": cur.includes(o.value) ? "true" : "false",
+						title: o.title || "",
+						onClick: () => {
+							memo.facets[f.id] = cur.includes(o.value) ? cur.filter(v => v !== o.value) : [...cur, o.value];
+							drawFacets();
+							draw();
+						},
+					}, o.label)));
+			}).filter(Boolean), Object.values(memo.facets).some(v => v?.length) ? h("button", {class: "cb__facet-clear", type: "button", onClick: () => { memo.facets = {}; drawFacets(); draw(); }}, "Clear filters") : null);
+		};
+		left.append(...[h("div", {class: "cb__picker-tools"}, search, counter), filters, facetRow, chosen, grid].filter(Boolean));
 		const byUid = new Map(opts.items.map(it => [uidOf(it), it]));
 
 		const showDetail = (ent) => {
@@ -1158,7 +1182,8 @@ export class CharacterBuilderApp {
 		const draw = () => {
 			const q = search.value.trim().toLowerCase();
 			grid.innerHTML = "";
-			const vis = items.filter(it => !q || it.name.toLowerCase().includes(q) || srcAbv(it.source).toLowerCase().includes(q));
+			const vis = items.filter(it => (!q || it.name.toLowerCase().includes(q) || srcAbv(it.source).toLowerCase().includes(q))
+				&& (opts.facets || []).every(f => !(memo.facets[f.id] || []).length || f.test(it, memo.facets[f.id])));
 			if (counter) counter.textContent = max >= 999 ? `${selected.length} chosen` : `${selected.length} / ${max} chosen`;
 			if (chosen) {
 				chosen.innerHTML = "";
@@ -1235,6 +1260,7 @@ export class CharacterBuilderApp {
 			if (vis.length > shown.length) grid.appendChild(h("div", {class: "cb__empty cb__more-hint"}, `Showing ${shown.length} of ${vis.length} \u2014 search to find the rest.`));
 		};
 		search.addEventListener("input", draw);
+		drawFacets();
 		grid.addEventListener("scroll", () => { memo.scroll = grid.scrollTop; });
 		draw();
 		requestAnimationFrame(() => {
@@ -2061,6 +2087,17 @@ export class CharacterBuilderApp {
 	/**
 	 * @param [opts.softLimit] show "n/limit" but allow going over (any spell can be added; the DM decides)
 	 */
+	/** Filters for spell lists: level, school, casting time, and concentration/ritual. */
+	_getSpellFacets () {
+		const unit = (sp) => sp.time?.[0]?.unit;
+		return [
+			{id: "level", label: "Level", options: Array.from({length: 10}, (_, i) => ({value: String(i), label: i === 0 ? "Cantrip" : String(i)})), test: (sp, vals) => vals.includes(String(sp.level))},
+			{id: "school", label: "School", options: ["A", "C", "D", "E", "V", "I", "N", "T"].map(v => ({value: v, label: Parser.spSchoolAbvToFull(v)})), test: (sp, vals) => vals.includes(sp.school)},
+			{id: "time", label: "Casting", options: [{value: "action", label: "Action"}, {value: "bonus", label: "Bonus action"}, {value: "reaction", label: "Reaction"}, {value: "long", label: "1 minute+", title: "Takes a minute or more"}], test: (sp, vals) => vals.includes(["action", "bonus", "reaction"].includes(unit(sp)) ? unit(sp) : "long")},
+			{id: "props", label: "Other", options: [{value: "conc", label: "Concentration"}, {value: "noconc", label: "No concentration"}, {value: "ritual", label: "Ritual"}], test: (sp, vals) => vals.some(v => v === "ritual" ? !!sp.meta?.ritual : v === "conc" ? !!sp.duration?.[0]?.concentration : !sp.duration?.[0]?.concentration)},
+		];
+	}
+
 	_renderSpellGroup (main, label, spells, count, selected, onChange, groupKey = null, opts = {}) {
 		// Cantrips and leveled spells are separate steps
 		const isCantripGroup = ["cantrips", "cantripIn"].includes(groupKey) || (spells.length > 0 && spells.every(s => s.level === 0));
@@ -2082,6 +2119,7 @@ export class CharacterBuilderApp {
 			searchPlaceholder: "Search spells…",
 			excluded,
 			scopeKey: "spells",
+			facets: this._getSpellFacets(),
 			alwaysShown: this._alwaysShownSpells,
 			extraFilter: opts.extraFilter,
 			card: (sp) => ({

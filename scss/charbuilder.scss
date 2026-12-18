@@ -64,7 +64,7 @@
 
 	&__title {
 		font-variant: small-caps;
-		font-size: 1.45rem;
+		font-size: 1.45em;
 		font-weight: 600;
 		color: var(--cb-accent);
 		white-space: nowrap;
@@ -79,7 +79,7 @@
 		margin-left: auto;
 		padding: 3px 10px;
 		border-radius: 999px;
-		font-size: 0.8rem;
+		font-size: 0.8em;
 		font-weight: 600;
 		color: var(--cb-accent);
 		background: var(--cb-accent-soft);
@@ -153,7 +153,7 @@
 		height: 24px;
 		border-radius: 50%;
 		border: 1.5px solid var(--cb-border);
-		font-size: 0.8rem;
+		font-size: 0.8em;
 		font-weight: 700;
 	}
 
@@ -172,7 +172,7 @@
 	&__step-title {
 		margin: 0 0 4px;
 		font-variant: small-caps;
-		font-size: 1.7rem;
+		font-size: 1.7em;
 		font-weight: 600;
 		color: var(--cb-accent);
 	}
@@ -192,7 +192,7 @@
 		border-radius: 999px;
 		padding: 5px 14px;
 		font-weight: 700;
-		font-size: 0.85rem;
+		font-size: 0.85em;
 		cursor: pointer;
 
 		&:hover {
@@ -221,7 +221,7 @@
 
 	&__subhead {
 		margin: 22px 0 8px;
-		font-size: 1.1rem;
+		font-size: 1.1em;
 		font-weight: 700;
 		font-variant: small-caps;
 		color: var(--cb-accent);
@@ -230,7 +230,7 @@
 	&__count {
 		font-weight: 600;
 		color: var(--cb-accent-strong);
-		font-size: 0.9rem;
+		font-size: 0.9em;
 	}
 
 	&__muted {
@@ -326,18 +326,18 @@
 
 	&__card-title {
 		font-weight: 700;
-		font-size: 1rem;
+		font-size: 1em;
 		line-height: 1.2;
 	}
 
 	&__card-src {
-		font-size: 0.72rem;
+		font-size: 0.72em;
 		color: var(--cb-muted);
 		white-space: nowrap;
 	}
 
 	&__card-sub {
-		font-size: 0.83rem;
+		font-size: 0.83em;
 		color: var(--cb-muted);
 	}
 
@@ -348,7 +348,7 @@
 	}
 
 	&__card-warn {
-		font-size: 0.78rem;
+		font-size: 0.78em;
 		color: var(--cb-warn);
 	}
 
@@ -361,7 +361,7 @@
 		border-radius: 50%;
 		background: var(--cb-accent);
 		color: #fff;
-		font-size: 0.8rem;
+		font-size: 0.8em;
 		font-weight: 700;
 		display: flex;
 		align-items: center;
@@ -374,7 +374,7 @@
 		border-radius: 999px;
 		background: var(--cb-panel-2);
 		border: 1px solid var(--cb-border);
-		font-size: 0.74rem;
+		font-size: 0.74em;
 	}
 
 	&__picker-detail {
@@ -422,7 +422,7 @@
 	}
 
 	&__fact-label {
-		font-size: 0.72rem;
+		font-size: 0.72em;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		color: var(--cb-muted);
@@ -435,7 +435,7 @@
 	&__progression {
 		width: 100%;
 		border-collapse: collapse;
-		font-size: 0.86rem;
+		font-size: 0.86em;
 
 		th,
 		td {
@@ -488,7 +488,7 @@
 	}
 
 	&__seg-sub {
-		font-size: 0.8rem;
+		font-size: 0.8em;
 		color: var(--cb-muted);
 	}
 
@@ -511,7 +511,7 @@
 		background: var(--cb-panel);
 		border: 1.5px solid var(--cb-accent);
 		font-weight: 800;
-		font-size: 1.05rem;
+		font-size: 1.05em;
 	}
 
 	&__budget {
@@ -551,7 +551,7 @@
 
 		&--head {
 			background: var(--cb-panel-2);
-			font-size: 0.75rem;
+			font-size: 0.75em;
 			text-transform: uppercase;
 			letter-spacing: 0.05em;
 			color: var(--cb-muted);
@@ -572,7 +572,7 @@
 	}
 
 	&__ab-final {
-		font-size: 1.15rem;
+		font-size: 1.15em;
 		font-weight: 800;
 	}
 
@@ -587,7 +587,7 @@
 	}
 
 	&__ab-impact {
-		font-size: 0.8rem;
+		font-size: 0.8em;
 		color: var(--cb-muted);
 	}
 
@@ -609,7 +609,7 @@
 	}
 
 	&__stepper-cost {
-		font-size: 0.75rem;
+		font-size: 0.75em;
 		color: var(--cb-muted);
 	}
 
@@ -680,7 +680,7 @@
 	}
 
 	&__skill-ab {
-		font-size: 0.72rem;
+		font-size: 0.72em;
 		color: var(--cb-muted);
 	}
 
@@ -701,7 +701,7 @@
 		border-radius: 999px;
 		background: var(--cb-panel);
 		border: 1px solid var(--cb-border);
-		font-size: 0.82rem;
+		font-size: 0.82em;
 
 		&--fixed {
 			background: var(--cb-panel-2);
@@ -731,7 +731,7 @@
 
 	&__ms-label {
 		margin-top: 12px;
-		font-size: 0.85rem;
+		font-size: 0.85em;
 		font-weight: 700;
 		color: var(--cb-muted);
 	}
@@ -754,7 +754,7 @@
 		background: var(--cb-accent-soft);
 		border-radius: 999px;
 		overflow: hidden;
-		font-size: 0.82rem;
+		font-size: 0.82em;
 
 		button {
 			border: 0;
@@ -785,7 +785,7 @@
 		border-radius: 999px;
 		background: var(--cb-accent);
 		color: #fff;
-		font-size: 0.75rem;
+		font-size: 0.75em;
 		font-weight: 700;
 	}
 
@@ -921,18 +921,18 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		font-size: 1.35rem;
+		font-size: 1.35em;
 		font-weight: 800;
 		box-shadow: var(--cb-shadow);
 	}
 
 	&__sum-name {
 		font-weight: 800;
-		font-size: 1.05rem;
+		font-size: 1.05em;
 	}
 
 	&__sum-sub {
-		font-size: 0.8rem;
+		font-size: 0.8em;
 		color: var(--cb-muted);
 	}
 
@@ -952,18 +952,18 @@
 	}
 
 	&__vital-label {
-		font-size: 0.68rem;
+		font-size: 0.68em;
 		text-transform: uppercase;
 		color: var(--cb-muted);
 	}
 
 	&__vital-value {
 		font-weight: 800;
-		font-size: 1.05rem;
+		font-size: 1.05em;
 	}
 
 	&__vital-sub {
-		font-size: 0.62rem;
+		font-size: 0.62em;
 		color: var(--cb-muted);
 	}
 
@@ -986,24 +986,24 @@
 	}
 
 	&__sum-ab-label {
-		font-size: 0.7rem;
+		font-size: 0.7em;
 		font-weight: 700;
 		color: var(--cb-muted);
 	}
 
 	&__sum-ab-mod {
-		font-size: 1.15rem;
+		font-size: 1.15em;
 		font-weight: 800;
 	}
 
 	&__sum-ab-score {
-		font-size: 0.72rem;
+		font-size: 0.72em;
 		color: var(--cb-muted);
 	}
 
 	&__sum-section {
 		margin: 12px 0 4px;
-		font-size: 0.72rem;
+		font-size: 0.72em;
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
 		color: var(--cb-muted);
@@ -1011,7 +1011,7 @@
 	}
 
 	&__sum-text {
-		font-size: 0.85rem;
+		font-size: 0.85em;
 	}
 
 	// ---------------------------------------------------------------- footer & notices
@@ -1075,7 +1075,7 @@
 
 	&__json {
 		white-space: pre-wrap;
-		font-size: 0.75rem;
+		font-size: 0.75em;
 	}
 
 	.cb-stats {
@@ -1236,7 +1236,7 @@
 	border-radius: 999px;
 	background: transparent;
 	color: var(--cb-muted);
-	font-size: 0.82rem;
+	font-size: 0.82em;
 	font-weight: 600;
 	cursor: pointer;
 
@@ -1274,7 +1274,7 @@
 	align-items: center;
 	gap: 5px;
 	margin: 0 0 0 6px;
-	font-size: 0.85rem;
+	font-size: 0.85em;
 	color: #777;
 	cursor: pointer;
 }
@@ -1317,7 +1317,7 @@
 	border-radius: 999px;
 	background: transparent;
 	color: var(--cb-muted);
-	font-size: 0.82rem;
+	font-size: 0.82em;
 	font-weight: 600;
 	cursor: pointer;
 
@@ -1346,7 +1346,7 @@
 }
 
 .cb__home-icon {
-	font-size: 1.8rem;
+	font-size: 1.8em;
 	margin-bottom: 6px;
 	color: var(--cb-accent);
 }
@@ -1369,7 +1369,7 @@
 	border-radius: 999px;
 	background: transparent;
 	color: var(--cb-accent-strong);
-	font-size: 0.78rem;
+	font-size: 0.78em;
 	font-weight: 700;
 	cursor: pointer;
 
@@ -1517,7 +1517,7 @@
 		margin: 0;
 		min-width: 76px;
 		padding: 6px 12px;
-		font-size: 0.85rem;
+		font-size: 0.85em;
 	}
 }
 
@@ -1595,7 +1595,7 @@
 .cb__history-diff {
 	margin: 8px 0 0;
 	padding-left: 18px;
-	font-size: 0.88rem;
+	font-size: 0.88em;
 }
 .cb__history-actions {
 	display: flex;
@@ -1638,7 +1638,7 @@
 
 .cb__over {
 	margin-left: 6px;
-	font-size: 0.8rem;
+	font-size: 0.8em;
 	font-weight: 600;
 	font-variant: normal;
 	color: var(--cb-warn);
@@ -1659,7 +1659,7 @@
 	align-items: center;
 	gap: 6px;
 	margin: 0;
-	font-size: 0.82rem;
+	font-size: 0.82em;
 	font-weight: 600;
 	color: var(--cb-muted);
 	cursor: pointer;
@@ -1685,11 +1685,78 @@
 	.cb__sheet-add .form-control { min-width: 0; flex: 1 1 100%; }
 	.cb__align-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	.cb__header { gap: 8px; padding: 8px 12px; }
-	.cb__title { white-space: normal; font-size: 1.2rem; }
+	.cb__title { white-space: normal; font-size: 1.2em; }
 }
 
 .cb__message {
 	text-align: center;
 
-	.cb__message-title { font-size: 1.2rem; font-weight: 700; color: var(--cb-text); }
+	.cb__message-title { font-size: 1.2em; font-weight: 700; color: var(--cb-text); }
 }
+
+// Picker facet filters (spell level / school / casting time / other)
+.cb__facets {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0 0 10px;
+	padding: 8px 10px;
+	border: 1px solid var(--cb-border);
+	border-radius: var(--cb-radius);
+	background: var(--cb-panel-2);
+}
+.cb__facet {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+}
+.cb__facet-label {
+	min-width: 62px;
+	font-size: 0.75em;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--cb-muted);
+}
+.cb__facet-chip {
+	padding: 3px 10px;
+	border: 1px solid var(--cb-border);
+	border-radius: 999px;
+	background: var(--cb-panel);
+	color: var(--cb-text);
+	font-size: 0.82em;
+	cursor: pointer;
+
+	&:hover { border-color: var(--cb-accent); }
+	&--on { background: var(--cb-accent); border-color: var(--cb-accent); color: #fff; font-weight: 600; }
+}
+.cb__facet-clear {
+	align-self: flex-start;
+	border: 0;
+	background: none;
+	color: var(--cb-accent);
+	font-size: 0.8em;
+	font-weight: 600;
+	cursor: pointer;
+	padding: 0;
+}
+
+// Bigger, clearer spell cards (multi-select lists)
+.cb__cards:has(.cb__card--multi) {
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 10px;
+}
+// (The site's root font size is 10px, so card text uses em of the builder's 14px base rather than rem)
+.cb__card-title { font-size: 1.15em; }
+.cb__card-sub { font-size: 0.95em; }
+.cb__card-src { font-size: 0.82em; }
+.cb__tag { font-size: 0.85em; }
+.cb__card--multi {
+	padding: 12px 14px;
+
+	.cb__card-title { font-size: 1.2em; }
+	.cb__card-toggle { font-size: 0.95em; padding: 7px 14px; }
+}
+.cb__facet-chip { font-size: 0.92em; }
+.cb__facet-label { font-size: 0.8em; }
