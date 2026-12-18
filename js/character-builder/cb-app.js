@@ -1139,7 +1139,7 @@ export class CharacterBuilderApp {
 		const facetRow = opts.facets?.length ? h("div", {class: "cb__facets"}) : null;
 		const drawFacets = () => {
 			if (!facetRow) return;
-			facetRow.replaceChildren(...opts.facets.map(f => {
+			facetRow.replaceChildren(...[...opts.facets.map(f => {
 				const cur = memo.facets[f.id] || [];
 				const avail = f.options.filter(o => items.some(it => f.test(it, [o.value])));
 				if (avail.length < 2 && !cur.length) return null;
@@ -1156,7 +1156,7 @@ export class CharacterBuilderApp {
 							draw();
 						},
 					}, o.label)));
-			}).filter(Boolean), Object.values(memo.facets).some(v => v?.length) ? h("button", {class: "cb__facet-clear", type: "button", onClick: () => { memo.facets = {}; drawFacets(); draw(); }}, "Clear filters") : null);
+			}), Object.values(memo.facets).some(v => v?.length) ? h("button", {class: "cb__facet-clear", type: "button", onClick: () => { memo.facets = {}; drawFacets(); draw(); }}, "Clear filters") : null].filter(Boolean));
 		};
 		left.append(...[h("div", {class: "cb__picker-tools"}, search, counter), filters, facetRow, chosen, grid].filter(Boolean));
 		const byUid = new Map(opts.items.map(it => [uidOf(it), it]));
