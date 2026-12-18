@@ -11444,11 +11444,8 @@ Renderer.character = class {
 				}
 			}
 
-			// Edit Spells affordance — mirrors the Equipment "+ Item" toolbar so
-			// spellcasters can open the spell editor directly from the live sheet.
-			const spellsToolbar = canEdit
-				? `<div class="character-sheet-section-toolbar"><button type="button" class="ve-btn ve-btn-xxs ve-btn-default character-sheet-btn-add" data-character-id="${characterId}" data-action="edit-spells" title="Edit spells">Edit Spells</button></div>`
-				: "";
+			// (The "Edit Spells" shortcut is hidden for now: spells are edited from the editor's Spells screen via the pencil)
+			const spellsToolbar = "";
 
 			if (spellParts.length || spellsToolbar) {
 				renderer.recursiveRender({
@@ -12170,16 +12167,6 @@ Renderer.character = class {
 		setTab("condition");
 	}
 
-	/** Common companions by type (Find Familiar list, Pact of the Chain, mounts, pets). */
-	static _COMPANION_PRESETS = {
-		familiar: ["Bat", "Cat", "Crab", "Frog", "Hawk", "Lizard", "Octopus", "Owl", "Poisonous Snake", "Rat", "Raven", "Sea Horse", "Spider", "Weasel", "Imp", "Pseudodragon", "Quasit", "Sprite"],
-		pet: ["Cat", "Mastiff", "Hawk", "Raven", "Owl", "Pony", "Goat", "Weasel"],
-		mount: ["Riding Horse", "Warhorse", "Pony", "Mastiff", "Camel", "Elk", "Draft Horse", "Mule"],
-		companion: ["Wolf", "Panther", "Boar", "Giant Badger", "Giant Poisonous Snake", "Ape", "Black Bear", "Blood Hawk"],
-		summon: [],
-		sidekick: [],
-	};
-
 	static _COMPANION_TYPES = [["familiar", "Familiar"], ["pet", "Pet"], ["mount", "Mount"], ["companion", "Animal companion"], ["summon", "Summon"], ["sidekick", "Sidekick"]];
 
 	/** Look up a creature's stat block (for HP/AC) by name + source. */
@@ -12210,10 +12197,8 @@ Renderer.character = class {
 
 		let type = "familiar";
 		let creature = null; // {name, source}
-		const ruleset = character.ruleset === "one" ? "one" : "classic";
 
 		const typeChips = E("div", {class: "sheet-dlg__chips", role: "radiogroup", "aria-label": "Kind of companion"});
-		const quick = E("div", {class: "sheet-dlg__chips"});
 		const search = E("input", {class: "form-control", placeholder: "Search creatures (e.g. Owl, Giant Spider, Steel Defender)", autocomplete: "off"});
 		const results = E("div", {class: "sheet-dlg__results", role: "listbox"});
 		const preview = E("div", {class: "sheet-dlg__preview ve-hidden"});
@@ -12245,23 +12230,12 @@ Renderer.character = class {
 			} else preview.lastChild.textContent = "Stat block not found — enter HP and AC yourself.";
 		};
 
-		// Quick picks resolve to this edition's version when there is one
-		const pickByName = async (nm) => {
-			const {OmnisearchBacking} = await import("./omnisearch/omnisearch-backing.js");
-			const res = (await OmnisearchBacking.pGetResults(nm)).filter(r => r.doc.c === Parser.CAT_ID_CREATURE && r.doc.n.toLowerCase() === nm.toLowerCase());
-			const prefer = ruleset === "one" ? /^XMM$/ : /^MM$/;
-			const hit = res.find(r => prefer.test(r.doc.s)) || res[0];
-			if (hit) await choose(hit.doc.n, hit.doc.s);
-			else { search.value = nm; creature = null; btnAdd.disabled = !nm; }
-		};
-
-		const drawQuick = () => quick.replaceChildren(...(RC._COMPANION_PRESETS[type] || []).map(nm => E("button", {class: "sheet-dlg__chip", type: "button", onClick: () => pickByName(nm)}, nm)));
 		const drawTypes = () => typeChips.replaceChildren(...RC._COMPANION_TYPES.map(([t, label]) => E("button", {
 			class: `sheet-dlg__chip ${t === type ? "sheet-dlg__chip--on" : ""}`,
 			type: "button",
 			role: "radio",
 			"aria-checked": String(t === type),
-			onClick: () => { type = t; drawTypes(); drawQuick(); },
+			onClick: () => { type = t; drawTypes(); },
 		}, label)));
 
 		let seq = 0;
@@ -12288,7 +12262,6 @@ Renderer.character = class {
 			typeChips,
 			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Creature"), search),
 			results,
-			quick,
 			preview,
 			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Name"), name),
 			E("div", {class: "sheet-dlg__row"},
@@ -12297,7 +12270,6 @@ Renderer.character = class {
 			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Notes"), notes),
 		);
 		drawTypes();
-		drawQuick();
 
 		const submit = async () => {
 			const creatureName = creature?.name || search.value.trim();
