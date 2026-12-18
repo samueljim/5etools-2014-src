@@ -1117,7 +1117,7 @@ export class CharacterBuilderApp {
 		const alwaysShown = opts.alwaysShown || new Set();
 		const items = (isScoped
 			? opts.items.filter(it => this._data.isCoreSource(it.source) || alwaysShown.has(uidOf(it)) || (opts.selected || []).includes(uidOf(it)))
-			: [...opts.items].sort((a, b) => Number(this._data.isCoreSource(b.source)) - Number(this._data.isCoreSource(a.source))));
+			: opts.isKeepOrder ? [...opts.items] : [...opts.items].sort((a, b) => Number(this._data.isCoreSource(b.source)) - Number(this._data.isCoreSource(a.source))));
 		const excluded = opts.excluded || new Set();
 		const selected = [...(opts.selected || [])];
 		// Per-picker memory (scroll position + card being viewed) that survives re-renders
@@ -2119,6 +2119,9 @@ export class CharacterBuilderApp {
 		// Cantrips and leveled spells are separate steps
 		const isCantripGroup = ["cantrips", "cantripIn"].includes(groupKey) || (spells.length > 0 && spells.every(s => s.level === 0));
 		if ((this._spellPart === "cantrips" && !isCantripGroup) || (this._spellPart === "spells" && isCantripGroup)) return;
+		// Highest spell level first (your lists stay ahead of spells marked "Not on your lists"), then by name
+		const isOffList = (sp) => this._spellsNotAllowed?.has(uidOf(sp)) ? 1 : 0;
+		spells = [...spells].sort((a, b) => isOffList(a) - isOffList(b) || b.level - a.level || SortUtil.ascSortLower(a.name, b.name));
 		// A spell can only be chosen once across all groups (e.g. class cantrips vs a racial cantrip)
 		const sp = this._state.spellPicks;
 		const excluded = new Set(Object.entries(sp).filter(([k]) => k !== groupKey && !(groupKey === "spells" && k === "spellbook") && !(groupKey === "spellbook" && k === "spells")).flatMap(([, v]) => v || []));
@@ -2142,6 +2145,7 @@ export class CharacterBuilderApp {
 			hiddenHint: opts.hiddenHint,
 			isNoChosenChips: true,
 			isPinChosen: true,
+			isKeepOrder: true, // already sorted: highest level first
 			card: (sp) => ({
 				subtitle: `${sp.level === 0 ? "Cantrip" : `Level ${sp.level}`} • ${Parser.spSchoolAbvToFull(sp.school)}`,
 				tags: [

@@ -11524,8 +11524,9 @@ Renderer.character = class {
 			}, renderStack, {depth: 1});
 		}
 
-		// Companions: familiars, pets, mounts, summons, sidekicks — each links to its creature stat block
-		if (character.companions?.length || canEdit) {
+		// Companions: familiars, pets, mounts, summons, sidekicks — each links to its creature stat block.
+		// Shown only when there are some; they're added from the editor's Sheet tab (not common enough for a button here)
+		if (character.companions?.length) {
 			const companions = character.companions || [];
 			const typeLabel = Object.fromEntries(Renderer.character._COMPANION_TYPES);
 			const rowsHtml = companions.map((c, index) => {
@@ -11553,13 +11554,11 @@ Renderer.character = class {
 				return `<tr><td class="character-data-table__name">${nameCell}</td><td class="character-data-table__value">${hpHtml}</td><td class="character-data-table__value">${acHtml}</td><td class="character-data-table__value">${activeHtml}</td><td class="character-data-table__notes">${notesHtml}</td>${removeCell}</tr>`;
 			}).join("");
 			const headCells = `<th class="character-data-table__name">Name</th><th class="character-data-table__value">HP</th><th class="character-data-table__value">AC</th><th class="character-data-table__value">Status</th><th class="character-data-table__notes">Notes</th>${canEdit ? `<th class="character-data-table__actions"></th>` : ""}`;
-			const toolbar = canEdit
-				? `<div class="character-sheet-section-toolbar"><button type="button" class="ve-btn ve-btn-xxs ve-btn-default character-sheet-btn-add" data-character-id="${characterId}" data-action="add-companion" title="Add a familiar, pet, mount, summon or sidekick">+ Companion</button></div>`
-				: "";
+			const toolbar = "";
 			renderer.recursiveRender({
 				type: "entries",
 				name: "Companions",
-				entries: [`<table class="character-data-table character-companions"><thead><tr>${headCells}</tr></thead><tbody>${rowsHtml || (canEdit ? `<tr><td colspan="6" class="ve-muted">No companions yet \u2014 familiars, pets, mounts, summons</td></tr>` : "")}</tbody></table>${toolbar}`],
+				entries: [`<table class="character-data-table character-companions"><thead><tr>${headCells}</tr></thead><tbody>${rowsHtml}</tbody></table>${toolbar}`],
 			}, renderStack, {depth: 1});
 		}
 
