@@ -11527,6 +11527,45 @@ Renderer.character = class {
 			}, renderStack, {depth: 1});
 		}
 
+		// Companions: familiars, pets, mounts, summons, sidekicks — each links to its creature stat block
+		if (character.companions?.length || canEdit) {
+			const companions = character.companions || [];
+			const typeLabel = Object.fromEntries(Renderer.character._COMPANION_TYPES);
+			const rowsHtml = companions.map((c, index) => {
+				const nm = c.name || c.creature?.split("|")[0] || `Companion ${index + 1}`;
+				const [cName, cSrc] = String(c.creature || "").split("|");
+				const creatureLink = c.creature ? Renderer.get().render(`{@creature ${cName}|${cSrc || ""}}`) : "";
+				const nameHtml = canEdit ? ed(`companions.${index}.name`, nm, {editMode: "text", title: "Double-click to rename"}) : `<strong>${String(nm).qq()}</strong>`;
+				const sub = [typeLabel[c.type] || "", creatureLink && nm.toLowerCase() !== cName?.toLowerCase() ? creatureLink : ""].filter(Boolean).join(" \u2022 ");
+				const hpCur = c.hp?.current ?? c.hp?.max ?? 0;
+				const hpMax = c.hp?.max ?? 1;
+				const hpHtml = canEdit
+					? `${edPlay(`companions.${index}.hp.current`, hpCur, {max: hpMax, min: 0, title: `Double-click to edit ${nm}'s HP`})}<span class="character-combat__sep">/</span>${ed(`companions.${index}.hp.max`, hpMax, {min: 1, title: "Double-click to edit max HP"})}`
+					: `${hpCur}<span class="character-combat__sep">/</span>${hpMax}`;
+				const acHtml = canEdit ? ed(`companions.${index}.ac`, c.ac ?? 10, {min: 0, title: "Double-click to edit AC"}) : `${c.ac ?? "\u2014"}`;
+				const active = c.active !== false;
+				const activeHtml = canEdit
+					? edPlay(`companions.${index}.active`, active, {editMode: "toggle", display: active ? "\u2713 With you" : "\u2717 Away", title: "Click to toggle whether it's with you"})
+					: (active ? "\u2713 With you" : "\u2717 Away");
+				const noteRaw = c.notes || "";
+				const notesHtml = canEdit
+					? ed(`companions.${index}.notes`, noteRaw, {editMode: "text", display: noteRaw ? Renderer.get().render(noteRaw) : "\u2014", title: "Double-click to edit notes"})
+					: (noteRaw ? Renderer.get().render(noteRaw) : "\u2014");
+				const nameCell = `${c.creature && nm.toLowerCase() === cName?.toLowerCase() ? Renderer.get().render(`{@creature ${cName}|${cSrc || ""}}`) : nameHtml}${sub ? `<div class="ve-muted ve-small">${sub}</div>` : ""}`;
+				const removeCell = canEdit ? `<td class="character-data-table__actions"><button type="button" class="character-sheet-btn-icon character-sheet-btn-remove" data-character-id="${characterId}" data-action="remove-companion" data-index="${index}" title="Remove companion">×</button></td>` : "";
+				return `<tr><td class="character-data-table__name">${nameCell}</td><td class="character-data-table__value">${hpHtml}</td><td class="character-data-table__value">${acHtml}</td><td class="character-data-table__value">${activeHtml}</td><td class="character-data-table__notes">${notesHtml}</td>${removeCell}</tr>`;
+			}).join("");
+			const headCells = `<th class="character-data-table__name">Name</th><th class="character-data-table__value">HP</th><th class="character-data-table__value">AC</th><th class="character-data-table__value">Status</th><th class="character-data-table__notes">Notes</th>${canEdit ? `<th class="character-data-table__actions"></th>` : ""}`;
+			const toolbar = canEdit
+				? `<div class="character-sheet-section-toolbar"><button type="button" class="ve-btn ve-btn-xxs ve-btn-default character-sheet-btn-add" data-character-id="${characterId}" data-action="add-companion" title="Add a familiar, pet, mount, summon or sidekick">+ Companion</button></div>`
+				: "";
+			renderer.recursiveRender({
+				type: "entries",
+				name: "Companions",
+				entries: [`<table class="character-data-table character-companions"><thead><tr>${headCells}</tr></thead><tbody>${rowsHtml || (canEdit ? `<tr><td colspan="6" class="ve-muted">No companions yet \u2014 familiars, pets, mounts, summons</td></tr>` : "")}</tbody></table>${toolbar}`],
+			}, renderStack, {depth: 1});
+		}
+
 		// Traits/Features section intentionally suppressed — feature entries are
 		// preserved in `character.entries` and rendered via the main features
 		// pipeline elsewhere. Do not render `character.trait` to avoid confusion.
@@ -12131,6 +12170,161 @@ Renderer.character = class {
 		setTab("condition");
 	}
 
+	/** Common companions by type (Find Familiar list, Pact of the Chain, mounts, pets). */
+	static _COMPANION_PRESETS = {
+		familiar: ["Bat", "Cat", "Crab", "Frog", "Hawk", "Lizard", "Octopus", "Owl", "Poisonous Snake", "Rat", "Raven", "Sea Horse", "Spider", "Weasel", "Imp", "Pseudodragon", "Quasit", "Sprite"],
+		pet: ["Cat", "Mastiff", "Hawk", "Raven", "Owl", "Pony", "Goat", "Weasel"],
+		mount: ["Riding Horse", "Warhorse", "Pony", "Mastiff", "Camel", "Elk", "Draft Horse", "Mule"],
+		companion: ["Wolf", "Panther", "Boar", "Giant Badger", "Giant Poisonous Snake", "Ape", "Black Bear", "Blood Hawk"],
+		summon: [],
+		sidekick: [],
+	};
+
+	static _COMPANION_TYPES = [["familiar", "Familiar"], ["pet", "Pet"], ["mount", "Mount"], ["companion", "Animal companion"], ["summon", "Summon"], ["sidekick", "Sidekick"]];
+
+	/** Look up a creature's stat block (for HP/AC) by name + source. */
+	static async _pGetCreature (name, source) {
+		try {
+			const hash = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_BESTIARY]({name, source});
+			return await DataLoader.pCacheAndGet(UrlUtil.PG_BESTIARY, source, hash);
+		} catch (e) {
+			return null;
+		}
+	}
+
+	static _getCreatureAc (mon) {
+		const ac = mon?.ac?.[0];
+		return typeof ac === "number" ? ac : (ac?.ac ?? null);
+	}
+
+	/**
+	 * Add a companion (familiar, pet, mount, summon, sidekick…): quick picks or a search of every creature; HP and AC
+	 * are filled from the creature's stat block.
+	 * @param [opts.onAdd] (companion) => void — add somewhere else (e.g. the editor's working copy) instead of saving
+	 */
+	static async _pOpenAddCompanionModal (character, managerId, {onAdd = null} = {}) {
+		const E = Renderer.character._el;
+		const RC = Renderer.character;
+		const {inner: root, footer, doClose} = RC._getModalParts({title: "Add a companion", hasFooter: true});
+		root.classList.add("sheet-dlg");
+
+		let type = "familiar";
+		let creature = null; // {name, source}
+		const ruleset = character.ruleset === "one" ? "one" : "classic";
+
+		const typeChips = E("div", {class: "sheet-dlg__chips", role: "radiogroup", "aria-label": "Kind of companion"});
+		const quick = E("div", {class: "sheet-dlg__chips"});
+		const search = E("input", {class: "form-control", placeholder: "Search creatures (e.g. Owl, Giant Spider, Steel Defender)", autocomplete: "off"});
+		const results = E("div", {class: "sheet-dlg__results", role: "listbox"});
+		const preview = E("div", {class: "sheet-dlg__preview ve-hidden"});
+		const name = E("input", {class: "form-control", placeholder: "Optional — e.g. Hoot", autocomplete: "off"});
+		const hpMax = RC._stepper({value: 1, min: 1, label: "hit points"});
+		const ac = RC._stepper({value: 10, min: 0, label: "armor class"});
+		const notes = E("input", {class: "form-control", placeholder: "Optional — e.g. telepathic link 100 ft.", autocomplete: "off"});
+		const btnAdd = E("button", {class: "ve-btn ve-btn-primary", type: "button", disabled: true}, "Add companion");
+
+		const choose = async (nm, src) => {
+			creature = {name: nm, source: src};
+			search.value = nm;
+			results.replaceChildren();
+			preview.classList.remove("ve-hidden");
+			preview.replaceChildren(E("div", {class: "sheet-dlg__preview-title", html: Renderer.get().render(`{@creature ${nm}|${src}}`)}), E("div", {class: "ve-muted"}, "Loading stat block…"));
+			btnAdd.disabled = false;
+			const mon = await RC._pGetCreature(nm, src);
+			if (creature?.name !== nm) return;
+			if (mon) {
+				if (mon.hp?.average) hpMax.input.value = mon.hp.average;
+				const a = RC._getCreatureAc(mon);
+				if (a != null) ac.input.value = a;
+				const size = (Array.isArray(mon.size) ? mon.size : [mon.size]).filter(Boolean).map(s => Parser.sizeAbvToFull(s)).join("/");
+				const typeTxt = typeof mon.type === "string" ? mon.type : mon.type?.type?.choose ? mon.type.type.choose.join("/") : (mon.type?.type || "");
+				preview.replaceChildren(
+					E("div", {class: "sheet-dlg__preview-title", html: Renderer.get().render(`{@creature ${nm}|${src}}`)}),
+					E("div", {class: "ve-muted"}, [size, typeTxt, mon.cr != null ? `CR ${typeof mon.cr === "object" ? mon.cr.cr : mon.cr}` : "", `${Parser.sourceJsonToAbv(src)}`].filter(Boolean).join(" • ")),
+				);
+			} else preview.lastChild.textContent = "Stat block not found — enter HP and AC yourself.";
+		};
+
+		// Quick picks resolve to this edition's version when there is one
+		const pickByName = async (nm) => {
+			const {OmnisearchBacking} = await import("./omnisearch/omnisearch-backing.js");
+			const res = (await OmnisearchBacking.pGetResults(nm)).filter(r => r.doc.c === Parser.CAT_ID_CREATURE && r.doc.n.toLowerCase() === nm.toLowerCase());
+			const prefer = ruleset === "one" ? /^XMM$/ : /^MM$/;
+			const hit = res.find(r => prefer.test(r.doc.s)) || res[0];
+			if (hit) await choose(hit.doc.n, hit.doc.s);
+			else { search.value = nm; creature = null; btnAdd.disabled = !nm; }
+		};
+
+		const drawQuick = () => quick.replaceChildren(...(RC._COMPANION_PRESETS[type] || []).map(nm => E("button", {class: "sheet-dlg__chip", type: "button", onClick: () => pickByName(nm)}, nm)));
+		const drawTypes = () => typeChips.replaceChildren(...RC._COMPANION_TYPES.map(([t, label]) => E("button", {
+			class: `sheet-dlg__chip ${t === type ? "sheet-dlg__chip--on" : ""}`,
+			type: "button",
+			role: "radio",
+			"aria-checked": String(t === type),
+			onClick: () => { type = t; drawTypes(); drawQuick(); },
+		}, label)));
+
+		let seq = 0;
+		search.addEventListener("input", () => {
+			creature = null;
+			preview.classList.add("ve-hidden");
+			btnAdd.disabled = !search.value.trim();
+			const q = search.value.trim();
+			const mySeq = ++seq;
+			if (q.length < 2) { results.replaceChildren(); return; }
+			setTimeout(async () => {
+				if (mySeq !== seq) return;
+				const {OmnisearchBacking} = await import("./omnisearch/omnisearch-backing.js");
+				const res = (await OmnisearchBacking.pGetResults(q)).filter(r => r.doc.c === Parser.CAT_ID_CREATURE).slice(0, 8);
+				if (mySeq !== seq) return;
+				results.replaceChildren(...res.map(r => E("button", {class: "sheet-dlg__result", type: "button", onClick: () => choose(r.doc.n, r.doc.s)},
+					E("span", {class: "sheet-dlg__result-name"}, r.doc.n),
+					E("span", {class: "sheet-dlg__result-meta"}, Parser.sourceJsonToAbv(r.doc.s)))));
+			}, 150);
+		});
+
+		root.append(
+			E("div", {class: "sheet-dlg__label"}, "Kind"),
+			typeChips,
+			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Creature"), search),
+			results,
+			quick,
+			preview,
+			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Name"), name),
+			E("div", {class: "sheet-dlg__row"},
+				E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Hit points"), hpMax.wrap),
+				E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "AC"), ac.wrap)),
+			E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "Notes"), notes),
+		);
+		drawTypes();
+		drawQuick();
+
+		const submit = async () => {
+			const creatureName = creature?.name || search.value.trim();
+			if (!creatureName) { search.focus(); return; }
+			const hp = hpMax.get();
+			const companion = {
+				name: name.value.trim() || creatureName,
+				creature: creature ? `${creature.name}|${creature.source}` : null,
+				type,
+				hp: {current: hp, max: hp},
+				ac: ac.get(),
+				notes: notes.value.trim(),
+				active: true,
+			};
+			if (!companion.creature) delete companion.creature;
+			doClose(true);
+			if (onAdd) return onAdd(companion);
+			if (!Array.isArray(character.companions)) character.companions = [];
+			await CharacterManager.updateCharacterArray(managerId, "companions", "push", companion);
+		};
+		btnAdd.addEventListener("click", submit);
+		footer.append(E("div", {class: "sheet-dlg__footer"},
+			E("button", {class: "ve-btn ve-btn-default", type: "button", onClick: () => doClose(false)}, "Cancel"),
+			btnAdd));
+		search.focus();
+	}
+
 	/**
 	 * Add an item to a character sheet: type to search the compendium (results show type, rarity and cost),
 	 * or enter anything custom. Quantity stepper and quick notes (equipped, attuned).
@@ -12463,6 +12657,12 @@ Renderer.character = class {
 						const index = Number(btn.getAttribute("data-index"));
 						if (!await Renderer.character._pConfirmStructuralRemove(character.customTrackers?.[index]?.name, "tracker")) return;
 						await CharacterManager.updateCharacterArray(managerId, "customTrackers", "splice", {index, deleteCount: 1});
+					} else if (action === "add-companion") {
+						await Renderer.character._pOpenAddCompanionModal(character, managerId);
+					} else if (action === "remove-companion") {
+						const index = Number(btn.getAttribute("data-index"));
+						if (!await Renderer.character._pConfirmStructuralRemove(character.companions?.[index]?.name, "companion")) return;
+						await CharacterManager.updateCharacterArray(managerId, "companions", "splice", {index, deleteCount: 1});
 					} else if (action === "edit-spells") {
 						await Renderer.character._pOpenSpellEditor(character, managerId);
 					}

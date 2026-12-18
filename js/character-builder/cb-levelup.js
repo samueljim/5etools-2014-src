@@ -1092,7 +1092,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			main.appendChild(el);
 			return el;
 		};
-		const SECTIONS = [["vitals", "Combat"], ["abilities", "Abilities"], ["skills", "Skills"], ["profs", "Proficiencies"], ["defenses", "Senses & defenses"], ["gear", "Equipment & money"], ["trackers", "Trackers"], ["story", "Story"]];
+		const SECTIONS = [["vitals", "Combat"], ["abilities", "Abilities"], ["skills", "Skills"], ["profs", "Proficiencies"], ["defenses", "Senses & defenses"], ["gear", "Equipment & money"], ["trackers", "Trackers"], ["companions", "Companions"], ["story", "Story"]];
 		main.appendChild(h("p", {class: "cb__lead"}, "Edit anything on your sheet. Level-ups and spells have their own tabs; changes here are saved when you press Save changes. In notes and story fields, type @ to link a spell, item, creature or condition."));
 		main.appendChild(h("nav", {class: "cb__sheet-nav"}, SECTIONS.map(([id, label]) => h("button", {
 			class: "cb__chip cb__chip--btn",
@@ -1344,6 +1344,43 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 					})}, "+ Add tracker")));
 		}
 
+		/* Companions: familiars, pets, mounts, summons, sidekicks */
+		{
+			const el = sec("companions", "Companions", "Familiars, pets, mounts, summons and sidekicks. Each links to its creature's stat block on your sheet.");
+			S.companions = Array.isArray(S.companions) ? S.companions : [];
+			const list = h("div", {class: "cb__sheet-items"});
+			const typeLabel = Object.fromEntries(Renderer.character._COMPANION_TYPES);
+			const paint = () => {
+				list.replaceChildren(...(S.companions.length ? S.companions.map((c, ix) => {
+					const [cName, cSrc] = String(c.creature || "").split("|");
+					c.hp ||= {current: 1, max: 1};
+					return h("div", {class: "cb__sheet-item cb__sheet-item--companion"},
+						h("div", {class: "cb__sheet-companion-name"},
+							h("input", {class: "form-control", value: c.name || "", placeholder: "Name", "aria-label": "Companion name", onInput: (e) => { c.name = e.target.value; }}),
+							h("div", {class: "cb__muted", html: [typeLabel[c.type] || "", c.creature ? renderTags(`{@creature ${cName}|${cSrc || ""}}`) : ""].filter(Boolean).join(" \u2022 ")})),
+						h("span", {class: "cb__sheet-tracker-count", title: "Hit points (current / max)"},
+							"HP ",
+							h("input", {class: "form-control cb__sheet-qty", type: "number", min: 0, value: c.hp.current ?? c.hp.max, "aria-label": "Current HP", onInput: (e) => { c.hp.current = Math.max(0, Number(e.target.value) || 0); }}),
+							" / ",
+							h("input", {class: "form-control cb__sheet-qty", type: "number", min: 1, value: c.hp.max, "aria-label": "Max HP", onInput: (e) => { c.hp.max = Math.max(1, Number(e.target.value) || 1); }}),
+							" AC ",
+							h("input", {class: "form-control cb__sheet-qty", type: "number", min: 0, value: c.ac ?? 10, "aria-label": "AC", onInput: (e) => { c.ac = Math.max(0, Number(e.target.value) || 0); }})),
+						h("input", {class: "form-control cb__sheet-item-note", "data-tag-ac": "true", value: c.notes || "", placeholder: "Notes \u2014 type @ to link", onInput: (e) => { c.notes = e.target.value; }}),
+						h("button", {class: "ve-btn ve-btn-default ve-btn-xs", type: "button", title: "Remove companion", "aria-label": `Remove ${c.name || "companion"}`, onClick: () => { S.companions.splice(ix, 1); paint(); }}, "\u00d7"),
+					);
+				}) : [h("div", {class: "cb__muted"}, "No companions yet.")]));
+				attachTagAutocompleteAll(list);
+			};
+			paint();
+			el.appendChild(list);
+			el.appendChild(h("div", {class: "cb__sheet-add"},
+				h("button", {class: "ve-btn ve-btn-primary ve-btn-sm",
+					type: "button",
+					onClick: () => Renderer.character._pOpenAddCompanionModal(S, null, {
+						onAdd: (c) => { S.companions.push(c); paint(); touch(); },
+					})}, "+ Add companion")));
+		}
+
 		/* Story: alignment, personality, appearance, backstory, notes */
 		{
 			const el = sec("story", "Story");
@@ -1368,7 +1405,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 
 	/** Drop empty optional fields the sheet editor may have created. */
 	_cleanSheet (ch) {
-		for (const k of ["senses", "resist", "immune", "vulnerable", "conditionImmune", "customTrackers"]) if (Array.isArray(ch[k]) && !ch[k].length) delete ch[k];
+		for (const k of ["senses", "resist", "immune", "vulnerable", "conditionImmune", "customTrackers", "companions"]) if (Array.isArray(ch[k]) && !ch[k].length) delete ch[k];
 		if (ch.currency && !Object.keys(ch.currency).length) delete ch.currency;
 		if (ch.size === undefined) delete ch.size;
 		(ch.customTrackers || []).forEach((t, i) => { if (!String(t.name || "").trim()) t.name = `Tracker ${i + 1}`; });

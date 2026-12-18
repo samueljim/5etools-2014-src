@@ -1842,3 +1842,22 @@
 	#cb-root.cb { min-height: calc(100dvh - 70px); }
 	.cb__main, .cb__summary { overflow-y: visible; }
 }
+
+.cb__sheet-item--companion {
+	grid-template-columns: minmax(160px, 1.2fr) auto minmax(120px, 1fr) auto;
+}
+.cb__sheet-companion-name {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	font-size: 0.9em;
+
+	input { font-size: 1.1em; }
+}
+@media (max-width: 720px) {
+	.cb__sheet-item--companion { grid-template-columns: minmax(0, 1fr) auto; }
+	.cb__sheet-item--companion .cb__sheet-tracker-count { grid-column: 1 / -1; grid-row: 2; }
+	.cb__sheet-item--companion .cb__sheet-item-note { grid-row: 3; }
+	.cb__sheet-item--companion > button { grid-column: 2; grid-row: 1; }
+}
