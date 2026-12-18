@@ -1335,8 +1335,19 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			};
 			paint();
 			el.appendChild(list);
-			// The same "Add a tracker" dialog as the character sheet
+			// The same "Add a tracker" dialog as the character sheet; plus "update class resources" for older sheets
+			const scoresNow = () => Object.fromEntries(R().ABILITIES.map(ab => [ab, Number(S[ab]) || 10]));
 			el.appendChild(h("div", {class: "cb__sheet-add"},
+				h("button", {class: "ve-btn ve-btn-default ve-btn-sm",
+					type: "button",
+					title: "Add or update Rage, Ki/Focus, Channel Divinity… for your current levels (keeps uses already spent)",
+					onClick: () => {
+						const before = JSON.stringify(S.customTrackers);
+						S.customTrackers = R().mergeClassResources(S.customTrackers, R().getClassResources(S.class, {scores: scoresNow(), isModern: this._isModern}));
+						paint();
+						touch();
+						JqueryUtil.doToast(before === JSON.stringify(S.customTrackers) ? "Class resources are already up to date." : "Class resources updated.");
+					}}, "\u21bb Update class resources"),
 				h("button", {class: "ve-btn ve-btn-primary ve-btn-sm",
 					type: "button",
 					onClick: () => Renderer.character._pOpenAddTrackerModal(S, null, {
@@ -1723,6 +1734,9 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			const recalced = R().computeAc({scores: sc, classNames: (ch.class || []).map(c => c.name)});
 			ch.ac = [{ac: recalced.ac, from: recalced.from}];
 		}
+		// Class resources (Rage, Ki/Focus, Channel Divinity…): new maximums for this level, new ones added
+		ch.customTrackers = R().mergeClassResources(ch.customTrackers, R().getClassResources(ch.class, {scores: sc, isModern: this._isModern}));
+		if (!ch.customTrackers.length) delete ch.customTrackers;
 		return ch;
 	}
 

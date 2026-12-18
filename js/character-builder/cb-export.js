@@ -74,7 +74,8 @@ export class CbExport {
 			toolProficiencies: [...new Set(b.tools || [])],
 			bonusProficiencies: [...new Set([...(b.armorProfs || []).map(a => `${a} armor`.replace("shield armor", "shields")), ...(b.weaponProfs || []).map(w => /weapon/.test(w) ? w : `${w} weapons`)])],
 			deathSaves: {successes: 0, failures: 0},
-			customTrackers: [],
+			// Class resources (Rage, Second Wind, Arcane Recovery…) as trackers, ready for rests
+			customTrackers: Rr.mergeClassResources([], Rr.getClassResources([{name: b.cls.name, level, subclass: b.subclass}], {scores, isModern: b.ruleset === "one"})),
 			action: actions,
 			equipment: (b.equipment || []).map(e => ({name: e.item ? tagItem(e.item) : e.name, quantity: e.quantity || 1})),
 			currency: {gp: Math.floor(b.goldGp || 0)},

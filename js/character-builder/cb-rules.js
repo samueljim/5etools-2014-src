@@ -350,6 +350,90 @@
 		return progressionTotal(cls?.itemMasteriesProgression || cls?.weaponMasteriesProgression, level);
 	}
 
+	/* ------------------------------------------------------------------ class resources (auto trackers) */
+
+	const SHORT = "short or long rest";
+	const LONG = "long rest";
+	const byLevel = (table) => (lvl) => { let v = 0; for (const [l, n] of table) if (lvl >= l) v = n; return v; };
+
+	/**
+	 * Limited-use class resources as trackers: [{key, name, max, recharge}] for each class entry
+	 * ({name, level, subclass}) at its level. `isModern` = 2024 rules.
+	 */
+	function getClassResources (classEntries, {scores = {}, isModern = false} = {}) {
+		const chaMod = Math.max(1, mod(scores.cha ?? 10));
+		const hasCleric = (classEntries || []).some(e => /^cleric$/i.test(e.name || ""));
+		const out = [];
+		const add = (key, name, max, recharge) => { if (max > 0) out.push({key, name, max, recharge}); };
+		for (const e of classEntries || []) {
+			const lvl = Number(e.level) || 0;
+			const sub = String(e.subclass?.shortName || e.subclass?.name || "").toLowerCase().replace(/^the\s+/, "");
+			switch (String(e.name || "").toLowerCase()) {
+				case "barbarian":
+					add("rage", "Rage", lvl >= 20 && !isModern ? 0 : byLevel([[1, 2], [3, 3], [6, 4], [12, 5], [17, 6]])(lvl), LONG);
+					break;
+				case "bard":
+					add("bardic-inspiration", "Bardic Inspiration", chaMod, lvl >= 5 ? SHORT : LONG);
+					break;
+				case "cleric":
+					add("channel-divinity", "Channel Divinity", (isModern ? byLevel([[2, 2], [6, 3], [18, 4]]) : byLevel([[2, 1], [6, 2], [18, 3]]))(lvl), SHORT);
+					break;
+				case "druid":
+					add("wild-shape", "Wild Shape", (isModern ? byLevel([[2, 2], [6, 3], [17, 4]]) : byLevel([[2, 2]]))(lvl), SHORT);
+					break;
+				case "fighter":
+					add("second-wind", "Second Wind", (isModern ? byLevel([[1, 2], [4, 3], [10, 4]]) : byLevel([[1, 1]]))(lvl), SHORT);
+					add("action-surge", "Action Surge", byLevel([[2, 1], [17, 2]])(lvl), SHORT);
+					add("indomitable", "Indomitable", byLevel([[9, 1], [13, 2], [17, 3]])(lvl), LONG);
+					if (/battle master/.test(sub)) add("superiority-dice", "Superiority Dice", byLevel([[3, 4], [7, 5], [15, 6]])(lvl), SHORT);
+					break;
+				case "monk":
+					add("ki", isModern ? "Focus Points" : "Ki Points", lvl >= 2 ? lvl : 0, SHORT);
+					break;
+				case "paladin":
+					add("lay-on-hands", "Lay on Hands (HP)", 5 * lvl, LONG);
+					add("channel-divinity-paladin", hasCleric ? "Channel Divinity (Paladin)" : "Channel Divinity", (isModern ? byLevel([[3, 2], [11, 3]]) : byLevel([[3, 1]]))(lvl), SHORT);
+					if (!isModern) add("divine-sense", "Divine Sense", Math.max(1, 1 + mod(scores.cha ?? 10)), LONG);
+					break;
+				case "ranger":
+					if (isModern) add("favored-enemy", "Favored Enemy (Hunter's Mark)", byLevel([[1, 2], [5, 3], [9, 4], [13, 5], [17, 6]])(lvl), LONG);
+					break;
+				case "sorcerer":
+					add("sorcery-points", "Sorcery Points", lvl >= 2 ? lvl : 0, LONG);
+					if (isModern) add("innate-sorcery", "Innate Sorcery", 2, LONG);
+					break;
+				case "warlock":
+					if (isModern && lvl >= 2) add("magical-cunning", "Magical Cunning", 1, LONG);
+					break;
+				case "wizard":
+					add("arcane-recovery", "Arcane Recovery", 1, LONG);
+					break;
+			}
+		}
+		return out;
+	}
+
+	/**
+	 * Merge class resources into a character's trackers: existing ones (same key, or same name) get the new maximum —
+	 * keeping uses already spent — and missing ones are added full. Returns the new tracker list.
+	 */
+	function mergeClassResources (trackers, resources) {
+		const out = (trackers || []).map(t => ({...t}));
+		for (const r of resources || []) {
+			const t = out.find(x => x.auto === r.key) || out.find(x => !x.auto && (x.type === "counter" || !x.type) && String(x.name || "").toLowerCase() === r.name.toLowerCase());
+			const desc = `Recharges: ${r.recharge}`;
+			if (t) {
+				const oldMax = Number(t.max) || 0;
+				const used = Math.max(0, oldMax - (Number(t.current ?? oldMax) || 0));
+				t.max = r.max;
+				t.current = Math.max(0, r.max - used);
+				t.auto = r.key;
+				if (!t.description || /^Recharges: /.test(t.description)) t.description = desc;
+			} else out.push({type: "counter", name: r.name, current: r.max, max: r.max, description: desc, auto: r.key});
+		}
+		return out;
+	}
+
 	/** Feature entries offering a choice ({type: "options", entries: [refClassFeature...]}). */
 	function findFeatureOptionBlocks (feature) {
 		const out = [];
@@ -772,6 +856,8 @@
 		getFeatGrants,
 		getWeaponMasteryCount,
 		findFeatureOptionBlocks,
+		getClassResources,
+		mergeClassResources,
 		isExpertiseFeature,
 		meetsMulticlassRequirements,
 		checkFeatPrerequisites,
