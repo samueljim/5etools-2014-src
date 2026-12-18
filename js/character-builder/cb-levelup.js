@@ -1357,6 +1357,8 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				nameInput.title = "Names can't be changed here (it would create a duplicate character).";
 			}
 			tmp.querySelector(".cb__field .cb__suggest")?.remove();
+			// Generating a whole backstory is for new characters only; here it would overwrite what's been written
+			tmp.querySelector(".cb__generate")?.remove();
 			el.append(...tmp.childNodes);
 			el.appendChild(textField("Notes", () => S.customText, v => { if (v) S.customText = v; else delete S.customText; }, {rows: 4, placeholder: "Anything else \u2014 allies, quests, reminders. Type @ to link a spell, item, creature…", hint: "Shown in the Notes section of your sheet."}));
 			attachTagAutocompleteAll(el, {selector: "textarea"});
