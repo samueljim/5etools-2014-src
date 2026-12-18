@@ -1892,3 +1892,16 @@
 	.cb__rail-step { padding: 4px 8px; gap: 6px; }
 	.cb__rail-num { flex-basis: 20px; height: 20px; font-size: 0.75em; }
 }
+
+// Phones/tablets (stacked layout): the step row keeps its natural height; spare height goes to the content
+@media (max-width: 860px) {
+	.cb__body {
+		grid-template-rows: auto minmax(0, 1fr);
+		align-content: start;
+	}
+	.cb__rail {
+		align-self: start;
+		align-items: center;
+	}
+	.cb__rail-step { align-self: center; }
+}
