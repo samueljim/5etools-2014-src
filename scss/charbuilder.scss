@@ -1793,3 +1793,16 @@
 .cb-tagac__name { font-weight: 600; }
 .cb-tagac__meta { font-size: 12px; opacity: 0.7; white-space: nowrap; }
 .cb-tagac__hint { padding: 5px 10px; font-size: 11px; opacity: 0.6; }
+
+.cb__hidden-hint {
+	grid-column: 1 / -1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 8px 12px;
+	border: 1px dashed var(--cb-accent);
+	border-radius: var(--cb-radius);
+	background: var(--cb-accent-soft);
+	font-size: 0.95em;
+}

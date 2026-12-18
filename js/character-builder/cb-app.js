@@ -1123,7 +1123,8 @@ export class CharacterBuilderApp {
 		wrap.append(left, right);
 		parent.appendChild(wrap);
 
-		const search = h("input", {class: "form-control cb__search", type: "search", placeholder: searchPlaceholder, "aria-label": "Search"});
+		// The search text is remembered per picker, so re-renders (toggles, picks) keep it
+		const search = h("input", {class: "form-control cb__search", type: "search", placeholder: searchPlaceholder, "aria-label": "Search", value: memo.query || ""});
 		const counter = max > 1 ? h("div", {class: "cb__picker-count"}) : null;
 		const scope = scopeKey ? h("div", {class: "cb__scope", role: "group", "aria-label": "Books"},
 			[["core", this._isModern ? "2024 Player's Handbook" : "Player's Handbook"], ["all", "All official books"]].map(([id, label]) => h("button", {
@@ -1197,7 +1198,11 @@ export class CharacterBuilderApp {
 					));
 				});
 			}
-			if (!vis.length) grid.appendChild(h("div", {class: "cb__empty"}, emptyText));
+			memo.query = search.value;
+			// e.g. spells that match the search but are hidden because they're outside the character's lists
+			const hint = q && opts.hiddenHint ? opts.hiddenHint(q) : null;
+			if (hint) grid.appendChild(hint);
+			if (!vis.length && !hint) grid.appendChild(h("div", {class: "cb__empty"}, emptyText));
 			// Draw up to 300 cards, always including chosen ones (long lists: search narrows them down)
 			const CAP = 300;
 			const shown = vis.length <= CAP ? vis : [...vis.slice(0, CAP), ...vis.slice(CAP).filter(ent => selected.includes(uidOf(ent)))];
@@ -2123,6 +2128,7 @@ export class CharacterBuilderApp {
 			facets: this._getSpellFacets(),
 			alwaysShown: this._alwaysShownSpells,
 			extraFilter: opts.extraFilter,
+			hiddenHint: opts.hiddenHint,
 			card: (sp) => ({
 				subtitle: `${sp.level === 0 ? "Cantrip" : `Level ${sp.level}`} • ${Parser.spSchoolAbvToFull(sp.school)}`,
 				tags: [

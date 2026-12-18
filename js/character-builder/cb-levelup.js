@@ -1059,16 +1059,24 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				h("input", {type: "checkbox", checked: showAll, onChange: (e) => this._set({showAllSpells: e.target.checked})}),
 				" Show every spell");
 			const upd = (key, uids) => this._set({spellPicks: {...this._state.spellPicks, [key]: uids}});
+			// When guided, say how many search matches are hidden because they're outside the character's lists
+			const hiddenHintFor = (fn) => showAll ? null : (q) => {
+				const n = allSpells.filter(sp => fn(sp) && !allowed.has(uidOf(sp)) && !chosen.has(uidOf(sp)) && !always.has(sp.name.toLowerCase()) && sp.name.toLowerCase().includes(q)).length;
+				if (!n) return null;
+				return h("div", {class: "cb__hidden-hint"},
+					h("span", {}, `${n} more spell${n === 1 ? "" : "s"} match \u201c${q}\u201d outside your lists.`),
+					h("button", {class: "ve-btn ve-btn-default ve-btn-xs", type: "button", onClick: () => this._set({showAllSpells: true})}, "Show them"));
+			};
 			const isCantrip = (sp) => sp.level === 0;
 			const isLeveled = (sp) => sp.level > 0;
-			if (n.cantrips || (st.spellPicks.cantrips || []).length) this._renderSpellGroup(main, "Cantrips", items(isCantrip), 999, st.spellPicks.cantrips, (u) => upd("cantrips", u), "cantrips", {softLimit: n.cantrips, extraFilter: showAllToggle});
+			if (n.cantrips || (st.spellPicks.cantrips || []).length) this._renderSpellGroup(main, "Cantrips", items(isCantrip), 999, st.spellPicks.cantrips, (u) => upd("cantrips", u), "cantrips", {softLimit: n.cantrips, extraFilter: showAllToggle, hiddenHint: hiddenHintFor(isCantrip)});
 			if (n.spellbook) {
 				const book = st.spellPicks.spellbook || [];
-				this._renderSpellGroup(main, "Spellbook", items(isLeveled), 999, book, (u) => this._set({spellPicks: {...this._state.spellPicks, spellbook: u, spells: (this._state.spellPicks.spells || []).filter(x => u.includes(x))}}), "spellbook", {softLimit: Math.max(n.spellbook, book.length), extraFilter: showAllToggle});
+				this._renderSpellGroup(main, "Spellbook", items(isLeveled), 999, book, (u) => this._set({spellPicks: {...this._state.spellPicks, spellbook: u, spells: (this._state.spellPicks.spells || []).filter(x => u.includes(x))}}), "spellbook", {softLimit: Math.max(n.spellbook, book.length), extraFilter: showAllToggle, hiddenHint: hiddenHintFor(isLeveled)});
 				const inBook = items(isLeveled).filter(sp => book.includes(uidOf(sp)));
-				this._renderSpellGroup(main, "Prepared today (from your spellbook)", inBook, 999, (st.spellPicks.spells || []).filter(u => book.includes(u)), (u) => upd("spells", u), "spells", {softLimit: n.spells, extraFilter: showAllToggle});
+				this._renderSpellGroup(main, "Prepared today (from your spellbook)", inBook, 999, (st.spellPicks.spells || []).filter(u => book.includes(u)), (u) => upd("spells", u), "spells", {softLimit: n.spells, extraFilter: showAllToggle, hiddenHint: hiddenHintFor(isLeveled)});
 			} else {
-				this._renderSpellGroup(main, n.isCombined ? "Spells" : n.mode === "known" ? "Spells known" : "Prepared spells", items(isLeveled), 999, st.spellPicks.spells, (u) => upd("spells", u), "spells", {softLimit: n.spells, extraFilter: showAllToggle});
+				this._renderSpellGroup(main, n.isCombined ? "Spells" : n.mode === "known" ? "Spells known" : "Prepared spells", items(isLeveled), 999, st.spellPicks.spells, (u) => upd("spells", u), "spells", {softLimit: n.spells, extraFilter: showAllToggle, hiddenHint: hiddenHintFor(isLeveled)});
 			}
 			this._renderAlwaysPrepared(main, ctx);
 		});
