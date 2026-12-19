@@ -6951,7 +6951,24 @@ Renderer.events = class {
 	static _handleClick_headerToggleButton_doToggleEle (ele, {selector = false, force = null} = {}) {
 		const isShow = force != null ? force : ele.innerHTML.includes("+");
 
-		let eleNxt = ele.closest(".ve-rd__h").nextElementSibling;
+		const eleHeader = ele.closest(".ve-rd__h");
+		let eleNxt = eleHeader.nextElementSibling;
+
+		// Character sheet: a heading hides everything below it up to the next heading of the same or a higher level
+		// (e.g. "Features & Traits" hides every feature). The generic rule below stops at the first named block that
+		// contains any level 0–2 heading, which on the sheet is the very first feature.
+		if (eleHeader.closest(".character-sheet")) {
+			const levelOf = (h) => Number((/ve-rd__h--(\d)/.exec(h?.className || "") || [])[1] ?? 9);
+			const lvl = levelOf(eleHeader);
+			while (eleNxt) {
+				const own = eleNxt.classList.contains("ve-rd__h") ? eleNxt : eleNxt.querySelector(":scope > .ve-rd__h");
+				if (own && levelOf(own) <= lvl) break;
+				eleNxt.classList.toggle("ve-rd__ele-toggled-hidden", !isShow);
+				eleNxt = eleNxt.nextElementSibling;
+			}
+			ele.innerHTML = isShow ? "[\u2212]" : "[+]";
+			return isShow;
+		}
 
 		while (eleNxt) {
 			// For special sections, always collapse the whole thing.
