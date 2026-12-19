@@ -231,7 +231,7 @@ export class CharacterBuilderApp {
 	}
 
 	/** "Elf; Drow Lineage" → "Drow Lineage"; "Dragonborn (Black)" stays. */
-	_raceVersionShortName (v) { return String(v.name).replace(/^[^;]+;\s*/, ""); }
+	_raceVersionShortName (v) { return String(v.name).replace(/^[^;(]+;\s*/, ""); }
 	get cls () { return this._data.find("classes", this._state.cls); }
 	get subclass () {
 		const c = this.cls;

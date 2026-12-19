@@ -10930,7 +10930,7 @@ Renderer.character = class {
 		const raceVer = character.race?.version ? String(character.race.version) : null;
 		const raceLink = character.race
 			? raceVer
-				? `{@race ${raceVer}|${character.race.source || "PHB"}|${/;/.test(raceVer) ? `${character.race.name} (${raceVer.replace(/^[^;]+;\s*/, "")})` : raceVer}}`
+				? `{@race ${raceVer}|${character.race.source || "PHB"}|${/^[^;(]+;/.test(raceVer) ? `${character.race.name} (${raceVer.replace(/^[^;(]+;\s*/, "")})` : raceVer}}`
 				: `{@race ${character.race.name}|${character.race.source || "PHB"}}`
 			: ptRace;
 		const classLinks = character.class ? character.class.map(c => {
