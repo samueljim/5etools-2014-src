@@ -226,27 +226,6 @@
 		return out;
 	}
 
-	/** Subclass features gained from `fromLevel` to `toLevel` (inclusive): a late subclass pick, or a subclass change. */
-	function getSubclassFeaturesThrough (subclass, fromLevel, toLevel) {
-		const out = [];
-		for (let l = fromLevel; l <= toLevel; l++) out.push(...getSubclassFeaturesAtLevel(subclass, l));
-		return out;
-	}
-
-	/** Names of features and the named sub-features inside them (sheets store either the whole feature or its parts). */
-	function getFeatureNameTree (features) {
-		const out = new Set();
-		const walk = (e, depth) => {
-			if (!e || typeof e !== "object") return;
-			if (Array.isArray(e)) { e.forEach(x => walk(x, depth)); return; }
-			if (e.name && (depth === 0 || e.type === "entries" || e.type === "inset" || e.type === "refSubclassFeature")) out.add(e.name);
-			if (e.type === "options" || e.type === "table" || e.type === "list") return; // choices/tables aren't features you have
-			if (Array.isArray(e.entries)) e.entries.forEach(x => walk(x, depth + 1));
-		};
-		(features || []).forEach(f => walk(f, 0));
-		return out;
-	}
-
 	/** The subclass entity a list holds for this class: same name/source, preferring the class's own edition. */
 	function matchSubclass (list, uid, cls) {
 		const lc = String(uid || "").toLowerCase();
@@ -931,9 +910,7 @@
 		getFixedAdditionalSpells,
 		getSpellOptionNames,
 		getSpellBlockName,
-		getSubclassFeaturesThrough,
 		matchSubclass,
-		getFeatureNameTree,
 		getAdditionalSpellBlock,
 		getExpandedSpells,
 		getAbilityPriority,

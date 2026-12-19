@@ -191,7 +191,47 @@ export class CharacterBuilderApp {
 
 	/* -------------------------------------------- resolved entities */
 
-	get race () { return this._data.find("races", this._state.race); }
+	/** The species as picked in the list (before choosing a lineage/ancestry/legacy). */
+	get raceBase () { return this._data.find("races", this._state.race); }
+
+	/** The species with its chosen version (2024 Elf lineage, Dragonborn ancestry…) — what every rule reads. */
+	get race () {
+		const base = this.raceBase;
+		if (!base || !this._state.raceVersion) return base;
+		return this._data.getRaceVersions(base).find(v => v.name === this._state.raceVersion) || base;
+	}
+
+	/** Choices the species still needs: version, spellcasting ability, size, damage resistance. */
+	_getRaceChoices () {
+		const base = this.raceBase;
+		if (!base) return null;
+		const versions = this._data.getRaceVersions(base);
+		const r = this.race;
+		const sizes = Array.isArray(r.size) ? r.size : [];
+		const abil = (r.additionalSpells || []).map(b => b?.ability?.choose).find(Array.isArray) || null;
+		const resists = (r.resist || []).filter(x => x?.choose?.from).map(x => ({from: x.choose.from, count: x.choose.count || 1}));
+		return {
+			versions,
+			// "Variant; …" versions (e.g. Gifted Aetherborn) are optional extras; the others are required choices
+			isVersionRequired: versions.length > 0 && !versions.every(v => /^variant\b/i.test(v.name)),
+			spellAbilities: abil,
+			sizes: sizes.length > 1 ? sizes : null,
+			resists,
+		};
+	}
+
+	/** What a version choice is called: lineage, legacy, giant ancestry, draconic ancestry… */
+	_getRaceVersionLabel (versions) {
+		const names = versions.map(v => v.name).join(" ");
+		if (/Lineage/.test(names)) return "lineage";
+		if (/Legacy/.test(names)) return "legacy";
+		if (/Giant Ancestry/.test(names)) return "giant ancestry";
+		if (/Dragonborn/.test(names)) return "draconic ancestry";
+		return "option";
+	}
+
+	/** "Elf; Drow Lineage" → "Drow Lineage"; "Dragonborn (Black)" stays. */
+	_raceVersionShortName (v) { return String(v.name).replace(/^[^;]+;\s*/, ""); }
 	get cls () { return this._data.find("classes", this._state.cls); }
 	get subclass () {
 		const c = this.cls;
@@ -871,7 +911,9 @@ export class CharacterBuilderApp {
 
 	_steps () {
 		return STEP_DEFS.filter(s => {
-			if (s.id === "subclass") return !this.cls || this._data.getSubclassesFor(this.cls).length > 0;
+			// Only when the rules have you choose at level 1 (2014 Cleric, Sorcerer, Warlock); otherwise it's asked
+			// once, by the level-up that reaches the subclass level
+			if (s.id === "subclass") return this._needsSubclassNow;
 			if (s.id === "features") return this._getFeatureChoicesSafe().length > 0 || !this.cls;
 			if (s.id === "cantrips") return !!this.cls && this._hasCantripChoices;
 			if (s.id === "spells") return !this.cls || this._hasLeveledChoices;
@@ -882,7 +924,16 @@ export class CharacterBuilderApp {
 	_validate (stepId) {
 		const st = this._state;
 		switch (stepId) {
-			case "species": return this.race ? null : `Choose a ${this._isModern ? "species" : "race"}`;
+			case "species": {
+				if (!this.race) return `Choose a ${this._isModern ? "species" : "race"}`;
+				const rc = this._getRaceChoices();
+				const st = this._state;
+				if (rc.isVersionRequired && !st.raceVersion) return `Choose your ${this._getRaceVersionLabel(rc.versions)}`;
+				if (rc.spellAbilities && !rc.spellAbilities.includes(st.raceSpellAbility)) return "Choose the spellcasting ability for your species' spells";
+				if (rc.sizes && !rc.sizes.includes(st.raceSize)) return "Choose your size";
+				for (const [i, g] of rc.resists.entries()) if ((st.raceResist?.[i] || []).length < g.count) return "Choose your damage resistance";
+				return null;
+			}
 			case "class":
 				if (!this.cls) return "Choose a class";
 				return null;
@@ -1309,7 +1360,7 @@ export class CharacterBuilderApp {
 				// details; the Add/Added button picks it (so you can read options without choosing them).
 				const onActivate = () => {
 					showDetail(ent);
-					if (!isMulti && !opts.isBrowseOnly) toggleSelected(); // browse-only: read, don't choose
+					if (!isMulti) toggleSelected();
 				};
 				const el = h("div", {
 					class: `cb__card ${isMulti ? "cb__card--multi" : ""} ${opts.thumb ? "cb__card--thumb" : ""} ${isSel ? "cb__card--selected" : ""} ${isDisabled ? "cb__card--disabled" : ""} ${memo.view === uid ? "cb__card--viewing" : ""}`,
@@ -1611,7 +1662,56 @@ export class CharacterBuilderApp {
 			},
 			thumb: (r) => this._pGetEntityImage(r, "race"),
 			detail: (r) => h("div", {}, this._portraitEl(this._pGetEntityImage(r, "race"), r.name), renderStatsBlock(RenderRaces.getRenderedRace(r))),
-			onChange: ([uid]) => this._set({race: uid, raceAbilitySet: 0, raceAbilityPicks: [], ...this._getProficiencyResetPatch(["race", "dupe"]), featPicks: {}}),
+			onChange: ([uid]) => this._set({race: uid, raceVersion: null, raceSpellAbility: null, raceSize: null, raceResist: {}, raceAbilitySet: 0, raceAbilityPicks: [], ...this._getProficiencyResetPatch(["race", "dupe"]), featPicks: {}}),
+		});
+		this._renderRaceChoices(main);
+	}
+
+	/** Lineage / ancestry / legacy, then spellcasting ability, size and damage resistance — all required. */
+	_renderRaceChoices (main) {
+		const rc = this._getRaceChoices();
+		if (!rc) return;
+		const st = this._state;
+		if (rc.versions.length) {
+			const label = this._getRaceVersionLabel(rc.versions);
+			const sec = h("section", {class: "cb__feature-choice cb__subclass-option"});
+			main.appendChild(sec);
+			sec.appendChild(h("h3", {class: "cb__subhead"}, `Choose your ${label}`, h("span", {class: "cb__count"}, ` ${st.raceVersion ? 1 : 0}/1`)));
+			sec.appendChild(h("p", {class: "cb__muted"}, rc.isVersionRequired ? "Required — it changes your traits, and sometimes your spells, resistances or senses." : "Optional — a variant of this species."));
+			this._renderPicker(sec, {
+				items: rc.versions,
+				memoKey: `racever:${uidOf(this.raceBase)}`,
+				selected: st.raceVersion ? [uidOf({name: st.raceVersion, source: rc.versions[0].source})] : [],
+				card: (v) => ({title: this._raceVersionShortName(v), subtitle: [...(v.resist || []).filter(x => typeof x === "string").map(x => `Resist ${x}`), v.darkvision && v.darkvision !== this.raceBase.darkvision ? `Darkvision ${v.darkvision} ft.` : null].filter(Boolean).join(" • ")}),
+				detail: (v) => renderStatsBlock(RenderRaces.getRenderedRace(v)),
+				onChange: ([uid]) => {
+					const v = rc.versions.find(x => uidOf(x) === uid);
+					this._set({raceVersion: v?.name || null, raceSpellAbility: null, raceResist: {}, ...this._getProficiencyResetPatch(["race", "dupe"])});
+				},
+			});
+		}
+		const seg = (title, opts, cur, onPick, fmt = (x) => x) => {
+			const sec = h("section", {class: "cb__feature-choice"});
+			main.appendChild(sec);
+			sec.appendChild(h("h3", {class: "cb__subhead"}, title));
+			sec.appendChild(h("div", {class: "cb__segmented cb__segmented--sm"}, opts.map(o => h("button", {class: `cb__seg ${cur === o ? "cb__seg--active" : ""}`, type: "button", onClick: () => onPick(o)}, fmt(o)))));
+		};
+		if (rc.spellAbilities) seg("Spellcasting ability for your species' spells", rc.spellAbilities, st.raceSpellAbility, (o) => this._set({raceSpellAbility: o}), (o) => R().ABILITY_NAMES[o] || o);
+		if (rc.sizes) seg("Size", rc.sizes, st.raceSize, (o) => this._set({raceSize: o}), (o) => Parser.sizeAbvToFull?.(o) || o);
+		rc.resists.forEach((g, i) => {
+			const cur = st.raceResist?.[i] || [];
+			const sec = h("section", {class: "cb__feature-choice"});
+			main.appendChild(sec);
+			sec.appendChild(h("h3", {class: "cb__subhead"}, "Damage resistance", h("span", {class: "cb__count"}, ` ${cur.length}/${g.count}`)));
+			sec.appendChild(h("div", {class: "cb__chips cb__chips--pick"}, g.from.map(d => {
+				const on = cur.includes(d);
+				return h("button", {
+					class: `cb__chip cb__chip--btn ${on ? "cb__chip--on" : ""}`,
+					type: "button",
+					disabled: !on && cur.length >= g.count,
+					onClick: () => this._set({raceResist: {...(st.raceResist || {}), [i]: on ? cur.filter(x => x !== d) : [...cur, d]}}),
+				}, R().titleCase(d));
+			})));
 		});
 	}
 
@@ -1705,39 +1805,18 @@ export class CharacterBuilderApp {
 		if (!c) { main.appendChild(h("p", {}, "Choose a class first.")); return; }
 		const title = c.subclassTitle || "Subclass";
 		const lvl = R().getSubclassLevel(c);
-		const items = this._data.getSubclassesFor(c);
-		if (this._needsSubclassNow) {
-			main.appendChild(h("p", {class: "cb__lead"}, `${c.name}s choose their ${title.toLowerCase()} at level 1. It shapes your features, and sometimes your spells and proficiencies. Click a card to read what it gives you.`));
-			this._renderPicker(main, {
-				items,
-				scopeKey: "subclass",
-				memoKey: "subclass:pick",
-				selected: this._state.subclass ? [this._state.subclass] : [],
-				searchPlaceholder: `Search ${title.toLowerCase()}s…`,
-				card: (sc) => ({subtitle: this._getSubclassCardSubtitle(sc, lvl)}),
-				detail: (sc) => this._renderSubclassDetail(sc),
-				onChange: ([uid]) => this._set({subclass: uid, subSubclass: null, ...this._getProficiencyResetPatch(["fg:", "fe:"]), expertise: [], spellPicks: {cantrips: [], spells: [], spellbook: []}}),
-			});
-			if (this.subclass) this._renderSubclassOptionPicker(main, this.subclass);
-			return;
-		}
-		main.appendChild(h("div", {class: "cb__notice cb__subclass-later"},
-			h("strong", {}, `${c.name}s choose their ${title.toLowerCase()} at level ${lvl}.`),
-			(Number(this._state.startLevel) || 1) >= lvl
-				? ` You're starting at level ${this._state.startLevel}, so you'll choose it during the level-up steps right after creating your character.`
-				: ` You'll pick it when you level up to ${lvl} — the level-up wizard asks for it (and any choices it brings). Browse them below to plan ahead.`));
-		this._renderStartLevel(main);
+		main.appendChild(h("p", {class: "cb__lead"}, `${c.name}s choose their ${title.toLowerCase()} at level 1. It shapes your features, and sometimes your spells and proficiencies. Click a card to read what it gives you.`));
 		this._renderPicker(main, {
-			items,
+			items: this._data.getSubclassesFor(c),
 			scopeKey: "subclass",
-			memoKey: "subclass:browse",
-			selected: [],
+			memoKey: "subclass:pick",
+			selected: this._state.subclass ? [this._state.subclass] : [],
 			searchPlaceholder: `Search ${title.toLowerCase()}s…`,
 			card: (sc) => ({subtitle: this._getSubclassCardSubtitle(sc, lvl)}),
 			detail: (sc) => this._renderSubclassDetail(sc),
-			onChange: () => {},
-			isBrowseOnly: true,
+			onChange: ([uid]) => this._set({subclass: uid, subSubclass: null, ...this._getProficiencyResetPatch(["fg:", "fe:"]), expertise: [], spellPicks: {cantrips: [], spells: [], spellbook: []}}),
 		});
+		if (this.subclass) this._renderSubclassOptionPicker(main, this.subclass);
 	}
 
 	/** Card subtitle: the subclass's first features (other than its own name). */
@@ -2593,6 +2672,10 @@ export class CharacterBuilderApp {
 			owner: this._owner,
 			alignment: this._state.alignment,
 			race: this.race,
+			raceBase: this.raceBase,
+			raceVersion: this._state.raceVersion || null,
+			raceSize: this._state.raceSize || null,
+			spellAbility: this._state.raceSpellAbility || null,
 			cls: c,
 			subclass: this.subclass,
 			subSubclass: this._getSubclassOption(),
@@ -2605,7 +2688,7 @@ export class CharacterBuilderApp {
 			tools: [...new Set([...this.tools, ...grants.tools, ...this.validExpertise.filter(e => !R().SKILLS[e]).map(e => `${R().titleCase(e)} (expertise)`)])],
 			armorProfs: [...new Set([...(c?.startingProficiencies?.armor || []).map(a => typeof a === "object" ? a.proficiency : R().proficiencyText(a)).filter(Boolean), ...grants.armor.map(a => a.replace(/ armor$/, "").replace(/^shields$/, "shield"))])],
 			weaponProfs: [...new Set([...(c?.startingProficiencies?.weapons || []).map(R().proficiencyText).filter(Boolean), ...grants.weapons.map(w => w.replace(/ weapons$/, ""))])],
-			extraResist: grants.resist,
+			extraResist: [...grants.resist, ...Object.values(this._state.raceResist || {}).flat()],
 			extraSenses: grants.senses,
 			feats: this._getChosenFeats(),
 			optionalFeatures: this._getChosenOptionalFeatures(),

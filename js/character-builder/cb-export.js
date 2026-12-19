@@ -51,13 +51,20 @@ export class CbExport {
 			name: b.name,
 			source: b.owner,
 			ruleset: b.ruleset,
-			race: {name: b.race.name, source: b.race.source},
+			// The base species (the sheet looks its traits up by name), plus the chosen version and species choices
+			race: {
+				name: (b.raceBase || b.race).name,
+				source: (b.raceBase || b.race).source,
+				...(b.raceVersion ? {version: b.raceVersion} : {}),
+				...(b.spellAbility ? {spellAbility: b.spellAbility} : {}),
+				...(b.raceSize ? {size: b.raceSize} : {}),
+			},
 			class: [this._classEntry(b, level)],
 			background: {name: b.background.name, source: b.background.source},
 			alignment: b.alignment?.length ? b.alignment : ["N"],
 			ac: [{ac: acInfo.ac, from: acInfo.from}],
 			hp: {average: b.hpMax, formula: `${level}d${Rr.getHitDieFaces(b.cls)} + ${Rr.mod(scores.con) * level}`, current: b.hpMax, max: b.hpMax, temp: 0},
-			size: Rr.getSize(b.race),
+			size: b.raceSize || Rr.getSize(b.race),
 			speed,
 			str: scores.str,
 			dex: scores.dex,
@@ -86,6 +93,10 @@ export class CbExport {
 		if (senses.length) ch.senses = senses;
 		const resist = [...new Set([...(b.race?.resist || []).filter(r => typeof r === "string"), ...(b.extraResist || [])])];
 		if (resist.length) ch.resist = resist;
+		for (const k of ["immune", "vulnerable", "conditionImmune"]) {
+			const vals = (b.race?.[k] || []).filter(x => typeof x === "string");
+			if (vals.length) ch[k] = [...new Set(vals)];
+		}
 		if (b.masteries?.length) ch.weaponMasteries = [...b.masteries];
 		if (b.feats?.length) ch.feats = b.feats.map(f => ({name: f.name, source: f.source}));
 

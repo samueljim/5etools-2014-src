@@ -10926,7 +10926,13 @@ Renderer.character = class {
 		`);
 
 		// Character header info - more compact inline format
-		const raceLink = character.race ? `{@race ${character.race.name}|${character.race.source || "PHB"}}` : ptRace;
+		// Species version (2024 Elf lineage, Dragonborn ancestry…): "Elf (Drow Lineage)", linking to that version
+		const raceVer = character.race?.version ? String(character.race.version) : null;
+		const raceLink = character.race
+			? raceVer
+				? `{@race ${raceVer}|${character.race.source || "PHB"}|${/;/.test(raceVer) ? `${character.race.name} (${raceVer.replace(/^[^;]+;\s*/, "")})` : raceVer}}`
+				: `{@race ${character.race.name}|${character.race.source || "PHB"}}`
+			: ptRace;
 		const classLinks = character.class ? character.class.map(c => {
 			const classLink = `{@class ${c.name}|${c.source || "PHB"}}`;
 			let subclassText = "";

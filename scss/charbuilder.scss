@@ -1345,11 +1345,6 @@
 	min-height: 150px;
 }
 
-.cb__home-card--attention {
-	border-color: var(--cb-warn);
-	box-shadow: 0 0 0 2px var(--cb-warn) inset;
-}
-
 // Subclass option (Genie kind, Divine Soul affinity, Land type…): a required choice, so it stands out
 .cb__subclass-option {
 	margin-top: 1.2em;
@@ -1373,10 +1368,6 @@
 	> .cb__muted {
 		flex-basis: 100%;
 	}
-}
-
-.cb__subclass-later {
-	margin-bottom: 1em;
 }
 
 .cb__later-features {

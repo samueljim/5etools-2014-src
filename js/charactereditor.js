@@ -1925,19 +1925,6 @@ class CharacterEditorPage {
 		grid.className = "cb__home-grid";
 		grid.append(
 			card("⬆", lvl >= 20 ? "Max level" : `Level up to ${lvl + 1}`, "Hit points, new features, choices and spells — step by step.", () => this._pOpenCharacterEditor("levelup"), lvl >= 20 || !character.class?.length),
-			(() => {
-				// Subclass: set it (if missed) or change it. 2014 levels vary by class; 2024 is always 3.
-				const isModern = globalThis.CharacterRuleset?.getForCharacter?.(character) === "one";
-				const subLvl = (c) => isModern ? 3 : (globalThis.CharacterBuilderSubclassOptions?.SUBCLASS_LEVELS?.[c.name] || 3);
-				const missing = (character.class || []).filter(c => !c.subclass?.name && (c.level || 0) >= subLvl(c));
-				const current = (character.class || []).filter(c => c.subclass?.name).map(c => c.subclass.shortName || c.subclass.name).join(", ");
-				const eligible = (character.class || []).some(c => (c.level || 0) >= subLvl(c));
-				const el = card("🌟", missing.length ? "Choose your subclass" : "Subclass", missing.length
-					? `⚠ ${missing.map(c => c.name).join(", ")} ${missing.length > 1 ? "haven't" : "hasn't"} chosen a subclass yet — choose it now.`
-					: eligible ? `Change your subclass${current ? ` (${current})` : ""} or its options; features and spells are swapped for you.` : "Your subclass comes when you level up.", () => this._pOpenCharacterEditor("subclass"), !eligible);
-				if (missing.length) el.classList.add("cb__home-card--attention");
-				return el;
-			})(),
 			card("🔮", "Spells", isCaster ? "Change your cantrips and known or prepared spells." : "This character doesn't cast spells.", () => this._pOpenCharacterEditor("spells"), !isCaster),
 			card("📝", "Edit sheet", "HP, AC, ability scores, skills, proficiencies, defenses, equipment, money, trackers and story.", () => this._pOpenCharacterEditor("details")),
 			card("\ud83d\udd58", "History & backups", "See earlier versions, undo changes, or download a backup.", () => this._pOpenCharacterEditor("history")),
