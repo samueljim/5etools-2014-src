@@ -1305,6 +1305,72 @@ class CharacterManager {
 	 * Effective local edit/sync clock for LWW comparisons.
 	 * Dirty locals prefer _lastModified; clean copies prefer _serverUpdatedAt.
 	 */
+	/* -------------------------------------------- multi-device sync: server base + 3-way merge */
+
+	static _BASE_KEY_PREFIX = "VeTool_CharacterBase_";
+
+	/** A character's saved content (no client-side "_" bookkeeping fields). */
+	static _contentOf (ch) {
+		const out = {};
+		for (const [k, v] of Object.entries(ch || {})) {
+			if (k.startsWith("_") || k === "id" || k === "owner") continue;
+			out[k] = v;
+		}
+		return out;
+	}
+
+	/** JSON with sorted keys, so copies built in a different order compare equal. */
+	static _stableStringify (v) {
+		if (Array.isArray(v)) return `[${v.map(x => this._stableStringify(x)).join(",")}]`;
+		if (v && typeof v === "object") return `{${Object.keys(v).filter(k => v[k] !== undefined).sort().map(k => `${JSON.stringify(k)}:${this._stableStringify(v[k])}`).join(",")}}`;
+		return JSON.stringify(v);
+	}
+
+	static _isSameContent (a, b) { return this._stableStringify(a) === this._stableStringify(b); }
+
+	/** Remember the last version this device saw on the server (the common base for merging edits). */
+	static _setServerBase (id, character, updatedAt) {
+		if (!id || !character) return;
+		try { localStorage.setItem(`${this._BASE_KEY_PREFIX}${id}`, JSON.stringify({updatedAt: updatedAt || null, data: this._contentOf(character)})); } catch (e) { /* storage full: merging falls back to "newest save wins" */ }
+	}
+
+	static _getServerBase (id) {
+		try { return JSON.parse(localStorage.getItem(`${this._BASE_KEY_PREFIX}${id}`) || "null"); } catch (e) { return null; }
+	}
+
+	/**
+	 * 3-way merge of character content: fields only one side changed (relative to `base`) take that side's value;
+	 * fields both changed take `ours` (the edit being saved now is the latest). Objects merge per key; arrays and
+	 * values are taken whole.
+	 */
+	static _mergeContent (base, ours, theirs) {
+		const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
+		const merge = (b, o, t) => {
+			if (this._isSameContent(o, t)) return o;
+			if (this._isSameContent(o, b)) return t; // only the other device changed it
+			if (this._isSameContent(t, b)) return o; // only we changed it
+			if (isObj(o) && isObj(t)) {
+				const out = {};
+				for (const k of new Set([...Object.keys(o), ...Object.keys(t), ...Object.keys(isObj(b) ? b : {})])) {
+					const v = merge(isObj(b) ? b[k] : undefined, o[k], t[k]);
+					if (v !== undefined) out[k] = v;
+				}
+				return out;
+			}
+			return o; // both changed the same value: the save happening now wins
+		};
+		return merge(base || {}, ours || {}, theirs || {});
+	}
+
+	/** Our edits merged onto the server's newer version (keeps the client bookkeeping fields of `ours`). */
+	static _mergeOntoServer (ours, serverChar, id) {
+		const base = this._getServerBase(id);
+		const meta = Object.fromEntries(Object.entries(ours || {}).filter(([k]) => k.startsWith("_") || k === "id" || k === "owner"));
+		// Without a base we can't tell who changed what: the edit being saved now wins
+		const content = base?.data ? this._mergeContent(base.data, this._contentOf(ours), this._contentOf(serverChar)) : this._contentOf(ours);
+		return {...content, ...meta};
+	}
+
 	static _getLocalEffectiveTs (character) {
 		if (!character) return 0;
 		if (character._isLocallyModified) {
@@ -2533,6 +2599,7 @@ class CharacterManager {
 				fullCharacter._isLocallyModified = false;
 				this._applyServerTimestamp(fullCharacter, serverUpdatedAt);
 			}
+			this._setServerBase(id, fullCharacter, serverUpdatedAt);
 
 			const ownerName = apiResponse.metadata?.owner || apiResponse.metadata?.source_name || null;
 			if (ownerName) {
@@ -3219,8 +3286,14 @@ class CharacterManager {
 				console.warn("CharacterManager: Quick edit conflict — adopting server state if newer");
 				const serverTs = this._toTimestampMs(conflict.updatedAt);
 				const localTs = this._getLocalEffectiveTs(character);
-				if (!opts.isConflictRetry && localTs > serverTs && conflict.updatedAt) {
-					character._serverUpdatedAt = conflict.updatedAt;
+				void localTs; void serverTs;
+				if (!opts.isConflictRetry && conflict.characterData && conflict.updatedAt) {
+					// Merge this quick edit onto the other device's newer version, then save
+					const merged = this._mergeOntoServer(character, conflict.characterData, character.id);
+					this._setServerBase(character.id, conflict.characterData, conflict.updatedAt);
+					Object.keys(character).forEach(k => { if (!k.startsWith("_") && k !== "id" && k !== "owner" && !(k in merged)) delete character[k]; });
+					Object.assign(character, merged, {_serverUpdatedAt: conflict.updatedAt});
+					this._notifyListeners();
 					return this._saveQuickEditToServer(character, {...opts, isConflictRetry: true});
 				}
 				if (conflict.characterData) {
@@ -3245,6 +3318,7 @@ class CharacterManager {
 			character._isLocallyModified = false;
 			if (result.updatedAt) {
 				this._applyServerTimestamp(character, result.updatedAt);
+				this._setServerBase(character.id, character, result.updatedAt);
 			}
 			this._updateLocalStorageCache(character);
 			character._localVersion = undefined;
@@ -3743,6 +3817,17 @@ class CharacterManager {
 			// Resolve canonical server ID so we UPDATE instead of duplicate-INSERT
 			const previousId = characterData.id || null;
 			const characterId = await this._resolveCanonicalCharacterId(characterData, previousId);
+			// Nothing changed since the version we last saw on the server: don't send anything (a no-op save would only
+			// bump the server's timestamp and make other devices' edits look stale)
+			{
+				const base = this._getServerBase(characterId);
+				if (base?.data && characterData._serverUpdatedAt && base.updatedAt === characterData._serverUpdatedAt
+					&& this._isSameContent(this._contentOf(characterData), base.data)) {
+					characterData._isLocallyModified = false;
+					if (!opts.fromQueue) this._removeFromOfflineQueue(characterData);
+					return {status: "saved", character: characterData, isUnchanged: true};
+				}
+			}
 			const baseUpdatedAt = characterData._serverUpdatedAt || null;
 			const treatAsEdit = !!(isEdit || (characterId && characterId === previousId) || characterData._serverUpdatedAt);
 
@@ -3776,6 +3861,7 @@ class CharacterManager {
 				characterData._lastModified = now;
 				characterData._isLocallyModified = false;
 				this._applyServerTimestamp(characterData, serverUpdatedAt);
+				this._setServerBase(resolvedId, characterData, serverUpdatedAt);
 				this._clearTombstone(characterData.name, characterData.source, resolvedId);
 
 				// Drop stale alias IDs (composite vs name-userId)
@@ -3842,10 +3928,15 @@ class CharacterManager {
 
 				console.warn("CharacterManager: Save conflict (409)", { localTs, serverTs, serverUpdatedAt });
 
-				if (!opts.isConflictRetry && characterData._isLocallyModified !== false && localTs > serverTs) {
-					// Local is newer — retry once using server's current updatedAt as base
-					characterData._serverUpdatedAt = serverUpdatedAt;
-					return this.pSaveCharacterWithStatus(characterData, true, {...opts, isConflictRetry: true});
+				// Another device saved since our version: merge our edits onto theirs (fields only they changed keep
+				// their value; fields we changed keep ours) and save that — nobody's edit is silently dropped
+				if (!opts.isConflictRetry && serverChar) {
+					const merged = this._mergeOntoServer(characterData, serverChar, characterId);
+					merged._serverUpdatedAt = serverUpdatedAt;
+					merged._isLocallyModified = true;
+					this._setServerBase(characterId, serverChar, serverUpdatedAt);
+					console.log("CharacterManager: Merged edits onto the newer server version", {localTs, serverTs});
+					return this.pSaveCharacterWithStatus(merged, true, {...opts, isConflictRetry: true});
 				}
 
 				// Server is newer (or retry already attempted) — adopt server copy
@@ -4400,10 +4491,22 @@ class CharacterManager {
 				return;
 			}
 
-			// Local dirty and newer than broadcast — keep local, queue push
-			if (local._isLocallyModified && localTs > remoteTs) {
-				console.log(`CharacterManager: Keeping newer local edits for ${characterId}; queueing push`);
-				this._addToOfflineQueue("update", local);
+			// We have unsaved edits: merge them onto the other device's version rather than overwriting it
+			if (local._isLocallyModified && data.characterData) {
+				void localTs;
+				const merged = this._mergeOntoServer(local, data.characterData, characterId);
+				this._setServerBase(characterId, data.characterData, remoteUpdatedAt);
+				merged.id = characterId;
+				if (remoteUpdatedAt) this._applyServerTimestamp(merged, remoteUpdatedAt);
+				const isOnlyTheirs = this._isSameContent(this._contentOf(merged), this._contentOf(data.characterData));
+				merged._isLocallyModified = !isOnlyTheirs;
+				this._clearSummariesCache();
+				this._applyResolvedCharacter(merged, true);
+				if (!isOnlyTheirs) { // still have edits of our own to send
+					if (this.isOffline()) this._addToOfflineQueue("update", merged);
+					else this.pSaveCharacterWithStatus(merged, true).catch(e => console.warn("CharacterManager: Saving merged edits failed", e));
+				}
+				console.log(`CharacterManager: Merged remote update for ${characterId}${isOnlyTheirs ? "" : " (our edits kept; sending them)"}`);
 				return;
 			}
 		}
@@ -4414,6 +4517,7 @@ class CharacterManager {
 			updatedCharacter.id = characterId;
 			updatedCharacter._isLocallyModified = false;
 			if (remoteUpdatedAt) this._applyServerTimestamp(updatedCharacter, remoteUpdatedAt);
+			this._setServerBase(characterId, updatedCharacter, remoteUpdatedAt);
 		} else {
 			// No payload — fetch from server (bypass local cache)
 			try {

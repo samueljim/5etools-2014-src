@@ -1536,6 +1536,24 @@ class ListPage {
 			wrpBtnShowSearch.vee.hide();
 			btnHideSearch.vee.show();
 		});
+
+		// Arriving via a link to one entry (e.g. #cure%20wounds_phb) on a layout where the list sits above the content
+		// (phones): start with the list hidden so the entry is what you see. Links to a filtered list
+		// (#blankhash,flst…) and visits without a hash keep the list. Only decided once, on load.
+		const isEntryLink = () => {
+			const first = decodeURIComponent((window.location.hash || "").replace(/^#/, "").split(",")[0] || "").trim();
+			return !!first && first.toLowerCase() !== "blankhash";
+		};
+		if (isEntryLink()) {
+			requestAnimationFrame(() => {
+				const list = wrpList?.[0] || wrpList;
+				const content = wrpContent?.[0] || wrpContent;
+				const rList = list?.getBoundingClientRect?.();
+				const rContent = content?.getBoundingClientRect?.();
+				const isStacked = rList && rContent && rList.height > 0 && rList.bottom <= rContent.top + 4;
+				if (isStacked && isEntryLink()) btnHideSearch.click();
+			});
+		}
 	}
 
 	_renderListFeelingLucky ({isCompact, btnReset, isScrollablePage = false}) {

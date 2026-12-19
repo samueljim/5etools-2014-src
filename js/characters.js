@@ -631,8 +631,11 @@ class CharactersPage extends ListPageMultiSource {
 /** `characters.html?character=<id>` — shareable link to a character; also what a reload opens. */
 CharactersPage._URL_PARAM = "character";
 
+CharactersPage._LAST_KEY = "VeTool_Characters_LastViewed";
+
 CharactersPage._setCharacterInUrl = function (id) {
 	if (!id) return;
+	try { localStorage.setItem(CharactersPage._LAST_KEY, id); } catch (e) { /* ignore */ }
 	try {
 		const url = new URL(window.location.href);
 		if (url.searchParams.get(CharactersPage._URL_PARAM) === id) return;
@@ -641,11 +644,13 @@ CharactersPage._setCharacterInUrl = function (id) {
 	} catch (e) { /* URL APIs unavailable: the hash still works */ }
 };
 
-// A shared/reloaded link with ?character=<id> (and no hash) opens that character
+// A shared/reloaded link with ?character=<id> (and no hash) opens that character; with neither, the character
+// last viewed on this device opens (it's usually "my" character)
 (() => {
 	try {
 		const url = new URL(window.location.href);
-		const id = url.searchParams.get(CharactersPage._URL_PARAM);
+		let id = url.searchParams.get(CharactersPage._URL_PARAM);
+		if (!id && !url.hash) id = localStorage.getItem(CharactersPage._LAST_KEY);
 		if (id && !url.hash) {
 			url.hash = id;
 			window.history.replaceState(window.history.state, "", url);
