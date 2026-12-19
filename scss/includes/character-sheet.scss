@@ -70,6 +70,29 @@
 	align-items: stretch;
 }
 
+.character-combat__rest {
+	display: flex;
+	gap: 6px;
+	margin-top: 6px;
+}
+
+.character-companions__stats-row > td {
+	padding-top: 0 !important;
+	border-top: none !important;
+}
+
+.character-companions__stats {
+	> summary {
+		cursor: pointer;
+		font-size: 0.85em;
+		color: var(--rgb-font--muted, #777);
+	}
+}
+
+.character-companions__stats-table {
+	margin: 4px 0 8px;
+}
+
 .character-combat__hero {
 	gap: 0.4rem;
 }

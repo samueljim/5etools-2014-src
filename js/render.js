@@ -11032,7 +11032,7 @@ Renderer.character = class {
 			character.class.forEach((cls, classIndex) => {
 				const className = cls.name.toLowerCase();
 				const level = cls.level || 1;
-				const hitDie = classHitDice[className] || "d8"; // Default to d8 if unknown class
+				const hitDie = cls.hitDie ? `d${Renderer.character._getClassHitDieFaces(cls)}` : (classHitDice[className] || "d8");
 
 				// Initialize hit dice usage if not present - use simple currentHitDice property
 				if (cls.currentHitDice === undefined) {
@@ -11224,6 +11224,9 @@ Renderer.character = class {
 				: "character-combat__value";
 			return `<div class="${chipClass}"${titleAttr}><span class="character-combat__label">${chip.label}</span><span class="${valueClass}">${chip.value}</span></div>`;
 		};
+		const restHtml = canEdit && characterId && character.class?.length
+			? `<div class="character-combat__rest"><button type="button" class="ve-btn ve-btn-default ve-btn-xs" data-action="short-rest" data-character-id="${characterId}" title="Spend Hit Dice to heal; recover short-rest uses and Pact Magic">\u263e Short rest</button><button type="button" class="ve-btn ve-btn-default ve-btn-xs" data-action="long-rest" data-character-id="${characterId}" title="Full HP, Hit Dice, spell slots and uses">\u2600 Long rest</button></div>`
+			: "";
 		const combatHeroHtml = combatChipsHero.map(renderCombatChip).join("");
 		const combatPrimaryHtml = combatChipsPrimary.map(renderCombatChip).join("");
 		const combatSecondaryHtml = combatChipsSecondary.map(renderCombatChip).join("");
@@ -11231,6 +11234,7 @@ Renderer.character = class {
 			combatHeroHtml ? `<div class="character-combat__hero">${combatHeroHtml}</div>` : "",
 			combatPrimaryHtml ? `<div class="character-combat__primary">${combatPrimaryHtml}</div>` : "",
 			combatSecondaryHtml ? `<div class="character-combat__secondary">${combatSecondaryHtml}</div>` : "",
+			restHtml,
 		].filter(Boolean).join("");
 		const hasCombatChips = combatChipsHero.length || combatChipsPrimary.length || combatChipsSecondary.length;
 
@@ -11416,8 +11420,9 @@ Renderer.character = class {
 					: `{@d20 ${atkStr}|${atkStr}|Spell Attack}`;
 				metaChips.push(`<div class="character-spells__chip"><span class="character-spells__chip-label">Attack</span><span class="character-spells__chip-value">${atkDisplay}</span></div>`);
 			}
-			if (character.spells.ability) {
-				metaChips.push(`<div class="character-spells__chip"><span class="character-spells__chip-label">Ability</span><span class="character-spells__chip-value">${Parser.attAbvToFull(character.spells.ability) || character.spells.ability}</span></div>`);
+			const spAbility = character.spells.spellcastingAbility || character.spells.ability;
+			if (spAbility) {
+				metaChips.push(`<div class="character-spells__chip"><span class="character-spells__chip-label">Ability</span><span class="character-spells__chip-value">${Parser.attAbvToFull(spAbility) || spAbility}</span></div>`);
 			}
 			if (metaChips.length) {
 				spellParts.push(`<div class="character-spells__meta">${metaChips.join("")}</div>`);
@@ -11550,6 +11555,8 @@ Renderer.character = class {
 		// Companions: familiars, pets, mounts, summons, sidekicks — each links to its creature stat block.
 		// Shown only when there are some; they're added from the editor's Sheet tab (not common enough for a button here)
 		if (character.companions?.length) {
+			Renderer.character._initCompanionStatBlockLoader();
+			Renderer.character._lastRenderedCharacter = character;
 			const companions = character.companions || [];
 			const typeLabel = Object.fromEntries(Renderer.character._COMPANION_TYPES);
 			const rowsHtml = companions.map((c, index) => {
@@ -11574,7 +11581,10 @@ Renderer.character = class {
 					: (noteRaw ? Renderer.get().render(noteRaw) : "\u2014");
 				const nameCell = `${c.creature && nm.toLowerCase() === cName?.toLowerCase() ? Renderer.get().render(`{@creature ${cName}|${cSrc || ""}}`) : nameHtml}${sub ? `<div class="ve-muted ve-small">${sub}</div>` : ""}`;
 				const removeCell = canEdit ? `<td class="character-data-table__actions"><button type="button" class="character-sheet-btn-icon character-sheet-btn-remove" data-character-id="${characterId}" data-action="remove-companion" data-index="${index}" title="Remove companion">×</button></td>` : "";
-				return `<tr><td class="character-data-table__name">${nameCell}</td><td class="character-data-table__value">${hpHtml}</td><td class="character-data-table__value">${acHtml}</td><td class="character-data-table__value">${activeHtml}</td><td class="character-data-table__notes">${notesHtml}</td>${removeCell}</tr>`;
+				const statsRow = c.creature
+					? `<tr class="character-companions__stats-row"><td colspan="${canEdit ? 6 : 5}"><details class="character-companions__stats" data-character-id="${characterId || ""}" data-index="${index}"><summary>Stat block${c.type === "familiar" ? "" : " (with your bonuses)"}</summary><div class="character-companions__statblock ve-muted">Loading…</div></details></td></tr>`
+					: "";
+				return `<tr><td class="character-data-table__name">${nameCell}</td><td class="character-data-table__value">${hpHtml}</td><td class="character-data-table__value">${acHtml}</td><td class="character-data-table__value">${activeHtml}</td><td class="character-data-table__notes">${notesHtml}</td>${removeCell}</tr>${statsRow}`;
 			}).join("");
 			const headCells = `<th class="character-data-table__name">Name</th><th class="character-data-table__value">HP</th><th class="character-data-table__value">AC</th><th class="character-data-table__value">Status</th><th class="character-data-table__notes">Notes</th>${canEdit ? `<th class="character-data-table__actions"></th>` : ""}`;
 			const toolbar = "";
@@ -12014,15 +12024,16 @@ Renderer.character = class {
 	}
 
 	/** A number input with − / + buttons. */
-	static _stepper ({value, min = 0, label}) {
+	static _stepper ({value, min = 0, max = null, label}) {
 		const E = Renderer.character._el;
-		const input = E("input", {class: "form-control sheet-dlg__step-input", type: "number", min, value, "aria-label": label});
-		const bump = (d) => { input.value = Math.max(min, (Math.floor(Number(input.value)) || 0) + d); input.dispatchEvent(new Event("input")); };
+		const clamp = (v) => Math.max(min, max != null ? Math.min(max, v) : v);
+		const input = E("input", {class: "form-control sheet-dlg__step-input", type: "number", min, ...(max != null ? {max} : {}), value, "aria-label": label});
+		const bump = (d) => { input.value = clamp((Math.floor(Number(input.value)) || 0) + d); input.dispatchEvent(new Event("input")); };
 		const wrap = E("div", {class: "sheet-dlg__stepper"},
 			E("button", {class: "ve-btn ve-btn-default", type: "button", "aria-label": `Decrease ${label}`, onClick: () => bump(-1)}, "−"),
 			input,
 			E("button", {class: "ve-btn ve-btn-default", type: "button", "aria-label": `Increase ${label}`, onClick: () => bump(1)}, "+"));
-		return {wrap, input, get: () => Math.max(min, Math.floor(Number(input.value)) || 0)};
+		return {wrap, input, get: () => clamp(Math.floor(Number(input.value)) || 0)};
 	}
 
 	/** Modal parts as plain elements (the jQuery wrappers aren't there on every page, e.g. the DM screen). */
@@ -12144,7 +12155,7 @@ Renderer.character = class {
 				if (!nm) return [];
 				const rc = recharge.value;
 				const description = [notes.value.trim(), rc ? `Recharges: ${RC._RECHARGE_LABELS[rc].toLowerCase()}` : ""].filter(Boolean).join(" • ");
-				return [{type: "counter", name: nm, current: max.get(), max: max.get(), description}];
+				return [{type: "counter", name: nm, current: max.get(), max: max.get(), recharge: rc || "", description}];
 			}
 			const desc = [howLong, condNotes.value.trim()].filter(Boolean).join(" • ");
 			const names = [...picked];
@@ -12187,6 +12198,269 @@ Renderer.character = class {
 			E("button", {class: "ve-btn ve-btn-default", type: "button", onClick: () => doClose(false)}, "Cancel"),
 			btnAdd));
 		setTab("condition");
+	}
+
+	/* -------------------------------------------- rests */
+
+	static _HIT_DIE_BY_CLASS = {barbarian: 12, fighter: 10, paladin: 10, ranger: 10, artificer: 8, bard: 8, cleric: 8, druid: 8, monk: 8, rogue: 8, warlock: 8, sorcerer: 6, wizard: 6};
+
+	static _getClassHitDieFaces (cls) {
+		const m = /d?(\d+)/.exec(String(cls?.hitDie || ""));
+		return m ? Number(m[1]) : (Renderer.character._HIT_DIE_BY_CLASS[String(cls?.name || "").toLowerCase()] || 8);
+	}
+
+	/** When a tracker recharges: "short" (short or long rest), "long", "dawn", or "" (never). Reads older free-text notes too. */
+	static _getTrackerRecharge (t) {
+		if (t?.recharge != null) return t.recharge;
+		if (t?.type === "condition") return "";
+		const d = String(t?.description || "").toLowerCase();
+		if (/short or long rest|per short rest|recharges: short|\bshort rest\b/.test(d)) return "short";
+		if (/\bdawn\b/.test(d)) return "dawn";
+		if (/long rest/.test(d)) return "long";
+		return "";
+	}
+
+	static _isModernCharacter (character) {
+		return (globalThis.CharacterRuleset?.getForCharacter?.(character) || character?.ruleset) === "one";
+	}
+
+	/** Pact Magic slots for a Warlock level: {level, count}. */
+	static _getPactSlots (warlockLevel) {
+		if (!warlockLevel) return null;
+		return {level: Math.min(5, Math.ceil(warlockLevel / 2)), count: warlockLevel >= 17 ? 4 : warlockLevel >= 11 ? 3 : warlockLevel >= 2 ? 2 : 1};
+	}
+
+	/**
+	 * Short rest: spend Hit Dice to heal, recover short-rest uses and Pact Magic slots.
+	 * @param spent [{classIndex, count}] Hit Dice spent per class
+	 * @param healed HP regained from those dice (already rolled)
+	 * @returns {string[]} what changed
+	 */
+	static _applyShortRest (character, {spent = [], healed = 0} = {}) {
+		const out = [];
+		const nDice = spent.reduce((a, s) => a + (s.count || 0), 0);
+		if (nDice) {
+			for (const {classIndex, count} of spent) {
+				const cls = character.class?.[classIndex];
+				if (cls) cls.currentHitDice = Math.max(0, (cls.currentHitDice ?? cls.level ?? 0) - count);
+			}
+			const hp = character.hp ||= {};
+			const max = Number(hp.max) || 0;
+			const before = Number(hp.current ?? max) || 0;
+			hp.current = Math.min(max, before + Math.max(0, healed));
+			out.push(`Spent ${nDice} Hit ${nDice === 1 ? "Die" : "Dice"}: +${hp.current - before} HP (${hp.current}/${max})`);
+		}
+		const restored = [];
+		for (const t of character.customTrackers || []) {
+			if (t.type === "condition") continue;
+			if (Renderer.character._getTrackerRecharge(t) === "short" && (Number(t.current) || 0) < (Number(t.max) || 0)) { t.current = t.max; restored.push(t.name); }
+		}
+		if (restored.length) out.push(`Recovered: ${restored.join(", ")}`);
+		const wl = (character.class || []).find(c => /^warlock$/i.test(c.name || ""));
+		const pact = wl && Renderer.character._getPactSlots(wl.level);
+		const lv = pact && character.spells?.levels?.[String(pact.level)];
+		if (lv && lv.maxSlots) {
+			const before = Number(lv.slotsRemaining ?? lv.maxSlots) || 0;
+			lv.slotsRemaining = Math.min(lv.maxSlots, before + pact.count);
+			if (lv.slotsRemaining > before) out.push(`Pact Magic: ${lv.slotsRemaining - before} level ${pact.level} slot${lv.slotsRemaining - before === 1 ? "" : "s"} back`);
+		}
+		return out;
+	}
+
+	/**
+	 * Long rest: full HP, Hit Dice back (2014: half your level; 2024: all), every spell slot and rest-based use,
+	 * death saves cleared, one level of Exhaustion removed, "until a long rest" effects ended, companions healed.
+	 * @returns {string[]} what changed
+	 */
+	static _applyLongRest (character) {
+		const out = [];
+		const hp = character.hp ||= {};
+		if (hp.max) {
+			const healed = (Number(hp.max) || 0) - (Number(hp.current ?? hp.max) || 0);
+			hp.current = hp.max;
+			if (healed > 0) out.push(`HP restored to ${hp.max} (+${healed})`);
+		}
+		if (hp.temp) { hp.temp = 0; out.push("Temporary HP lost"); }
+		const classes = character.class || [];
+		const total = classes.reduce((a, c) => a + (Number(c.level) || 0), 0);
+		let regain = Renderer.character._isModernCharacter(character) ? total : Math.max(1, Math.floor(total / 2));
+		let regained = 0;
+		// Bigger dice first
+		for (const c of [...classes].sort((a, b) => Renderer.character._getClassHitDieFaces(b) - Renderer.character._getClassHitDieFaces(a))) {
+			const missing = (Number(c.level) || 0) - (c.currentHitDice ?? c.level ?? 0);
+			const n = Math.max(0, Math.min(missing, regain));
+			c.currentHitDice = (c.currentHitDice ?? c.level) + n;
+			regain -= n;
+			regained += n;
+		}
+		if (regained) out.push(`Regained ${regained} Hit ${regained === 1 ? "Die" : "Dice"}`);
+		let slots = 0;
+		for (const lv of Object.values(character.spells?.levels || {})) {
+			if (!lv?.maxSlots) continue;
+			const before = Number(lv.slotsRemaining ?? lv.maxSlots) || 0;
+			slots += Math.max(0, lv.maxSlots - before);
+			lv.slotsRemaining = lv.maxSlots;
+		}
+		if (slots) out.push(`Recovered ${slots} spell slot${slots === 1 ? "" : "s"}`);
+		const restored = [];
+		const ended = [];
+		character.customTrackers = (character.customTrackers || []).filter(t => {
+			if (t.type === "condition") {
+				if (/until a long rest/i.test(t.description || "")) { ended.push(t.name); return false; }
+				return true;
+			}
+			if (/^exhaustion$/i.test(t.name || "")) {
+				const lvl = Math.max(0, (Number(t.current) || 0) - 1);
+				out.push(lvl ? `Exhaustion reduced to ${lvl}` : "Exhaustion removed");
+				t.current = lvl;
+				return lvl > 0;
+			}
+			if (["short", "long", "dawn"].includes(Renderer.character._getTrackerRecharge(t)) && (Number(t.current) || 0) < (Number(t.max) || 0)) {
+				t.current = t.max;
+				restored.push(t.name);
+			}
+			return true;
+		});
+		if (restored.length) out.push(`Recovered: ${restored.join(", ")}`);
+		if (ended.length) out.push(`Ended: ${ended.join(", ")}`);
+		if (character.deathSaves && (character.deathSaves.successes || character.deathSaves.failures)) out.push("Death saves cleared");
+		character.deathSaves = {successes: 0, failures: 0};
+		const healedComps = [];
+		for (const c of character.companions || []) {
+			if (c.hp?.max && (c.hp.current ?? c.hp.max) < c.hp.max) { c.hp.current = c.hp.max; healedComps.push(c.name); }
+		}
+		if (healedComps.length) out.push(`Companions healed: ${healedComps.join(", ")}`);
+		return out;
+	}
+
+	static async _pOpenShortRestModal (character, managerId) {
+		const E = Renderer.character._el;
+		const RC = Renderer.character;
+		const {inner: root, footer, doClose} = RC._getModalParts({title: "Short rest", hasFooter: true});
+		root.classList.add("sheet-dlg");
+		const conMod = Parser.getAbilityModNumber(Number(character.con) || 10);
+		const rows = (character.class || []).map((c, classIndex) => ({c, classIndex, faces: RC._getClassHitDieFaces(c), avail: c.currentHitDice ?? c.level ?? 0, step: null}));
+		const healed = E("input", {class: "form-control sheet-dlg__num", type: "number", min: 0, value: 0, "aria-label": "HP regained"});
+		const rollsTxt = E("div", {class: "ve-muted ve-small"});
+		const hp = character.hp || {};
+		const doRoll = () => {
+			const parts = [];
+			let total = 0;
+			for (const r of rows) {
+				for (let i = 0; i < r.step.get(); i++) {
+					const roll = 1 + Math.floor(Math.random() * r.faces);
+					const v = Math.max(0, roll + conMod);
+					parts.push(`d${r.faces}: ${roll}${conMod ? ` ${conMod >= 0 ? "+" : "−"} ${Math.abs(conMod)}` : ""}`);
+					total += v;
+				}
+			}
+			healed.value = total;
+			rollsTxt.textContent = parts.length ? parts.join(" • ") : "Choose how many Hit Dice to spend.";
+		};
+		const diceRows = rows.map(r => {
+			r.step = RC._stepper({value: 0, min: 0, max: r.avail, label: `${r.c.name} hit dice`});
+			return E("div", {class: "sheet-dlg__row"},
+				E("span", {class: "sheet-dlg__label sheet-dlg__grow"}, `${r.c.name}: d${r.faces} (${r.avail} of ${r.c.level} left)`),
+				r.step.wrap);
+		});
+		const shortUses = (character.customTrackers || []).filter(t => t.type !== "condition" && RC._getTrackerRecharge(t) === "short" && (Number(t.current) || 0) < (Number(t.max) || 0)).map(t => t.name);
+		const wl = (character.class || []).find(c => /^warlock$/i.test(c.name || ""));
+		root.append(
+			E("p", {class: "sheet-dlg__help"}, `At least an hour of rest. Spend Hit Dice to heal: roll each die and add your Constitution modifier (${conMod >= 0 ? "+" : "−"}${Math.abs(conMod)}). HP now ${hp.current ?? hp.max ?? "?"}/${hp.max ?? "?"}.`),
+			...diceRows,
+			E("div", {class: "sheet-dlg__row"},
+				E("button", {class: "ve-btn ve-btn-default", type: "button", onClick: doRoll}, "🎲 Roll"),
+				E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "HP regained (or type your own roll)"), healed)),
+			rollsTxt,
+			shortUses.length || wl ? E("div", {class: "sheet-dlg__label"}, "Also recovers") : null,
+			shortUses.length || wl ? E("ul", {}, [...shortUses.map(n => E("li", {}, n)), wl ? E("li", {}, "Pact Magic spell slots") : null].filter(Boolean)) : null,
+		);
+		const btn = E("button", {class: "ve-btn ve-btn-primary", type: "button"}, "Take short rest");
+		btn.addEventListener("click", async () => {
+			const spent = rows.map(r => ({classIndex: r.classIndex, count: r.step.get()})).filter(x => x.count);
+			if (spent.length && !Number(healed.value)) doRoll();
+			let summary = [];
+			doClose(true);
+			await CharacterManager.updateCharacter(managerId, (ch) => { summary = RC._applyShortRest(ch, {spent, healed: Number(healed.value) || 0}); });
+			JqueryUtil.doToast({type: "success", content: summary.length ? `Short rest: ${summary.join("; ")}` : "Short rest taken."});
+		});
+		footer.append(E("button", {class: "ve-btn ve-btn-default", type: "button", onClick: () => doClose(false)}, "Cancel"), btn);
+	}
+
+	static async _pOpenLongRestModal (character, managerId) {
+		const E = Renderer.character._el;
+		const RC = Renderer.character;
+		const {inner: root, footer, doClose} = RC._getModalParts({title: "Long rest", hasFooter: true});
+		root.classList.add("sheet-dlg");
+		const preview = RC._applyLongRest(MiscUtil.copyFast(character));
+		root.append(
+			E("p", {class: "sheet-dlg__help"}, "At least 8 hours, mostly asleep. You'll get:"),
+			E("ul", {}, (preview.length ? preview : ["Nothing to recover — you're fully rested."]).map(x => E("li", {}, x))),
+		);
+		const btn = E("button", {class: "ve-btn ve-btn-primary", type: "button"}, "Take long rest");
+		btn.addEventListener("click", async () => {
+			doClose(true);
+			let summary = [];
+			await CharacterManager.updateCharacter(managerId, (ch) => { summary = RC._applyLongRest(ch); });
+			JqueryUtil.doToast({type: "success", content: summary.length ? `Long rest: ${summary.join("; ")}` : "Long rest taken."});
+		});
+		footer.append(E("button", {class: "ve-btn ve-btn-default", type: "button", onClick: () => doClose(false)}, "Cancel"), btn);
+	}
+
+	/* -------------------------------------------- companion stat blocks */
+
+	/**
+	 * A companion's stat block with its owner's numbers filled in: class summons scaled to the class level (HP, AC,
+	 * PB), spell summons to the spell level, and "your spell attack modifier" / "your Wisdom modifier" resolved.
+	 */
+	static async _pGetCompanionStatBlockHtml (character, companion) {
+		if (!companion?.creature) return null;
+		const [nm, src] = companion.creature.split("|");
+		let mon = await Renderer.character._pGetCreature(nm, src);
+		if (!mon) return null;
+		const total = (character.class || []).reduce((a, c) => a + (Number(c.level) || 0), 0) || 1;
+		if (mon.summonedByClass && globalThis.ScaleClassSummonedCreature) {
+			const clsName = mon.summonedByClass.split("|")[0].toLowerCase();
+			const lvl = (character.class || []).find(c => String(c.name).toLowerCase() === clsName)?.level || total;
+			mon = await ScaleClassSummonedCreature.scale(mon, lvl);
+		} else if (mon.summonedBySpellLevel && globalThis.ScaleSpellSummonedCreature) {
+			mon = await ScaleSpellSummonedCreature.scale(mon, companion.spellLevel || mon.summonedBySpellLevel);
+		}
+		const sa = Number(character.spells?.attackBonus);
+		const dc = Number(character.spells?.dc);
+		const fmt = (n) => `${n >= 0 ? "+" : ""}${n}`;
+		const abil = {strength: "str", dexterity: "dex", constitution: "con", intelligence: "int", wisdom: "wis", charisma: "cha"};
+		mon = MiscUtil.getWalker({keyBlocklist: MiscUtil.GENERIC_WALKER_ENTRIES_KEY_BLOCKLIST}).walk(MiscUtil.copyFast(mon), {
+			string: (str) => {
+				let out = str;
+				if (Number.isFinite(sa)) out = out.replace(/\{@hitYourSpellAttack[^}]*\}/g, `{@hit ${sa}}`).replace(/your spell attack modifier/gi, fmt(sa));
+				if (Number.isFinite(dc)) out = out.replace(/your spell save DC/gi, `${dc}`);
+				out = out.replace(/(\d+)\s*(?:\+|plus)\s*your (strength|dexterity|constitution|intelligence|wisdom|charisma) modifier/gi, (m, n, ab) => `${Number(n) + Parser.getAbilityModNumber(Number(character[abil[ab.toLowerCase()]]) || 10)}`);
+				out = out.replace(/your (strength|dexterity|constitution|intelligence|wisdom|charisma) modifier/gi, (m, ab) => fmt(Parser.getAbilityModNumber(Number(character[abil[ab.toLowerCase()]]) || 10)));
+				return out;
+			},
+		});
+		return `<table class="ve-w-100 stats stats--book character-companions__stats-table"><tbody>${Renderer.monster.getCompactRenderedString(mon, {isEmbeddedEntity: true})}</tbody></table>`;
+	}
+
+	static _initCompanionStatBlockLoader () {
+		if (Renderer.character._isCompanionLoaderInit) return;
+		Renderer.character._isCompanionLoaderInit = true;
+		document.addEventListener("toggle", async (evt) => {
+			const det = evt.target;
+			if (!det?.matches?.(".character-companions__stats") || !det.open || det.dataset.loaded) return;
+			det.dataset.loaded = "1";
+			const body = det.querySelector(".character-companions__statblock");
+			try {
+				const character = CharacterManager.resolveCharacter?.(det.dataset.characterId) || Renderer.character._lastRenderedCharacter;
+				const companion = character?.companions?.[Number(det.dataset.index)];
+				const html = await Renderer.character._pGetCompanionStatBlockHtml(character, companion);
+				body.innerHTML = html || `<span class="ve-muted">No stat block for this companion.</span>`;
+			} catch (e) {
+				body.innerHTML = `<span class="ve-muted">Couldn't load the stat block.</span>`;
+				delete det.dataset.loaded;
+			}
+		}, true);
 	}
 
 	static _COMPANION_TYPES = [["familiar", "Familiar"], ["pet", "Pet"], ["mount", "Mount"], ["companion", "Animal companion"], ["summon", "Summon"], ["sidekick", "Sidekick"]];
@@ -12624,7 +12898,7 @@ Renderer.character = class {
 			root.onn("click", async (e) => {
 				const btn = e.target.closest?.("[data-action]");
 				if (!btn || !rootEle.contains(btn)) return;
-				if (!btn.classList.contains("character-sheet-btn-add") && !btn.classList.contains("character-sheet-btn-remove")) return;
+				if (!btn.classList.contains("character-sheet-btn-add") && !btn.classList.contains("character-sheet-btn-remove") && !/^(short|long)-rest$/.test(btn.getAttribute("data-action") || "")) return;
 
 				e.preventDefault();
 				e.stopPropagation();
@@ -12654,6 +12928,10 @@ Renderer.character = class {
 						// Automatic class resources the player removes aren't re-added on level-up
 						if (removed?.auto && !(character.dismissedTrackers || []).includes(removed.auto)) await CharacterManager.updateCharacterArray(managerId, "dismissedTrackers", "push", removed.auto);
 						await CharacterManager.updateCharacterArray(managerId, "customTrackers", "splice", {index, deleteCount: 1});
+					} else if (action === "short-rest") {
+						await Renderer.character._pOpenShortRestModal(character, managerId);
+					} else if (action === "long-rest") {
+						await Renderer.character._pOpenLongRestModal(character, managerId);
 					} else if (action === "add-companion") {
 						await Renderer.character._pOpenAddCompanionModal(character, managerId);
 					} else if (action === "remove-companion") {

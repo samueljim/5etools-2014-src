@@ -524,14 +524,16 @@
 			const t = out.find(x => x.auto === r.key) || out.find(x => !x.auto && (x.type === "counter" || !x.type) && String(x.name || "").toLowerCase() === r.name.toLowerCase());
 			if (!t && isDismissed.has(r.key)) continue;
 			const desc = `Recharges: ${r.recharge}`;
+			const rc = r.recharge === SHORT ? "short" : r.recharge === LONG ? "long" : "";
 			if (t) {
 				const oldMax = Number(t.max) || 0;
 				const used = Math.max(0, oldMax - (Number(t.current ?? oldMax) || 0));
 				t.max = r.max;
 				t.current = Math.max(0, r.max - used);
 				t.auto = r.key;
+				t.recharge = rc;
 				if (!t.description || /^Recharges: /.test(t.description)) t.description = desc;
-			} else out.push({type: "counter", name: r.name, current: r.max, max: r.max, description: desc, auto: r.key});
+			} else out.push({type: "counter", name: r.name, current: r.max, max: r.max, recharge: rc, description: desc, auto: r.key});
 		}
 		return out;
 	}

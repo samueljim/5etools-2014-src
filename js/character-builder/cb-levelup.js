@@ -427,6 +427,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		const t = this.target;
 		switch (stepId) {
 			case "lu_class": {
+				if (totalLevel(this._character) >= 20) return "You're already level 20 — the maximum character level";
 				if (!t?.cls) return "Choose which class to advance";
 				if (t.isNew) {
 					const reqNew = R().meetsMulticlassRequirements(t.cls, this._baseScores);
@@ -602,7 +603,8 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			const next = entry.level + 1;
 			const feats = cls ? R().getClassFeaturesAtLevel(cls, next).map(f => f.name) : [];
 			const id = `existing:${ix}`;
-			grid.appendChild(h("button", {class: `cb__card ${st.target === id ? "cb__card--selected" : ""}`, disabled: next > 20, onClick: () => { if (st.target !== id) this._set({target: id, ...this._getTargetResetPatch()}); }},
+			// 20 is the character's total level, across all classes
+			grid.appendChild(h("button", {class: `cb__card ${st.target === id ? "cb__card--selected" : ""}`, disabled: totalLevel(ch) >= 20, onClick: () => { if (st.target !== id) this._set({target: id, ...this._getTargetResetPatch()}); }},
 				h("div", {class: "cb__card-top"}, h("span", {class: "cb__card-title"}, `${entry.name} ${entry.level} → ${next}`), h("span", {class: "cb__card-src"}, srcAbv(entry.source))),
 				entry.subclass?.name ? h("div", {class: "cb__card-sub"}, entry.subclass.name) : null,
 				h("div", {class: "cb__card-tags"}, (feats.length ? feats : ["No new class features"]).slice(0, 5).map(f => h("span", {class: "cb__tag"}, f))),
@@ -623,7 +625,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				return {
 					subtitle: `Hit die d${R().getHitDieFaces(c)}`,
 					tags: [req.text ? `Requires ${req.text}` : null, ...R().getClassFeaturesAtLevel(c, 1).map(f => f.name).slice(0, 2)],
-					disabledReason: !req.ok ? `Requires ${req.text}` : (!curReqOk ? "Your current class prerequisites aren't met" : null),
+					disabledReason: totalLevel(ch) >= 20 ? "You're already level 20" : !req.ok ? `Requires ${req.text}` : (!curReqOk ? "Your current class prerequisites aren't met" : null),
 				};
 			},
 			detail: (c) => this._renderClassDetail(c),

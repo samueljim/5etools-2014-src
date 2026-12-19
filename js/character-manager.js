@@ -3799,6 +3799,9 @@ class CharacterManager {
 			console.warn("CharacterManager: No permission to edit character from source:", characterData.source);
 			return {status: "error", message: "You don't have permission to edit this character. Log in as its owner."};
 		}
+		// Keep the saved format consistent (fills in missing fields, fixes impossible values; never drops data)
+		this.normalizeCharacter(characterData);
+
 
 		const sessionToken = localStorage.getItem("sessionToken");
 		if (!sessionToken) {
@@ -4308,6 +4311,106 @@ class CharacterManager {
 			return success;
 		} catch (error) {
 			console.error("CharacterManager: Error updating character stat:", error);
+			return false;
+		}
+	}
+
+	static SCHEMA_VERSION = 2;
+
+	/**
+	 * Bring a character to the current save format, in place. Additive and idempotent: missing fields get their
+	 * defaults, out-of-range numbers are clamped, older spellings get their current counterpart — nothing is removed
+	 * (older code still reads `spells.ability`, `hp.average`, …).
+	 *
+	 * Format (schemaVersion 2), beyond name/source/race/background/abilities:
+	 *  - class[]: {name, source, level, hitDie: "d10", currentHitDice (unspent), subclass?: {name, shortName, source, subSubclass?}}
+	 *  - race: {name, source, version? (e.g. "Elf; High Elf Lineage"), spellAbility?, size?}
+	 *  - hp: {current, max, temp}; deathSaves: {successes, failures}
+	 *  - spells: {spellcastingAbility, ability (same), dc, attackBonus, pactMagic?, prepared?, levels: {"0".."9": {spells: ["Name|SRC"], maxSlots, slotsRemaining}}}
+	 *  - customTrackers[]: {type: "counter"|"condition", name, current, max, recharge: ""|"short"|"long"|"dawn", auto?: class-resource key, description}
+	 *  - dismissedTrackers[]: class-resource keys the player removed (never re-added automatically)
+	 *  - companions[]: {name, creature: "Name|SRC", type, hp: {current, max}, ac, active, notes, grant?: role (e.g. "beast")}
+	 */
+	static normalizeCharacter (ch) {
+		if (!ch || typeof ch !== "object") return ch;
+		const num = (v, d = 0) => (Number.isFinite(Number(v)) ? Number(v) : d);
+		const HD = {barbarian: 12, fighter: 10, paladin: 10, ranger: 10, artificer: 8, bard: 8, cleric: 8, druid: 8, monk: 8, rogue: 8, warlock: 8, sorcerer: 6, wizard: 6};
+		ch.schemaVersion = Math.max(num(ch.schemaVersion), this.SCHEMA_VERSION);
+		for (const c of (Array.isArray(ch.class) ? ch.class : [])) {
+			if (!c || typeof c !== "object") continue;
+			c.level = Math.max(1, Math.min(20, num(c.level, 1)));
+			if (!c.hitDie && HD[String(c.name || "").toLowerCase()]) c.hitDie = `d${HD[String(c.name).toLowerCase()]}`;
+			c.currentHitDice = Math.max(0, Math.min(c.level, num(c.currentHitDice, c.level)));
+		}
+		if (ch.hp && typeof ch.hp === "object") {
+			const max = num(ch.hp.max, num(ch.hp.average, 0));
+			if (max) ch.hp.max = max;
+			ch.hp.current = Math.max(0, Math.min(max || Infinity, num(ch.hp.current, max)));
+			ch.hp.temp = Math.max(0, num(ch.hp.temp, 0));
+		}
+		if (ch.deathSaves || ch.class?.length) {
+			const ds = ch.deathSaves || {};
+			ch.deathSaves = {...ds, successes: Math.max(0, Math.min(3, num(ds.successes))), failures: Math.max(0, Math.min(3, num(ds.failures)))};
+		}
+		if (ch.spells && typeof ch.spells === "object") {
+			if (!ch.spells.spellcastingAbility && ch.spells.ability) ch.spells.spellcastingAbility = ch.spells.ability;
+			if (!ch.spells.ability && ch.spells.spellcastingAbility) ch.spells.ability = ch.spells.spellcastingAbility;
+			for (const lv of Object.values(ch.spells.levels || {})) {
+				if (!lv || typeof lv !== "object") continue;
+				if (!Array.isArray(lv.spells)) lv.spells = [];
+				if (lv.maxSlots != null) {
+					lv.maxSlots = Math.max(0, num(lv.maxSlots));
+					lv.slotsRemaining = Math.max(0, Math.min(lv.maxSlots, num(lv.slotsRemaining, lv.maxSlots)));
+				}
+			}
+		}
+		if (Array.isArray(ch.customTrackers)) {
+			for (const t of ch.customTrackers) {
+				if (!t || typeof t !== "object") continue;
+				t.type ||= "counter";
+				if (t.type !== "counter") continue;
+				t.max = Math.max(0, num(t.max, 1));
+				t.current = Math.max(0, Math.min(t.max, num(t.current, t.max)));
+				if (t.recharge == null && globalThis.Renderer?.character?._getTrackerRecharge) t.recharge = Renderer.character._getTrackerRecharge(t);
+			}
+		}
+		if (Array.isArray(ch.dismissedTrackers)) ch.dismissedTrackers = [...new Set(ch.dismissedTrackers.filter(Boolean))];
+		if (Array.isArray(ch.companions)) {
+			for (const c of ch.companions) {
+				if (!c || typeof c !== "object") continue;
+				const max = Math.max(1, num(c.hp?.max, 1));
+				c.hp = {...(c.hp || {}), max, current: Math.max(0, Math.min(max, num(c.hp?.current, max)))};
+				if (c.active == null) c.active = true;
+			}
+		}
+		return ch;
+	}
+
+	/**
+	 * Change several fields at once (e.g. a short or long rest) and save as one edit.
+	 * @param {string} characterId
+	 * @param {(character: object) => void} fnMutate edits the character in place
+	 */
+	static async updateCharacter (characterId, fnMutate) {
+		const character = this.resolveCharacter(characterId);
+		if (!character) {
+			console.warn(`CharacterManager: Character ${characterId} not found for update`);
+			return false;
+		}
+		if (!this.canEditCharacter(character)) {
+			console.warn(`CharacterManager: No permission to edit character: ${character.name}`);
+			return false;
+		}
+		try {
+			fnMutate(character);
+			const success = await this.saveCharacter(character, true);
+			if (!success) {
+				console.warn("CharacterManager: Server update failed, reverting local changes");
+				await this.ensureFullCharacter(characterId, {forceNetwork: true});
+			}
+			return success;
+		} catch (error) {
+			console.error("CharacterManager: Error updating character:", error);
 			return false;
 		}
 	}
