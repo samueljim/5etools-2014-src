@@ -12626,7 +12626,10 @@ Renderer.character = class {
 						await Renderer.character._pOpenAddTrackerModal(character, managerId);
 					} else if (action === "remove-tracker") {
 						const index = Number(btn.getAttribute("data-index"));
-						if (!await Renderer.character._pConfirmStructuralRemove(character.customTrackers?.[index]?.name, "tracker")) return;
+						const removed = character.customTrackers?.[index];
+						if (!await Renderer.character._pConfirmStructuralRemove(removed?.name, "tracker")) return;
+						// Automatic class resources the player removes aren't re-added on level-up
+						if (removed?.auto && !(character.dismissedTrackers || []).includes(removed.auto)) await CharacterManager.updateCharacterArray(managerId, "dismissedTrackers", "push", removed.auto);
 						await CharacterManager.updateCharacterArray(managerId, "customTrackers", "splice", {index, deleteCount: 1});
 					} else if (action === "add-companion") {
 						await Renderer.character._pOpenAddCompanionModal(character, managerId);

@@ -216,9 +216,43 @@
 	function getSubclassFeaturesAtLevel (subclass, level) {
 		const out = [];
 		for (const lvlArr of (subclass?.subclassFeatures || [])) {
-			for (const f of (Array.isArray(lvlArr) ? lvlArr : [lvlArr])) if (f?.level === level && f.name) out.push(f);
+			for (const f of (Array.isArray(lvlArr) ? lvlArr : [lvlArr])) {
+				if (f?.level !== level) continue;
+				if (f.name) out.push(f);
+				// Dereferenced data wraps later features in an unnamed group: {level, entries: [{name: "Blessed Healer", …}]}
+				else (f.entries || []).forEach(e => { if (e && typeof e === "object" && e.name && (e.level == null || e.level === level)) out.push(e); });
+			}
 		}
 		return out;
+	}
+
+	/** Subclass features gained from `fromLevel` to `toLevel` (inclusive): a late subclass pick, or a subclass change. */
+	function getSubclassFeaturesThrough (subclass, fromLevel, toLevel) {
+		const out = [];
+		for (let l = fromLevel; l <= toLevel; l++) out.push(...getSubclassFeaturesAtLevel(subclass, l));
+		return out;
+	}
+
+	/** Names of features and the named sub-features inside them (sheets store either the whole feature or its parts). */
+	function getFeatureNameTree (features) {
+		const out = new Set();
+		const walk = (e, depth) => {
+			if (!e || typeof e !== "object") return;
+			if (Array.isArray(e)) { e.forEach(x => walk(x, depth)); return; }
+			if (e.name && (depth === 0 || e.type === "entries" || e.type === "inset" || e.type === "refSubclassFeature")) out.add(e.name);
+			if (e.type === "options" || e.type === "table" || e.type === "list") return; // choices/tables aren't features you have
+			if (Array.isArray(e.entries)) e.entries.forEach(x => walk(x, depth + 1));
+		};
+		(features || []).forEach(f => walk(f, 0));
+		return out;
+	}
+
+	/** The subclass entity a list holds for this class: same name/source, preferring the class's own edition. */
+	function matchSubclass (list, uid, cls) {
+		const lc = String(uid || "").toLowerCase();
+		if (!lc) return null;
+		const hits = (list || []).filter(sc => `${sc.name}|${sc.source}`.toLowerCase() === lc && (!cls || sc.className === cls.name));
+		return hits.find(sc => (sc.classSource || "PHB") === cls?.source) || hits[0] || null;
 	}
 
 	function getHitDieFaces (cls) { return cls?.hd?.faces || 8; }
@@ -416,11 +450,14 @@
 	/**
 	 * Merge class resources into a character's trackers: existing ones (same key, or same name) get the new maximum —
 	 * keeping uses already spent — and missing ones are added full. Returns the new tracker list.
+	 * Resources the player removed (`dismissed`: their keys, stored as character.dismissedTrackers) aren't re-added.
 	 */
-	function mergeClassResources (trackers, resources) {
+	function mergeClassResources (trackers, resources, dismissed = []) {
 		const out = (trackers || []).map(t => ({...t}));
+		const isDismissed = new Set(dismissed || []);
 		for (const r of resources || []) {
 			const t = out.find(x => x.auto === r.key) || out.find(x => !x.auto && (x.type === "counter" || !x.type) && String(x.name || "").toLowerCase() === r.name.toLowerCase());
+			if (!t && isDismissed.has(r.key)) continue;
 			const desc = `Recharges: ${r.recharge}`;
 			if (t) {
 				const oldMax = Number(t.max) || 0;
@@ -700,7 +737,23 @@
 	/** Named spell blocks a subclass lets you choose between (Genie kind, Land terrain, Divine Soul affinity, ...). */
 	function getSpellOptionNames (ent) {
 		const blocks = ent?.additionalSpells || [];
-		return blocks.length > 1 && blocks.every(b => b?.name) ? blocks.map(b => b.name) : [];
+		return blocks.length > 1 ? blocks.map((b, i) => getSpellBlockName(b, i)) : [];
+	}
+
+	/**
+	 * A block's option name: its own name, or (unnamed alternatives, e.g. Path of the Giant's Druidcraft or
+	 * Thaumaturgy, Arcane Archer's Prestidigitation or Druidcraft) the spells it grants.
+	 */
+	function getSpellBlockName (blk, ix = 0) {
+		if (blk?.name) return blk.name;
+		const names = [];
+		const collect = (v) => {
+			if (typeof v === "string") names.push(titleCase(v.split("#")[0].split("|")[0]));
+			else if (Array.isArray(v)) v.forEach(collect);
+			else if (v && typeof v === "object" && !v.choose && !v.all) Object.values(v).forEach(collect);
+		};
+		for (const key of ["known", "innate", "prepared", "expanded"]) collect(blk?.[key]);
+		return names.length ? [...new Set(names)].join(" & ") : `Option ${ix + 1}`;
 	}
 
 	/** The additionalSpells block for the chosen option (or the only/first block). */
@@ -708,7 +761,8 @@
 		const blocks = ent?.additionalSpells || [];
 		if (!blocks.length) return null;
 		if (optionName) {
-			const found = blocks.find(b => String(b.name || "").toLowerCase() === String(optionName).toLowerCase());
+			const want = String(optionName).toLowerCase();
+			const found = blocks.find((b, i) => String(b.name || "").toLowerCase() === want || getSpellBlockName(b, i).toLowerCase() === want);
 			if (found) return found;
 		}
 		return getSpellOptionNames(ent).length && !optionName ? null : blocks[0];
@@ -876,6 +930,10 @@
 		getMulticlassProficiencies,
 		getFixedAdditionalSpells,
 		getSpellOptionNames,
+		getSpellBlockName,
+		getSubclassFeaturesThrough,
+		matchSubclass,
+		getFeatureNameTree,
 		getAdditionalSpellBlock,
 		getExpandedSpells,
 		getAbilityPriority,

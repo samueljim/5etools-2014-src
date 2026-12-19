@@ -78,6 +78,8 @@ export class CbData {
 			const parent = this.classes.find(c => c.name === sc.className);
 			if (!parent || (sc.classSource || "PHB") !== parent.source) return false;
 			if (!isOfficialSource(sc.source)) return false;
+			// 2024: skip older subclasses the data marks as replaced by a 2024 version (Bladesinging → Bladesinger)
+			if (this.ruleset === "one" && sc.reprintedAs?.length) return false;
 			const k = `${sc.className}|${sc.name}|${sc.source}`;
 			if (seenSc.has(k)) return false;
 			seenSc.add(k);
@@ -104,6 +106,39 @@ export class CbData {
 
 	getSubclassesFor (cls) {
 		return this.subclasses.filter(sc => sc.className === cls.name).sort((a, b) => SortUtil.ascSortLower(a.name, b.name));
+	}
+
+	/**
+	 * A species' versions (2024 Elf lineages, Tiefling legacies, Dragonborn ancestries, Goliath giant ancestries,
+	 * MPMM Aasimar/Kobold/Shifter options, Custom Lineage…) as full entities, each named "<Base>; <Version>".
+	 */
+	getRaceVersions (race) {
+		if (!race?._versions?.length) return [];
+		const cache = (this._raceVersionCache ||= new Map());
+		const k = uidOf(race);
+		if (!cache.has(k)) {
+			let vers = [];
+			try {
+				race.__prop ||= "race";
+				vers = DataUtil.generic.getVersions(race).filter(v => v && v.name);
+			} catch (e) {
+				console.warn("Couldn't expand species versions", race.name, e);
+			}
+			cache.set(k, vers);
+		}
+		return cache.get(k);
+	}
+
+	/** Species (or one of its versions) for a sheet's {name, source, version}. */
+	findRace ({name, source, version} = {}) {
+		if (!name) return null;
+		const lc = String(name).toLowerCase();
+		const base = this.races.find(r => r.name.toLowerCase() === lc && (!source || r.source.toLowerCase() === String(source).toLowerCase()))
+			|| this.races.find(r => r.name.toLowerCase() === lc)
+			|| null;
+		if (!base || !version) return base;
+		const v = String(version).toLowerCase();
+		return this.getRaceVersions(base).find(x => x.name.toLowerCase() === v) || base;
 	}
 
 	find (list, uid) {

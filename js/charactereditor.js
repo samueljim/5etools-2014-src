@@ -1546,10 +1546,13 @@ class CharacterEditorPage {
 		if (mode === "history") return await this._pRenderHistory(root, character, sheetUrl), true;
 		if (mode === "home" || (mode === "levelup" && !character.class?.length)) return this._renderEditorHome(root, character, sheetUrl), true;
 
+		// Building up to a starting level (new character): "Level 3 of 5"
+		const chainTo = mode === "levelup" ? Number(new URLSearchParams(window.location.search).get("to")) || null : null;
 		const app = new globalThis.CharacterLevelUpApp({
 			root,
 			character,
 			mode,
+			chainTo,
 			onSwitchMode: (m) => this._pOpenCharacterEditor(m),
 			onCancel: () => { if (this._confirmDiscard()) { this._isLeavingAfterSave = true; window.location.href = sheetUrl(); } },
 			onSave: (updated) => this._pSaveFromGuidedEditor(updated, mode, () => `characters.html${this.generateCharacterAnchor(updated.name, updated.source, updated.id)}`),
@@ -1576,6 +1579,13 @@ class CharacterEditorPage {
 		localStorage.setItem("editingCharacter", JSON.stringify(updated));
 		this._safeSetAceValue(JSON.stringify(updated, null, 2));
 		const lvl = (updated.class || []).reduce((s, c) => s + (c.level || 0), 0);
+		// Still building up to the chosen starting level: straight on to the next level-up
+		const chainTo = mode === "levelup" ? Number(new URLSearchParams(window.location.search).get("to")) || 0 : 0;
+		if (chainTo > lvl) {
+			JqueryUtil.doToast({type: "success", content: `${updated.name} is now level ${lvl} — on to level ${lvl + 1} of ${chainTo}.`});
+			setTimeout(() => { window.location.href = `charactereditor.html?edit=true&levelup=1&to=${chainTo}`; }, 500);
+			return {ok: true};
+		}
 		const msg = `${mode === "levelup" ? `${updated.name} is now level ${lvl}!` : "Changes saved."} Made a mistake? Undo it from History.`;
 		JqueryUtil.doToast({type: res.status === "saved" ? "success" : "warning", content: res.status === "saved" ? msg : res.message});
 		setTimeout(() => { window.location.href = sheetUrl(); }, 700);
@@ -1915,6 +1925,19 @@ class CharacterEditorPage {
 		grid.className = "cb__home-grid";
 		grid.append(
 			card("⬆", lvl >= 20 ? "Max level" : `Level up to ${lvl + 1}`, "Hit points, new features, choices and spells — step by step.", () => this._pOpenCharacterEditor("levelup"), lvl >= 20 || !character.class?.length),
+			(() => {
+				// Subclass: set it (if missed) or change it. 2014 levels vary by class; 2024 is always 3.
+				const isModern = globalThis.CharacterRuleset?.getForCharacter?.(character) === "one";
+				const subLvl = (c) => isModern ? 3 : (globalThis.CharacterBuilderSubclassOptions?.SUBCLASS_LEVELS?.[c.name] || 3);
+				const missing = (character.class || []).filter(c => !c.subclass?.name && (c.level || 0) >= subLvl(c));
+				const current = (character.class || []).filter(c => c.subclass?.name).map(c => c.subclass.shortName || c.subclass.name).join(", ");
+				const eligible = (character.class || []).some(c => (c.level || 0) >= subLvl(c));
+				const el = card("🌟", missing.length ? "Choose your subclass" : "Subclass", missing.length
+					? `⚠ ${missing.map(c => c.name).join(", ")} ${missing.length > 1 ? "haven't" : "hasn't"} chosen a subclass yet — choose it now.`
+					: eligible ? `Change your subclass${current ? ` (${current})` : ""} or its options; features and spells are swapped for you.` : "Your subclass comes when you level up.", () => this._pOpenCharacterEditor("subclass"), !eligible);
+				if (missing.length) el.classList.add("cb__home-card--attention");
+				return el;
+			})(),
 			card("🔮", "Spells", isCaster ? "Change your cantrips and known or prepared spells." : "This character doesn't cast spells.", () => this._pOpenCharacterEditor("spells"), !isCaster),
 			card("📝", "Edit sheet", "HP, AC, ability scores, skills, proficiencies, defenses, equipment, money, trackers and story.", () => this._pOpenCharacterEditor("details")),
 			card("\ud83d\udd58", "History & backups", "See earlier versions, undo changes, or download a backup.", () => this._pOpenCharacterEditor("history")),
@@ -1946,7 +1969,7 @@ class CharacterEditorPage {
 			ruleset: CharacterRuleset.getSiteRuleset(),
 			owner,
 			onCancel: () => { window.location.href = "characters.html"; },
-			onSave: async (character) => {
+			onSave: async (character, {startLevel = 1} = {}) => {
 				if (!UserAuthManager.isLoggedIn()) {
 					JqueryUtil.doToast({type: "danger", content: "Sign in to save your character. Your progress is kept as a draft."});
 					return {ok: false};
@@ -1955,6 +1978,12 @@ class CharacterEditorPage {
 				if (res.status === "saved" || res.status === "queued") {
 					JqueryUtil.doToast({type: res.status === "saved" ? "success" : "warning", content: res.status === "saved" ? `${character.name} created!` : res.message});
 					const anchor = this.generateCharacterAnchor(character.name, character.source, character.id);
+					// Starting above level 1: run the level-up steps for each further level
+					if (startLevel > 1) {
+						localStorage.setItem("editingCharacter", JSON.stringify(character));
+						setTimeout(() => { window.location.href = `charactereditor.html?edit=true&levelup=1&to=${startLevel}`; }, 600);
+						return {ok: true};
+					}
 					setTimeout(() => { window.location.href = `characters.html${anchor}`; }, 600);
 					return {ok: true};
 				}

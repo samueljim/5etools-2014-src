@@ -12,6 +12,7 @@ const R = () => globalThis.CbRules;
 
 const LU_STEPS = [
 	{id: "lu_class", label: "Class"},
+	{id: "lu_subclass", label: "Subclass"},
 	{id: "lu_hp", label: "Hit Points"},
 	{id: "lu_new", label: "What's New"},
 	{id: "lu_choices", label: "Choices"},
@@ -37,6 +38,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		this._character = MiscUtil.copyFast(opts.character);
 		this._mode = opts.mode || "levelup";
 		this._onSwitchMode = opts.onSwitchMode;
+		this._chainTo = opts.chainTo || null; // building a new character up to its starting level
 		this._state = this._getInitialState();
 		if (this._mode === "details") {
 			// Working copy of the whole sheet — every field on the Sheet tab edits this directly
@@ -48,12 +50,15 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 	get _title () {
 		if (this._mode === "spells") return `Spells — ${this._character.name}`;
 		if (this._mode === "details") return `Edit sheet — ${this._character.name}`;
+		if (this._mode === "subclass") return `Subclass — ${this._character.name}`;
+		if (this._chainTo) return `Building ${this._character.name}: level ${totalLevel(this._character) + 1} of ${this._chainTo}`;
 		return `Level up ${this._character.name}`;
 	}
 
 	get _finishLabel () {
 		if (this._mode === "spells") return "Save spells";
 		if (this._mode === "details") return "Save changes";
+		if (this._mode === "subclass") return "Save subclass";
 		return `Reach level ${totalLevel(this._character) + 1}`;
 	}
 
@@ -97,7 +102,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		const det = this._getExistingDetails?.() || {};
 		return {
 			v: 1,
-			step: this._mode === "spells" ? "ed_spells" : this._mode === "details" ? "ed_details" : "lu_class",
+			step: this._mode === "spells" ? "ed_spells" : this._mode === "details" ? "ed_details" : this._mode === "subclass" ? "ed_subclass" : "lu_class",
 			alignment: this._character?.alignment || null,
 			details: det,
 			name: this._character?.name,
@@ -204,11 +209,16 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			const entry = this._character.class[ix];
 			const cls = this._resolveClass(entry);
 			const existingSub = this._resolveSubclass(cls, entry.subclass);
-			const pickedSub = !existingSub && this._state.subclass ? (this._raw.subclass || []).find(sc => uidOf(sc) === this._state.subclass) : null;
+			// Set/change subclass (editor): same level; the picked subclass is applied from scratch, replacing the old one
+			if (this._mode === "subclass") {
+				const picked = this._state.subclass ? R().matchSubclass(this._raw.subclass, this._state.subclass, cls) : null;
+				return {cls, entryIx: ix, isNew: false, oldLevel: entry.level, newLevel: entry.level, subclass: picked, prevSubclass: existingSub, hadSubclass: false, isSubclassEdit: true};
+			}
+			const pickedSub = !existingSub && this._state.subclass ? R().matchSubclass(this._raw.subclass, this._state.subclass, cls) : null;
 			return {cls, entryIx: ix, isNew: false, oldLevel: entry.level, newLevel: entry.level + 1, subclass: existingSub || pickedSub, hadSubclass: !!existingSub};
 		}
 		const cls = this._data.find("classes", t.replace(/^new:/, ""));
-		const pickedSub = this._state.subclass ? (this._raw.subclass || []).find(sc => uidOf(sc) === this._state.subclass) : null;
+		const pickedSub = this._state.subclass ? R().matchSubclass(this._raw.subclass, this._state.subclass, cls) : null;
 		return {cls, entryIx: -1, isNew: true, oldLevel: 0, newLevel: 1, subclass: pickedSub, hadSubclass: false};
 	}
 
@@ -222,12 +232,23 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 
 	get _needsSubclass () {
 		const t = this.target;
-		return !!t?.cls && !t.hadSubclass && t.newLevel === R().getSubclassLevel(t.cls) && this._getSubclassOptions(t.cls).length > 0;
+		// ">=": a sheet that reached its subclass level without one (imported, hand-made) can still pick it
+		return !!t?.cls && !t.hadSubclass && t.newLevel >= R().getSubclassLevel(t.cls) && this._getSubclassOptions(t.cls).length > 0;
+	}
+
+	/** Class levels whose subclass features/choices this level-up adds: all of them up to now if the subclass is new. */
+	get _subclassLevelSpan () {
+		const t = this.target;
+		if (!t?.subclass) return [];
+		if (t.hadSubclass) return [t.newLevel];
+		const from = Math.min(R().getSubclassLevel(t.cls), t.newLevel);
+		return Array.from({length: t.newLevel - from + 1}, (_, i) => from + i);
 	}
 
 	_getSubclassOptions (cls) {
 		const seen = new Set();
-		return (this._raw.subclass || []).filter(sc => sc.className === cls.name && (sc.classSource || "PHB") === cls.source)
+		const isOfficial = (src) => typeof SourceUtil === "undefined" || (!SourceUtil.isNonstandardSource(src) && !SourceUtil.isPrereleaseSource?.(src));
+		return (this._raw.subclass || []).filter(sc => sc.className === cls.name && (sc.classSource || "PHB") === cls.source && isOfficial(sc.source) && !(this._isModern && sc.reprintedAs?.length))
 			.filter(sc => { const k = `${sc.name}|${sc.source}`; if (seen.has(k)) return false; seen.add(k); return true; })
 			.sort((a, b) => SortUtil.ascSortLower(a.name, b.name));
 	}
@@ -236,8 +257,8 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		const t = this.target;
 		if (!t?.cls) return {cls: [], sub: []};
 		return {
-			cls: R().getClassFeaturesAtLevel(t.cls, t.newLevel).filter(f => !f.gainSubclassFeature || !t.subclass),
-			sub: t.subclass ? R().getSubclassFeaturesAtLevel(t.subclass, t.newLevel) : [],
+			cls: t.isSubclassEdit ? [] : R().getClassFeaturesAtLevel(t.cls, t.newLevel).filter(f => !f.gainSubclassFeature || !t.subclass),
+			sub: this._subclassLevelSpan.flatMap(l => R().getSubclassFeaturesAtLevel(t.subclass, l)),
 		};
 	}
 
@@ -279,10 +300,14 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		const t = this.target;
 		if (!t?.cls) return [];
 		const out = [];
-		if (this._needsSubclass) out.push({id: "subclass", kind: "subclass", label: t.cls.subclassTitle || "Subclass", count: 1});
+		// (The subclass itself is picked on its own step; its grants for every level it covers are asked here)
+		const grantLevels = (src) => src === t.cls ? (t.isSubclassEdit ? [] : [t.newLevel]) : this._subclassLevelSpan;
 		for (const src of [t.cls, t.subclass].filter(Boolean)) {
-			R().getOptionalFeatureGrants(src, t.newLevel).forEach((g, i) => out.push({id: `optf:${src.name}:${i}`, kind: "optionalfeature", label: g.name, count: g.count, featureType: g.featureType}));
-			R().getFeatGrants(src, t.newLevel).forEach((g, i) => out.push({id: `featp:${src.name}:${i}`, kind: "feat", label: g.name, count: g.count, category: g.category}));
+			for (const lvl of grantLevels(src)) {
+				const sfx = lvl === t.newLevel ? "" : `@${lvl}`;
+				R().getOptionalFeatureGrants(src, lvl).forEach((g, i) => out.push({id: `optf:${src.name}:${i}${sfx}`, kind: "optionalfeature", label: g.name, count: g.count, featureType: g.featureType}));
+				R().getFeatGrants(src, lvl).forEach((g, i) => out.push({id: `featp:${src.name}:${i}${sfx}`, kind: "feat", label: g.name, count: g.count, category: g.category}));
+			}
 		}
 		const {cls, sub} = this._gainedFeatures();
 		[...cls, ...sub].forEach(f => {
@@ -339,14 +364,14 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 	/** 2014 known casters and 2024 "change on level" casters may replace one spell when they level up. */
 	get _canSwapSpell () {
 		const c = this.cls;
-		if (!c || this.target?.isNew) return false;
+		if (!c || this.target?.isNew || this._mode === "subclass") return false;
 		return (!!c.spellsKnownProgression || c.preparedSpellsChange === "level") && this._existingSpellRefs(sp => sp.level > 0).length > 0;
 	}
 
 	/** 2024: any caster may replace one cantrip when gaining a level. */
 	get _canSwapCantrip () {
 		const c = this.cls;
-		return !!c && !this.target?.isNew && this._isModern && !!c.cantripProgression && this._existingSpellRefs(sp => sp.level === 0).length > 0;
+		return !!c && !this.target?.isNew && this._mode !== "subclass" && this._isModern && !!c.cantripProgression && this._existingSpellRefs(sp => sp.level === 0).length > 0;
 	}
 
 	/** Existing spell refs on the sheet, filtered by spell level (from the levels key). */
@@ -359,7 +384,13 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 	}
 
 	_getExtraSpellGroups () {
-		return this._collectChooseSpellGroups(this._getChosenFeats().map(f => ({ent: f, label: f.name})), totalLevel(this._character) + 1);
+		const t = this.target;
+		const span = this._subclassLevelSpan;
+		return this._collectChooseSpellGroups([
+			...this._getChosenFeats().map(f => ({ent: f, label: f.name})),
+			// Subclass "choose a spell" grants (Lore's Magical Secrets, 2024 Savant spells, Land's cantrip...) at class level
+			...(t?.subclass && span.length ? [{ent: t.subclass, label: t.subclass.name, isSubclass: true, option: this._getSubclassOption(), level: t.newLevel, fromLevel: t.hadSubclass ? t.newLevel : 0}] : []),
+		], totalLevel(this._character) + 1);
 	}
 
 	_existingSpellUids () {
@@ -382,15 +413,26 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			return [...(hasCantrips ? [{id: "ed_cantrips", label: "Cantrips"}] : []), {id: "ed_spells", label: "Spells"}];
 		}
 		if (this._mode === "details") return [{id: "ed_details", label: "Sheet"}];
+		if (this._mode === "subclass") {
+			const groups = this.target?.subclass ? this._getExtraSpellGroups() : [];
+			return [
+				{id: "ed_subclass", label: "Subclass"},
+				...(this.target?.subclass && (this._getFeatureChoicesSafe().length || this._getBenefitGroups().length) ? [{id: "lu_choices", label: "Choices"}] : []),
+				...(groups.some(g => this._isCantripFilter(g.filter)) ? [{id: "lu_cantrips", label: "Cantrips"}] : []),
+				...(groups.some(g => !this._isCantripFilter(g.filter)) ? [{id: "lu_spells", label: "Spells"}] : []),
+				{id: "ed_subclass_review", label: "Review"},
+			];
+		}
 		return LU_STEPS.filter(s => {
-			if (s.id === "lu_choices") return !this.cls || this._hasAsi || this._getFeatureChoicesSafe().length > 0 || this._getBenefitGroups().length > 0 || this._needsSubclassOption;
+			if (s.id === "lu_subclass") return !!this.cls && (this._needsSubclass || this._needsSubclassOption);
+			if (s.id === "lu_choices") return !this.cls || this._hasAsi || this._getFeatureChoicesSafe().length > 0 || this._getBenefitGroups().length > 0;
 			if (s.id === "lu_cantrips") return !!this.cls && this._hasCantripChoices;
 			if (s.id === "lu_spells") return !this.cls || this._hasLeveledChoices;
 			return true;
 		});
 	}
 
-	_stepLabel (s) { return s.label; }
+	_stepLabel (s) { return s.id === "lu_subclass" && this.cls?.subclassTitle ? this.cls.subclassTitle : s.label; }
 
 	_validate (stepId) {
 		const st = this._state;
@@ -404,6 +446,10 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				}
 				return null;
 			}
+			case "lu_subclass":
+				if (this._needsSubclass && !st.subclass) return `Choose your ${t.cls.subclassTitle || "subclass"}`;
+				if (this._needsSubclassOption) return `Choose your ${this._getSubclassOptionLabel(t.subclass || this._getSpellCtx()?.subclass)}`;
+				return null;
 			case "lu_hp": return st.hpMethod === "roll" && st.hpRoll == null ? "Roll your hit die" : null;
 			case "lu_new": return null;
 			case "lu_choices": {
@@ -420,7 +466,6 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 					}
 				}
 				for (const ch of this._getFeatureChoicesSafe()) {
-					if (ch.kind === "subclass" && !st.subclass) return `Choose your ${ch.label}`;
 					if (ch.kind === "optionalfeature" && (st.optFeaturePicks[ch.id] || []).length < ch.count) return `${ch.label}: choose ${ch.count}`;
 					if (ch.kind === "feat" && (st.featPicks[ch.id] || []).length < ch.count) return `${ch.label}: choose ${ch.count}`;
 					if (ch.kind === "featureOption" && (st.featureOptionPicks[ch.id] || []).length < ch.count) return `${ch.label}: choose ${ch.count}`;
@@ -428,7 +473,6 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 					if (ch.kind === "expertise" && st.expertise.length < ch.count) return `Expertise: choose ${ch.count}`;
 					if (ch.kind === "mcskills" && st.mcSkillPicks.length < ch.count) return `Choose ${ch.count} skill`;
 				}
-				if (this._needsSubclassOption) return "Choose your subclass option";
 				return this._validateFeatBenefits();
 			}
 			case "lu_cantrips": {
@@ -452,6 +496,14 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				if (st.swapOut && !(sp.swapIn || []).length) return "Choose the spell that replaces the one you're swapping out";
 				return null;
 			}
+			case "ed_subclass":
+				if (!t?.cls) return "Choose which class";
+				if (!st.subclass) return `Choose your ${t.cls.subclassTitle || "subclass"}`;
+				if (t.subclass && R().getSpellOptionNames(t.subclass).length && !this._getSubclassOption()) return `Choose your ${this._getSubclassOptionLabel(t.subclass)}`;
+				return null;
+			case "ed_subclass_review":
+				for (const s of this._steps()) if (s.id !== "ed_subclass_review" && this._validate(s.id)) return `${s.label}: ${this._validate(s.id)}`;
+				return null;
 			case "ed_cantrips":
 			case "ed_spells":
 			case "ed_details":
@@ -598,6 +650,265 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		});
 	}
 
+	/* -------------------------------------------- step: subclass */
+
+	_renderStep_lu_subclass (main) {
+		const st = this._state;
+		const t = this.target;
+		const title = t.cls.subclassTitle || "subclass";
+		if (this._needsSubclass) {
+			const subLvl = R().getSubclassLevel(t.cls);
+			main.appendChild(h("p", {class: "cb__lead"}, t.newLevel === subLvl
+				? `At level ${subLvl}, ${t.cls.name}s choose their ${title.toLowerCase()}. Click a card to read everything it gives you.`
+				: `${t.cls.name}s choose their ${title.toLowerCase()} at level ${subLvl} — this character hasn't yet, so choose it now. You'll get its features for levels ${subLvl}–${t.newLevel}.`));
+			this._renderPicker(main, {
+				items: this._getSubclassOptions(t.cls),
+				scopeKey: "subclass",
+				memoKey: "lu_subclass:pick",
+				selected: st.subclass ? [st.subclass] : [],
+				searchPlaceholder: `Search ${title.toLowerCase()}s…`,
+				card: (sc) => ({subtitle: this._getSubclassCardSubtitle(sc, subLvl)}),
+				detail: (sc) => this._renderSubclassDetail(sc),
+				onChange: ([uid]) => this._set({subclass: uid, subSubclass: null, optFeaturePicks: {}, featPicks: {}, featureOptionPicks: {}, featGrantPicks: {}, expertise: [], spellPicks: {cantrips: [], spells: [], spellbook: []}, _spellsInit: false}),
+			});
+		} else {
+			main.appendChild(h("p", {class: "cb__lead"}, `Your ${title.toLowerCase()} needs one more choice.`));
+		}
+		const sub = t.subclass;
+		if (sub) this._renderSubclassOptionPicker(main, sub);
+	}
+
+	/* -------------------------------------------- set / change subclass (editor) */
+
+	/** Class entries old enough to have a subclass (or to be given one). */
+	_getSubclassEditEntries () {
+		return (this._character.class || []).map((e, ix) => ({e, ix, cls: this._resolveClass(e)}))
+			.filter(({e, cls}) => cls && e.level >= R().getSubclassLevel(cls) && this._getSubclassOptions(cls).length);
+	}
+
+	_renderStep_ed_subclass (main) {
+		const st = this._state;
+		const entries = this._getSubclassEditEntries();
+		if (!entries.length) {
+			const first = (this._character.class || [])[0];
+			const cls = first && this._resolveClass(first);
+			main.appendChild(h("p", {class: "cb__lead"}, cls ? `${cls.name}s choose their ${(cls.subclassTitle || "subclass").toLowerCase()} at level ${R().getSubclassLevel(cls)} — level up to get it.` : "This character has no class yet."));
+			return;
+		}
+		if (entries.length > 1) {
+			main.appendChild(h("div", {class: "cb__field-label"}, "Which class?"));
+			main.appendChild(h("div", {class: "cb__segmented cb__segmented--sm"}, entries.map(({e, ix}) => h("button", {
+				class: `cb__seg ${st.target === `existing:${ix}` ? "cb__seg--active" : ""}`,
+				type: "button",
+				onClick: () => { if (st.target !== `existing:${ix}`) this._set({target: `existing:${ix}`, ...this._getTargetResetPatch()}); },
+			}, `${e.name} ${e.level}${e.subclass?.name ? ` (${e.subclass.shortName || e.subclass.name})` : ""}`))));
+		} else if (!st.target) {
+			st.target = `existing:${entries[0].ix}`;
+		}
+		const t = this.target;
+		if (!t?.cls) return;
+		const entry = this._character.class[t.entryIx];
+		const title = t.cls.subclassTitle || "subclass";
+		main.appendChild(h("p", {class: "cb__lead"}, t.prevSubclass
+			? `Currently: ${t.prevSubclass.name}${entry.subclass?.subSubclass ? ` (${entry.subclass.subSubclass})` : ""}. Choosing a ${title.toLowerCase()} here replaces it: its features, spells and resources are swapped for the new one's (levels ${R().getSubclassLevel(t.cls)}–${entry.level}).`
+			: `This ${t.cls.name} hasn't chosen a ${title.toLowerCase()} yet. Choose one to add its features for levels ${R().getSubclassLevel(t.cls)}–${entry.level}.`));
+		this._renderPicker(main, {
+			items: this._getSubclassOptions(t.cls),
+			scopeKey: "subclass",
+			memoKey: "ed_subclass:pick",
+			selected: st.subclass ? [st.subclass] : [],
+			searchPlaceholder: `Search ${title.toLowerCase()}s…`,
+			card: (sc) => ({subtitle: this._getSubclassCardSubtitle(sc, R().getSubclassLevel(t.cls)), tags: [t.prevSubclass && uidOf(sc) === uidOf(t.prevSubclass) ? "Current" : null]}),
+			detail: (sc) => this._renderSubclassDetail(sc),
+			onChange: ([uid]) => this._set({subclass: uid, subSubclass: null, optFeaturePicks: {}, featPicks: {}, featureOptionPicks: {}, featGrantPicks: {}, expertise: [], spellPicks: {cantrips: [], spells: [], spellbook: []}}),
+		});
+		if (t.subclass) this._renderSubclassOptionPicker(main, t.subclass);
+	}
+
+	/** What changing the subclass does to the sheet (shown on Review, applied on save). */
+	_getSubclassEditDiff () {
+		const t = this.target;
+		const entry = this._character.class[t.entryIx];
+		const lvl = entry.level;
+		const old = t.prevSubclass;
+		const oldOpt = old ? (entry.subclass?.subSubclass || this._inferSubclassOption() || null) : null;
+		const sub = t.subclass;
+		const opt = this._getSubclassOption();
+		const levels = Array.from({length: lvl}, (_, i) => i + 1);
+		const nm = (r) => String(r).split("|")[0].split("#")[0].toLowerCase();
+		const oldFeatures = old ? R().getSubclassFeaturesThrough(old, 1, lvl) : [];
+		const newFeatures = this._gainedFeatures().sub;
+		const newSpells = sub ? [...new Set(levels.flatMap(l => R().getFixedAdditionalSpells(sub, l, opt)))] : [];
+		const newNames = new Set(newSpells.map(nm));
+		const oldSpells = old ? [...new Set(levels.flatMap(l => R().getFixedAdditionalSpells(old, l, oldOpt)))] : [];
+		// Spells picked from the old subclass's expanded list (e.g. a Genie's extra spells) aren't allowed any more
+		const newExpanded = new Set(sub ? R().getExpandedSpells(sub, {classLevel: lvl, optionName: opt}).map(nm) : []);
+		const have = new Set(this._existingSpellRefs(() => true).map(nm));
+		const oldExpanded = old ? R().getExpandedSpells(old, {classLevel: lvl, optionName: oldOpt}).map(nm).filter(n => have.has(n) && !newExpanded.has(n) && !newNames.has(n)) : [];
+		const G = globalThis.CharacterBuilderFeatureGrants;
+		const scan = (fs) => {
+			const out = {armor: [], weapons: [], skills: [], tools: [], languages: []};
+			for (const f of fs) {
+				const g = G?.scanFeatureGrants?.(f);
+				if (!g) continue;
+				out.armor.push(...g.armor); out.weapons.push(...g.weapons); out.skills.push(...g.skills.map(x => x.replace(/_/g, " "))); out.tools.push(...g.tools.map(R().titleCase)); out.languages.push(...g.languages.map(R().titleCase));
+			}
+			return out;
+		};
+		const oldGrants = scan(oldFeatures);
+		const newGrants = scan(newFeatures);
+		const isDr = (f) => /^draconic resilience$/i.test(f?.name || "");
+		// Old feature names (incl. sub-features stored separately), except ones the class or new subclass also has
+		const keepNames = new Set([...R().getFeatureNameTree(R().getClassFeaturesThroughLevel?.(t.cls, lvl) || Array.from({length: lvl}, (_, i) => R().getClassFeaturesAtLevel(t.cls, i + 1)).flat()), ...R().getFeatureNameTree(newFeatures)]);
+		const removeFeatures = [...R().getFeatureNameTree(oldFeatures)].filter(n => !keepNames.has(n));
+		return {
+			lvl,
+			old,
+			oldOpt,
+			sub,
+			opt,
+			removeFeatures,
+			addFeatures: newFeatures,
+			addFeatureNames: [...R().getFeatureNameTree(newFeatures)],
+			removeSpells: [...oldSpells.filter(r => !newNames.has(nm(r))), ...oldExpanded],
+			lostChosenSpells: oldExpanded,
+			addSpells: newSpells,
+			removeProfs: [...oldGrants.armor, ...oldGrants.weapons].filter(x => ![...newGrants.armor, ...newGrants.weapons].includes(x)),
+			keptProfs: [...oldGrants.skills, ...oldGrants.tools, ...oldGrants.languages].filter(x => ![...newGrants.skills, ...newGrants.tools, ...newGrants.languages].includes(x)),
+			hpDelta: ((newFeatures.some(isDr) ? 1 : 0) - (oldFeatures.some(isDr) ? 1 : 0)) * lvl,
+			isCasterChange: !!R().getCasterInfo(null, sub) !== !!R().getCasterInfo(null, old),
+		};
+	}
+
+	_isFeatureOnSheet (name) {
+		const sec = (this._character.entries || []).find(e => e?.type === "section" && /features/i.test(e.name || ""));
+		return (sec?.entries || []).some(e => e?.name === name);
+	}
+
+	_renderStep_ed_subclass_review (main) {
+		const t = this.target;
+		if (!t?.subclass) { main.appendChild(h("p", {}, "Choose a subclass first.")); return; }
+		const d = this._getSubclassEditDiff();
+		const list = (title, items, cls = "") => items.length ? h("div", {class: `cb__review-block ${cls}`}, h("div", {class: "cb__field-label"}, title), h("ul", {}, items.map(x => h("li", {html: x})))) : null;
+		main.appendChild(h("p", {class: "cb__lead"}, `${t.cls.name} ${d.lvl}: ${d.old ? `${d.old.name}${d.oldOpt ? ` (${d.oldOpt})` : ""} → ` : ""}${d.sub.name}${d.opt ? ` (${d.opt})` : ""}`));
+		const spell = (r) => renderTags(`{@spell ${String(r).split("#")[0]}}`);
+		[
+			list("Features removed", d.removeFeatures.filter(n => this._isFeatureOnSheet(n))),
+			list("Features added", d.addFeatureNames),
+			list("Spells removed", d.removeSpells.map(spell)),
+			list("Spells added (always prepared/known)", d.addSpells.map(spell)),
+			list("Chosen subclass features", [...this._getChosenOptionalFeatures(), ...this._getChosenFeatureOptionEnts(), ...this._getChosenFeats()].map(f => f.name)),
+			list("Proficiencies removed", d.removeProfs),
+			d.hpDelta ? list("Hit points", [`${d.hpDelta > 0 ? "+" : "−"}${Math.abs(d.hpDelta)} max HP (Draconic Resilience)`]) : null,
+		].filter(Boolean).forEach(el => main.appendChild(el));
+		const notes = [
+			d.lostChosenSpells.length ? `You had chosen ${d.lostChosenSpells.length} spell(s) from the old subclass's list; they're removed — pick replacements in Spells afterwards.` : null,
+			d.keptProfs.length ? `Kept (in case they came from elsewhere): ${d.keptProfs.join(", ")} — remove them on Edit sheet if they were only from the old subclass.` : null,
+			d.isCasterChange ? "This changes whether the class casts spells — check your spells and slots in Spells afterwards." : null,
+		].filter(Boolean);
+		if (notes.length) main.appendChild(h("div", {class: "cb__notice"}, h("ul", {}, notes.map(n => h("li", {}, n)))));
+	}
+
+	async _pBuildSubclassEdit () {
+		const t = this.target;
+		const d = this._getSubclassEditDiff();
+		const ch = MiscUtil.copyFast(this._character);
+		const entry = ch.class[t.entryIx];
+		const nm = (r) => String(r).split("|")[0].split("#")[0].toLowerCase();
+		entry.subclass = {name: d.sub.name, shortName: d.sub.shortName || d.sub.name, source: d.sub.source, ...(d.opt ? {subSubclass: d.opt} : {})};
+
+		// Features: old subclass out, new subclass (and the choices it needed) in
+		let section = (ch.entries || []).find(e => e?.type === "section" && /features/i.test(e.name || ""));
+		if (!section) {
+			section = {type: "section", name: "Features & Traits", entries: []};
+			ch.entries = [section, ...(ch.entries || [])];
+		}
+		const removeNames = new Set(d.removeFeatures);
+		section.entries = (section.entries || []).filter(e => !removeNames.has(e?.name));
+		const addFeature = (f, suffix = "") => {
+			const name = `${f.name}${suffix}`;
+			if (!section.entries.some(e => e?.name === name)) section.entries.push({type: "entries", name, entries: MiscUtil.copyFast(f.entries || [])});
+		};
+		d.addFeatures.forEach(f => addFeature(f));
+		this._getChosenOptionalFeatures().forEach(of => addFeature(of));
+		this._getChosenFeatureOptionEnts().forEach(f => addFeature(f));
+		const feats = this._getChosenFeats();
+		feats.forEach(f => addFeature(f, " (Feat)"));
+		if (feats.length) ch.feats = [...(ch.feats || []), ...feats.map(f => ({name: f.name, source: f.source}))];
+
+		// Proficiencies
+		const grants = this._getResolvedGrants();
+		if (d.removeProfs.length) ch.bonusProficiencies = (ch.bonusProficiencies || []).filter(x => !d.removeProfs.includes(x));
+		ch.skillProficiencies = [...new Set([...(ch.skillProficiencies || []), ...grants.skills])];
+		ch.expertise = [...new Set([...(ch.expertise || []), ...this._state.expertise, ...grants.expertise])];
+		if (grants.languages.length) ch.languages = [...new Set([...(ch.languages || []), ...grants.languages])];
+		if (grants.tools.length) ch.toolProficiencies = [...new Set([...(ch.toolProficiencies || []), ...grants.tools])];
+		if (grants.armor.length || grants.weapons.length) ch.bonusProficiencies = [...new Set([...(ch.bonusProficiencies || []), ...grants.armor, ...grants.weapons])];
+		if (grants.resist.length) ch.resist = [...new Set([...(ch.resist || []), ...grants.resist])];
+		if (grants.senses.length) ch.senses = [...new Set([...(ch.senses || []), ...grants.senses])];
+
+		// HP (Draconic Resilience: +1 per Sorcerer level)
+		if (d.hpDelta && ch.hp) {
+			ch.hp.max = Math.max(1, (Number(ch.hp.max) || 0) + d.hpDelta);
+			ch.hp.current = Math.min(ch.hp.max, Math.max(0, (Number(ch.hp.current ?? ch.hp.max) || 0) + d.hpDelta));
+		}
+
+		// Spells: old subclass spells out, new ones (and chosen subclass spells) in; slots for the new caster setup
+		const spellsAll = await this._data.pGetSpells();
+		const byUid = (uids) => (uids || []).map(u => spellsAll.find(sp => uidOf(sp) === u)).filter(Boolean);
+		const addSpells = [...await this._pResolveSpellRefs(d.addSpells), ...this._getExtraSpellGroups().flatMap(g => byUid(this._state.spellPicks[g.id]))];
+		const entries = (ch.class || []).map(c => { const cEnt = this._resolveClass(c); return {cls: cEnt, subclass: this._resolveSubclass(cEnt, c.subclass), level: c.level}; });
+		const isCaster = entries.some(e => R().getCasterInfo(e.cls, e.subclass));
+		if (ch.spells || addSpells.length || isCaster) {
+			ch.spells ||= {levels: {}};
+			ch.spells.levels ||= {};
+			const removeSpells = new Set(d.removeSpells.map(nm));
+			for (const lv of Object.values(ch.spells.levels)) lv.spells = (lv.spells || []).filter(r => !removeSpells.has(nm(r)));
+			if (Array.isArray(ch.spells.prepared)) ch.spells.prepared = ch.spells.prepared.filter(r => !removeSpells.has(nm(r)));
+			for (const sp of addSpells) {
+				const lv = (ch.spells.levels[String(sp.level)] ||= {spells: []});
+				lv.spells ||= [];
+				const ref = `${sp.name}|${sp.source}`;
+				if (!lv.spells.some(r => nm(r) === sp.name.toLowerCase())) lv.spells.push(ref);
+			}
+			const caster = entries.map(e => R().getCasterInfo(e.cls, e.subclass)).find(Boolean);
+			if (caster) {
+				ch.spells.spellcastingAbility ||= caster.ability;
+				ch.spells.casterProgression = caster.progression;
+				const prof = R().profBonus(totalLevel(ch));
+				const ab = ch.spells.spellcastingAbility;
+				ch.spells.dc = 8 + prof + R().mod(Number(ch[ab]) || 10);
+				ch.spells.attackBonus = prof + R().mod(Number(ch[ab]) || 10);
+			}
+			const {slots, pact} = R().getCharacterSpellSlots(entries, this._ruleset);
+			for (let i = 1; i <= 9; i++) {
+				const k = String(i);
+				const n = slots[i - 1] || 0;
+				if (n || ch.spells.levels[k]) {
+					const lv = (ch.spells.levels[k] ||= {spells: []});
+					const prevMax = Number(lv.maxSlots) || 0;
+					lv.maxSlots = n;
+					lv.slotsRemaining = Math.max(0, Math.min(n, Number(lv.slotsRemaining ?? prevMax) + (n - prevMax)));
+				}
+			}
+			if (pact) {
+				const lv = (ch.spells.levels[String(pact.level)] ||= {spells: []});
+				lv.maxSlots = (slots[pact.level - 1] || 0) + pact.count;
+				lv.slotsRemaining = Math.min(lv.slotsRemaining ?? lv.maxSlots, lv.maxSlots);
+			}
+		}
+
+		// Class resources: drop the old subclass's (Superiority Dice, …), add/refresh the new one's
+		const scores = Object.fromEntries(R().ABILITIES.map(ab => [ab, Number(ch[ab]) || 10]));
+		const oldClassArr = MiscUtil.copyFast(this._character.class || []);
+		const newRes = R().getClassResources(ch.class, {scores, isModern: this._isModern});
+		const newKeys = new Set(newRes.map(r => r.key));
+		const oldOnly = new Set(R().getClassResources(oldClassArr, {scores, isModern: this._isModern}).map(r => r.key).filter(k => !newKeys.has(k)));
+		ch.customTrackers = R().mergeClassResources((ch.customTrackers || []).filter(tr => !oldOnly.has(tr.auto)), newRes, ch.dismissedTrackers);
+		if (!ch.customTrackers.length) delete ch.customTrackers;
+		return ch;
+	}
+
 	/* -------------------------------------------- step: hit points */
 
 	_renderStep_lu_hp (main) {
@@ -708,16 +1019,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			const sec = h("section", {class: "cb__feature-choice"});
 			main.appendChild(sec);
 			sec.appendChild(h("h3", {class: "cb__subhead"}, ch.label));
-			if (ch.kind === "subclass") {
-				this._renderPicker(sec, {
-					items: this._getSubclassOptions(t.cls),
-					scopeKey: "subclass",
-					selected: st.subclass ? [st.subclass] : [],
-					card: (sc) => ({subtitle: R().getSubclassFeaturesAtLevel(sc, t.newLevel).map(f => f.name).filter(n => n !== sc.name).slice(0, 3).join(", ")}),
-					detail: (sc) => this._renderSubclassDetailAt(sc, t.newLevel),
-					onChange: ([uid]) => this._set({subclass: uid}),
-				});
-			} else if (ch.kind === "optionalfeature") {
+			if (ch.kind === "optionalfeature") {
 				const owned = new Set((this._character.entries?.[0]?.entries || []).map(e => e?.name));
 				this._renderPicker(sec, {
 					items: this._data.getOptionalFeaturesByType(ch.featureType),
@@ -769,13 +1071,6 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				})));
 			}
 		}
-		const ctxSub = this._getSpellCtx()?.subclass;
-		if (ctxSub && R().getSpellOptionNames(ctxSub).length && (!this._getSpellEntry()?.subclass?.subSubclass)) {
-			const sec = h("section", {class: "cb__feature-choice"});
-			main.appendChild(sec);
-			sec.appendChild(h("h3", {class: "cb__subhead"}, `${ctxSub.shortName || ctxSub.name} option`));
-			this._renderSubclassOptionPicker(sec, ctxSub);
-		}
 		this._renderFeatBenefits(main);
 	}
 
@@ -792,11 +1087,12 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 
 	/** The class entry the spell tools act on (target class on level-up, first caster class otherwise). */
 	_getSpellEntry () {
-		if (this._mode === "levelup") return this.target?.isNew ? null : this._character.class?.[this.target?.entryIx];
+		if (this._mode === "levelup" || this._mode === "subclass") return this.target?.isNew ? null : this._character.class?.[this.target?.entryIx];
 		return (this._character.class || []).find(e => { const c = this._resolveClass(e); return c && R().getCasterInfo(c, this._resolveSubclass(c, e.subclass)); }) || null;
 	}
 
 	_getSubclassOption () {
+		if (this._mode === "subclass") return this._state.subSubclass || null; // a fresh pick: no old option carries over
 		return this._state.subSubclass || this._getSpellEntry()?.subclass?.subSubclass || this._inferSubclassOption() || null;
 	}
 
@@ -845,9 +1141,9 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 
 	/** The caster class the spell tools work on: the levelled class, or the character's first caster class. */
 	_getSpellCtx () {
-		if (this._mode === "levelup") {
+		if (this._mode === "levelup" || this._mode === "subclass") {
 			const t = this.target;
-			return t?.cls ? {cls: t.cls, subclass: t.subclass, level: t.newLevel, scores: this.scores} : null;
+			return t?.cls ? {cls: t.cls, subclass: t.subclass, level: t.newLevel, scores: this._mode === "subclass" ? this._baseScores : this.scores} : null;
 		}
 		// Spells/Sheet modes: every caster class together (multiclass spells are one mixed list)
 		const all = [];
@@ -969,7 +1265,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 	get _useFullPreparedList () {
 		const t = this.target;
 		const ctx = this._getSpellCtx();
-		if (!ctx || t?.isNew) return false;
+		if (!ctx || t?.isNew || this._mode === "subclass") return false;
 		const n = this._getCtxSpellCounts(ctx);
 		const casterClasses = (this._character.class || []).filter(e => { const c = this._resolveClass(e); return c && R().getCasterInfo(c, this._resolveSubclass(c, e.subclass)); });
 		return n.mode === "prepared" && ctx.cls.preparedSpellsChange !== "level" && casterClasses.length <= 1;
@@ -1320,25 +1616,23 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 							" / ",
 							h("input", {class: "form-control cb__sheet-qty", type: "number", min: 1, value: t.max ?? 1, "aria-label": "Maximum uses", onInput: (e) => { t.max = Math.max(1, Number(e.target.value) || 1); }})),
 					h("input", {class: "form-control cb__sheet-item-note", "data-tag-ac": "true", value: t.description || "", placeholder: "Notes \u2014 type @ to link", onInput: (e) => { t.description = e.target.value; }}),
-					h("button", {class: "ve-btn ve-btn-default ve-btn-xs", type: "button", title: "Remove tracker", "aria-label": `Remove ${t.name || "tracker"}`, onClick: () => { S.customTrackers.splice(ix, 1); paint(); }}, "×"),
+					h("button", {class: "ve-btn ve-btn-default ve-btn-xs",
+						type: "button",
+						title: "Remove tracker",
+						"aria-label": `Remove ${t.name || "tracker"}`,
+						onClick: () => {
+						// An automatic class resource the player removes stays removed (not re-added on level-up)
+							if (t.auto) S.dismissedTrackers = [...new Set([...(S.dismissedTrackers || []), t.auto])];
+							S.customTrackers.splice(ix, 1);
+							paint();
+						}}, "×"),
 				)) : [h("div", {class: "cb__muted"}, "No trackers yet.")]));
 				attachTagAutocompleteAll(list);
 			};
 			paint();
 			el.appendChild(list);
-			// The same "Add a tracker" dialog as the character sheet; plus "update class resources" for older sheets
-			const scoresNow = () => Object.fromEntries(R().ABILITIES.map(ab => [ab, Number(S[ab]) || 10]));
+			// The same "Add a tracker" dialog as the character sheet (class resources are added automatically)
 			el.appendChild(h("div", {class: "cb__sheet-add"},
-				h("button", {class: "ve-btn ve-btn-default ve-btn-sm",
-					type: "button",
-					title: "Add or update Rage, Ki/Focus, Channel Divinity… for your current levels (keeps uses already spent)",
-					onClick: () => {
-						const before = JSON.stringify(S.customTrackers);
-						S.customTrackers = R().mergeClassResources(S.customTrackers, R().getClassResources(S.class, {scores: scoresNow(), isModern: this._isModern}));
-						paint();
-						touch();
-						JqueryUtil.doToast(before === JSON.stringify(S.customTrackers) ? "Class resources are already up to date." : "Class resources updated.");
-					}}, "\u21bb Update class resources"),
 				h("button", {class: "ve-btn ve-btn-primary ve-btn-sm",
 					type: "button",
 					onClick: () => Renderer.character._pOpenAddTrackerModal(S, null, {
@@ -1581,6 +1875,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 	async _pBuildCharacter () {
 		if (this._mode === "spells") return this._pBuildSpellsEdit();
 		if (this._mode === "details") return this._pBuildDetailsEdit();
+		if (this._mode === "subclass") return this._pBuildSubclassEdit();
 		const t = this.target;
 		const ch = MiscUtil.copyFast(this._character);
 		const sc = this.scores;
@@ -1590,7 +1885,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		// Class entry
 		if (t.isNew) {
 			const entry = {name: t.cls.name, source: t.cls.source, level: 1, hitDie: `d${R().getHitDieFaces(t.cls)}`, currentHitDice: 1};
-			if (t.subclass) entry.subclass = {name: t.subclass.name, shortName: t.subclass.shortName || t.subclass.name, source: t.subclass.source};
+			if (t.subclass) entry.subclass = {name: t.subclass.name, shortName: t.subclass.shortName || t.subclass.name, source: t.subclass.source, ...(this._state.subSubclass ? {subSubclass: this._state.subSubclass} : {})};
 			ch.class.push(entry);
 			const mc = R().getMulticlassProficiencies(t.cls);
 			ch.bonusProficiencies = [...new Set([...(ch.bonusProficiencies || []), ...mc.armor.map(a => a === "shield" ? "shields" : `${a} armor`), ...mc.weapons.map(w => /weapon/.test(w) ? w : `${w} weapons`)])];
@@ -1637,7 +1932,6 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		const {cls, sub} = this._gainedFeatures();
 		cls.filter(f => !R().isAsiFeature(f)).forEach(f => addFeature(f));
 		sub.forEach(f => addFeature(f));
-		if (t.subclass && !t.hadSubclass && t.newLevel > 1) R().getSubclassFeaturesAtLevel(t.subclass, t.newLevel).forEach(f => addFeature(f));
 		this._getChosenOptionalFeatures().forEach(of => addFeature(of));
 		this._getChosenFeatureOptionEnts().forEach(f => addFeature(f));
 		const feats = this._getChosenFeats();
@@ -1726,7 +2020,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			ch.ac = [{ac: recalced.ac, from: recalced.from}];
 		}
 		// Class resources (Rage, Ki/Focus, Channel Divinity…): new maximums for this level, new ones added
-		ch.customTrackers = R().mergeClassResources(ch.customTrackers, R().getClassResources(ch.class, {scores: sc, isModern: this._isModern}));
+		ch.customTrackers = R().mergeClassResources(ch.customTrackers, R().getClassResources(ch.class, {scores: sc, isModern: this._isModern}), ch.dismissedTrackers);
 		if (!ch.customTrackers.length) delete ch.customTrackers;
 		return ch;
 	}
@@ -1753,6 +2047,11 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 	_pBuildDetailsEdit () {
 		const ch = MiscUtil.copyFast(this._sheet || this._character);
 		this._cleanSheet(ch);
+		// Class resources follow the sheet automatically (e.g. Bardic Inspiration uses after a Charisma change);
+		// ones the player removed stay removed
+		const scores = Object.fromEntries(R().ABILITIES.map(ab => [ab, Number(ch[ab]) || 10]));
+		ch.customTrackers = R().mergeClassResources(ch.customTrackers, R().getClassResources(ch.class || [], {scores, isModern: this._isModern}), ch.dismissedTrackers);
+		if (!ch.customTrackers.length) delete ch.customTrackers;
 		const d = this._state.details || {};
 		if (this._state.alignment) ch.alignment = this._state.alignment;
 		const personality = [];
