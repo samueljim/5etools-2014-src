@@ -1010,14 +1010,11 @@ export class CharacterBuilderApp {
 		for (const g of grants) {
 			const sec = h("section", {class: "cb__feature-choice"});
 			main.appendChild(sec);
-			const pick = st.companionPicks?.[g.slot] || null;
 			sec.appendChild(h("h3", {class: "cb__subhead"}, g.label, h("span", {class: "cb__muted"}, ` — from ${g.from}`)));
 			if (!this._isCompanionRequired(g)) sec.appendChild(h("p", {class: "cb__muted"}, "Optional — you can also choose it later, when you cast the spell."));
 			const pool = this._getCompanionPool(g);
 			if (!pool) { sec.appendChild(h("div", {class: "cb__loading cb__loading--inline"}, h("div", {class: "cb__spinner"}), "Loading creatures…")); continue; }
-			// A single allowed creature (Steel Defender, Drake Companion…) is simply yours
-			if (pool.length === 1 && !pick) { st.companionPicks = {...(st.companionPicks || {}), [g.slot]: {uid: uidOf(pool[0]), name: ""}}; }
-			const cur = st.companionPicks?.[g.slot] || null;
+			const cur = this._getCompanionPick(g, pool);
 			const crTxt = (m) => m.cr != null ? `CR ${typeof m.cr === "object" ? m.cr.cr : m.cr}` : null;
 			this._renderPicker(sec, {
 				items: pool,
@@ -1034,17 +1031,24 @@ export class CharacterBuilderApp {
 			});
 			if (cur) {
 				sec.appendChild(h("label", {class: "cb__field"}, h("span", {class: "cb__field-label"}, "Name (optional)"),
-					h("input", {class: "form-control", value: cur.name || "", placeholder: "e.g. Hoot", onInput: (e) => { st.companionPicks[g.slot] = {...st.companionPicks[g.slot], name: e.target.value}; this._saveDraft?.(); }})));
+					h("input", {class: "form-control", value: cur.name || "", placeholder: "e.g. Hoot", onInput: (e) => { st.companionPicks = {...(st.companionPicks || {}), [g.slot]: {...cur, name: e.target.value}}; this._saveDraft?.(); }})));
 			}
 		}
+	}
+
+	/** The chosen creature for a grant; a single allowed creature (Steel Defender, Drake Companion…) is simply yours. */
+	_getCompanionPick (g, pool = this._getCompanionPool(g)) {
+		const pick = this._state.companionPicks?.[g.slot];
+		if (pick) return pick;
+		return pool?.length === 1 ? {uid: uidOf(pool[0]), name: ""} : null;
 	}
 
 	/** Chosen companions as sheet entries. */
 	_getCompanionPayloads (ctx) {
 		const out = [];
 		for (const g of this._getCompanionGrants()) {
-			const pick = this._state.companionPicks?.[g.slot];
 			const pool = this._getCompanionPool(g) || [];
+			const pick = this._getCompanionPick(g, pool);
 			const mon = pick && pool.find(m => uidOf(m) === pick.uid);
 			if (!mon) continue;
 			const {hp, ac} = this._getCompanionStats(mon, g, ctx);
@@ -1056,7 +1060,9 @@ export class CharacterBuilderApp {
 	_validateCompanions () {
 		for (const g of this._getCompanionGrants()) {
 			if (!this._isCompanionRequired(g)) continue;
-			if (!this._state.companionPicks?.[g.slot]) return `Choose your ${g.label.toLowerCase()}`;
+			const pool = this._getCompanionPool(g);
+			if (!pool) return "Loading creatures…";
+			if (pool.length && !this._getCompanionPick(g, pool)) return `Choose your ${g.label.toLowerCase()}`;
 		}
 		return null;
 	}
