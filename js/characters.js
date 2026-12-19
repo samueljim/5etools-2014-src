@@ -535,6 +535,7 @@ class CharactersPage extends ListPageMultiSource {
 		if (this._renderedCharacterId && this._renderedCharacterId === curId(ent)) Renderer.character.replaceContentPreservingScroll(this._pgContent, render);
 		else render();
 		this._renderedCharacterId = curId(ent);
+		CharactersPage._setCharacterInUrl(curId(ent));
 
 		// Show Edit button and store current character
 		this._currentCharacter = ent;
@@ -626,6 +627,31 @@ class CharactersPage extends ListPageMultiSource {
 		return entity._fSearch;
 	}
 }
+
+/** `characters.html?character=<id>` — shareable link to a character; also what a reload opens. */
+CharactersPage._URL_PARAM = "character";
+
+CharactersPage._setCharacterInUrl = function (id) {
+	if (!id) return;
+	try {
+		const url = new URL(window.location.href);
+		if (url.searchParams.get(CharactersPage._URL_PARAM) === id) return;
+		url.searchParams.set(CharactersPage._URL_PARAM, id);
+		window.history.replaceState(window.history.state, "", url);
+	} catch (e) { /* URL APIs unavailable: the hash still works */ }
+};
+
+// A shared/reloaded link with ?character=<id> (and no hash) opens that character
+(() => {
+	try {
+		const url = new URL(window.location.href);
+		const id = url.searchParams.get(CharactersPage._URL_PARAM);
+		if (id && !url.hash) {
+			url.hash = id;
+			window.history.replaceState(window.history.state, "", url);
+		}
+	} catch (e) { /* ignore */ }
+})();
 
 const charactersPage = new CharactersPage();
 
