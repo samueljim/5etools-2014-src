@@ -449,6 +449,54 @@
 		} catch (e) { return null; }
 	}
 
+	/* ------------------------------------------------------------------ wild shape */
+
+	function crToNumber (cr) {
+		const v = typeof cr === "object" ? cr?.cr : cr;
+		if (v == null) return null;
+		const s = String(v);
+		if (s.includes("/")) { const [a, b] = s.split("/").map(Number); return a / b; }
+		return Number(s);
+	}
+
+	/**
+	 * Wild Shape limits for a Druid level. 2014: CR 1/4 (no fly/swim) at 2, 1/2 (no fly) at 4, 1 at 8; Circle of the
+	 * Moon CR 1 at 2, druid level ÷ 3 from 6. 2024: the same CR steps with no fly speed before 8, plus a number of
+	 * Known Forms (4 / 6 / 8); Moon druids' max CR is druid level ÷ 3 (min 1).
+	 * @returns {null | {maxCr, isFlyOk, isSwimOk, known: number|null}}
+	 */
+	function getWildShapeRules (druidLevel, {isModern = false, isMoon = false} = {}) {
+		if (!druidLevel || druidLevel < 2) return null;
+		let maxCr = druidLevel >= 8 ? 1 : druidLevel >= 4 ? 0.5 : 0.25;
+		if (isMoon) maxCr = Math.max(maxCr, druidLevel >= 6 ? Math.floor(druidLevel / 3) : 1);
+		return {
+			maxCr,
+			isFlyOk: druidLevel >= 8,
+			isSwimOk: isModern || druidLevel >= 4,
+			known: isModern ? (druidLevel >= 8 ? 8 : druidLevel >= 4 ? 6 : 4) : null,
+		};
+	}
+
+	/** Does a creature fit the Wild Shape limits? (Beasts only.) */
+	function isWildShapeForm (mon, rules) {
+		if (!mon || !rules) return false;
+		const type = typeof mon.type === "string" ? mon.type : mon.type?.type;
+		if (String(type).toLowerCase() !== "beast") return false;
+		const cr = crToNumber(mon.cr);
+		if (cr == null || cr > rules.maxCr) return false;
+		const sp = mon.speed || {};
+		if (!rules.isFlyOk && sp.fly) return false;
+		if (!rules.isSwimOk && sp.swim) return false;
+		return true;
+	}
+
+	function describeWildShapeRules (rules) {
+		if (!rules) return "";
+		const cr = rules.maxCr === 0.25 ? "1/4" : rules.maxCr === 0.5 ? "1/2" : String(rules.maxCr);
+		const limits = [!rules.isFlyOk ? "flying" : null, !rules.isSwimOk ? "swimming" : null].filter(Boolean);
+		return `Beasts up to CR ${cr}${limits.length ? `, no ${limits.join(" or ")} speed` : ""}${rules.known ? ` • ${rules.known} known forms` : ""}`;
+	}
+
 	/* ------------------------------------------------------------------ class resources (auto trackers) */
 
 	const SHORT = "short or long rest";
@@ -985,6 +1033,10 @@
 		getCreatureTags,
 		getCompanionGrants,
 		resolveCompanionStat,
+		crToNumber,
+		getWildShapeRules,
+		isWildShapeForm,
+		describeWildShapeRules,
 		isExpertiseFeature,
 		meetsMulticlassRequirements,
 		checkFeatPrerequisites,

@@ -89,6 +89,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			expertise: [],
 			masteries: [],
 			mcSkillPicks: [],
+			wildShapePicks: [],
 			spellPicks: {cantrips: [], spells: [], spellbook: []},
 			preparedAll: [],
 			_spellsInit: false,
@@ -311,6 +312,14 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				.filter(blk => !blk.options.every(o => o.optionalfeature || (this._data.optionalFeatures || []).some(of => of.name === o.name)))
 				.forEach((blk, i) => out.push({id: `fopt:${f.name}:${i}`, kind: "featureOption", label: blk.label || f.name, count: blk.count, options: blk.options}));
 		});
+		// 2024 Wild Shape: Known Forms grow at Druid 2 / 4 / 8
+		if (t.cls.name === "Druid") {
+			const isMoon = /moon/i.test(t.subclass?.shortName || t.subclass?.name || "");
+			const now = R().getWildShapeRules(t.newLevel, {isModern: this._isModern, isMoon});
+			const before = R().getWildShapeRules(t.oldLevel, {isModern: this._isModern, isMoon});
+			const n = (now?.known || 0) - (before?.known || 0);
+			if (n > 0) out.push({id: "wildshape", kind: "wildshape", label: "Wild Shape: known forms", count: n, rules: now});
+		}
 		const mastery = R().getWeaponMasteryCount(t.cls, t.newLevel) - R().getWeaponMasteryCount(t.cls, t.oldLevel);
 		if (mastery > 0) out.push({id: "mastery", kind: "mastery", label: "Weapon Mastery", count: mastery});
 		if ([...cls, ...sub].some(R().isExpertiseFeature)) out.push({id: "expertise", kind: "expertise", label: "Expertise", count: 2});
@@ -460,6 +469,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 					if (ch.kind === "feat" && (st.featPicks[ch.id] || []).length < ch.count) return `${ch.label}: choose ${ch.count}`;
 					if (ch.kind === "featureOption" && (st.featureOptionPicks[ch.id] || []).length < ch.count) return `${ch.label}: choose ${ch.count}`;
 					if (ch.kind === "mastery" && st.masteries.length < ch.count) return `Weapon Mastery: choose ${ch.count}`;
+					if (ch.kind === "wildshape" && (st.wildShapePicks || []).length < ch.count) return `Wild Shape: choose ${ch.count} form${ch.count === 1 ? "" : "s"}`;
 					if (ch.kind === "expertise" && st.expertise.length < ch.count) return `Expertise: choose ${ch.count}`;
 					if (ch.kind === "mcskills" && st.mcSkillPicks.length < ch.count) return `Choose ${ch.count} skill`;
 				}
@@ -661,6 +671,18 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		if (sub) this._renderSubclassOptionPicker(main, sub);
 	}
 
+	/* -------------------------------------------- wild shape */
+
+	/** Beasts that fit the Wild Shape limits, minus forms already known (null while loading). */
+	_getWildShapePool (rules = this._getFeatureChoicesSafe().find(c => c.kind === "wildshape")?.rules) {
+		if (!this._wildShapeBeasts) {
+			if (!this._pWildShapeBeasts) this._pWildShapeBeasts = Renderer.character._pGetBeastPool(this._isModern).then(list => { this._wildShapeBeasts = list; this._render(); });
+			return null;
+		}
+		const have = new Set((this._character.wildShapeForms || []).map(x => String(x).toLowerCase()));
+		return this._wildShapeBeasts.filter(m => (!rules || R().isWildShapeForm(m, rules)) && !have.has(`${m.name}|${m.source}`.toLowerCase()));
+	}
+
 	/* -------------------------------------------- step: companion */
 
 	_renderStep_lu_companion (main) { this._renderCompanionChoices(main); }
@@ -824,6 +846,22 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 					detail: (f) => renderEntriesBlock(f.name, f.entries),
 					onChange: (uids) => this._set({featureOptionPicks: {...st.featureOptionPicks, [ch.id]: uids}}),
 				});
+			} else if (ch.kind === "wildshape") {
+				const pool = this._getWildShapePool(ch.rules);
+				sec.appendChild(h("p", {class: "cb__muted"}, `${R().describeWildShapeRules(ch.rules)}. Choose ${ch.count} beast${ch.count === 1 ? "" : "s"} you can turn into.`));
+				if (!pool) sec.appendChild(h("div", {class: "cb__loading cb__loading--inline"}, h("div", {class: "cb__spinner"}), "Loading beasts…"));
+				else {
+					this._renderPicker(sec, {
+						items: pool,
+						max: ch.count,
+						memoKey: "wildshape",
+						selected: st.wildShapePicks || [],
+						searchPlaceholder: "Search beasts…",
+						card: (m) => ({subtitle: [`CR ${typeof m.cr === "object" ? m.cr.cr : m.cr}`, ...["swim", "fly", "climb"].filter(k => m.speed?.[k]).map(k => `${k} speed`)].join(" • ")}),
+						detail: (m) => { try { return renderStatsBlock(Renderer.monster.getCompactRenderedString(m)); } catch (e) { return h("div", {}, m.name); } },
+						onChange: (uids) => this._set({wildShapePicks: uids}),
+					});
+				}
 			} else if (ch.kind === "mastery") {
 				this._renderMasteryPicker(sec, ch.count);
 			} else if (ch.kind === "expertise") {
@@ -1695,6 +1733,12 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		const feats = this._getChosenFeats();
 		feats.forEach(f => addFeature(f, " (Feat)"));
 		if (feats.length) ch.feats = [...(ch.feats || []), ...feats.map(f => ({name: f.name, source: f.source}))];
+		// Wild Shape known forms (2024)
+		if ((this._state.wildShapePicks || []).length) {
+			const pool = this._getWildShapePool() || [];
+			const refs = this._state.wildShapePicks.map(u => pool.find(m => uidOf(m) === u)).filter(Boolean).map(m => `${m.name}|${m.source}`);
+			ch.wildShapeForms = [...new Set([...(ch.wildShapeForms || []), ...refs])];
+		}
 		if (this._state.masteries.length) ch.weaponMasteries = [...new Set([...(ch.weaponMasteries || []), ...this._state.masteries])];
 
 		// Spells

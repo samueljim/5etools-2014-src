@@ -11595,6 +11595,30 @@ Renderer.character = class {
 			}, renderStack, {depth: 1});
 		}
 
+		// Wild Shape (Druid 2+): the limits for your level, and the forms you know (2024) or keep handy (2014)
+		{
+			const druid = (character.class || []).find(c => /^druid$/i.test(c.name || ""));
+			const CbR = globalThis.CbRules;
+			if (druid && druid.level >= 2 && CbR?.getWildShapeRules) {
+				Renderer.character._initCompanionStatBlockLoader();
+				const isModern = Renderer.character._isModernCharacter(character);
+				const isMoon = /moon/i.test(druid.subclass?.shortName || druid.subclass?.name || "");
+				const rules = CbR.getWildShapeRules(druid.level, {isModern, isMoon});
+				const forms = Array.isArray(character.wildShapeForms) ? character.wildShapeForms : [];
+				const intro = `${CbR.describeWildShapeRules(rules)}.${isModern ? ` You know ${forms.length} of ${rules.known}; you can swap one after a long rest.` : " You can become any beast you've seen that fits — keep your favourites here."}`;
+				const list = forms.map(ref => {
+					const [n, src] = String(ref).split("|");
+					return `<details class="character-companions__stats character-wildshape__form" data-creature="${String(ref).qq()}"><summary>${Renderer.get().render(`{@creature ${n}|${src || "MM"}}`)}</summary><div class="character-companions__statblock ve-muted">Loading…</div></details>`;
+				}).join("");
+				const editBtn = canEdit && characterId ? `<button type="button" class="ve-btn ve-btn-default ve-btn-xs character-sheet-btn-add" data-action="edit-wildshape" data-character-id="${characterId}">${forms.length ? "Change forms" : "+ Choose forms"}</button>` : "";
+				renderer.recursiveRender({
+					type: "entries",
+					name: "Wild Shape",
+					entries: [`<div class="character-wildshape"><p class="ve-muted ve-small character-wildshape__rules">${intro.qq()}</p>${list || `<p class="ve-muted">No forms chosen yet.</p>`}${editBtn}</div>`],
+				}, renderStack, {depth: 1});
+			}
+		}
+
 		// Traits/Features section intentionally suppressed — feature entries are
 		// preserved in `character.entries` and rendered via the main features
 		// pipeline elsewhere. Do not render `character.trait` to avoid confusion.
@@ -12532,6 +12556,71 @@ Renderer.character = class {
 		footer.append(E("div", {class: "sheet-dlg__footer"}, E("button", {class: "ve-btn ve-btn-default", type: "button", onClick: () => doClose(false)}, "Cancel"), btn));
 	}
 
+	/* -------------------------------------------- wild shape */
+
+	/** Beasts from the edition's core bestiary (Monster Manual / 2025 Monster Manual), loaded once. */
+	static async _pGetBeastPool (isModern) {
+		const k = isModern ? "xmm" : "mm";
+		const cache = (Renderer.character._beastPools ||= {});
+		cache[k] ||= DataUtil.loadJSON(`${Renderer.get().baseUrl || ""}data/bestiary/bestiary-${k}.json`)
+			.then(d => (d.monster || []).filter(m => String(typeof m.type === "string" ? m.type : m.type?.type).toLowerCase() === "beast").sort((a, b) => SortUtil.ascSortLower(a.name, b.name)))
+			.catch(() => []);
+		return cache[k];
+	}
+
+	static async _pOpenWildShapeModal (character, managerId) {
+		const E = Renderer.character._el;
+		const RC = Renderer.character;
+		const CbR = globalThis.CbRules;
+		const druid = (character.class || []).find(c => /^druid$/i.test(c.name || ""));
+		if (!druid || !CbR) return;
+		const isModern = RC._isModernCharacter(character);
+		const rules = CbR.getWildShapeRules(druid.level, {isModern, isMoon: /moon/i.test(druid.subclass?.shortName || druid.subclass?.name || "")});
+		const {inner: root, footer, doClose} = RC._getModalParts({title: "Wild Shape forms", hasFooter: true});
+		root.classList.add("sheet-dlg", "rest-dlg");
+		const picked = new Set((character.wildShapeForms || []).map(x => String(x).toLowerCase()));
+		const refOf = (m) => `${m.name}|${m.source}`;
+		const counter = E("div", {class: "rest-dlg__formula"});
+		const search = E("input", {class: "form-control", type: "search", placeholder: "Search beasts…"});
+		const list = E("div", {class: "sheet-dlg__results character-wildshape__picker"});
+		root.append(
+			E("p", {class: "sheet-dlg__help"}, `${CbR.describeWildShapeRules(rules)}. ${isModern ? "Choose the forms you know." : "Pick the beasts you like to turn into (you can use any that fit)."}`),
+			E("div", {class: "sheet-dlg__row sheet-dlg__row--center"}, E("div", {class: "sheet-dlg__grow"}, search), counter),
+			list,
+		);
+		list.append(E("div", {class: "ve-muted"}, "Loading beasts…"));
+		const pool = (await RC._pGetBeastPool(isModern)).filter(m => CbR.isWildShapeForm(m, rules));
+		const cr = (m) => typeof m.cr === "object" ? m.cr.cr : m.cr;
+		const draw = () => {
+			const q = search.value.trim().toLowerCase();
+			const max = rules.known || Infinity;
+			counter.textContent = rules.known ? `${picked.size} / ${rules.known} known` : `${picked.size} chosen`;
+			list.replaceChildren(...pool.filter(m => !q || m.name.toLowerCase().includes(q)).map(m => {
+				const on = picked.has(refOf(m).toLowerCase());
+				const sp = m.speed || {};
+				const extra = ["swim", "fly", "climb", "burrow"].filter(k => sp[k]).map(k => `${k} ${typeof sp[k] === "object" ? sp[k].number : sp[k]}`);
+				return E("button", {
+					class: `sheet-dlg__result ${on ? "sheet-dlg__result--on" : ""}`,
+					type: "button",
+					"aria-pressed": String(on),
+					disabled: !on && picked.size >= max,
+					onClick: () => { const k = refOf(m).toLowerCase(); if (on) picked.delete(k); else picked.add(k); draw(); },
+				}, E("span", {class: "sheet-dlg__result-name"}, `${on ? "✓ " : ""}${m.name}`), E("span", {class: "sheet-dlg__result-meta"}, [`CR ${cr(m)}`, ...extra].join(" • ")));
+			}));
+		};
+		search.addEventListener("input", draw);
+		draw();
+		const btn = E("button", {class: "ve-btn ve-btn-primary", type: "button"}, "Save forms");
+		btn.addEventListener("click", async () => {
+			const refs = pool.filter(m => picked.has(refOf(m).toLowerCase())).map(refOf);
+			// Keep forms from other books that were already on the sheet
+			const others = (character.wildShapeForms || []).filter(r => !pool.some(m => refOf(m).toLowerCase() === String(r).toLowerCase()) && picked.has(String(r).toLowerCase()));
+			doClose(true);
+			await CharacterManager.updateCharacter(managerId, (ch) => { ch.wildShapeForms = [...refs, ...others]; });
+		});
+		footer.append(E("div", {class: "sheet-dlg__footer"}, E("button", {class: "ve-btn ve-btn-default", type: "button", onClick: () => doClose(false)}, "Cancel"), btn));
+	}
+
 	/* -------------------------------------------- companion stat blocks */
 
 	/**
@@ -12577,9 +12666,16 @@ Renderer.character = class {
 			det.dataset.loaded = "1";
 			const body = det.querySelector(".character-companions__statblock");
 			try {
-				const character = CharacterManager.resolveCharacter?.(det.dataset.characterId) || Renderer.character._lastRenderedCharacter;
-				const companion = character?.companions?.[Number(det.dataset.index)];
-				const html = await Renderer.character._pGetCompanionStatBlockHtml(character, companion);
+				let html;
+				if (det.dataset.creature) {
+					const [n, src] = det.dataset.creature.split("|");
+					const mon = await Renderer.character._pGetCreature(n, src || "MM");
+					html = mon ? `<table class="ve-w-100 stats stats--book character-companions__stats-table"><tbody>${Renderer.monster.getCompactRenderedString(mon, {isEmbeddedEntity: true})}</tbody></table>` : null;
+				} else {
+					const character = CharacterManager.resolveCharacter?.(det.dataset.characterId) || Renderer.character._lastRenderedCharacter;
+					const companion = character?.companions?.[Number(det.dataset.index)];
+					html = await Renderer.character._pGetCompanionStatBlockHtml(character, companion);
+				}
 				body.innerHTML = html || `<span class="ve-muted">No stat block for this companion.</span>`;
 			} catch (e) {
 				body.innerHTML = `<span class="ve-muted">Couldn't load the stat block.</span>`;
@@ -13053,6 +13149,8 @@ Renderer.character = class {
 						// Automatic class resources the player removes aren't re-added on level-up
 						if (removed?.auto && !(character.dismissedTrackers || []).includes(removed.auto)) await CharacterManager.updateCharacterArray(managerId, "dismissedTrackers", "push", removed.auto);
 						await CharacterManager.updateCharacterArray(managerId, "customTrackers", "splice", {index, deleteCount: 1});
+					} else if (action === "edit-wildshape") {
+						await Renderer.character._pOpenWildShapeModal(character, managerId);
 					} else if (action === "short-rest") {
 						await Renderer.character._pOpenShortRestModal(character, managerId);
 					} else if (action === "long-rest") {

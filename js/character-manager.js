@@ -4330,6 +4330,7 @@ class CharacterManager {
 	 *  - customTrackers[]: {type: "counter"|"condition", name, current, max, recharge: ""|"short"|"long"|"dawn", auto?: class-resource key, description}
 	 *  - dismissedTrackers[]: class-resource keys the player removed (never re-added automatically)
 	 *  - companions[]: {name, creature: "Name|SRC", type, hp: {current, max}, ac, active, notes, grant?: role (e.g. "beast")}
+	 *  - wildShapeForms[]: ["Wolf|XMM", …] — Druid Wild Shape known forms (2024) or favourites (2014)
 	 */
 	static normalizeCharacter (ch) {
 		if (!ch || typeof ch !== "object") return ch;
@@ -4375,6 +4376,7 @@ class CharacterManager {
 			}
 		}
 		if (Array.isArray(ch.dismissedTrackers)) ch.dismissedTrackers = [...new Set(ch.dismissedTrackers.filter(Boolean))];
+		if (Array.isArray(ch.wildShapeForms)) ch.wildShapeForms = [...new Set(ch.wildShapeForms.filter(x => typeof x === "string" && x.includes("|")))];
 		if (Array.isArray(ch.companions)) {
 			for (const c of ch.companions) {
 				if (!c || typeof c !== "object") continue;

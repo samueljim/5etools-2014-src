@@ -1515,3 +1515,27 @@
 	margin: 0;
 	padding-left: 1.2rem;
 }
+
+// Wild Shape
+.character-wildshape {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+
+	> .ve-btn { align-self: flex-start; margin-top: 0.35rem; }
+}
+
+.character-wildshape__rules { margin: 0 0 0.25rem; }
+
+.character-wildshape__picker {
+	max-height: 50vh;
+	overflow-y: auto;
+	margin-top: 0;
+
+	.sheet-dlg__result--on {
+		background: var(--rgb-bg--alt);
+		box-shadow: inset 3px 0 0 var(--rgb-name);
+	}
+
+	.sheet-dlg__result:disabled { opacity: 0.45; cursor: not-allowed; }
+}
