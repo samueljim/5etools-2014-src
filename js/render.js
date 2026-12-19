@@ -12413,7 +12413,7 @@ Renderer.character = class {
 			elRolls.replaceChildren(...rolls.map(r => E("span", {class: "rest-dlg__die", title: `d${r.faces}`}, `${r.roll}`)), ...(n && rolls.length < n && !isManual ? [E("span", {class: "ve-muted"}, rolls.length ? `${n - rolls.length} more to roll` : "Roll, or type what you rolled at the table")] : []));
 			const heal = Math.max(0, Number(healedIpt.value) || 0);
 			const after = Math.min(hpMax, hpNow + heal);
-			elAfter.replaceChildren(E("span", {}, "HP "), E("strong", {}, `${hpNow}`), " → ", E("strong", {}, `${after}`), E("span", {class: "ve-muted"}, ` / ${hpMax}`), after === hpMax && heal > hpMax - hpNow ? E("span", {class: "ve-muted"}, " (max)") : null);
+			elAfter.replaceChildren(...[E("span", {}, "HP "), E("strong", {}, `${hpNow}`), " → ", E("strong", {}, `${after}`), E("span", {class: "ve-muted"}, ` / ${hpMax}`), after === hpMax && heal > hpMax - hpNow ? E("span", {class: "ve-muted"}, " (max)") : null].filter(Boolean));
 			btnTake.textContent = n ? `Rest & spend ${n} Hit ${n === 1 ? "Die" : "Dice"}` : "Take short rest";
 		};
 		btnRoll.addEventListener("click", () => {
