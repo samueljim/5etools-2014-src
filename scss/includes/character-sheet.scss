@@ -1366,3 +1366,152 @@
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
+
+// Short / long rest dialogs
+.rest-dlg {
+	max-width: 620px;
+}
+
+.rest-dlg__section {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 0.75rem;
+	border: 1px solid var(--rgb-border-grey, rgba(127, 127, 127, 0.35));
+	border-radius: 8px;
+}
+
+.rest-dlg__hp {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+}
+
+.rest-dlg__hp-label {
+	display: flex;
+	justify-content: space-between;
+	font-size: 0.9rem;
+}
+
+.rest-dlg__hp-bar {
+	height: 8px;
+	border-radius: 999px;
+	background: rgba(127, 127, 127, 0.25);
+	overflow: hidden;
+}
+
+.rest-dlg__hp-fill {
+	height: 100%;
+	background: #3c9a5f;
+}
+
+.rest-dlg__hd {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.5rem 0.6rem;
+	border-radius: 6px;
+	background: rgba(127, 127, 127, 0.08);
+
+	&--empty { opacity: 0.6; }
+}
+
+.rest-dlg__hd-die {
+	flex: 0 0 auto;
+	min-width: 2.8rem;
+	padding: 0.35rem 0.4rem;
+	border: 2px solid var(--rgb-name);
+	border-radius: 6px;
+	text-align: center;
+	font-weight: 700;
+	color: var(--rgb-name);
+}
+
+.rest-dlg__hd-info {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.rest-dlg__hd-title { font-weight: 600; }
+
+.rest-dlg__hd-sub {
+	font-size: 0.8rem;
+	opacity: 0.75;
+}
+
+.rest-dlg__result {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding-top: 0.5rem;
+	border-top: 1px dashed rgba(127, 127, 127, 0.35);
+}
+
+.rest-dlg__result-top,
+.rest-dlg__result-bottom {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+}
+
+.rest-dlg__formula {
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+
+.rest-dlg__over { color: #c0392b; }
+
+.rest-dlg__rolls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+	align-items: center;
+	min-height: 1.6rem;
+	font-size: 0.85rem;
+}
+
+.rest-dlg__die {
+	min-width: 1.8rem;
+	padding: 0.15rem 0.4rem;
+	border-radius: 4px;
+	background: var(--rgb-name);
+	color: #fff;
+	text-align: center;
+	font-weight: 700;
+}
+
+.rest-dlg__heal {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0;
+	font-weight: normal;
+}
+
+.rest-dlg__heal-input {
+	width: 5.5rem;
+	text-align: center;
+	font-weight: 700;
+}
+
+.rest-dlg__after { font-size: 0.95rem; }
+
+.rest-dlg__slots {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+	gap: 0.4rem 1rem;
+}
+
+.rest-dlg__slot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.rest-dlg__list {
+	margin: 0;
+	padding-left: 1.2rem;
+}

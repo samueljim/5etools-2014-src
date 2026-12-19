@@ -479,6 +479,8 @@
 					break;
 				case "druid":
 					add("wild-shape", "Wild Shape", (isModern ? byLevel([[2, 2], [6, 3], [17, 4]]) : byLevel([[2, 2]]))(lvl), SHORT);
+					// Circle of the Land: recover spell slots on a short rest (2014 from level 2, 2024 from level 6)
+					if (/^land$|circle of the land/.test(sub) && lvl >= (isModern ? 6 : 2)) add("natural-recovery", "Natural Recovery", 1, LONG);
 					break;
 				case "fighter":
 					add("second-wind", "Second Wind", (isModern ? byLevel([[1, 2], [4, 3], [10, 4]]) : byLevel([[1, 1]]))(lvl), SHORT);

@@ -12236,8 +12236,24 @@ Renderer.character = class {
 	 * @param healed HP regained from those dice (already rolled)
 	 * @returns {string[]} what changed
 	 */
-	static _applyShortRest (character, {spent = [], healed = 0} = {}) {
+	static _applyShortRest (character, {spent = [], healed = 0, recovery = null} = {}) {
 		const out = [];
+		// Arcane Recovery / Natural Recovery: {key, name, slots: {"1": n, …}}
+		if (recovery && Object.values(recovery.slots || {}).some(n => n > 0)) {
+			const got = [];
+			for (const [lvl, n] of Object.entries(recovery.slots)) {
+				const lv = character.spells?.levels?.[lvl];
+				if (!lv?.maxSlots || !n) continue;
+				const before = Number(lv.slotsRemaining ?? lv.maxSlots) || 0;
+				lv.slotsRemaining = Math.min(lv.maxSlots, before + n);
+				if (lv.slotsRemaining > before) got.push(`${lv.slotsRemaining - before} × level ${lvl}`);
+			}
+			const trackers = character.customTrackers ||= [];
+			const t = trackers.find(x => x.auto === recovery.key) || trackers.find(x => String(x.name || "").toLowerCase() === recovery.name.toLowerCase());
+			if (t) t.current = Math.max(0, (Number(t.current) || 0) - 1);
+			else trackers.push({type: "counter", name: recovery.name, current: 0, max: 1, recharge: "long", auto: recovery.key, description: "Recharges: long rest"});
+			if (got.length) out.push(`${recovery.name}: recovered ${got.join(", ")} spell slot${got.length === 1 && got[0].startsWith("1 ") ? "" : "s"}`);
+		}
 		const nDice = spent.reduce((a, s) => a + (s.count || 0), 0);
 		if (nDice) {
 			for (const {classIndex, count} of spent) {
@@ -12333,69 +12349,178 @@ Renderer.character = class {
 		return out;
 	}
 
+	/** Arcane Recovery (Wizard) / Natural Recovery (Circle of the Land): recover slot levels up to half the class level (round up), none 6th+. */
+	static _getSlotRecovery (character) {
+		const isModern = Renderer.character._isModernCharacter(character);
+		const opts = [];
+		for (const c of character.class || []) {
+			const nm = String(c.name || "").toLowerCase();
+			const sub = String(c.subclass?.shortName || c.subclass?.name || "").toLowerCase();
+			if (nm === "wizard") opts.push({key: "arcane-recovery", name: "Arcane Recovery", budget: Math.ceil(c.level / 2), cls: "Wizard"});
+			if (nm === "druid" && /land/.test(sub) && c.level >= (isModern ? 6 : 2)) opts.push({key: "natural-recovery", name: "Natural Recovery", budget: Math.ceil(c.level / 2), cls: "Druid"});
+		}
+		return opts.map(o => {
+			const t = (character.customTrackers || []).find(x => x.auto === o.key) || (character.customTrackers || []).find(x => String(x.name || "").toLowerCase() === o.name.toLowerCase());
+			return {...o, isUsed: !!t && (Number(t.current) || 0) <= 0};
+		});
+	}
+
 	static async _pOpenShortRestModal (character, managerId) {
 		const E = Renderer.character._el;
 		const RC = Renderer.character;
 		const {inner: root, footer, doClose} = RC._getModalParts({title: "Short rest", hasFooter: true});
-		root.classList.add("sheet-dlg");
+		root.classList.add("sheet-dlg", "rest-dlg");
 		const conMod = Parser.getAbilityModNumber(Number(character.con) || 10);
-		const rows = (character.class || []).map((c, classIndex) => ({c, classIndex, faces: RC._getClassHitDieFaces(c), avail: c.currentHitDice ?? c.level ?? 0, step: null}));
-		const healed = E("input", {class: "form-control sheet-dlg__num", type: "number", min: 0, value: 0, "aria-label": "HP regained"});
-		const rollsTxt = E("div", {class: "ve-muted ve-small"});
+		const fmtMod = (n) => `${n >= 0 ? "+" : "−"}${Math.abs(n)}`;
 		const hp = character.hp || {};
-		const doRoll = () => {
-			const parts = [];
-			let total = 0;
-			for (const r of rows) {
-				for (let i = 0; i < r.step.get(); i++) {
-					const roll = 1 + Math.floor(Math.random() * r.faces);
-					const v = Math.max(0, roll + conMod);
-					parts.push(`d${r.faces}: ${roll}${conMod ? ` ${conMod >= 0 ? "+" : "−"} ${Math.abs(conMod)}` : ""}`);
-					total += v;
-				}
-			}
-			healed.value = total;
-			rollsTxt.textContent = parts.length ? parts.join(" • ") : "Choose how many Hit Dice to spend.";
-		};
-		const diceRows = rows.map(r => {
-			r.step = RC._stepper({value: 0, min: 0, max: r.avail, label: `${r.c.name} hit dice`});
-			return E("div", {class: "sheet-dlg__row"},
-				E("span", {class: "sheet-dlg__label sheet-dlg__grow"}, `${r.c.name}: d${r.faces} (${r.avail} of ${r.c.level} left)`),
-				r.step.wrap);
+		const hpMax = Number(hp.max) || 0;
+		const hpNow = Number(hp.current ?? hpMax) || 0;
+
+		// One card per die size (a Druid/Barbarian has d8s and a d12)
+		const byFaces = new Map();
+		(character.class || []).forEach((c, classIndex) => {
+			const faces = RC._getClassHitDieFaces(c);
+			if (!byFaces.has(faces)) byFaces.set(faces, {faces, classes: [], avail: 0, total: 0});
+			const g = byFaces.get(faces);
+			g.classes.push({classIndex, name: c.name, avail: c.currentHitDice ?? c.level ?? 0});
+			g.avail += c.currentHitDice ?? c.level ?? 0;
+			g.total += Number(c.level) || 0;
 		});
+		const groups = [...byFaces.values()].sort((a, b) => b.faces - a.faces);
+
+		let rolls = []; // [{faces, roll}]
+		let isManual = false;
+		const healedIpt = E("input", {class: "form-control rest-dlg__heal-input", type: "number", min: 0, value: 0, "aria-label": "HP regained"});
+		const elRolls = E("div", {class: "rest-dlg__rolls"});
+		const elFormula = E("div", {class: "rest-dlg__formula"});
+		const elAfter = E("div", {class: "rest-dlg__after"});
+		const btnRoll = E("button", {class: "ve-btn ve-btn-default", type: "button"}, "🎲 Roll");
+		const nSpent = () => groups.reduce((a, g) => a + g.step.get(), 0);
+		const update = () => {
+			const n = nSpent();
+			const dice = groups.filter(g => g.step.get()).map(g => `${g.step.get()}d${g.faces}`);
+			elFormula.textContent = n ? `${dice.join(" + ")} ${conMod ? `${conMod >= 0 ? "+" : "−"} ${Math.abs(conMod * n)} (Con ${fmtMod(conMod)} per die)` : ""}`.trim() : "Choose how many Hit Dice to spend (or none).";
+			btnRoll.disabled = !n;
+			// Dropping dice after rolling: keep the rolls that still apply
+			if (!isManual) {
+				const want = groups.flatMap(g => Array.from({length: g.step.get()}, () => g.faces));
+				const keep = [];
+				const pool = [...rolls];
+				for (const f of want) { const ix = pool.findIndex(r => r.faces === f); if (ix >= 0) keep.push(pool.splice(ix, 1)[0]); }
+				rolls = keep;
+				healedIpt.value = rolls.length === n && n ? rolls.reduce((a, r) => a + Math.max(0, r.roll + conMod), 0) : 0;
+			}
+			elRolls.replaceChildren(...rolls.map(r => E("span", {class: "rest-dlg__die", title: `d${r.faces}`}, `${r.roll}`)), ...(n && rolls.length < n && !isManual ? [E("span", {class: "ve-muted"}, rolls.length ? `${n - rolls.length} more to roll` : "Roll, or type what you rolled at the table")] : []));
+			const heal = Math.max(0, Number(healedIpt.value) || 0);
+			const after = Math.min(hpMax, hpNow + heal);
+			elAfter.replaceChildren(E("span", {}, "HP "), E("strong", {}, `${hpNow}`), " → ", E("strong", {}, `${after}`), E("span", {class: "ve-muted"}, ` / ${hpMax}`), after === hpMax && heal > hpMax - hpNow ? E("span", {class: "ve-muted"}, " (max)") : null);
+			btnTake.textContent = n ? `Rest & spend ${n} Hit ${n === 1 ? "Die" : "Dice"}` : "Take short rest";
+		};
+		btnRoll.addEventListener("click", () => {
+			isManual = false;
+			const want = groups.flatMap(g => Array.from({length: g.step.get()}, () => g.faces));
+			rolls = want.map(f => ({faces: f, roll: 1 + Math.floor(Math.random() * f)}));
+			update();
+		});
+		healedIpt.addEventListener("input", () => { isManual = true; update(); });
+
+		const cards = groups.map(g => {
+			g.step = RC._stepper({value: 0, min: 0, max: g.avail, label: `d${g.faces} Hit Dice to spend`});
+			g.step.input.addEventListener("input", () => { isManual = false; update(); });
+			return E("div", {class: `rest-dlg__hd ${g.avail ? "" : "rest-dlg__hd--empty"}`},
+				E("div", {class: "rest-dlg__hd-die"}, `d${g.faces}`),
+				E("div", {class: "rest-dlg__hd-info"},
+					E("div", {class: "rest-dlg__hd-title"}, g.classes.map(c => c.name).join(" / ")),
+					E("div", {class: "rest-dlg__hd-sub"}, g.avail ? `${g.avail} of ${g.total} left • heals 1–${g.faces} ${fmtMod(conMod)} each` : "None left — they come back on a long rest")),
+				g.avail ? g.step.wrap : null);
+		});
+
+		// Arcane / Natural Recovery
+		const recoveries = RC._getSlotRecovery(character);
+		const spentSlots = Object.entries(character.spells?.levels || {})
+			.map(([lvl, v]) => ({lvl: Number(lvl), spent: Math.max(0, (Number(v?.maxSlots) || 0) - (Number(v?.slotsRemaining ?? v?.maxSlots) || 0))}))
+			.filter(x => x.lvl >= 1 && x.lvl <= 5 && x.spent > 0);
+		let recovery = null;
+		const recSections = recoveries.map(rec => {
+			const sec = E("section", {class: "rest-dlg__section"}, E("div", {class: "sheet-dlg__label"}, rec.name));
+			if (rec.isUsed) { sec.append(E("p", {class: "sheet-dlg__help"}, "Already used — it comes back after a long rest.")); return sec; }
+			if (!spentSlots.length) { sec.append(E("p", {class: "sheet-dlg__help"}, "No spent spell slots (1st–5th level) to recover.")); return sec; }
+			const steps = spentSlots.map(x => ({...x, step: RC._stepper({value: 0, min: 0, max: x.spent, label: `Level ${x.lvl} slots to recover`})}));
+			const budgetTxt = E("div", {class: "rest-dlg__formula"});
+			const upd = () => {
+				const used = steps.reduce((a, x) => a + x.step.get() * x.lvl, 0);
+				budgetTxt.textContent = `Using ${used} of ${rec.budget} slot levels`;
+				budgetTxt.classList.toggle("rest-dlg__over", used > rec.budget);
+				recovery = used ? {key: rec.key, name: rec.name, budget: rec.budget, used, slots: Object.fromEntries(steps.map(x => [String(x.lvl), x.step.get()]))} : null;
+				btnTake.disabled = used > rec.budget;
+			};
+			steps.forEach(x => x.step.input.addEventListener("input", upd));
+			sec.append(
+				E("p", {class: "sheet-dlg__help"}, `Once per long rest, recover spent spell slots with a combined level of up to ${rec.budget} (half your ${rec.cls} level, rounded up). No slots above 5th level.`),
+				E("div", {class: "rest-dlg__slots"}, steps.map(x => E("div", {class: "rest-dlg__slot"}, E("span", {}, `Level ${x.lvl}`, E("span", {class: "ve-muted"}, ` (${x.spent} spent)`)), x.step.wrap))),
+				budgetTxt,
+			);
+			setTimeout(upd);
+			return sec;
+		});
+
 		const shortUses = (character.customTrackers || []).filter(t => t.type !== "condition" && RC._getTrackerRecharge(t) === "short" && (Number(t.current) || 0) < (Number(t.max) || 0)).map(t => t.name);
 		const wl = (character.class || []).find(c => /^warlock$/i.test(c.name || ""));
-		root.append(
-			E("p", {class: "sheet-dlg__help"}, `At least an hour of rest. Spend Hit Dice to heal: roll each die and add your Constitution modifier (${conMod >= 0 ? "+" : "−"}${Math.abs(conMod)}). HP now ${hp.current ?? hp.max ?? "?"}/${hp.max ?? "?"}.`),
-			...diceRows,
-			E("div", {class: "sheet-dlg__row"},
-				E("button", {class: "ve-btn ve-btn-default", type: "button", onClick: doRoll}, "🎲 Roll"),
-				E("label", {class: "sheet-dlg__field"}, E("span", {class: "sheet-dlg__label"}, "HP regained (or type your own roll)"), healed)),
-			rollsTxt,
-			shortUses.length || wl ? E("div", {class: "sheet-dlg__label"}, "Also recovers") : null,
-			shortUses.length || wl ? E("ul", {}, [...shortUses.map(n => E("li", {}, n)), wl ? E("li", {}, "Pact Magic spell slots") : null].filter(Boolean)) : null,
-		);
-		const btn = E("button", {class: "ve-btn ve-btn-primary", type: "button"}, "Take short rest");
-		btn.addEventListener("click", async () => {
-			const spent = rows.map(r => ({classIndex: r.classIndex, count: r.step.get()})).filter(x => x.count);
-			if (spent.length && !Number(healed.value)) doRoll();
+		const pact = wl && RC._getPactSlots(wl.level);
+		const pactLv = pact && character.spells?.levels?.[String(pact.level)];
+		const alsoItems = [...shortUses, pactLv?.maxSlots && (pactLv.slotsRemaining ?? pactLv.maxSlots) < pactLv.maxSlots ? "Pact Magic spell slots" : null].filter(Boolean);
+
+		const btnTake = E("button", {class: "ve-btn ve-btn-primary", type: "button"}, "Take short rest");
+		const hpPct = hpMax ? Math.round(100 * hpNow / hpMax) : 0;
+		root.append(...[
+			E("p", {class: "sheet-dlg__help"}, "A short rest is at least an hour of downtime — eating, resting, tending wounds."),
+			E("div", {class: "rest-dlg__hp"},
+				E("div", {class: "rest-dlg__hp-label"}, E("span", {}, "Hit points"), E("strong", {}, `${hpNow} / ${hpMax}`)),
+				E("div", {class: "rest-dlg__hp-bar"}, E("div", {class: "rest-dlg__hp-fill", style: `width: ${hpPct}%`}))),
+			E("section", {class: "rest-dlg__section"},
+				E("div", {class: "sheet-dlg__label"}, "Spend Hit Dice to heal"),
+				E("p", {class: "sheet-dlg__help"}, `Hit Dice are a pool of healing dice: one per character level, sized by your class. Each one you spend heals its roll ${fmtMod(conMod)} (your Constitution modifier). Spent dice come back on a long rest.`),
+				...cards,
+				E("div", {class: "rest-dlg__result"},
+					E("div", {class: "rest-dlg__result-top"}, elFormula, btnRoll),
+					elRolls,
+					E("div", {class: "rest-dlg__result-bottom"},
+						E("label", {class: "rest-dlg__heal"}, E("span", {class: "sheet-dlg__label sheet-dlg__label--inline"}, "HP regained"), healedIpt),
+						elAfter))),
+			...recSections,
+			alsoItems.length ? E("section", {class: "rest-dlg__section"}, E("div", {class: "sheet-dlg__label"}, "Also recovers"), E("ul", {class: "rest-dlg__list"}, alsoItems.map(x => E("li", {}, x)))) : null,
+		].filter(Boolean));
+
+		btnTake.addEventListener("click", async () => {
+			const spent = groups.flatMap(g => {
+				// Spend from each class with this die size in turn
+				let n = g.step.get();
+				return g.classes.map(c => { const k = Math.min(n, c.avail); n -= k; return {classIndex: c.classIndex, count: k}; });
+			}).filter(x => x.count);
+			if (spent.length && !isManual && rolls.length < nSpent()) btnRoll.click();
+			const healed = Math.max(0, Number(healedIpt.value) || 0);
 			let summary = [];
 			doClose(true);
-			await CharacterManager.updateCharacter(managerId, (ch) => { summary = RC._applyShortRest(ch, {spent, healed: Number(healed.value) || 0}); });
+			await CharacterManager.updateCharacter(managerId, (ch) => { summary = RC._applyShortRest(ch, {spent, healed, recovery}); });
 			JqueryUtil.doToast({type: "success", content: summary.length ? `Short rest: ${summary.join("; ")}` : "Short rest taken."});
 		});
-		footer.append(E("button", {class: "ve-btn ve-btn-default", type: "button", onClick: () => doClose(false)}, "Cancel"), btn);
+		footer.append(E("div", {class: "sheet-dlg__footer"},
+			E("button", {class: "ve-btn ve-btn-default", type: "button", onClick: () => doClose(false)}, "Cancel"),
+			btnTake));
+		update();
 	}
 
 	static async _pOpenLongRestModal (character, managerId) {
 		const E = Renderer.character._el;
 		const RC = Renderer.character;
 		const {inner: root, footer, doClose} = RC._getModalParts({title: "Long rest", hasFooter: true});
-		root.classList.add("sheet-dlg");
+		root.classList.add("sheet-dlg", "rest-dlg");
 		const preview = RC._applyLongRest(MiscUtil.copyFast(character));
 		root.append(
-			E("p", {class: "sheet-dlg__help"}, "At least 8 hours, mostly asleep. You'll get:"),
-			E("ul", {}, (preview.length ? preview : ["Nothing to recover — you're fully rested."]).map(x => E("li", {}, x))),
+			E("p", {class: "sheet-dlg__help"}, `A long rest is at least 8 hours, mostly asleep. ${RC._isModernCharacter(character) ? "You get back all spent Hit Dice." : "You get back up to half your level in spent Hit Dice."}`),
+			E("section", {class: "rest-dlg__section"},
+				E("div", {class: "sheet-dlg__label"}, "You'll get"),
+				E("ul", {class: "rest-dlg__list"}, (preview.length ? preview : ["Nothing to recover — you're fully rested."]).map(x => E("li", {}, x)))),
 		);
 		const btn = E("button", {class: "ve-btn ve-btn-primary", type: "button"}, "Take long rest");
 		btn.addEventListener("click", async () => {
@@ -12404,7 +12529,7 @@ Renderer.character = class {
 			await CharacterManager.updateCharacter(managerId, (ch) => { summary = RC._applyLongRest(ch); });
 			JqueryUtil.doToast({type: "success", content: summary.length ? `Long rest: ${summary.join("; ")}` : "Long rest taken."});
 		});
-		footer.append(E("button", {class: "ve-btn ve-btn-default", type: "button", onClick: () => doClose(false)}, "Cancel"), btn);
+		footer.append(E("div", {class: "sheet-dlg__footer"}, E("button", {class: "ve-btn ve-btn-default", type: "button", onClick: () => doClose(false)}, "Cancel"), btn));
 	}
 
 	/* -------------------------------------------- companion stat blocks */
