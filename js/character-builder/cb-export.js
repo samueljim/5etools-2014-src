@@ -98,6 +98,7 @@ export class CbExport {
 			if (vals.length) ch[k] = [...new Set(vals)];
 		}
 		if (b.masteries?.length) ch.weaponMasteries = [...b.masteries];
+		if (b.companions?.length) ch.companions = b.companions.map(c => ({...c}));
 		if (b.feats?.length) ch.feats = b.feats.map(f => ({name: f.name, source: f.source}));
 
 		const spells = this._spells(b, level);

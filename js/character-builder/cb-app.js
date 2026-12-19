@@ -65,6 +65,7 @@ const STEP_DEFS = [
 	{id: "features", label: "Features", icon: "✨", optional: true},
 	{id: "cantrips", label: "Cantrips", icon: "🪄", optional: true},
 	{id: "spells", label: "Spells", icon: "🔮", optional: true},
+	{id: "companion", label: "Companion", icon: "🐾", optional: true},
 	{id: "equipment", label: "Equipment", icon: "🎒"},
 	{id: "details", label: "Details", icon: "🖋️"},
 	{id: "review", label: "Review", icon: "✅"},
@@ -907,6 +908,159 @@ export class CharacterBuilderApp {
 		}, n))));
 	}
 
+	/* -------------------------------------------- companions */
+
+	/** Every spell, by uid, once loaded (companion grants read chosen spells synchronously). */
+	_getSpellIndex () {
+		if (this._spellIndex) return this._spellIndex;
+		if (!this._pSpellIndex) {
+			this._pSpellIndex = this._data.pGetSpells().then(all => {
+				this._spellIndex = new Map(all.map(sp => [uidOf(sp), sp]));
+				this._render();
+			});
+		}
+		return null;
+	}
+
+	/** Spells picked on this build (cantrips, spells, spellbook, feat/species/subclass picks). */
+	_getChosenSpellEnts () {
+		const idx = this._getSpellIndex();
+		if (!idx) return [];
+		return [...new Set(Object.values(this._state.spellPicks || {}).flat())].map(u => idx.get(u)).filter(Boolean);
+	}
+
+	/** What this build gains now that could come with a companion: features (and the named parts inside them), options, spells. */
+	_getCompanionSourceEnts () {
+		if (!this.cls) return [];
+		return [...R().getClassFeaturesAtLevel(this.cls, 1), ...R().getSubclassFeaturesAtLevel(this.subclass, 1), ...this._getChosenOptionalFeatures(), ...this._getChosenSpellEnts()];
+	}
+
+	/** Companions the rules give this character now (one per role), minus ones it already has. */
+	_getCompanionGrants () {
+		const named = [];
+		const walk = (e) => {
+			if (!e || typeof e !== "object") return;
+			if (Array.isArray(e)) { e.forEach(walk); return; }
+			if (e.name) named.push(e);
+			if (Array.isArray(e.entries)) e.entries.forEach(walk);
+		};
+		this._getCompanionSourceEnts().forEach(walk);
+		const idx = this._getSpellIndex();
+		const core = this._isModern ? "xphb" : "phb";
+		const getSpell = (name) => idx ? [...idx.values()].filter(sp => sp.name.toLowerCase() === name).sort((a, b) => Number(b.source.toLowerCase() === core) - Number(a.source.toLowerCase() === core))[0] : null;
+		const have = this._getExistingCompanions();
+		return R().getCompanionGrants(named, {getSpell}).filter(g => !have.some(c => c.grant === g.slot));
+	}
+
+	_getExistingCompanions () { return []; }
+
+	/** Is this companion part of a class feature (always have it) rather than a spell you may or may not cast? */
+	_isCompanionRequired (g) { return !["familiar", "steed", "greater-steed"].includes(g.slot); }
+
+	/** Stat blocks for every creature a grant allows (loaded once; re-renders when ready). */
+	_getCompanionPool (g) {
+		const cache = (this._creatureCache ||= new Map());
+		if (g.rule === "beastMaster2014") {
+			// Ranger's Companion: a beast no larger than Medium, challenge rating 1/4 or lower (Monster Manual)
+			if (!this._pBeastPool) {
+				this._pBeastPool = DataUtil.loadJSON(`${Renderer.get().baseUrl || ""}data/bestiary/bestiary-mm.json`).then(d => {
+					const crOk = (cr) => ["0", "1/8", "1/4"].includes(String(typeof cr === "object" ? cr.cr : cr));
+					this._beastPool = (d.monster || []).filter(m => (typeof m.type === "string" ? m.type : m.type?.type) === "beast" && (Array.isArray(m.size) ? m.size : [m.size]).every(sz => ["T", "S", "M"].includes(sz)) && crOk(m.cr))
+						.sort((a, b) => SortUtil.ascSortLower(a.name, b.name));
+					this._render();
+				}).catch(() => { this._beastPool = []; });
+			}
+			if (!this._beastPool) return null;
+		}
+		const pending = g.creatures.filter(c => !cache.has(`${c.name}|${c.source}`.toLowerCase()));
+		if (pending.length) {
+			Promise.all(pending.map(async c => {
+				const k = `${c.name}|${c.source}`.toLowerCase();
+				cache.set(k, undefined);
+				cache.set(k, await Renderer.character._pGetCreature(c.name, c.source) || null);
+			})).then(() => this._render());
+			return null;
+		}
+		if (g.creatures.some(c => cache.get(`${c.name}|${c.source}`.toLowerCase()) === undefined)) return null;
+		const listed = g.creatures.map(c => cache.get(`${c.name}|${c.source}`.toLowerCase())).filter(Boolean);
+		return [...listed, ...(g.rule === "beastMaster2014" ? this._beastPool : [])]
+			.filter((m, i, a) => a.findIndex(o => uidOf(o) === uidOf(m)) === i);
+	}
+
+	/** Context for companion stats that scale with their owner ("5 + five times your ranger level"). */
+	_getCompanionStatCtx () {
+		return {pb: R().profBonus(1), scores: this.scores, level: 1, spellLevel: null};
+	}
+
+	_getCompanionStats (mon, g, ctx = this._getCompanionStatCtx()) {
+		const spellLevel = g.slot === "steed" ? 2 : g.slot === "greater-steed" ? 4 : ctx.spellLevel;
+		const c2 = {...ctx, spellLevel};
+		const hp = mon.hp?.average ?? R().resolveCompanionStat(mon.hp?.special, c2);
+		const ac0 = mon.ac?.[0];
+		const ac = typeof ac0 === "number" ? ac0 : ac0?.ac ?? R().resolveCompanionStat(ac0?.special, c2);
+		return {hp: hp ?? 1, ac: ac ?? 10};
+	}
+
+	_renderStep_companion (main) { this._renderCompanionChoices(main); }
+
+	_renderCompanionChoices (main) {
+		const st = this._state;
+		const grants = this._getCompanionGrants();
+		main.appendChild(h("p", {class: "cb__lead"}, "Your features or spells give you a companion. Only the creatures the rules allow are shown — click one to read its stat block. You can name it too."));
+		for (const g of grants) {
+			const sec = h("section", {class: "cb__feature-choice"});
+			main.appendChild(sec);
+			const pick = st.companionPicks?.[g.slot] || null;
+			sec.appendChild(h("h3", {class: "cb__subhead"}, g.label, h("span", {class: "cb__muted"}, ` — from ${g.from}`)));
+			if (!this._isCompanionRequired(g)) sec.appendChild(h("p", {class: "cb__muted"}, "Optional — you can also choose it later, when you cast the spell."));
+			const pool = this._getCompanionPool(g);
+			if (!pool) { sec.appendChild(h("div", {class: "cb__loading cb__loading--inline"}, h("div", {class: "cb__spinner"}), "Loading creatures…")); continue; }
+			// A single allowed creature (Steel Defender, Drake Companion…) is simply yours
+			if (pool.length === 1 && !pick) { st.companionPicks = {...(st.companionPicks || {}), [g.slot]: {uid: uidOf(pool[0]), name: ""}}; }
+			const cur = st.companionPicks?.[g.slot] || null;
+			const crTxt = (m) => m.cr != null ? `CR ${typeof m.cr === "object" ? m.cr.cr : m.cr}` : null;
+			this._renderPicker(sec, {
+				items: pool,
+				memoKey: `comp:${g.slot}`,
+				selected: cur ? [cur.uid] : [],
+				searchPlaceholder: "Search creatures…",
+				card: (m) => {
+					const stats = this._getCompanionStats(m, g);
+					const size = (Array.isArray(m.size) ? m.size : [m.size]).filter(Boolean).map(x => Parser.sizeAbvToFull(x)).join("/");
+					return {subtitle: [size, typeof m.type === "string" ? m.type : m.type?.type, crTxt(m)].filter(x => typeof x === "string" && x).join(" • "), tags: [`HP ${stats.hp}`, `AC ${stats.ac}`]};
+				},
+				detail: (m) => { try { return renderStatsBlock(Renderer.monster.getCompactRenderedString(m)); } catch (e) { return h("div", {}, m.name); } },
+				onChange: ([uid]) => this._set({companionPicks: {...(st.companionPicks || {}), [g.slot]: {uid, name: cur?.name || ""}}}),
+			});
+			if (cur) {
+				sec.appendChild(h("label", {class: "cb__field"}, h("span", {class: "cb__field-label"}, "Name (optional)"),
+					h("input", {class: "form-control", value: cur.name || "", placeholder: "e.g. Hoot", onInput: (e) => { st.companionPicks[g.slot] = {...st.companionPicks[g.slot], name: e.target.value}; this._saveDraft?.(); }})));
+			}
+		}
+	}
+
+	/** Chosen companions as sheet entries. */
+	_getCompanionPayloads (ctx) {
+		const out = [];
+		for (const g of this._getCompanionGrants()) {
+			const pick = this._state.companionPicks?.[g.slot];
+			const pool = this._getCompanionPool(g) || [];
+			const mon = pick && pool.find(m => uidOf(m) === pick.uid);
+			if (!mon) continue;
+			const {hp, ac} = this._getCompanionStats(mon, g, ctx);
+			out.push({name: (pick.name || "").trim() || mon.name, creature: `${mon.name}|${mon.source}`, type: g.type, hp: {current: hp, max: hp}, ac, notes: `From ${g.from}`, active: true, grant: g.slot});
+		}
+		return out;
+	}
+
+	_validateCompanions () {
+		for (const g of this._getCompanionGrants()) {
+			if (!this._isCompanionRequired(g)) continue;
+			if (!this._state.companionPicks?.[g.slot]) return `Choose your ${g.label.toLowerCase()}`;
+		}
+		return null;
+	}
+
 	/* -------------------------------------------- step status */
 
 	_steps () {
@@ -917,6 +1071,7 @@ export class CharacterBuilderApp {
 			if (s.id === "features") return this._getFeatureChoicesSafe().length > 0 || !this.cls;
 			if (s.id === "cantrips") return !!this.cls && this._hasCantripChoices;
 			if (s.id === "spells") return !this.cls || this._hasLeveledChoices;
+			if (s.id === "companion") return this._getCompanionGrants().length > 0;
 			return true;
 		});
 	}
@@ -943,6 +1098,7 @@ export class CharacterBuilderApp {
 				if (this.subclass && R().getSpellOptionNames(this.subclass).length && !this._getSubclassOption()) return `Choose your ${this._getSubclassOptionLabel(this.subclass)}`;
 				return null;
 			case "background": return this.background ? null : "Choose a background";
+			case "companion": return this._validateCompanions();
 			case "abilities": {
 				const base = this._getBaseScores();
 				if (st.abilityMethod === "pointbuy") {
@@ -2697,6 +2853,7 @@ export class CharacterBuilderApp {
 			spells: {cantrips: byUid(this._state.spellPicks.cantrips), spells: byUid(this._preparedSpellPicks), spellbook: byUid(this._state.spellPicks.spellbook), extra},
 			equipment: items,
 			goldGp,
+			companions: this._getCompanionPayloads(),
 			details: this._state.details,
 			level: 1,
 			hpMax: c ? R().averageHpAtLevel1(c, sc, this._getHpCtx()) : 1,

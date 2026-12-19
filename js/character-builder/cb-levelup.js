@@ -18,6 +18,7 @@ const LU_STEPS = [
 	{id: "lu_choices", label: "Choices"},
 	{id: "lu_cantrips", label: "Cantrips"},
 	{id: "lu_spells", label: "Spells"},
+	{id: "lu_companion", label: "Companion"},
 	{id: "lu_review", label: "Review"},
 ];
 
@@ -414,6 +415,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			if (s.id === "lu_choices") return !this.cls || this._hasAsi || this._getFeatureChoicesSafe().length > 0 || this._getBenefitGroups().length > 0;
 			if (s.id === "lu_cantrips") return !!this.cls && this._hasCantripChoices;
 			if (s.id === "lu_spells") return !this.cls || this._hasLeveledChoices;
+			if (s.id === "lu_companion") return !!this.cls && this._getCompanionGrants().length > 0;
 			return true;
 		});
 	}
@@ -436,6 +438,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				if (this._needsSubclass && !st.subclass) return `Choose your ${t.cls.subclassTitle || "subclass"}`;
 				if (this._needsSubclassOption) return `Choose your ${this._getSubclassOptionLabel(t.subclass || this._getSpellCtx()?.subclass)}`;
 				return null;
+			case "lu_companion": return this._validateCompanions();
 			case "lu_hp": return st.hpMethod === "roll" && st.hpRoll == null ? "Roll your hit die" : null;
 			case "lu_new": return null;
 			case "lu_choices": {
@@ -654,6 +657,23 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		}
 		const sub = t.subclass;
 		if (sub) this._renderSubclassOptionPicker(main, sub);
+	}
+
+	/* -------------------------------------------- step: companion */
+
+	_renderStep_lu_companion (main) { this._renderCompanionChoices(main); }
+
+	/** Gained this level: features, chosen options (Pact of the Chain, Homunculus Servant), new spells (Find Familiar). */
+	_getCompanionSourceEnts () {
+		if (!this.target?.cls) return [];
+		const {cls, sub} = this._gainedFeatures();
+		return [...cls, ...sub, ...this._getChosenOptionalFeatures(), ...this._getChosenSpellEnts()];
+	}
+
+	_getExistingCompanions () { return this._character.companions || []; }
+
+	_getCompanionStatCtx () {
+		return {pb: R().profBonus(totalLevel(this._character) + 1), scores: this.scores, level: this.target?.newLevel || 1, spellLevel: null};
 	}
 
 	/* -------------------------------------------- step: hit points */
@@ -1748,6 +1768,21 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 				ch.spells.pactMagic = true;
 			}
 		}
+
+		// Companions: new ones chosen this level; ones whose stats grow with this class level get their new HP/AC
+		const newComps = this._getCompanionPayloads(this._getCompanionStatCtx());
+		const CLASS_OF_SLOT = {"beast": "Ranger", "drake": "Ranger", "steel-defender": "Artificer", "homunculus": "Artificer", "reanimated": "Artificer", "wildfire": "Druid", "vestige": "Warlock"};
+		for (const c of (ch.companions || [])) {
+			if (CLASS_OF_SLOT[c.grant] !== t.cls.name || !c.creature) continue;
+			const [nm, src] = c.creature.split("|");
+			const mon = await Renderer.character._pGetCreature(nm, src);
+			if (!mon) continue;
+			const {hp, ac} = this._getCompanionStats(mon, {slot: c.grant}, this._getCompanionStatCtx());
+			const lost = Math.max(0, (Number(c.hp?.max) || 0) - (Number(c.hp?.current) || 0));
+			c.hp = {...(c.hp || {}), max: hp, current: Math.max(0, hp - lost)};
+			c.ac = ac;
+		}
+		if (newComps.length) ch.companions = [...(ch.companions || []), ...newComps];
 
 		// AC only changes automatically if it's ability-based (unarmored)
 		const acEntry = ch.ac?.[0];

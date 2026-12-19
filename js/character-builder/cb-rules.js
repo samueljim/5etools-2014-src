@@ -363,6 +363,92 @@
 		return progressionTotal(cls?.itemMasteriesProgression || cls?.weaponMasteriesProgression, level);
 	}
 
+	/* ------------------------------------------------------------------ companions (familiars, steeds, beasts) */
+
+	/**
+	 * Features, invocations, infusions and spells that give the character a companion, by name. `slot` groups
+	 * grants that fill the same role (a Pact of the Chain familiar replaces Find Familiar's; a 2014 Beast Master
+	 * may take a Ranger's Companion or Tasha's Primal Companion). `rule` = a pool defined by rules, not a list.
+	 */
+	const COMPANION_GRANTS = {
+		"find familiar": {slot: "familiar", type: "familiar", label: "Familiar", rank: 1},
+		"pact of the chain": {slot: "familiar", type: "familiar", label: "Pact of the Chain familiar", rank: 2, alsoSpell: "find familiar"},
+		"find steed": {slot: "steed", type: "mount", label: "Steed", rank: 1},
+		"find greater steed": {slot: "greater-steed", type: "mount", label: "Greater steed", rank: 1},
+		"homunculus servant": {slot: "homunculus", type: "companion", label: "Homunculus servant", rank: 1},
+		"steel defender": {slot: "steel-defender", type: "companion", label: "Steel Defender", rank: 1},
+		"reanimated companion": {slot: "reanimated", type: "companion", label: "Reanimated companion", rank: 1},
+		"summon wildfire spirit": {slot: "wildfire", type: "summon", label: "Wildfire Spirit", rank: 1},
+		"drake companion": {slot: "drake", type: "companion", label: "Drake companion", rank: 1},
+		"primal companion": {slot: "beast", type: "companion", label: "Beast companion", rank: 1},
+		"ranger's companion": {slot: "beast", type: "companion", label: "Beast companion", rank: 1, rule: "beastMaster2014"},
+		"vestige companion": {slot: "vestige", type: "companion", label: "Vestige companion", rank: 1},
+	};
+
+	/** {@creature Name|Source|display} tags in an entity's text, as [{name, source}] (source defaults to MM). */
+	function getCreatureTags (ent) {
+		const out = [];
+		const seen = new Set();
+		for (const m of JSON.stringify(ent?.entries || ent || "").matchAll(/\{@creature ([^}|]+)(?:\|([^}|]*))?[^}]*\}/g)) {
+			const name = m[1].trim();
+			const source = (m[2] || "MM").trim().toUpperCase();
+			const k = `${name}|${source}`.toLowerCase();
+			if (!seen.has(k)) { seen.add(k); out.push({name, source}); }
+		}
+		return out;
+	}
+
+	/**
+	 * Companion grants among entities (features, optional features, spells): [{slot, type, label, rule, creatures,
+	 * from}]. One per slot; the higher-ranked grant wins and pools are merged (Pact of the Chain = Find Familiar's
+	 * forms plus its own). `getSpell(name)` resolves a spell (for `alsoSpell`).
+	 */
+	function getCompanionGrants (ents, {getSpell = null} = {}) {
+		const bySlot = new Map();
+		for (const ent of ents || []) {
+			const def = COMPANION_GRANTS[String(ent?.name || "").toLowerCase()];
+			if (!def) continue;
+			const creatures = [...getCreatureTags(ent), ...(def.alsoSpell && getSpell ? getCreatureTags(getSpell(def.alsoSpell)) : [])];
+			const cur = bySlot.get(def.slot);
+			const merged = [...(cur?.creatures || []), ...creatures].filter((c, i, a) => a.findIndex(o => `${o.name}|${o.source}`.toLowerCase() === `${c.name}|${c.source}`.toLowerCase()) === i);
+			const best = !cur || def.rank > cur.rank ? {...def, from: ent.name} : cur;
+			bySlot.set(def.slot, {...best, creatures: merged, rule: best.rule || cur?.rule || def.rule || null});
+		}
+		return [...bySlot.values()];
+	}
+
+	/**
+	 * A companion stat that depends on its owner, e.g. "5 + five times your ranger level" or "2 + your Intelligence
+	 * modifier + five times your artificer level" or "13 + PB". Returns a number, or null if it can't be worked out.
+	 */
+	function resolveCompanionStat (text, {pb = 2, scores = {}, level = 1, spellLevel = null} = {}) {
+		if (text == null) return null;
+		const words = {one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twice: "2 *", thrice: "3 *"};
+		let t = Renderer.stripTags ? Renderer.stripTags(String(text)) : String(text);
+		t = t.toLowerCase()
+			.replace(/\(.*?\)/g, "")
+			.replace(/\b(strength|dexterity|constitution|intelligence|wisdom|charisma|str|dex|con|int|wis|cha)\b(?: modifier| mod)?/g, (m, ab) => {
+				const k = ab.slice(0, 3);
+				return ` (${mod(scores[k] ?? 10)}) `;
+			})
+			.replace(/your spellcasting ability modifier/g, " 0 ")
+			.replace(/\b(?:the )?spell'?s? level\b/g, ` ${spellLevel ?? 2} `)
+			.replace(/\bproficiency bonus\b|\bpb\b/g, ` ${pb} `)
+			.replace(/\b(?:your )?(?:[a-z]+ )?levels?(?: in this class)?\b/g, ` ${level} `)
+			.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|twice|thrice)\b/g, (m) => ` ${words[m]} `)
+			.replace(/\btimes\b|\bper\b|×/g, " * ")
+			.replace(/\bplus\b/g, " + ")
+			.replace(/\byour\b|\bthe\b|\bequal to\b|\bmodifier\b/g, " ");
+		if (/[a-z]/.test(t)) return null;
+		t = t.replace(/\s+/g, "");
+		if (!/^[-+*()\d.]+$/.test(t)) return null;
+		try {
+			// eslint-disable-next-line no-new-func
+			const v = Function(`"use strict"; return (${t});`)();
+			return Number.isFinite(v) ? Math.max(1, Math.round(v)) : null;
+		} catch (e) { return null; }
+	}
+
 	/* ------------------------------------------------------------------ class resources (auto trackers) */
 
 	const SHORT = "short or long rest";
@@ -891,6 +977,10 @@
 		findFeatureOptionBlocks,
 		getClassResources,
 		mergeClassResources,
+		COMPANION_GRANTS,
+		getCreatureTags,
+		getCompanionGrants,
+		resolveCompanionStat,
 		isExpertiseFeature,
 		meetsMulticlassRequirements,
 		checkFeatPrerequisites,
