@@ -1,10 +1,11 @@
 /**
- * Character story generator: backstory, why they join the party, a secret, DM hooks, personality traits, ideal, bond,
- * flaw and appearance — built from the character's species (and lineage), class, subclass and its choices, background,
+ * Character story generator: a plain-prose backstory (who they are, where they come from, what happened, what they
+ * want, need and fear, a secret, and why they want to be in the party), plus personality traits, ideal, bond, flaw and
+ * appearance — built from the character's species (and lineage), class, subclass and its choices, background,
  * alignment, ability scores and skills.
  *
  * Each story follows one "arc" (a debt, an exile, a missing person, a pact…) chosen to suit the character, and the
- * bond, flaw and hooks come out of that same arc, so the pieces agree with each other. Every arc gives a concrete
+ * bond and flaw come out of that same arc, so the pieces agree with each other. Every arc gives a concrete
  * reason the character needs a party — including evil characters, whose reasons keep them working with the group
  * (a contract, a worse enemy, a long game) and state the line they won't cross with their companions.
  */
@@ -228,239 +229,272 @@ function getPowerLine (p, ctx, cast) {
 /* -------------------------------------------- story arcs */
 
 /**
- * Each arc: fits(ctx) → weight; incident(c) → what happened; want → their goal; party(c, moral) → why they need
- * a group; secret, bond, flaw, hooks. `c` = cast.
+ * Each arc: fits(ctx) → weight; party(c) → why they need
+ * a group; secret, bond, flaw. `c` = cast.
  */
 const ARCS = [
 	{
 		id: "missing",
 		fits: (x) => 1 + (x.moral === "good" ? 0.5 : 0),
-		incident: (c, x) => `Two years ago, ${c.sibling.name} — ${x.first}'s ${x.p.one(["younger sibling", "twin", "oldest friend", "foster-sister", "apprentice"])} — went into ${c.elsewhere} and never came back. The only trace was ${c.relic}, left on their doorstep with no note.`,
 		party: (c) => [`Every lead on ${c.sibling.first} points somewhere one person can't go alone.`, `The trail to ${c.sibling.first} runs through places that kill solo travellers, and ${c.sibling.first} doesn't have time for them to be careful.`],
 		evilParty: (c) => `${c.sibling.first} owes them something — the truth, or a great deal of money — and they intend to collect. The party is muscle they don't have to pay in advance.`,
 		secret: (c) => [`They have heard ${c.sibling.first}'s voice twice since the disappearance — both times in dreams, both times warning them to stop looking.`, `They suspect ${c.sibling.first} left on purpose, and are not sure they'll like the reason.`],
 		bond: (c) => `I will find ${c.sibling.name}, or find out who took them.`,
 		flaw: (c) => [`I drop everything the moment I hear anything about ${c.sibling.first} — even in the middle of a job.`, "I blame myself for every bad thing that happens to the people I care about."],
-		hooks: (c) => [`${c.sibling.first} turns up alive — working for ${c.villain}.`, `Someone else is collecting objects like ${c.relic.replace(/^an? /, "the ")}.`],
 	},
 	{
 		id: "debt",
 		fits: (x) => 1 + (["crime", "trade", "noble"].includes(x.theme) ? 1 : 0),
-		incident: (c, x) => `${x.first} owes ${c.faction} a sum that grows every month — a debt they took on to ${x.p.one(["pay for a healer when their father was dying", "buy their way out of a death sentence", "cover for a friend who ran", "fund a venture that collapsed overnight"])}. The collectors are patient, polite, and very well armed.`,
 		party: (c) => [`Adventuring pays better than anything else they're qualified for, and ${c.faction} has started sending reminders.`, `A party can take jobs no lone debtor could survive — and split the risk.`],
 		evilParty: (c) => `They intend to pay ${c.faction} back with someone else's money. Whose doesn't much matter — but a party gets them closer to the kind of treasure that settles debts.`,
 		secret: (c) => [`The debt isn't really theirs: they took the blame for ${c.rival.name}, who has since done very well for themselves.`, `They have already been paid once to betray a companion, and kept the money without doing it.`],
 		bond: (c) => `I will be free of ${c.faction} — and the day I am, I'll buy back what I sold.`,
 		flaw: () => ["I can't turn down a bet or a deal, even a bad one.", "I count everyone's share twice, and I make sure they see me do it."],
-		hooks: (c) => [`${c.faction} offers to cancel the debt in exchange for one small, terrible job.`, `A collector from ${c.faction} joins the same caravan as the party.`],
 	},
 	{
 		id: "exile",
 		fits: (x) => 1 + (["noble", "faith", "military"].includes(x.theme) ? 1 : 0) + (x.ethic === "chaotic" ? 0.5 : 0),
-		incident: (c, x) => `${x.first} was exiled from ${c.home} for ${x.p.one(["a crime they did commit, for reasons nobody asked about", "a crime they didn't commit", "telling the truth at a very inconvenient moment", "refusing an order that would have killed innocents", "a duel that should never have been fatal"])}. The sentence was ${x.p.one(["ten years", "life", "until they bring back proof of their innocence", "until the old magistrate dies"])}.`,
 		party: (c) => [`Out in the wider world, a reputation can be rebuilt — and a party's deeds are harder to dismiss than one exile's word.`, `They need allies with no ties to ${c.home}, people who'll judge them by what they do now.`],
 		evilParty: (c) => `They plan to return to ${c.home} someday with enough power that nobody will dare say the word "exile" again. A capable party is the first step.`,
 		secret: (c) => [`The magistrate who exiled them was ${c.mentor.name}, the person who taught them everything.`, `They could go home any time — they'd only have to name the real culprit, and they won't.`],
 		bond: (c) => `One day I will walk back through the gates of ${c.home}, and they will open for me.`,
 		flaw: () => ["I bristle at any authority that reminds me of the people who cast me out.", "I tell people about my past in a way that makes me sound more innocent than I was."],
-		hooks: (c) => [`A messenger from ${c.home} arrives with a pardon — and a condition.`, `The real culprit behind their exile is in the same city as the party.`],
 	},
 	{
 		id: "inheritance",
 		fits: (x) => 1 + (["noble", "trade", "scholar"].includes(x.theme) ? 1 : 0),
-		incident: (c, x) => `${x.first} inherited ${c.relic} from ${c.mentor.name}, who died ${x.p.one(["under very strange circumstances", "in a fire nobody can explain", "peacefully — supposedly", "a week after writing them an unfinished letter"])}. Since then, three different people have tried to buy it, and one tried to take it.`,
 		party: (c) => [`Whatever ${c.relic.replace(/^an? /, "the ")} unlocks, it's guarded — and the people who want it are not alone either.`, `${c.mentor.first}'s letter said: "Don't go alone. Find people you'd trust with your life, and then trust them."`],
 		evilParty: (c) => `They intend to find out what ${c.relic.replace(/^an? /, "the ")} is worth — and they need people sturdy enough to survive whatever is guarding it.`,
 		secret: (c) => [`${c.mentor.first} isn't dead. They have seen them, once, across a crowded market.`, `They have already worked out part of what the relic does, and it frightened them.`],
 		bond: (c) => `I carry ${c.relic} — ${c.mentor.name}'s last gift — and I will learn why it mattered.`,
 		flaw: () => ["I trust old letters and dead people more than living ones.", "I hoard information and only share it when it's too late to be useful."],
-		hooks: (c) => [`A scholar recognises ${c.relic.replace(/^an? /, "the ")} and goes pale.`, `${c.villain[0].toUpperCase()}${c.villain.slice(1)} owns one just like it — and wants a matching pair.`],
 	},
 	{
 		id: "revenge",
 		fits: (x) => 1 + (["barbarian", "ranger", "paladin", "fighter", "rogue"].includes(lc(x.className)) ? 0.7 : 0) + (x.moral === "evil" ? 0.6 : 0),
-		incident: (c, x) => `${x.p.one([`${c.home} burned`, `${x.first}'s family was killed`, `${x.first}'s mentor, ${c.mentor.name}, was murdered`, `${x.first}'s company was wiped out in an ambush`])} — and the one responsible was ${c.villain}. ${x.first} survived because they ${x.p.one(["hid", "were away", "were left for dead", "made a choice they still can't forgive"])}.`,
 		party: (c) => [`Revenge on ${c.villain} is not something one person achieves; it takes allies, and they have been looking for people who won't run.`, `They know they'll die if they face ${c.villain.replace(/^an? /, "the ")} alone, and they've decided to live long enough to win.`],
 		evilParty: (c) => `They will use any tool to reach ${c.villain.replace(/^an? /, "the ")}, and a band of heroes is the most useful tool they've found. Keeping that band alive is simply good strategy.`,
 		secret: (c) => [`They were once offered a place at ${c.villain.replace(/^an? /, "the ")}'s side — and took a long time to say no.`, `They know the villain's real name, and it's one the party has heard before.`],
 		bond: (c) => `I have one name I will not let go of. Everything else can wait.`,
 		flaw: () => ["When I see anything connected to my enemy, my judgment goes out the window.", "I don't sleep well, and I'm short with anyone who notices."],
-		hooks: (c) => [`${c.villain[0].toUpperCase()}${c.villain.slice(1)} sends them a gift.`, `A survivor from that night turns up, with a very different version of events.`],
 	},
 	{
 		id: "pact",
 		fits: (x) => (/warlock/.test(lc(x.className)) ? 3 : 0) + (/hexblade|fiend|archfey|genie|undead/.test(lc(x.subclass)) ? 1 : 0) + 0.2,
-		incident: (c, x) => `${x.first}'s bargain with their patron came with terms written in a hand they didn't recognise. One clause they did read: "When the third bell rings, you will do one thing for us, without question." They've heard two bells.`,
 		party: () => [`Their patron's "small tasks" keep leading somewhere dangerous, and they'd rather have witnesses — and allies — when they get there.`, `They're looking for a loophole in their pact, and the kind of places that hide loopholes aren't safe alone.`],
 		evilParty: () => `Their patron wants results, and a reliable party gets results. They've also noticed their patron is less demanding when they have friends watching.`,
 		secret: (c) => [`The pact was originally made by ${c.sibling.name}; they inherited it, and ${c.sibling.first} doesn't know.`, `They have already broken one term of the pact, and are waiting to find out the penalty.`],
 		bond: () => `I will read the last clause of my contract before the third bell rings.`,
 		flaw: () => ["I make promises casually, which is a terrible habit for someone in my line of work.", "I'm convinced my patron is listening, and I sometimes perform for an audience that isn't there."],
-		hooks: () => [`The third bell rings.`, `Another of the patron's warlocks finds them, and wants to compare contracts.`],
 	},
 	{
 		id: "calling",
 		fits: (x) => (/cleric|paladin|druid/.test(lc(x.className)) ? 2 : 0) + (x.theme === "faith" ? 1 : 0) + 0.2,
-		incident: (c, x) => `A vision came to ${x.first} ${x.p.one(["during a fever that should have killed them", "while kneeling at a roadside shrine", "three nights running, each time a little clearer", "at the exact moment a comet passed overhead"])}: ${x.p.one([`a city of glass falling into the sea`, `${c.home} empty and silent`, `a door in the earth with their own name carved above it`, `a child holding ${c.relic}`])}. ${x.isDivine ? "Their order called it a fever dream. They are no longer sure their order is right." : "Everyone they told called it a fever dream. Nobody they told has stopped having it since."}`,
 		party: () => [`The vision showed them standing with others — never alone. They're looking for the faces they saw.`, `Something in them insists on going where the need is greatest, and the need is greatest where it's most dangerous.`],
 		evilParty: () => `Their god demands deeds, not prayers, and a party of capable fools is an excellent way to produce deeds — and to be seen producing them.`,
 		secret: (c) => [`They have started to doubt the voice is their god's at all.`, `${c.faction} wants the vision suppressed, and asked them to report anyone else who's had it.`],
 		bond: (c) => `What I saw is coming. I will be ready, and so will the people beside me.`,
 		flaw: () => ["I see omens in everything and act on them, even when they contradict common sense.", "I quietly judge anyone whose faith seems weaker than mine."],
-		hooks: (c) => [`Someone in the party starts having the same vision.`, `${c.faction} sends an inquisitor.`],
 	},
 	{
 		id: "experiment",
 		fits: (x) => (/wizard|artificer|sorcerer/.test(lc(x.className)) ? 1.5 : 0) + (x.theme === "scholar" || x.theme === "arcane" ? 1 : 0) + 0.2,
-		incident: (c, x) => `${x.first} was part of a project at ${c.faction} that went catastrophically wrong: ${x.p.one(["the lab is now a crater", "three researchers vanished mid-sentence", "the test subject walked out on its own", "a door opened that should have stayed closed"])}. The official report blames ${x.first}. The real cause was ${c.rival.name}.`,
 		party: (c) => [`What escaped is still out there, and nobody else believes it exists. Proof, and the people to survive finding it, come first.`, `They need field data no library has, and the field is lethal to anyone without companions.`],
 		evilParty: (c) => `They want the research back — every page — so they can finish it themselves. The party protects them while they gather what they need.`,
 		secret: (c) => [`The report is partly right: they changed one variable without telling anyone.`, `${c.rival.first} has offered them a place in the next attempt.`],
 		bond: (c) => `I will undo what we did at ${c.faction}, whatever it costs me.`,
 		flaw: () => ["I can't leave a mystery alone, even when leaving it alone is clearly the safe option.", "I treat people like experiments when I'm stressed."],
-		hooks: (c) => [`The thing from the lab leaves them a message.`, `${c.rival.first} is now the head of ${c.faction}.`],
 	},
 	{
 		id: "rivalry",
 		fits: (x) => 1 + (["fighter", "bard", "rogue", "monk"].includes(lc(x.className)) ? 0.5 : 0) + (x.theme === "stage" || x.theme === "military" ? 0.5 : 0),
-		incident: (c, x) => `${c.rival.name} and ${x.first} trained together, competed for everything, and parted on ${x.p.one(["the worst possible terms", "a stolen prize", "a broken engagement", "a duel neither of them won"])}. Now ${c.rival.first} is famous, and tells a version of that story where ${x.first} is the villain.`,
 		party: (c) => [`They intend to earn a reputation bigger than ${c.rival.first}'s, and legends are made in good company.`, `${c.rival.first} adventures with a famous band; they need a better one.`],
 		evilParty: (c) => `They want ${c.rival.first} ruined, publicly and slowly. A heroic party's fame is the perfect weapon.`,
 		secret: (c) => [`${c.rival.first}'s version of the story is closer to the truth than they'd admit.`, `They still write ${c.rival.first} letters, and never send them.`],
 		bond: (c) => `${c.rival.name} will hear my name in every tavern from here to ${c.elsewhere}.`,
 		flaw: () => ["I can't stand to lose, even at cards, even to friends.", "I exaggerate my deeds, and then feel obliged to live up to the exaggeration."],
-		hooks: (c) => [`${c.rival.first} needs their help.`, `The party is hired for a job ${c.rival.first} already failed.`],
 	},
 	{
 		id: "prophecy",
 		fits: (x) => 0.8 + (/aasimar|tiefling|dragonborn/.test(lc(x.species)) ? 0.6 : 0),
-		incident: (c, x) => `A seer in ${c.home} told ${x.first} that they will ${x.p.one(["save a king and then kill him", "open a door that should stay closed", "be the last person to see a god alive", "stand at the end of the world holding a lantern", "break an oath that holds up a kingdom"])}. ${x.first} has spent years trying to prove the seer wrong. It isn't going well.`,
 		party: () => [`If the prophecy is coming anyway, they'd like to choose the people standing beside them when it does.`, `Prophecies are easier to twist with allies; nobody ever foretold a whole party.`],
 		evilParty: () => `If they're destined for greatness, they intend to arrive at it with a loyal retinue — and the party will do nicely.`,
 		secret: (c) => [`The seer gave them a second prophecy, about one of their future companions.`, `They tried to change the prophecy once, and it came true anyway, in the worst way.`],
 		bond: () => `My future was written by someone else. I will make it mine.`,
 		flaw: () => ["I take reckless chances because I'm sure I'm not meant to die yet.", "I see everything as a sign, and twist conversations to fit the prophecy."],
-		hooks: (c) => [`The seer is found dead, with their name in the last line of a journal.`, `Another person claims the same prophecy is about them.`],
 	},
 	{
 		id: "atonement",
 		fits: (x) => 0.8 + (x.moral !== "good" ? 0.5 : 0) + (/paladin|cleric|monk/.test(lc(x.className)) ? 0.5 : 0),
-		incident: (c, x) => `${x.first} once ${x.p.one(["led raiders into a village they knew", "sold a secret that got a whole household killed", "abandoned their post on the night the walls fell", "lied under oath and watched an innocent hang", "burned down the wrong building"])}. Nobody else knows. They have been trying to balance that ledger ever since.`,
 		party: () => [`They can't undo it alone, so they've decided to do as much good as one life allows — and a party does a great deal more good than one person.`, `They're looking for something to protect, because they failed the last thing they were trusted with.`],
 		evilParty: () => `They don't believe in atonement — but they believe in paying debts, and they intend to settle this one before it settles them.`,
 		secret: (c) => [`One survivor knows the truth: ${c.lover.name}, who is now looking for them.`, `They were paid for it, and they still have the money.`],
 		bond: (c) => `There's a grave in ${c.home} I can't visit until I've earned it.`,
 		flaw: () => ["I volunteer for the most dangerous task, every time, and I don't explain why.", "I can't accept praise; it feels like a lie."],
-		hooks: (c) => [`A relative of the victims joins the same adventure.`, `${c.lover.first} finds them.`],
 	},
 	{
 		id: "contract",
 		fits: (x) => 0.7 + (x.moral === "evil" ? 1.2 : 0) + (x.ethic === "lawful" ? 0.4 : 0) + (x.theme === "crime" ? 0.5 : 0),
-		incident: (c, x) => `${x.first} was hired by ${c.patronNpc.name}, a ${x.p.one(["merchant prince", "faceless guild master", "dying noble", "rival adventurer", "temple treasurer"])}, to ${x.p.one(["shadow a group of adventurers and report back", "retrieve a particular item that adventurers will eventually stumble onto", "make sure a certain dungeon gets cleared — by someone else", "keep a promising band of heroes alive long enough to be useful"])}. The pay is excellent. The questions are discouraged.`,
 		party: () => [`The job requires them to travel with a party, and the party turned out to be more interesting than the job.`, `Staying close to the party is literally their contract — and lately, not just their contract.`],
 		evilParty: (c) => `${c.patronNpc.first} pays them to keep the party alive and successful; betraying them would forfeit the fee, and they never forfeit a fee.`,
 		secret: (c) => [`They are still reporting to ${c.patronNpc.name}, every new moon.`, `${c.patronNpc.first} has given them a sealed order "for when the time comes".`],
 		bond: (c) => `I finish the jobs I take. Always. Even this one.`,
 		flaw: () => ["I keep two sets of books, two sets of stories, and sometimes lose track of which is which.", "I'm loyal to whoever is paying me — and I hate that about myself."],
-		hooks: (c) => [`${c.patronNpc.first}'s sealed order is opened.`, `Someone offers to pay double to stop.`],
 	},
 	{
 		id: "hunted",
 		fits: (x) => 0.9 + (x.moral === "evil" ? 0.6 : 0) + (x.ethic === "chaotic" ? 0.4 : 0),
-		incident: (c, x) => `${x.first} has something ${c.otherFaction} wants back: ${x.p.one([c.relic, "a name", "a ledger of bribes", "a witness's testimony", "the location of a vault"])}. They've already sent two hunters. The second one nearly succeeded.`,
 		party: (c) => [`Alone, they're a target; in a capable party, they're a problem ${c.otherFaction} has to think twice about.`, `They need allies who'll stand between them and ${c.otherFaction} — and in return, they'll stand between their allies and everything else.`],
 		evilParty: (c) => `They need protection from ${c.otherFaction}, and nothing hides a hunted villain better than a band of heroes. They have every reason to keep that band alive.`,
 		secret: (c) => [`What they took isn't what ${c.otherFaction} thinks it is — it's worse.`, `${c.otherFaction} would leave them alone if they told the party everything. They won't.`],
 		bond: (c) => `As long as I hold what ${c.otherFaction} wants, I'm alive. I intend to keep it that way.`,
 		flaw: () => ["I sit facing the door, sleep lightly, and trust no one I've known for less than a year.", "When cornered, I lie first and think later."],
-		hooks: (c) => [`A third hunter is sent — someone they know.`, `${c.otherFaction} offers the party a reward for handing them over.`],
 	},
 ];
 
-/* -------------------------------------------- goals: want / need / fear / ending, per arc */
+/* -------------------------------------------- goals: want / need / fear, per arc */
 
 /**
  * want: the concrete thing they're after (what the player chases); need: what would actually heal or change them
- * (what the DM can play towards); fear; ending: one way the story could resolve.
+ * (what the DM can play towards); fear.
  */
 const ARC_DEPTH = {
 	missing: {
 		want: (c) => [`To find ${c.sibling.first} — alive if possible, and the truth either way.`, `To follow ${c.sibling.first}'s trail to wherever it ends, and bring ${c.sibling.first} home.`],
 		need: () => ["To forgive themselves for not being there that night.", "To accept that the person they find may not want to be rescued."],
 		fear: () => ["Finding a grave.", "Finding out they were the reason their sibling left."],
-		ending: (c) => [`${c.sibling.first} is found, changed, and has to choose between their old life and the new one — and they have to let them choose.`, `They learn what happened, carry it home, and finally stop looking over their shoulder.`],
 	},
 	debt: {
 		want: (c) => [`To pay off ${c.faction} in full — and to be the one who decides when, not them.`, `To raise enough gold to clear the debt and buy back what it cost them.`],
 		need: () => ["To learn that their worth isn't measured in what they owe.", "To trust someone without keeping a ledger."],
 		fear: () => ["Being owned — by a debt, a person, or a promise.", "That their family will be made to pay instead."],
-		ending: (c) => [`They pay off ${c.faction} with money they earned honestly — and walk into the guildhall to do it in person.`, `They discover the debt was never legal, and decide what to do with that knowledge.`],
 	},
 	exile: {
 		want: (c) => [`To clear their name and walk back into ${c.home} with their head up.`, `To prove that the people who exiled them were wrong — publicly.`],
 		need: () => ["To build a home that isn't the one they lost.", "To admit their own part in what happened."],
 		fear: () => ["Dying unremembered, far from home.", "Going home and finding nobody waiting."],
-		ending: (c) => [`They are pardoned — and realise they'd rather stay with the people who believed them before the pardon.`, `They return to ${c.home} as someone the town needs, not someone it remembers.`],
 	},
 	inheritance: {
 		want: (c) => [`To learn what ${c.relic.replace(/^an? /, "the ")} is for, before someone else does.`, `To finish the work ${c.mentor.first} started.`],
 		need: () => ["To stop living in the shadow of the person who raised them.", "To decide for themselves what the legacy means."],
 		fear: () => ["Becoming exactly who their mentor was — flaws and all.", "That the relic is the only reason anyone values them."],
-		ending: (c) => [`They unlock the relic's purpose, and choose to destroy, use or pass it on — their call, not ${c.mentor.first}'s.`, `They find ${c.mentor.first}'s unfinished work and finish it their own way.`],
 	},
 	revenge: {
 		want: (c) => [`To bring down ${c.villain} — whatever that ends up meaning.`, `To make ${c.villain.replace(/^an? /, "the ")} answer for what they did.`],
 		need: () => ["To have a life left over when the revenge is done.", "To grieve, instead of only hunting."],
 		fear: () => ["That killing their enemy won't feel like anything at all.", "Becoming what they're hunting."],
-		ending: () => ["They have their enemy at their mercy, and the party learns what kind of person they really are.", "They win, and have to decide who they are without a vendetta to carry."],
 	},
 	pact: {
 		want: () => ["To read the last clause of their contract before it's enforced.", "To end the pact on their own terms — or rewrite it."],
 		need: () => ["To find power that's genuinely theirs.", "To stop making bargains out of desperation."],
 		fear: () => ["The third bell.", "That their patron is the only one who truly understands them."],
-		ending: () => ["They break the pact, lose the power, and discover how much of it was them all along.", "They outwit their patron and renegotiate as an equal."],
 	},
 	calling: {
 		want: () => ["To understand the vision — and to be standing in the right place when it comes true.", "To find the people the vision showed beside them."],
 		need: () => ["Faith that doesn't depend on signs.", "To trust their own judgment over a voice in the dark."],
 		fear: () => ["That the vision is a trap.", "Being too late."],
-		ending: () => ["The vision comes true — differently, because they were there.", "They prevent the vision, and must live with never knowing if it was real."],
 	},
 	experiment: {
 		want: (c) => [`To recapture or destroy what escaped from ${c.faction}.`, `To prove ${c.rival.first} caused the disaster.`],
 		need: () => ["To accept responsibility without drowning in it.", "To care about people more than results."],
 		fear: () => ["That it will happen again — and it'll be their fault this time.", "Their own curiosity."],
-		ending: (c) => [`They face what they made and end it — then decide whether to ever do magic that big again.`, `They expose ${c.rival.first} and rebuild the research honestly.`],
 	},
 	rivalry: {
 		want: (c) => [`To become more famous than ${c.rival.first}.`, `To beat ${c.rival.first} once, fairly, with witnesses.`],
 		need: () => ["To be proud of something without comparing it to anyone.", "To make peace with an old friend."],
 		fear: () => ["Being forgotten.", "That their rival was the better person all along."],
-		ending: (c) => [`They save ${c.rival.first}'s life, and the story everyone tells finally changes.`, `They realise the rivalry is the only thing they still share with ${c.rival.first}, and finally let it go.`],
 	},
 	prophecy: {
-		want: () => ["To make the prophecy come true on their terms — or break it completely.", "To find out who else knows about it."],
+		want: () => ["To make the prophecy come true on their terms — or break it completely.", "To find out who else knows about the prophecy, and what they plan to do about it."],
 		need: () => ["To make choices as if the future isn't written.", "To stop treating people as parts of a prediction."],
 		fear: () => ["That nothing they do matters.", "That the prophecy is about to come true — and that they want it to."],
-		ending: () => ["The prophecy is fulfilled in a way nobody expected, because of a choice the party made.", "They break the prophecy, and wake up the next day free."],
 	},
 	atonement: {
 		want: () => ["To do enough good to balance what they did.", "To make it right with the people they hurt — or their families."],
 		need: () => ["To be forgiven — or to forgive themselves.", "To tell someone the truth."],
 		fear: () => ["Being found out.", "That nothing will ever be enough."],
-		ending: () => ["They confess, and the party's reaction decides who they become.", "They save someone tied to their past, and finally visit the grave."],
 	},
 	contract: {
 		want: (c) => [`To finish the job for ${c.patronNpc.first} and get paid.`, `To work out what ${c.patronNpc.first} really wants with the party.`],
 		need: () => ["Friends they don't have to report on.", "To choose loyalty instead of being paid for it."],
 		fear: (c) => [`The party finding out — or ${c.patronNpc.first} deciding they're no longer needed.`, "Caring about the people they're being paid to watch."],
-		ending: (c) => [`They tear up the contract and tell the party everything — and ${c.patronNpc.first} comes to collect.`, `They complete the job and realise it was a test of a different kind.`],
 	},
 	hunted: {
 		want: (c) => [`To make ${c.otherFaction} stop hunting them — by deal, by force, or by vanishing.`, `To use what they took against ${c.otherFaction} before they're caught.`],
 		need: () => ["A place where they can sleep with their back to the door.", "To stop running."],
 		fear: () => ["The next knock at the door.", "Bringing their hunters down on the people they travel with."],
-		ending: (c) => [`They turn and fight, with the party at their back, and ${c.otherFaction} learns what that means.`, `They hand back what they took, on their own terms, and buy a life.`],
+	},
+};
+
+/**
+ * Narrative beats per arc, for prose: `opener` (a first line that hooks), `scene` (the moment it happened, told
+ * vividly), `aftermath` (how it changed them). `x` = character, `c` = cast.
+ */
+const ARC_PROSE = {
+	missing: {
+		opener: (c, x) => [`${x.first} still sets an extra place at the table, out of a habit they can't break.`, `There is a door in ${c.home} that ${x.first} has not been able to walk past in two years.`],
+		scene: (c, x) => [`The last time ${x.first} saw ${c.sibling.first}, they argued — about something so small ${x.first} can no longer remember what it was. ${c.sibling.first} slammed the door, laughed through it the way they always did, and walked out into the rain towards ${c.elsewhere}.`, `${c.sibling.first} left before dawn with a lantern and a half-finished promise to be back for supper. ${x.first} kept the soup warm until midnight, then until morning.`],
+		aftermath: (c, x) => [`Three days later, ${c.relic} was left on the doorstep, wrapped in oilcloth, with no note. ${x.first} has carried it ever since and has not let anyone else hold it.`, `Nobody in ${c.home} would talk about it. The people who'd seen ${c.sibling.first} on the road suddenly couldn't remember, and ${x.first} learned what it feels like to be politely, firmly lied to by everyone they know.`],
+	},
+	debt: {
+		opener: (c, x) => [`${x.first} can tell you, to the copper, what their freedom costs.`, `Every month, on the first night of the new moon, someone from ${c.faction} knocks on whatever door ${x.first} is sleeping behind.`],
+		scene: (c, x) => [`They signed the contract by candlelight in a back room that smelled of ink and wet wool, with the clerk's pen still warm from the person before them. It was the only way to pay for the healer, and the healer came too late anyway.`, `The loan was meant to save the family business. For a single summer it did — then the warehouse burned, the partners vanished, and ${x.first}'s name was the only one left on the paper.`],
+		aftermath: (c, x) => [`${c.faction} has never once raised its voice. It sends polite letters, then polite visitors, then a polite reminder about ${x.first}'s ${["mother", "younger cousin", "old teacher"][Math.floor(x.p.rng() * 3)]} and how much they enjoy their quiet life.`, `${x.first} has learned to count every coin twice and to smile at people they would very much like to hit.`],
+	},
+	exile: {
+		opener: (c, x) => [`${x.first} has not seen ${c.home} in years, but still dreams of its gates — always closed, always with someone they love on the other side.`, `In ${c.home}, ${x.first}'s name is spoken quietly, if at all.`],
+		scene: (c, x) => [`They read the sentence aloud in the square on a cold morning, with half the town watching and ${c.mentor.name} standing among the magistrates, refusing to meet ${x.first}'s eyes.`, `There was no trial worth the name. ${x.first} was given until sunset, a single bag, and a choice of which road to take out of town.`],
+		aftermath: (c, x) => [`${x.first} took the east road because it was the one ${c.mentor.first} had told them never to take. Some days that still feels like defiance. Most days it just feels like distance.`, `Out on the road, nobody knew the story, and that was its own kind of mercy — and its own kind of loneliness.`],
+	},
+	inheritance: {
+		opener: (c, x) => [`${x.first} carries ${c.relic}, and three people have already tried to take it from them.`, `${c.mentor.first}'s last letter to ${x.first} ends mid-sentence.`],
+		scene: (c, x) => [`They found ${c.mentor.first}'s workroom already searched: drawers pulled out, books opened face-down, a cold cup of tea still on the desk. The only thing the thieves missed was ${c.relic}, hidden exactly where ${c.mentor.first} always said they'd hide something important — in plain sight.`, `${c.mentor.first} pressed ${c.relic} into ${x.first}'s hand on their last good day and said, "Don't sell it, don't lose it, and don't open the door it opens until you're ready." Then they laughed, as if it were a joke.`],
+		aftermath: (c, x) => [`Since then, ${x.first} has been followed in two cities, offered a fortune by a stranger with very clean gloves, and woken once to find their pack neatly unbuckled.`, `Every scholar ${x.first} has shown it to has either laughed or gone very quiet. The quiet ones worry them more.`],
+	},
+	revenge: {
+		opener: (c, x) => [`${x.first} keeps one name written on a scrap of paper in their boot, and they have never once needed to look at it.`, `There is a night ${x.first} does not talk about, and everything they have done since has been an answer to it.`],
+		scene: (c, x) => [`They remember the smell first — smoke and wet ash — and then the silence where there should have been voices. ${c.villain[0].toUpperCase()}${c.villain.slice(1)} had come and gone before anyone thought to ring the bell.`, `They were close enough to hear it happen and too far away to stop it. By the time they reached ${c.home}, the only thing left to do was count.`],
+		aftermath: (c, x) => [`${x.first} has spent every day since getting stronger, quieter and harder to kill, and has found out exactly how far the trail goes: further than one person can walk.`, `Grief burned out of them that winter. What's left is colder, steadier and very, very patient.`],
+	},
+	pact: {
+		opener: (c, x) => [`${x.first} has heard two bells that nobody else could hear.`, `${x.first}'s power came with a contract, and they have read every clause of it but one.`],
+		scene: (c, x) => [`It happened on the worst night of their life, when they had run out of every other option. The voice was kind, which they hadn't expected, and the terms seemed fair, which should have warned them.`, `They signed in something that wasn't ink, in a room that wasn't there the next morning, and woke with the power humming under their skin like a second heartbeat.`],
+		aftermath: (c, x) => [`Since then the "small tasks" have come regularly — a letter delivered here, a door left unlocked there. Each one is harmless. Together, they are starting to look like a plan.`, `The power is real and it is glorious, and ${x.first} has begun to suspect they were chosen for reasons they haven't been told.`],
+	},
+	calling: {
+		opener: (c, x) => [`${x.first} has seen how the world ends, or at least one version of it.`, `The vision comes back on the nights ${x.first} is most tired, and it is a little clearer every time.`],
+		scene: (c, x) => [`${x.first} saw ${x.p.one(["a city of glass sliding into the sea", `${c.home} silent and empty under a red sky`, "a door in the earth with their own name carved above it", "a crowd of strangers standing with them against something vast"])} — and they were not alone in it. There were faces beside them, faces they did not yet know.`, `It came in the middle of an ordinary day: a cup slipped from ${x.first}'s hand, and for a long breathless moment they were somewhere else, watching something terrible about to happen.`],
+		aftermath: (c, x) => [x.isDivine ? `Their order called it a fever dream and told them to rest. ${x.first} rested, and dreamed it again.` : `Everyone ${x.first} told called it a fever dream. ${x.first} stopped telling people, but they never stopped seeing it.`, `Since then, small details from the vision have started turning up in the waking world, one at a time.`],
+	},
+	experiment: {
+		opener: (c, x) => [`${x.first} was in the room when the light went wrong.`, `The official report on the disaster at ${c.faction} has ${x.first}'s name in it eleven times.`],
+		scene: (c, x) => [`It was supposed to be a routine test. ${x.first} remembers the hum rising past the note it should have held, ${c.rival.first} shouting something, and then a silence so complete they could hear their own blood.`, `The circle was perfect, the calculations checked twice. And then the air folded in on itself like paper, and something looked back at them through the gap.`],
+		aftermath: (c, x) => [`When the dust settled there were fewer people in the room than there had been — and one more thing loose in the world than there should be. ${c.faction} needed someone to blame, and ${c.rival.first} was very quick to point.`, `${x.first} lost their place, their research and most of their eyebrows. The thing they made has been seen twice since.`],
+	},
+	rivalry: {
+		opener: (c, x) => [`Every bard from here to ${c.elsewhere} sings a song about ${c.rival.first}, and ${x.first} is the villain in the second verse.`, `${x.first} and ${c.rival.first} used to finish each other's sentences. Now they finish each other's reputations.`],
+		scene: (c, x) => [`They trained side by side for years — the same blisters, the same bruises, the same terrible stew. It ended on a single afternoon, when only one of them could be chosen, and ${c.rival.first} made sure it wasn't ${x.first}.`, `It came down to one prize, one crowd and one fall nobody saw clearly. ${c.rival.first} stood up. ${x.first} didn't, not for a long time.`],
+		aftermath: (c, x) => [`Now ${c.rival.first} is famous, and ${x.first} keeps hearing their own name in tavern songs, always in the role of the one who lost.`, `${x.first} still keeps track of everything ${c.rival.first} does. They tell themselves it's to stay ahead.`],
+	},
+	prophecy: {
+		opener: (c, x) => [`${x.first} has been told how their story ends, and they don't believe it. Most days.`, `A blind seer in ${c.home} grabbed ${x.first}'s wrist when they were nine and wouldn't let go until she'd finished speaking.`],
+		scene: (c, x) => [`The seer said they would ${x.p.one(["save a king and then kill him", "open a door that should stay closed", "be the last to see a god alive", "stand at the end of the world holding a lantern"])}. The room went quiet. ${x.first}'s mother paid the seer double to say it had been a joke. The seer refused.`, `The prophecy was short: they would ${x.p.one(["save a king and then kill him", "open a door that should stay closed", "be the last to see a god alive", "stand at the end of the world holding a lantern"])}. ${x.first} has spent years doing the opposite of everything it implied, and somehow each choice has pushed them closer to it.`],
+		aftermath: (c, x) => [`People who know about the prophecy treat ${x.first} carefully, as if they might shatter or explode. ${x.first} has learned not to tell people.`, `The last three signs the seer described have already happened.`],
+	},
+	atonement: {
+		opener: (c, x) => [`${x.first} does more good than anyone has a right to expect of them, and never accepts thanks for it.`, `There is a grave in ${c.home} that ${x.first} has visited only once, at night, so nobody would see.`],
+		scene: (c, x) => [`They ${x.p.one(["led the raiders in", "sold the secret", "left their post", "lied under oath", "chose themselves over everyone else"])} — and in the moment, it felt like the only choice. It was only afterwards, walking through what was left, that they understood what they'd done.`, `Nobody else alive knows what ${x.first} did that night. The people who did are buried, and ${x.first} helped dig the graves.`],
+		aftermath: (c, x) => [`They have been trying to balance that ledger ever since, one rescued stranger at a time, knowing it will never come out even.`, `They have taken every dangerous job, every lost cause and every thankless watch since, as if enough of them might add up to an apology.`],
+	},
+	contract: {
+		opener: (c, x) => [`${x.first} is being paid to be here, and that is no longer the only reason they stay.`, `${x.first} has a contract, a deadline and a growing problem: they like the people they're supposed to be watching.`],
+		scene: (c, x) => [`${c.patronNpc.name}, a ${x.p.one(["merchant prince", "faceless guild master", "dying noble", "temple treasurer"])} with very good manners, met them in a private room and slid across a purse heavy enough to change a life. The job: travel with a certain kind of adventurer, keep them alive, and report back.`, `The offer came through a go-between, the payment in advance, and the instructions were simple: find a capable band of heroes, stay close, and wait.`],
+		aftermath: (c, x) => [`The first reports were easy to write. The recent ones have taken longer, and left more out.`, `${x.first} tells themselves it's just a job. They have started to believe that a little less each week.`],
+	},
+	hunted: {
+		opener: (c, x) => [`${x.first} sleeps facing the door and keeps their boots on.`, `Two hunters have come for ${x.first} so far. The second one nearly succeeded.`],
+		scene: (c, x) => [`They took ${x.p.one([c.relic, "a ledger of bribes", "a witness's sworn testimony", "the location of a sealed vault"])} from ${c.otherFaction} on an impulse — or a principle; they're still not sure which — and ran before anyone noticed it was gone.`, `It should have been a simple job. Instead ${x.first} walked out of ${c.otherFaction}'s vault with something they were never meant to see, and the doors closed behind them on a very different life.`],
+		aftermath: (c, x) => [`Since then ${x.first} has changed their name twice, their face once, and has learned that ${c.otherFaction} never, ever stops looking.`, `They keep it hidden where only they can find it. As long as it's hidden, they're worth more alive than dead.`],
 	},
 };
 
@@ -492,17 +526,6 @@ const CAMP = {
 	sea: ["sings sea shanties while on watch", "checks the weather every morning, and is always right"],
 	arcane: ["practises cantrips to fall asleep", "labels every potion in the party's bags, whether asked to or not"],
 	wanderer: ["is the first to make friends in every new town", "never unpacks fully, just in case"],
-};
-const FRICTION = {
-	"lawful-good": "They'll clash with anyone who lies, steals or breaks a promise — even for a good reason.",
-	"neutral-good": "They'll argue with anyone who puts rules or gold above people in need.",
-	"chaotic-good": "They chafe at orders, bargains with tyrants, and plans that are 'too careful'.",
-	"lawful-neutral": "They'll push back on reckless plans and broken agreements, whoever made them.",
-	"neutral-neutral": "They'll argue against crusades of any kind, and for the option that leaves everyone alive.",
-	"chaotic-neutral": "They'll ignore plans they find boring and side with whatever's most interesting.",
-	"lawful-evil": "They'll quietly reshape the party's plans to serve their own — but they'll never break a deal they made with it.",
-	"neutral-evil": "They'll argue for the profitable option, and they'll keep score of every favour.",
-	"chaotic-evil": "They'll push for cruelty when it's fun, and they need the party to tell them where the line is.",
 };
 /** One line that captures who they are: a contradiction worth playing. */
 const CORE = {
@@ -672,54 +695,58 @@ export function generateStory (ctx) {
 	const scoresRaw = ctx.scores || {};
 	const topAb = Object.entries(scoresRaw).filter(([k]) => ABIL_NAMES[k]).sort((a, b) => b[1] - a[1])[0]?.[0];
 
-	// Who they are — one line with a contradiction worth playing
+	const prose = ARC_PROSE[arc.id];
+	const beat = (fn) => p.one([].concat(fn(cast, x)));
+	const lcFirst = (t) => String(t).replace(/^([A-Z])(?=[a-z])/, (m) => m.toLowerCase());
+	const noEnd = (t) => String(t).trim().replace(/[.!]$/, "");
+
+	// 1) A hook, who they are (a contradiction worth playing) and where they come from
 	const adj = ADJ[topAb] || "wary";
 	const coreLine = p.one((CORE[x.theme] || CORE.wanderer)[x.moral] || CORE.wanderer[x.moral]);
-	const subTxt = x.subclass ? ` (${x.subclass.replace(/^the /i, "")})` : "";
-	const who = `${x.name} is ${article(adj)} ${adj} ${lc(x.species || "adventurer")} ${lc(x.className)}${subTxt} who ${coreLine}.`;
-
-	// Where they come from (species + background), how they found their power, what happened
-	const origin = p.one((ORIGINS[x.theme] || ORIGINS.wanderer)(cast));
-	const pOrigin = [
+	const origin = p.one((ORIGINS[x.theme] || ORIGINS.wanderer)(cast)).replace(/^was /, "were ");
+	const p1 = [
+		beat(prose.opener),
+		sentence(`${x.name} is ${article(adj)} ${adj} ${lc(x.species || "wanderer")} who ${coreLine}`),
 		sentence(getSpeciesLine(p, x, cast)),
 		sentence(p.one([
-			`As ${article(x.background || "wanderer")} ${lc(x.background || "wanderer")}, ${x.first} ${origin}`,
-			`Before the road, ${x.first} ${origin}`,
-			`Long before anyone called them an adventurer, ${x.first} ${origin}`,
-			`${x.first} ${origin} — the kind of start every ${lc(x.background || "wanderer")} knows`,
+			`As ${article(x.background || "wanderer")} ${lc(x.background || "wanderer")}, they ${origin}`,
+			`Before any of this, they ${origin}`,
+			`Long before anyone called them an adventurer, they ${origin}`,
 		])),
-		sentence(getPowerLine(p, x, cast)),
 	].join(" ");
-	const pIncident = sentence(arc.incident(cast, x));
 
-	// Goals
-	const pGoals = `{@b What they want.} ${sentence(from(depth.want))} {@b What they really need.} ${sentence(from(depth.need))} {@b What they fear.} ${sentence(from(depth.fear))}`;
+	// 2) How they found their power, and the moment everything changed
+	const p2 = [sentence(getPowerLine(p, x, cast)), p.one(["", "But that isn't what set them on the road.", "Their life might have stayed small, if not for what happened next.", "Then everything changed."]), beat(prose.scene)].filter(Boolean).join(" ");
 
-	// Why the party, what they bring, what would make them leave
+	// 3) What it did to them
+	const p3 = beat(prose.aftermath);
+
+	// 4) What they want, what they need, what they fear, and the thing they haven't told anyone
+	const p4 = [
+		sentence(`Now ${x.first} wants one thing above all: ${lcFirst(noEnd(from(depth.want)))}`),
+		sentence(p.one([
+			`What they won't admit, even to themselves, is that what they really need is ${lcFirst(noEnd(from(depth.need)).replace(/^to /, "to "))}`,
+			`Underneath that, though they'd never say it aloud, they need ${lcFirst(noEnd(from(depth.need)))}`,
+		])),
+		sentence(`What frightens them most is ${lcFirst(noEnd(from(depth.fear)))}`),
+		sentence(p.one([`And there is something they have told no one: ${lcFirst(noEnd(p.one([].concat(arc.secret(cast)))))}`, `They also carry a secret: ${lcFirst(noEnd(p.one([].concat(arc.secret(cast)))))}`])),
+	].join(" ");
+
+	// 5) Why they want to be in this party
 	let why;
-	if (x.moral === "evil") why = [arc.evilParty(cast), p.one(EVIL_LINES[x.ethic]), `{@i The line they won't cross:} ${p.one(EVIL_LINE_NOT_CROSSED)}`].join(" ");
-	else why = [p.one([].concat(arc.party(cast))), p.one(x.moral === "good" ? GOOD_LINES : NEUTRAL_LINES)].join(" ");
+	if (x.moral === "evil") {
+		why = [
+			sentence(arc.evilParty(cast)),
+			sentence(p.one(EVIL_LINES[x.ethic])),
+			sentence(`And whatever else they are, ${lcFirst(noEnd(p.one(EVIL_LINE_NOT_CROSSED)))}`),
+		].join(" ");
+	} else {
+		why = [sentence(p.one([].concat(arc.party(cast)))), sentence(p.one(x.moral === "good" ? GOOD_LINES : NEUTRAL_LINES))].join(" ");
+	}
 	const offer = p.one(OFFER[lc(x.className)] || ["They bring a skill set the party didn't know it was missing."]);
-	const pParty = `{@b Why they're with the party.} ${why} {@b What they bring.} ${offer}`;
+	const p5 = [why, sentence(`In return, ${lcFirst(noEnd(offer))}`), sentence(`On the road, ${x.first} ${p.one(CAMP[x.theme] || CAMP.wanderer)}`)].join(" ");
 
-	// How they behave in the group
-	const pCamp = `{@b Around the campfire.} ${x.first} ${p.one(CAMP[x.theme] || CAMP.wanderer)}. ${FRICTION[`${x.ethic}-${x.moral}`] || ""}`.trim();
-
-	// Secret, hooks and one possible ending
-	const secret = p.one([].concat(arc.secret(cast)));
-	const hooks = [].concat(arc.hooks(cast));
-	const pDm = `{@b For the DM.} ${hooks.map(h => sentence(h)).join(" ")} {@i One way their story could end:} ${sentence(from(depth.ending))}`;
-
-	let backstory = [
-		`{@b Who they are.} ${who}`,
-		pOrigin,
-		pIncident,
-		pGoals,
-		pParty,
-		pCamp,
-		`{@b A secret.} ${sentence(secret)}`,
-		pDm,
-	].join("\n\n");
+	let backstory = [p1, p2, p3, p4, p5].join("\n\n");
 	backstory = introducePeople(backstory, cast);
 
 	// Personality: one trait from the background's table (if it has one) + one quirk from scores/skills/class
