@@ -396,7 +396,15 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			...(this.race ? [{ent: this.race, label: this.race.name, level: totalLevel(this._character) + 1, fromLevel: totalLevel(this._character) + 1}] : []),
 			// Subclass "choose a spell" grants (Lore's Magical Secrets, 2024 Savant spells, Land's cantrip...) at class level
 			...(t?.subclass && span.length ? [{ent: t.subclass, label: t.subclass.name, isSubclass: true, option: this._getSubclassOption(), level: t.newLevel, fromLevel: t.hadSubclass ? t.newLevel : 0}] : []),
-		], totalLevel(this._character) + 1);
+		], totalLevel(this._character) + 1).concat(this._getMysticArcanumGroups());
+	}
+
+	/** Warlock Mystic Arcanum: one warlock spell of level 6 / 7 / 8 / 9 at Warlock 11 / 13 / 15 / 17. */
+	_getMysticArcanumGroups () {
+		const t = this.target;
+		if (t?.cls?.name !== "Warlock") return [];
+		const sl = {11: 6, 13: 7, 15: 8, 17: 9}[t.newLevel];
+		return sl ? [{id: `arcanum:${sl}`, label: `Mystic Arcanum (level ${sl} spell, once per long rest)`, filter: `level=${sl}|class=Warlock`, count: 1, listChoice: null}] : [];
 	}
 
 	_existingSpellUids () {
@@ -492,6 +500,12 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 					if ((st.preparedAll || []).length < need) return `Choose ${need} prepared spells`;
 					if ((st.preparedAll || []).length > n.totalPrepared) return `You can prepare at most ${n.totalPrepared} spells`;
 				} else if (!n.spellbook && (sp.spells || []).length < n.spells) return `Choose ${n.spells} new spell${n.spells === 1 ? "" : "s"}`;
+				const lim = this._getSpellSchoolLimit("spells");
+				const idx = lim ? this._getSpellIndex() : null;
+				if (lim && idx) {
+					const outside = (sp.spells || []).map(u => idx.get(u)).filter(x => x && x.level > 0 && !lim.schools.includes(x.school)).length;
+					if (outside > lim.free) return `${lim.who} spells must be ${lim.schoolNames}${lim.free ? " (one may be from any school)" : ""}`;
+				}
 				for (const g of this._getExtraSpellGroups()) if (!this._isCantripFilter(g.filter) && (sp[g.id] || []).length < g.count) return `${g.label}: choose ${g.count}`;
 				if (st.swapOut && !(sp.swapIn || []).length) return "Choose the spell that replaces the one you're swapping out";
 				return null;
@@ -669,6 +683,23 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		}
 		const sub = t.subclass;
 		if (sub) this._renderSubclassOptionPicker(main, sub);
+	}
+
+	/* -------------------------------------------- spell school limits */
+
+	/**
+	 * 2014 Eldritch Knight (Abjuration/Evocation) and Arcane Trickster (Enchantment/Illusion): new spells must come
+	 * from those schools, except one at levels 3, 8, 14 and 20. (2024 dropped the restriction.)
+	 */
+	_getSpellSchoolLimit (groupKey) {
+		const t = this.target;
+		if (this._isModern || this._mode !== "levelup" || !t?.subclass || !["spells", "swapIn"].includes(groupKey)) return null;
+		const sub = String(t.subclass.shortName || t.subclass.name);
+		const def = t.cls.name === "Fighter" && /eldritch knight/i.test(sub) ? {schools: ["A", "V"], schoolNames: "Abjuration or Evocation", who: "Eldritch Knight"}
+			: t.cls.name === "Rogue" && /arcane trickster/i.test(sub) ? {schools: ["E", "I"], schoolNames: "Enchantment or Illusion", who: "Arcane Trickster"} : null;
+		if (!def) return null;
+		const free = groupKey === "spells" && [3, 8, 14, 20].includes(t.newLevel) ? 1 : 0;
+		return {...def, free, text: `${def.who} spells must be ${def.schoolNames}${free ? " — one of the spells you learn at this level can be from any school" : ""}.`};
 	}
 
 	/* -------------------------------------------- wild shape */
@@ -1488,8 +1519,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			}
 			// "Random name" / "🎲 Suggest" are for new characters only; here they'd overwrite what's been written
 			tmp.querySelectorAll(".cb__suggest").forEach(el => el.remove());
-			// Generating a whole backstory is for new characters only; here it would overwrite what's been written
-			tmp.querySelector(".cb__generate")?.remove();
+			// (The "Generate backstory" button stays: it asks before replacing anything already written)
 			el.append(...tmp.childNodes);
 			el.appendChild(textField("Notes", () => S.customText, v => { if (v) S.customText = v; else delete S.customText; }, {rows: 4, placeholder: "Anything else \u2014 allies, quests, reminders. Type @ to link a spell, item, creature…", hint: "Shown in the Notes section of your sheet."}));
 			attachTagAutocompleteAll(el, {selector: "textarea"});
@@ -1504,6 +1534,28 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		(ch.customTrackers || []).forEach((t, i) => { if (!String(t.name || "").trim()) t.name = `Tracker ${i + 1}`; });
 		if (Array.isArray(ch.equipment)) ch.equipment = ch.equipment.filter(e => e && String(e.name || "").trim());
 		if (ch.hp && ch.hp.current != null && ch.hp.max != null && ch.hp.current > ch.hp.max) ch.hp.current = ch.hp.max;
+	}
+
+	/** Story generator context from the saved character (plus edits on the Sheet tab). */
+	_getStoryContext () {
+		const ch = this._sheet || this._character;
+		const first = ch.class?.[0];
+		const cls = first ? this._resolveClass(first) : null;
+		const sub = cls ? this._resolveSubclass(cls, first.subclass) : null;
+		return {
+			name: ch.name,
+			species: ch.race?.name,
+			speciesVersion: ch.race?.version || null,
+			className: first?.name,
+			subclass: sub?.name || first?.subclass?.name || "",
+			subclassOption: first?.subclass?.subSubclass || null,
+			background: ch.background?.name,
+			alignment: this._state.alignment || ch.alignment || ["N"],
+			scores: Object.fromEntries(R().ABILITIES.map(ab => [ab, Number(ch[ab]) || 10])),
+			skills: ch.skillProficiencies || [],
+			featureChoices: ch.featureChoices || {},
+			bgTables: this._getBackgroundCharacteristics(),
+		};
 	}
 
 	_getExistingDetails () {
@@ -1712,6 +1764,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		if (grants.armor.length || grants.weapons.length) ch.bonusProficiencies = [...new Set([...(ch.bonusProficiencies || []), ...grants.armor, ...grants.weapons])];
 		if (grants.resist.length) ch.resist = [...new Set([...(ch.resist || []), ...grants.resist])];
 		if (grants.senses.length) ch.senses = [...new Set([...(ch.senses || []), ...grants.senses])];
+		for (const [k, vals] of Object.entries(grants.notes || {})) ch.featureChoices = {...(ch.featureChoices || {}), [k]: [...new Set([...(ch.featureChoices?.[k] || []), ...vals])]};
 		const isProf = (sk) => ch.skillProficiencies.includes(sk);
 		ch.passive = 10 + R().mod(sc.wis) + (isProf("perception") ? prof : 0) + (ch.expertise.includes("perception") ? prof : 0);
 
@@ -1837,8 +1890,10 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 			ch.ac = [{ac: recalced.ac, from: recalced.from}];
 		}
 		// Class resources (Rage, Ki/Focus, Channel Divinity…): new maximums for this level, new ones added
-		ch.customTrackers = R().mergeClassResources(ch.customTrackers, R().getClassResources(ch.class, {scores: sc, isModern: this._isModern}), ch.dismissedTrackers);
+		ch.customTrackers = R().mergeClassResources(ch.customTrackers, R().getClassResources(ch.class, {scores: sc, isModern: this._isModern, feats: ch.feats}), ch.dismissedTrackers);
 		if (!ch.customTrackers.length) delete ch.customTrackers;
+		// Attacks, AC, speed, initiative, saves follow the new level and scores
+		R().recomputeDerived(ch, {isModern: this._isModern, race: this.race, getItem: await this._pGetItemLookup()});
 		return ch;
 	}
 
@@ -1861,13 +1916,13 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		return ch;
 	}
 
-	_pBuildDetailsEdit () {
+	async _pBuildDetailsEdit () {
 		const ch = MiscUtil.copyFast(this._sheet || this._character);
 		this._cleanSheet(ch);
 		// Class resources follow the sheet automatically (e.g. Bardic Inspiration uses after a Charisma change);
 		// ones the player removed stay removed
 		const scores = Object.fromEntries(R().ABILITIES.map(ab => [ab, Number(ch[ab]) || 10]));
-		ch.customTrackers = R().mergeClassResources(ch.customTrackers, R().getClassResources(ch.class || [], {scores, isModern: this._isModern}), ch.dismissedTrackers);
+		ch.customTrackers = R().mergeClassResources(ch.customTrackers, R().getClassResources(ch.class || [], {scores, isModern: this._isModern, feats: ch.feats}), ch.dismissedTrackers);
 		if (!ch.customTrackers.length) delete ch.customTrackers;
 		const d = this._state.details || {};
 		if (this._state.alignment) ch.alignment = this._state.alignment;
@@ -1880,7 +1935,10 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 		ch.entries = (ch.entries || []).filter(e => !(e?.type === "section" && /personality/i.test(e.name || "")));
 		if (personality.length) ch.entries.push({type: "section", name: "Background & Personality", entries: personality});
 		ch.fluff = {...(ch.fluff || {}), entries: d.appearance ? d.appearance.split(/\n{2,}/).filter(Boolean) : []};
-		return Promise.resolve(ch);
+		// Keep derived values in step with the edits; an AC typed in by hand stays as typed
+		const isKeepAc = JSON.stringify(ch.ac || null) !== JSON.stringify(this._character.ac || null);
+		R().recomputeDerived(ch, {isModern: this._isModern, race: this.race, getItem: await this._pGetItemLookup(), isKeepAc});
+		return ch;
 	}
 
 	async _pFinish () {
@@ -1957,8 +2015,20 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 
 	get _benefitsTitle () { return "New proficiencies & feat benefits"; }
 
+	/** Class level gained now (class-feature choices), and every subclass level this level-up covers. */
+	_getTextChoiceSources () {
+		const t = this.target;
+		if (!t?.cls) return [];
+		return [
+			{cls: t.cls, subclass: t.subclass, levels: [t.newLevel], scope: "class"},
+			...(t.subclass ? [{cls: t.cls, subclass: t.subclass, levels: this._subclassLevelSpan, scope: "subclass"}] : []),
+		];
+	}
+
+	_getKnownLanguagesForChoices () { return this._character.languages || []; }
+
 	_getBenefitGroups () {
-		const groups = [...this._getFeatGrantInfo().groups];
+		const groups = [...this._getFeatGrantInfo().groups, ...this._getTextChoiceGroups()];
 		const bag = this._getFeatureGrantBag();
 		const allLangs = [...R().getStandardLanguages(this._ruleset), ...R().EXOTIC_LANGUAGES];
 		const allTools = [...R().ARTISAN_TOOLS, ...R().GAMING_SETS, ...R().MUSICAL_INSTRUMENTS, ...R().OTHER_TOOLS];

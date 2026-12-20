@@ -4,6 +4,7 @@
  * Every option is a card showing what it grants, with the full rules text in a detail panel and a live
  * character summary that updates as choices are made. Output is the standard character JSON (see cb-export.js).
  */
+import {generateStory} from "./cb-story.js";
 import {CbData} from "./cb-data.js";
 import {CbExport} from "./cb-export.js";
 import {RenderRaces} from "../render-races.js";
@@ -528,10 +529,42 @@ export class CharacterBuilderApp {
 		return out;
 	}
 
-	/** Choice groups shown in the "benefits" section (feats; level-up adds feature-granted choices). */
-	_getBenefitGroups () { return this._getFeatGrantInfo().groups; }
+	/** Choice groups shown in the "benefits" section (feats, choices written only in feature text; level-up adds more). */
+	_getBenefitGroups () { return [...this._getFeatGrantInfo().groups, ...this._getTextChoiceGroups()]; }
 
-	get _benefitsTitle () { return "Feat benefits"; }
+	/** Class/subclass levels gained now, for choices written only in feature text (Favored Enemy, Kensei weapons…). */
+	_getTextChoiceSources () {
+		return this.cls ? [{cls: this.cls, subclass: this.subclass, levels: [1]}] : [];
+	}
+
+	_getTextChoiceInfo () {
+		const out = {choices: [], fixed: {skills: [], tools: [], languages: [], weapons: []}};
+		for (const src of this._getTextChoiceSources()) {
+			const r = R().getTextChoices({...src, isModern: this._isModern});
+			out.choices.push(...r.choices);
+			for (const k of Object.keys(out.fixed)) out.fixed[k].push(...r.fixed[k]);
+		}
+		out.choices.push(...R().getFeatTextChoices(this._getChosenFeats(), {isModern: this._isModern}));
+		return out;
+	}
+
+	_getKnownLanguagesForChoices () { return this.languages || []; }
+
+	_getTextChoiceGroups () {
+		const allLangs = [...R().getStandardLanguages(this._ruleset), ...R().EXOTIC_LANGUAGES];
+		const have = new Set(this._getKnownLanguagesForChoices());
+		return this._getTextChoiceInfo().choices.map(c => ({
+			id: c.id,
+			kind: c.kind,
+			label: c.label,
+			count: c.count,
+			from: c.kind === "language" ? allLangs.filter(l => !have.has(l)) : c.from,
+			expertiseOnChosen: c.expertise,
+			noteKey: c.kind === "note" ? c.key : null,
+		}));
+	}
+
+	get _benefitsTitle () { return "More choices from your features & feats"; }
 
 	_validateFeatBenefits () {
 		for (const g of this._getBenefitGroups()) if ((this._state.featGrantPicks?.[g.id] || []).length < g.count) return `${g.label}: choose ${g.count}`;
@@ -599,9 +632,15 @@ export class CharacterBuilderApp {
 			weapons: [...bag.weapons, ...fixed.weapons],
 			saves: [...fixed.saves],
 			expertise: [],
-			resist: fixed.resist,
+			resist: [...fixed.resist],
 			senses: fixed.senses,
+			notes: {}, // text-only choices shown on the sheet (favored enemy, dragon ancestor…): {key: [values]}
 		};
+		const txt = this._getTextChoiceInfo().fixed;
+		out.skills.push(...txt.skills);
+		out.tools.push(...txt.tools);
+		out.languages.push(...txt.languages);
+		out.weapons.push(...txt.weapons);
 		for (const g of groups) {
 			const p = picks(g.id);
 			if (g.kind === "skill") out.skills.push(...p);
@@ -610,6 +649,10 @@ export class CharacterBuilderApp {
 			if (g.kind === "save") out.saves.push(...p);
 			if (g.kind === "expertise") out.expertise.push(...p);
 			if (g.kind === "skilltool") p.forEach(v => (R().SKILLS[v] ? out.skills : out.tools).push(R().SKILLS[v] ? v : R().titleCase(v)));
+			if (g.kind === "weapon") out.weapons.push(...p);
+			if (g.kind === "resist") out.resist.push(...p);
+			if (g.kind === "note" && p.length) (out.notes[g.noteKey] ||= []).push(...p);
+			if (g.expertiseOnChosen && g.kind === "skill") out.expertise.push(...p);
 		}
 		// Expertise in skills chosen through a feature that grants it (Knowledge Domain)
 		for (const g of bag.skillChoices) if (g.expertiseOnChosen) out.expertise.push(...(this._state.skillPicks?.[g.id] || this._state.featGrantPicks?.[g.id] || []));
@@ -772,12 +815,18 @@ export class CharacterBuilderApp {
 			if (fb.any) out.push({id: `racefeat${i}`, kind: "feat", label: `${this._isModern ? "Species" : "Race"} feat`, count: fb.any, category: null});
 			else if (fb.anyFromCategory) out.push({id: `racefeat${i}`, kind: "feat", label: `${this._isModern ? "Species" : "Race"} feat`, count: fb.anyFromCategory.count || 1, category: fb.anyFromCategory.category});
 		});
-		// Background feats (2024 origin feat; fixed, may itself need choices)
-		(this.background?.feats || []).forEach((fb, i) => {
-			const fixed = Object.keys(fb).filter(k => fb[k] === true);
-			if (fixed.length) out.push({id: `bgfeat${i}`, kind: "fixedFeat", label: "Origin feat", feats: fixed});
-			else if (fb.anyFromCategory) out.push({id: `bgfeat${i}`, kind: "feat", label: "Origin feat", count: fb.anyFromCategory.count || 1, category: fb.anyFromCategory.category});
-		});
+		// Background feats (2024 origin feat; fixed, may itself need choices). Several alternatives listed side by side
+		// (e.g. BMT "Rewarded": Lucky, Magic Initiate or Skilled) mean you choose one of them.
+		const bgFeats = this.background?.feats || [];
+		const bgFixed = bgFeats.map(fb => Object.keys(fb).filter(k => fb[k] === true)).filter(a => a.length);
+		if (bgFixed.length > 1) out.push({id: "bgfeat-choice", kind: "feat", label: "Background feat (choose one)", count: 1, featUids: bgFixed.flat()});
+		else {
+			bgFeats.forEach((fb, i) => {
+				const fixed = Object.keys(fb).filter(k => fb[k] === true);
+				if (fixed.length) out.push({id: `bgfeat${i}`, kind: "fixedFeat", label: "Origin feat", feats: fixed});
+				else if (fb.anyFromCategory) out.push({id: `bgfeat${i}`, kind: "feat", label: "Origin feat", count: fb.anyFromCategory.count || 1, category: fb.anyFromCategory.category});
+			});
+		}
 		return out;
 	}
 
@@ -1074,7 +1123,7 @@ export class CharacterBuilderApp {
 			// Only when the rules have you choose at level 1 (2014 Cleric, Sorcerer, Warlock); otherwise it's asked
 			// once, by the level-up that reaches the subclass level
 			if (s.id === "subclass") return this._needsSubclassNow;
-			if (s.id === "features") return this._getFeatureChoicesSafe().length > 0 || !this.cls;
+			if (s.id === "features") return this._getFeatureChoicesSafe().length > 0 || this._getTextChoiceGroups().length > 0 || !this.cls;
 			if (s.id === "cantrips") return !!this.cls && this._hasCantripChoices;
 			if (s.id === "spells") return !this.cls || this._hasLeveledChoices;
 			if (s.id === "companion") return this._getCompanionGrants().length > 0;
@@ -1683,7 +1732,7 @@ export class CharacterBuilderApp {
 			} else if (ch.kind === "feat") {
 				const cur = [...(patch.featPicks[ch.id] || [])];
 				const taken = new Set(Object.values(patch.featPicks).flat());
-				const items = ch.category ? this._data.getFeatsByCategory(ch.category) : this._data.feats.filter(f => !["EB", "FS"].includes(String(f.category).toUpperCase()));
+				const items = ch.featUids ? ch.featUids.map(u => this._data.findFeat(u)).filter(Boolean) : ch.category ? this._data.getFeatsByCategory(ch.category) : this._data.feats.filter(f => !["EB", "FS"].includes(String(f.category).toUpperCase()));
 				const popular = ["Alert", "Tough", "Lucky", "Magic Initiate", "Skilled", "Healer", "Savage Attacker", "War Caster", "Great Weapon Master", "Sharpshooter", "Defense", "Archery", "Great Weapon Fighting", "Dueling", "Resilient", "Observant"];
 				const rank = (f) => { const i = popular.indexOf(f.name); return i < 0 ? 999 : i; };
 				const ranked = coreFirst(items).sort((a, b) => rank(a) - rank(b));
@@ -1790,7 +1839,21 @@ export class CharacterBuilderApp {
 			// New characters prepare from their spellbook
 			if (!this.target) picks.spells = (picks.spellbook || []).slice(0, n.spells);
 		} else {
-			picks.spells = take(list.filter(sp => sp.level > 0), n.spells, picks.spells || []);
+			const lim = this._getSpellSchoolLimit?.("spells");
+			if (lim) {
+				// 2014 Eldritch Knight / Arcane Trickster: only the free picks may come from other schools
+				const cur = [...(picks.spells || [])];
+				const isOut = (sp) => sp.level > 0 && !lim.schools.includes(sp.school);
+				let nOut = cur.map(u => list.find(sp => uidOf(sp) === u)).filter(sp => sp && isOut(sp)).length;
+				for (const sp of R().rankSpells(list.filter(x => x.level > 0))) {
+					if (cur.length >= n.spells) break;
+					if (used.has(uidOf(sp)) || (isOut(sp) && nOut >= lim.free)) continue;
+					cur.push(uidOf(sp));
+					used.add(uidOf(sp));
+					if (isOut(sp)) nOut++;
+				}
+				picks.spells = cur;
+			} else picks.spells = take(list.filter(sp => sp.level > 0), n.spells, picks.spells || []);
 		}
 		for (const g of this._getExtraSpellGroups()) {
 			const pool = this._filterSpellsByChoose(await this._data.pGetSpells(), g.filter).filter(sp => !known.has(uidOf(sp)));
@@ -2036,12 +2099,14 @@ export class CharacterBuilderApp {
 			card: (b) => {
 				const sk = R().parseProficiencyBlock(b.skillProficiencies, {kind: "skill"});
 				const sets = R().getAbilityOptionSets(b.ability);
-				const featUid = (b.feats || []).map(fb => Object.keys(fb).find(k => fb[k] === true)).find(Boolean);
+				const featUids = (b.feats || []).map(fb => Object.keys(fb).find(k => fb[k] === true)).filter(Boolean);
+				const campaign = (b.prerequisite || []).flatMap(p => p.campaign || []);
 				return {
 					subtitle: sk.fixed.length ? `Skills: ${sk.fixed.map(R().titleCase).join(", ")}` : (sk.choices.length ? `Skills: choose ${sk.choices[0].count}` : ""),
 					tags: [
+						campaign.length ? `${campaign.join(" / ")} campaign only` : null,
 						this._isModern && sets.length ? `${sets[0].choices[0]?.from.map(a => a.toUpperCase()).join("/")}` : null,
-						featUid ? `Feat: ${R().titleCase(R().stripUid(featUid))}` : null,
+						featUids.length ? `Feat: ${featUids.map(u => R().titleCase(R().stripUid(u))).join(featUids.length > 1 ? " or " : ", ")}` : null,
 					],
 				};
 			},
@@ -2300,7 +2365,7 @@ export class CharacterBuilderApp {
 					onChange: (uids) => this._set({optFeaturePicks: {...st.optFeaturePicks, [ch.id]: uids}}),
 				});
 			} else if (ch.kind === "feat") {
-				const items = ch.category ? this._data.getFeatsByCategory(ch.category) : this._data.feats.filter(f => !["EB", "FS"].includes(String(f.category).toUpperCase()));
+				const items = ch.featUids ? ch.featUids.map(u => this._data.findFeat(u)).filter(Boolean) : ch.category ? this._data.getFeatsByCategory(ch.category) : this._data.feats.filter(f => !["EB", "FS"].includes(String(f.category).toUpperCase()));
 				this._renderPicker(sec, {
 					items,
 					scopeKey: "feat",
@@ -2486,6 +2551,11 @@ export class CharacterBuilderApp {
 		const sec = h("section", {class: "cb__feature-choice"});
 		main.appendChild(sec);
 		const nSel = (selected || []).length;
+		// 2014 Eldritch Knight / Arcane Trickster: new spells from two schools, with a few free picks
+		const schoolLimit = this._getSpellSchoolLimit?.(groupKey);
+		const isOutside = (sp) => schoolLimit && sp.level > 0 && !schoolLimit.schools.includes(sp.school);
+		const nOutside = schoolLimit ? (selected || []).filter(u => { const s0 = spells.find(x => uidOf(x) === u); return s0 && isOutside(s0); }).length : 0;
+		if (schoolLimit) sec.appendChild(h("p", {class: "cb__muted"}, schoolLimit.text));
 		sec.appendChild(h("h3", {class: "cb__subhead"}, label,
 			h("span", {class: "cb__count"}, opts.softLimit != null ? ` ${nSel}/${opts.softLimit}` : count >= 999 ? ` (${nSel})` : ` ${nSel}/${count}`),
 			opts.softLimit != null && nSel > opts.softLimit ? h("span", {class: "cb__over"}, ` ${nSel - opts.softLimit} over your usual limit`) : null));
@@ -2505,6 +2575,7 @@ export class CharacterBuilderApp {
 			isPinChosen: true,
 			isKeepOrder: true, // already sorted: highest level first
 			card: (sp) => ({
+				disabledReason: isOutside(sp) && nOutside >= schoolLimit.free && !(selected || []).includes(uidOf(sp)) ? `Must be ${schoolLimit.schoolNames}` : null,
 				subtitle: `${sp.level === 0 ? "Cantrip" : `Level ${sp.level}`} • ${Parser.spSchoolAbvToFull(sp.school)}`,
 				tags: [
 					this._spellOrigins?.get(uidOf(sp)) ? `✦ ${this._spellOrigins.get(uidOf(sp))}` : null,
@@ -2680,14 +2751,13 @@ export class CharacterBuilderApp {
 			return h("button", {class: `cb__align ${on ? "cb__align--on" : ""}`, onClick: () => this._set({alignment: al})}, ALIGNMENT_NAMES[k]);
 		})));
 
-		const gen = globalThis.characterEditorInstance;
-		if (gen?.generateCharacterDepth && gen?.generateBackgroundPersonalitySection) {
+		{
 			const fillsAll = Object.values(st.details || {}).some(v => String(v || "").trim());
 			main.appendChild(h("div", {class: "cb__generate"},
 				h("button", {
 					class: "cb__btn-auto",
 					type: "button",
-					title: "Write a backstory, personality, ideal, bond and flaw from your species, class, background and alignment. You can edit everything afterwards.",
+					title: "Write a backstory, personality, ideal, bond, flaw and appearance from your species, class, subclass, background, alignment and abilities. Each click writes a different story. You can edit everything afterwards.",
 					onClick: async (e) => {
 						if (fillsAll && !confirm("Replace your current personality and backstory with a generated one?")) return;
 						const btn = e.currentTarget;
@@ -2701,7 +2771,7 @@ export class CharacterBuilderApp {
 						}
 					},
 				}, "🎲 Generate backstory"),
-				h("span", {class: "cb__muted"}, " Based on your species, class, background and alignment — edit it however you like.")));
+				h("span", {class: "cb__muted"}, " A different story each time, built from your character — including why they'd join a party. Edit it however you like.")));
 		}
 
 		const bgSuggestions = this._getBackgroundCharacteristics();
@@ -2724,31 +2794,30 @@ export class CharacterBuilderApp {
 		attachTagAutocompleteAll(main, {selector: "textarea"});
 	}
 
-	/** Generated backstory + characteristics using the character editor's story generator. */
+	/** What the story generator knows about this character. */
+	_getStoryContext () {
+		const sub = this.subclass;
+		return {
+			name: this._state.name,
+			species: this.raceBase?.name || this.race?.name,
+			speciesVersion: this._state.raceVersion || null,
+			className: this.cls?.name,
+			subclass: sub?.name || "",
+			subclassOption: this._getSubclassOption(),
+			background: this.background?.name,
+			alignment: this._state.alignment || ["N"],
+			scores: this.scores,
+			skills: this.skills || [],
+			featureChoices: this._getResolvedGrants?.().notes || {},
+			bgTables: this._getBackgroundCharacteristics(),
+		};
+	}
+
+	/** Generated backstory, why they join the party, a secret, DM hooks, personality, ideal, bond, flaw and looks. */
 	async _pGenerateBackstory () {
-		const gen = globalThis.characterEditorInstance;
-		const ch = this._character || {};
-		const name = (this._state.name || ch.name || "").trim() || "Our hero";
-		const background = this.background || (ch.background ? {...ch.background} : {name: "Wanderer"});
-		const race = this.race || ch.race || {};
-		const classes = this.cls
-			? [{name: this.cls.name, source: this.cls.source, level: 1, ...(this.subclass ? {subclass: {name: this.subclass.name, source: this.subclass.source}} : {})}]
-			: (ch.class || []);
-		const alignment = this._state.alignment || ch.alignment || ["N"];
-		const depth = await gen.generateCharacterDepth(background, race, classes, alignment);
-		const pick = (label, n = 1) => (Array.isArray(depth) ? depth : []).filter(d => d.startsWith(`${label}:`)).slice(0, n).map(d => d.replace(`${label}:`, "").trim());
-		const [backstory, , joinPara] = await gen.generateBackgroundPersonalitySection(name, background, alignment, depth, pick);
-		const out = {backstory: [backstory, joinPara].filter(Boolean).join("\n\n")};
-		const personality = pick("Personality", 2);
-		if (personality.length) out.personality = personality.join(" ");
-		const ideal = pick("Ideal", 1)[0];
-		if (ideal) out.ideals = ideal;
-		const bond = pick("Bond", 1)[0];
-		if (bond) out.bonds = bond;
-		const flaw = pick("Flaw", 1)[0];
-		if (flaw) out.flaws = flaw;
-		const mannerism = pick("Mannerism", 1)[0];
-		if (mannerism && !String(this._state.details?.appearance || "").trim()) out.appearance = mannerism;
+		const story = generateStory(this._getStoryContext());
+		const out = {backstory: story.backstory, personality: story.personality, ideals: story.ideals, bonds: story.bonds, flaws: story.flaws};
+		if (!String(this._state.details?.appearance || "").trim()) out.appearance = story.appearance;
 		return out;
 	}
 
@@ -2851,6 +2920,7 @@ export class CharacterBuilderApp {
 			armorProfs: [...new Set([...(c?.startingProficiencies?.armor || []).map(a => typeof a === "object" ? a.proficiency : R().proficiencyText(a)).filter(Boolean), ...grants.armor.map(a => a.replace(/ armor$/, "").replace(/^shields$/, "shield"))])],
 			weaponProfs: [...new Set([...(c?.startingProficiencies?.weapons || []).map(R().proficiencyText).filter(Boolean), ...grants.weapons.map(w => w.replace(/ weapons$/, ""))])],
 			extraResist: [...grants.resist, ...Object.values(this._state.raceResist || {}).flat()],
+			featureChoices: grants.notes,
 			extraSenses: grants.senses,
 			feats: this._getChosenFeats(),
 			optionalFeatures: this._getChosenOptionalFeatures(),
@@ -2866,7 +2936,26 @@ export class CharacterBuilderApp {
 			classFeatures: c ? R().getClassFeaturesAtLevel(c, 1) : [],
 			subclassFeatures: subFeatures,
 		};
-		return CbExport.toCharacter(build);
+		const ch = CbExport.toCharacter(build);
+		R().recomputeDerived(ch, {isModern: this._isModern, race: this.race, getItem: await this._pGetItemLookup()});
+		return ch;
+	}
+
+	/** Item data by {name, source} (exact source first), for weapons, armor and shields on the sheet. */
+	async _pGetItemLookup () {
+		if (!this._itemLookup) {
+			const items = await this._data.pGetItems();
+			const byKey = new Map();
+			const byName = new Map();
+			for (const it of items) {
+				byKey.set(`${it.name}|${it.source}`.toLowerCase(), it);
+				const n = it.name.toLowerCase();
+				// Prefer this edition's core book for unsourced names
+				if (!byName.has(n) || (this._isModern ? it.source === "XPHB" : it.source === "PHB")) byName.set(n, it);
+			}
+			this._itemLookup = ({name, source}) => byKey.get(`${name}|${source}`.toLowerCase()) || byName.get(String(name).toLowerCase()) || null;
+		}
+		return this._itemLookup;
 	}
 
 	async _pFinish () {

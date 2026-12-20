@@ -449,6 +449,267 @@
 		} catch (e) { return null; }
 	}
 
+	/* ------------------------------------------------------------------ choices written only in the rules text */
+
+	const CREATURE_TYPES_2014 = ["aberrations", "beasts", "celestials", "constructs", "dragons", "elementals", "fey", "fiends", "giants", "monstrosities", "oozes", "plants", "undead", "two humanoid races"];
+	const TERRAINS = ["arctic", "coast", "desert", "forest", "grassland", "mountain", "swamp", "Underdark"];
+	const DRAGON_ANCESTORS = ["Black (acid)", "Blue (lightning)", "Brass (fire)", "Bronze (lightning)", "Copper (acid)", "Gold (fire)", "Green (poison)", "Red (fire)", "Silver (cold)", "White (cold)"];
+	const ONE_HANDED_MELEE = ["Battleaxe", "Club", "Dagger", "Flail", "Handaxe", "Javelin", "Light Hammer", "Longsword", "Mace", "Morningstar", "Rapier", "Scimitar", "Shortsword", "Sickle", "Spear", "Trident", "War Pick", "Warhammer", "Whip"];
+	// Simple or martial weapons without the heavy or special property (the longbow is allowed)
+	const KENSEI_WEAPONS = [...ONE_HANDED_MELEE, "Greatclub", "Quarterstaff", "Light Crossbow", "Dart", "Shortbow", "Sling", "Hand Crossbow", "Longbow", "Blowgun"].sort();
+
+	/**
+	 * Feature choices the data only describes in prose (no structured field, not caught by the proficiency scanner).
+	 * Matched by class (+ subclass) and edition; `levels` = class level → number of picks gained then.
+	 * kind: skill / tool / language / weapon (proficiencies), resist (damage resistance), note (a choice the sheet
+	 * shows, e.g. favored enemy). `fixed` grants apply automatically alongside.
+	 */
+	const TEXT_CHOICES = [
+		{key: "favored-enemy", className: "Ranger", edition: "classic", feature: "Favored Enemy", label: "Favored enemy", kind: "note", from: CREATURE_TYPES_2014, levels: {1: 1, 6: 1, 14: 1}},
+		{key: "favored-enemy-language", className: "Ranger", edition: "classic", feature: "Favored Enemy", label: "Favored enemy language", kind: "language", levels: {6: 1, 14: 1}},
+		{key: "favored-terrain", className: "Ranger", edition: "classic", feature: "Natural Explorer", label: "Favored terrain", kind: "note", from: TERRAINS, levels: {1: 1, 6: 1, 10: 1}},
+		{key: "dragon-ancestor", className: "Sorcerer", subclass: /^draconic$/i, edition: "classic", feature: "Dragon Ancestor", label: "Dragon ancestor", kind: "note", from: DRAGON_ANCESTORS, levels: {1: 1}},
+		{key: "elemental-affinity", className: "Sorcerer", subclass: /^draconic/i, edition: "one", feature: "Elemental Affinity", label: "Elemental Affinity: damage type (you resist it)", kind: "resist", from: ["acid", "cold", "fire", "lightning", "poison"], levels: {6: 1}},
+		{key: "hunters-prey", className: "Ranger", subclass: /^hunter$/i, edition: "one", feature: "Hunter's Prey", label: "Hunter's Prey (you can switch on a rest)", kind: "note", from: ["Colossus Slayer", "Horde Breaker"], levels: {3: 1}},
+		{key: "defensive-tactics", className: "Ranger", subclass: /^hunter$/i, edition: "one", feature: "Defensive Tactics", label: "Defensive Tactics (you can switch on a rest)", kind: "note", from: ["Escape the Horde", "Multiattack Defense"], levels: {7: 1}},
+		{key: "kensei-weapons", className: "Monk", subclass: /^kensei$/i, feature: "Path of the Kensei", label: "Kensei weapons", kind: "weapon", from: KENSEI_WEAPONS, levels: {3: 2, 6: 1, 11: 1, 17: 1}},
+		{key: "student-of-war", className: "Fighter", subclass: /^battle master$/i, feature: "Student of War", label: "Student of War: artisan's tools", kind: "tool", from: "artisan", levels: {3: 1}},
+		{key: "master-of-intrigue", className: "Rogue", subclass: /^mastermind$/i, feature: "Master of Intrigue", label: "Master of Intrigue: gaming set", kind: "tool", from: "gaming", fixed: {tools: ["Disguise Kit", "Forgery Kit"]}, levels: {3: 1}},
+		{key: "primal-lore", className: "Bard", subclass: /^moon$/i, edition: "one", feature: "Primal Lore", label: "Primal Lore: skill", kind: "skill", from: ["animal handling", "insight", "medicine", "nature", "perception", "survival"], levels: {3: 1}},
+		{key: "blessings-of-knowledge", className: "Cleric", subclass: /^knowledge$/i, edition: "one", feature: "Blessings of Knowledge", label: "Blessings of Knowledge: skills (with expertise)", kind: "skill", expertise: true, from: ["arcana", "history", "nature", "religion"], levels: {3: 2}},
+		{key: "bladesinging-weapon", className: "Wizard", subclass: /^bladesinging$/i, edition: "classic", feature: "Training in War and Song", label: "Training in War and Song: one-handed melee weapon", kind: "weapon", from: ONE_HANDED_MELEE, fixed: {skills: ["performance"]}, levels: {2: 1}},
+		{key: "alchemist-tools", className: "Artificer", subclass: /^alchemist$/i, feature: "Tool Proficiency", fixed: {tools: ["Alchemist's Supplies"]}, levels: {3: 0}},
+		{key: "artillerist-tools", className: "Artificer", subclass: /^artillerist$/i, feature: "Tool Proficiency", fixed: {tools: ["Woodcarver's Tools"]}, levels: {3: 0}},
+		{key: "battle-smith-tools", className: "Artificer", subclass: /^battle smith$/i, feature: "Tool Proficiency", fixed: {tools: ["Smith's Tools"]}, levels: {3: 0}},
+		{key: "armorer-tools", className: "Artificer", subclass: /^armorer$/i, feature: "Tools of the Trade", fixed: {tools: ["Smith's Tools"]}, levels: {3: 0}},
+	];
+
+	/**
+	 * Text-only choices (and fixed grants) for a class gaining `levels`.
+	 * @returns {{choices: {key, label, kind, count, from, expertise}[], fixed: {skills, tools, languages, weapons}}}
+	 */
+	function getTextChoices ({cls, subclass, levels, isModern, scope = null}) {
+		const out = {choices: [], fixed: {skills: [], tools: [], languages: [], weapons: []}};
+		const sub = String(subclass?.shortName || subclass?.name || "");
+		for (const d of TEXT_CHOICES) {
+			if (d.className !== cls?.name) continue;
+			if (d.edition && (d.edition === "one") !== !!isModern) continue;
+			if (d.subclass && !d.subclass.test(sub)) continue;
+			// scope: "class" = class-feature choices only, "subclass" = subclass-feature choices only
+			if ((scope === "class" && d.subclass) || (scope === "subclass" && !d.subclass)) continue;
+			for (const lvl of levels || []) {
+				if (!(String(lvl) in d.levels)) continue;
+				const n = d.levels[lvl];
+				if (n) {
+					const from = d.from === "artisan" ? ARTISAN_TOOLS : d.from === "gaming" ? GAMING_SETS : d.from;
+					out.choices.push({key: d.key, id: `txt:${d.key}:${lvl}`, label: d.label, kind: d.kind, count: n, from, expertise: !!d.expertise, feature: d.feature});
+				}
+				for (const k of Object.keys(out.fixed)) out.fixed[k].push(...(d.fixed?.[k] || []));
+			}
+		}
+		return out;
+	}
+
+	const ALL_WEAPONS = [...KENSEI_WEAPONS, "Glaive", "Greataxe", "Greatsword", "Halberd", "Heavy Crossbow", "Lance", "Maul", "Net", "Pike"].sort();
+
+	/** Feat choices written only in the feat's text (Elemental Adept's damage type, 2014 Weapon Master's weapons). */
+	function getFeatTextChoices (feats, {isModern = false} = {}) {
+		const out = [];
+		(feats || []).forEach((f, i) => {
+			const nm = String(f?.name || "").toLowerCase();
+			const id = `ftxt:${nm}:${i}`;
+			if (nm === "elemental adept") out.push({key: "elemental-adept", id, label: "Elemental Adept: damage type", kind: "note", count: 1, from: ["acid", "cold", "fire", "lightning", "thunder"]});
+			if (nm === "weapon master" && !isModern) out.push({key: "weapon-master", id, label: "Weapon Master: weapons", kind: "weapon", count: 4, from: ALL_WEAPONS});
+		});
+		return out;
+	}
+
+	/** Limited-use feat benefits as trackers ({key, name, max, recharge}), like class resources. */
+	function getFeatResources (feats, {pb = 2, isModern = false} = {}) {
+		const out = [];
+		const names = new Set((feats || []).map(f => String(f?.name || f).toLowerCase()));
+		const add = (key, name, max, recharge) => { if (max > 0) out.push({key, name, max, recharge}); };
+		if (names.has("lucky")) add("feat-lucky", "Luck Points", isModern ? pb : 3, LONG);
+		if (names.has("martial adept")) add("feat-martial-adept", "Superiority Die (Martial Adept)", 1, SHORT);
+		if (names.has("fey touched")) add("feat-fey-touched", "Fey Touched: free casting", 1, LONG);
+		if (names.has("shadow touched")) add("feat-shadow-touched", "Shadow Touched: free casting", 1, LONG);
+		if (names.has("magic initiate")) add("feat-magic-initiate", "Magic Initiate: free 1st-level casting", 1, LONG);
+		if (names.has("gift of the metallic dragon")) add("feat-protective-wings", "Protective Wings", pb, LONG);
+		if (names.has("gift of the chromatic dragon")) { add("feat-chromatic-infusion", "Chromatic Infusion", 1, LONG); add("feat-reactive-resistance", "Reactive Resistance", pb, LONG); }
+		if (names.has("chef")) add("feat-chef-treats", "Chef: treats", pb, LONG);
+		if (names.has("poisoner") && isModern) add("feat-poisoner", "Poisoner: doses", pb, LONG);
+		return out;
+	}
+
+	/* ------------------------------------------------------------------ derived sheet values */
+
+	// Class weapon proficiencies (2014 / 2024). "simple"/"martial" = the category; names = specific weapons.
+	const CLASS_WEAPONS = {
+		classic: {barbarian: ["simple", "martial"],
+			fighter: ["simple", "martial"],
+			paladin: ["simple", "martial"],
+			ranger: ["simple", "martial"],
+			cleric: ["simple"],
+			warlock: ["simple"],
+			artificer: ["simple"],
+			bard: ["simple", "hand crossbow", "longsword", "rapier", "shortsword"],
+			rogue: ["simple", "hand crossbow", "longsword", "rapier", "shortsword"],
+			monk: ["simple", "shortsword"],
+			druid: ["club", "dagger", "dart", "javelin", "mace", "quarterstaff", "scimitar", "sickle", "sling", "spear"],
+			sorcerer: ["dagger", "dart", "sling", "quarterstaff", "light crossbow"],
+			wizard: ["dagger", "dart", "sling", "quarterstaff", "light crossbow"]},
+		one: {barbarian: ["simple", "martial"],
+			fighter: ["simple", "martial"],
+			paladin: ["simple", "martial"],
+			ranger: ["simple", "martial"],
+			cleric: ["simple"],
+			warlock: ["simple"],
+			artificer: ["simple"],
+			bard: ["simple"],
+			rogue: ["simple", "martial:F", "martial:L"],
+			monk: ["simple", "martial:L"],
+			druid: ["simple"],
+			sorcerer: ["simple"],
+			wizard: ["simple"]},
+	};
+	const ALL_SAVES = ["str", "dex", "con", "int", "wis", "cha"];
+
+	/** Every feature/trait/feat name on a sheet (lower-case), including the named parts inside features. */
+	function getSheetFeatureNames (ch) {
+		const out = new Set();
+		const walk = (e) => {
+			if (!e || typeof e !== "object") return;
+			if (Array.isArray(e)) { e.forEach(walk); return; }
+			if (e.name) out.add(String(e.name).toLowerCase().replace(/\s*\(feat\)$/, ""));
+			if (Array.isArray(e.entries)) e.entries.forEach(walk);
+		};
+		walk(ch?.entries);
+		(ch?.feats || []).forEach(f => out.add(String(f.name || f).toLowerCase()));
+		return out;
+	}
+
+	/** "{@item Longsword|phb|Sword}" or "+1 Longsword" → {name, source}. */
+	function parseItemRef (str) {
+		const m = /\{@item ([^|}]+)(?:\|([^|}]*))?/.exec(String(str || ""));
+		if (m) return {name: m[1].trim(), source: (m[2] || "").trim()};
+		return str ? {name: String(str).trim(), source: ""} : null;
+	}
+
+	function isWeaponProficient (item, ch, {isModern}) {
+		const cat = String(item.weaponCategory || "").toLowerCase();
+		const props = (item.property || []).map(p => String(typeof p === "object" ? p.uid || p.name : p).split("|")[0]);
+		const base = String(item.baseItem ? String(item.baseItem).split("|")[0] : item.name).toLowerCase();
+		const grants = [];
+		(ch.class || []).forEach((c, i) => {
+			const list = (CLASS_WEAPONS[isModern ? "one" : "classic"][String(c.name).toLowerCase()] || []);
+			// A multiclass only gets its first class's full list; later classes add what multiclassing grants
+			grants.push(...(i === 0 ? list : list.filter(x => x === "martial" || x === "simple")));
+		});
+		(ch.bonusProficiencies || []).forEach(x => grants.push(String(x).toLowerCase().replace(/ weapons?$/, "")));
+		return grants.some(g => g === cat || g === base || g === `${base}s` || (g.startsWith(`${cat}:`) && props.includes(g.split(":")[1])));
+	}
+
+	/**
+	 * Values that follow from the rest of the sheet, recomputed after any change (creation, level-up, sheet edit):
+	 * weapon attacks, AC (when it was worked out automatically), speed (only ever raised), initiative bonuses and
+	 * all-saves proficiency. `getItem({name, source})` looks up item data.
+	 * @returns {string[]} what changed
+	 */
+	function recomputeDerived (ch, {isModern = false, race = null, getItem = null, isKeepAc = false} = {}) {
+		const changes = [];
+		const names = getSheetFeatureNames(ch);
+		const has = (re) => [...names].some(n => re.test(n));
+		const scores = Object.fromEntries(ALL_SAVES.map(a => [a, Number(ch[a]) || 10]));
+		const total = (ch.class || []).reduce((a, c) => a + (Number(c.level) || 0), 0) || 1;
+		const pb = profBonus(total);
+		const lvlOf = (nm) => (ch.class || []).find(c => String(c.name).toLowerCase() === nm)?.level || 0;
+
+		// Saves: Diamond Soul (2014) / Disciplined Survivor (2024) — proficient in every saving throw
+		if (has(/^(diamond soul|disciplined survivor)$/) && ALL_SAVES.some(a => !(ch.saveProficiencies || []).includes(a))) {
+			ch.saveProficiencies = [...ALL_SAVES];
+			changes.push("Proficient in all saving throws");
+		}
+
+		// Initiative
+		let init = mod(scores.dex);
+		let isInitBonus = false;
+		if (has(/^alert$/)) { init += isModern ? pb : 5; isInitBonus = true; }
+		if (has(/^jack of all trades$/)) { init += Math.floor(pb / 2); isInitBonus = true; } else if (!isModern && has(/^remarkable athlete$/)) { init += Math.ceil(pb / 2); isInitBonus = true; }
+		if (isInitBonus && ch.initiative !== init) { ch.initiative = init; changes.push(`Initiative ${init >= 0 ? "+" : ""}${init}`); }
+
+		// Speed (never lowered — the sheet may have speeds from items or effects)
+		const baseWalk = race ? getSpeed(race).walk : null;
+		if (baseWalk != null) {
+			let walk = baseWalk;
+			if (lvlOf("barbarian") >= 5 && has(/^fast movement$/)) walk += 10;
+			const monk = lvlOf("monk");
+			if (monk >= 2 && has(/^unarmored movement$/)) walk += monk >= 18 ? 30 : monk >= 14 ? 25 : monk >= 10 ? 20 : monk >= 6 ? 15 : 10;
+			if (has(/^(mobile|speedy)$/)) walk += 10;
+			const isRoving = has(/^roving$/);
+			if (isRoving) walk += 10;
+			const cur = {...(ch.speed || {})};
+			if (walk > (Number(cur.walk) || 0)) { cur.walk = walk; changes.push(`Speed ${walk} ft.`); }
+			if (isRoving) { cur.climb = Math.max(Number(cur.climb) || 0, cur.walk); cur.swim = Math.max(Number(cur.swim) || 0, cur.walk); }
+			ch.speed = cur;
+		}
+
+		// Equipment: armor / shield / weapons
+		const items = getItem ? (ch.equipment || []).map(e => { const ref = parseItemRef(e.name || e); return ref ? getItem(ref) : null; }).filter(Boolean) : [];
+		const typeOf = (it) => String(it?.type || "").split("|")[0];
+		const armor = items.find(it => ["LA", "MA", "HA"].includes(typeOf(it)));
+		const shield = items.find(it => typeOf(it) === "S");
+
+		// AC — only when the current value was worked out automatically (not natural armor or a hand-edited number)
+		const acFrom = (ch.ac?.[0]?.from || []).join(" ");
+		const isAutoAc = !ch.ac?.length || /\{@item|unarmored|draconic resilience|defense/i.test(acFrom);
+		if (getItem && isAutoAc && !isKeepAc) {
+			const classNames = (ch.class || []).map(c => c.name);
+			let r = computeAc({scores, armor, shield, classNames});
+			if (!armor && has(/^draconic resilience$/) && 13 + mod(scores.dex) + (shield ? (Number(shield.ac) || 2) : 0) > r.ac) {
+				r = {ac: 13 + mod(scores.dex) + (shield ? (Number(shield.ac) || 2) : 0), from: ["Draconic Resilience", ...(shield ? [`{@item ${shield.name}|${shield.source}}`] : [])]};
+			}
+			const magic = (Number(String(armor?.bonusAc || "0").replace("+", "")) || 0) + (Number(String(shield?.bonusAc || "0").replace("+", "")) || 0);
+			if (magic) r.ac += magic;
+			if (armor && has(/^(fighting style: )?defense$/)) { r.ac += 1; r.from.push("Defense"); }
+			if (ch.ac?.[0]?.ac !== r.ac) changes.push(`AC ${r.ac}`);
+			ch.ac = [{ac: r.ac, from: r.from}];
+		}
+
+		// Weapon attacks: rebuilt from the weapons you carry with current scores, proficiency bonus and styles
+		if (getItem) {
+			const isArchery = has(/^(fighting style: )?archery$/);
+			const isDueling = has(/^(fighting style: )?dueling$/);
+			const isThrown = has(/^(fighting style: )?thrown weapon fighting$/);
+			const weapons = items.filter(it => it.dmg1 && (it.weapon || it.weaponCategory));
+			const built = weapons.map(it => {
+				const props = (it.property || []).map(p => String(typeof p === "object" ? p.uid || p.name : p).split("|")[0]);
+				const isRanged = typeOf(it) === "R" || props.includes("A");
+				const bonus = Number(String(it.bonusWeapon || it.bonusWeaponAttack || "0").replace("+", "")) || 0;
+				const act = getWeaponAction(it, {scores, prof: pb, isProficient: isWeaponProficient(it, ch, {isModern})});
+				if (!act) return null;
+				const hitAdd = bonus + (isRanged && isArchery ? 2 : 0);
+				const dmgAdd = bonus + (!isRanged && isDueling && !props.includes("2H") ? 2 : 0) + (props.includes("T") && isThrown ? 2 : 0);
+				act.entries = act.entries.map(e => e
+					.replace(/\{@hit (-?\d+)\}/, (m, n) => `{@hit ${Number(n) + hitAdd}}`)
+					.replace(/\{@damage ([^}]+)\}/, (m, d) => {
+						const mm = /^(.*?)(?:\s*([+-])\s*(\d+))?$/.exec(d);
+						const flat = (mm[2] === "-" ? -1 : 1) * (Number(mm[3]) || 0) + dmgAdd;
+						return `{@damage ${mm[1]}${flat ? ` ${flat > 0 ? "+" : "-"} ${Math.abs(flat)}` : ""}}`;
+					}));
+				return {...act, auto: "weapon"};
+			}).filter(Boolean);
+			if (built.length) {
+				const isSameItem = (a, b) => String(parseItemRef(a.name)?.name).toLowerCase() === String(parseItemRef(b.name)?.name).toLowerCase();
+				// Replace earlier auto-built weapon attacks (and same-weapon ones from older sheets); keep everything else
+				const kept = (ch.action || []).filter(a => a.auto !== "weapon" && !built.some(b => isSameItem(a, b) && /\{@atk/.test(JSON.stringify(a.entries || ""))));
+				const before = JSON.stringify((ch.action || []).filter(a => a.auto === "weapon" || built.some(b => isSameItem(a, b))));
+				ch.action = [...built, ...kept];
+				if (before !== JSON.stringify(built)) changes.push("Weapon attacks updated");
+			}
+		}
+		return changes;
+	}
+
 	/* ------------------------------------------------------------------ wild shape */
 
 	function crToNumber (cr) {
@@ -507,7 +768,7 @@
 	 * Limited-use class resources as trackers: [{key, name, max, recharge}] for each class entry
 	 * ({name, level, subclass}) at its level. `isModern` = 2024 rules.
 	 */
-	function getClassResources (classEntries, {scores = {}, isModern = false} = {}) {
+	function getClassResources (classEntries, {scores = {}, isModern = false, feats = null} = {}) {
 		const chaMod = Math.max(1, mod(scores.cha ?? 10));
 		const hasCleric = (classEntries || []).some(e => /^cleric$/i.test(e.name || ""));
 		const out = [];
@@ -553,11 +814,17 @@
 					break;
 				case "warlock":
 					if (isModern && lvl >= 2) add("magical-cunning", "Magical Cunning", 1, LONG);
+					// Mystic Arcanum: one spell each of levels 6–9, once per long rest
+					[[11, 6], [13, 7], [15, 8], [17, 9]].forEach(([l, sl]) => { if (lvl >= l) add(`mystic-arcanum-${sl}`, `Mystic Arcanum (level ${sl})`, 1, LONG); });
 					break;
 				case "wizard":
 					add("arcane-recovery", "Arcane Recovery", 1, LONG);
 					break;
 			}
+		}
+		if (feats?.length) {
+			const total = (classEntries || []).reduce((a, e) => a + (Number(e.level) || 0), 0);
+			out.push(...getFeatResources(feats, {pb: profBonus(Math.max(1, total)), isModern}));
 		}
 		return out;
 	}
@@ -1029,6 +1296,14 @@
 		findFeatureOptionBlocks,
 		getClassResources,
 		mergeClassResources,
+		getTextChoices,
+		getFeatResources,
+		getFeatTextChoices,
+		recomputeDerived,
+		getSheetFeatureNames,
+		isWeaponProficient,
+		TERRAINS,
+		CREATURE_TYPES_2014,
 		COMPANION_GRANTS,
 		getCreatureTags,
 		getCompanionGrants,

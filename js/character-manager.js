@@ -4331,6 +4331,7 @@ class CharacterManager {
 	 *  - dismissedTrackers[]: class-resource keys the player removed (never re-added automatically)
 	 *  - companions[]: {name, creature: "Name|SRC", type, hp: {current, max}, ac, active, notes, grant?: role (e.g. "beast")}
 	 *  - wildShapeForms[]: ["Wolf|XMM", …] — Druid Wild Shape known forms (2024) or favourites (2014)
+	 *  - featureChoices: {"favored-enemy": ["undead"], "dragon-ancestor": ["Red (fire)"], …} — choices written only in feature text
 	 */
 	static normalizeCharacter (ch) {
 		if (!ch || typeof ch !== "object") return ch;

@@ -11619,6 +11619,21 @@ Renderer.character = class {
 			}
 		}
 
+		// Choices that only change what a feature means (favored enemy, favored terrain, dragon ancestor, Hunter's Prey…)
+		if (character.featureChoices && Object.keys(character.featureChoices).length) {
+			const LABELS = {"favored-enemy": "Favored enemies", "favored-terrain": "Favored terrains", "dragon-ancestor": "Dragon ancestor", "hunters-prey": "Hunter's Prey", "defensive-tactics": "Defensive Tactics"};
+			const rows = Object.entries(character.featureChoices)
+				.filter(([, v]) => Array.isArray(v) && v.length)
+				.map(([k, v]) => `<li><strong>${(LABELS[k] || k.replace(/-/g, " ").toTitleCase()).qq()}:</strong> ${v.map(x => String(x).toTitleCase().qq()).join(", ")}</li>`);
+			if (rows.length) {
+				renderer.recursiveRender({
+					type: "entries",
+					name: "Your Choices",
+					entries: [`<ul class="character-choices">${rows.join("")}</ul>`],
+				}, renderStack, {depth: 1});
+			}
+		}
+
 		// Traits/Features section intentionally suppressed — feature entries are
 		// preserved in `character.entries` and rendered via the main features
 		// pipeline elsewhere. Do not render `character.trait` to avoid confusion.

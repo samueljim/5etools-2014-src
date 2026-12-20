@@ -82,7 +82,7 @@ export class CbExport {
 			bonusProficiencies: [...new Set([...(b.armorProfs || []).map(a => `${a} armor`.replace("shield armor", "shields")), ...(b.weaponProfs || []).map(w => /weapon/.test(w) ? w : `${w} weapons`)])],
 			deathSaves: {successes: 0, failures: 0},
 			// Class resources (Rage, Second Wind, Arcane Recovery…) as trackers, ready for rests
-			customTrackers: Rr.mergeClassResources([], Rr.getClassResources([{name: b.cls.name, level, subclass: b.subclass}], {scores, isModern: b.ruleset === "one"})),
+			customTrackers: Rr.mergeClassResources([], Rr.getClassResources([{name: b.cls.name, level, subclass: b.subclass}], {scores, isModern: b.ruleset === "one", feats: b.feats})),
 			action: actions,
 			equipment: (b.equipment || []).map(e => ({name: e.item ? tagItem(e.item) : e.name, quantity: e.quantity || 1})),
 			currency: {gp: Math.floor(b.goldGp || 0)},
@@ -99,6 +99,7 @@ export class CbExport {
 		}
 		if (b.masteries?.length) ch.weaponMasteries = [...b.masteries];
 		if (b.companions?.length) ch.companions = b.companions.map(c => ({...c}));
+		if (b.featureChoices && Object.keys(b.featureChoices).length) ch.featureChoices = MiscUtil.copyFast(b.featureChoices);
 		if (b.feats?.length) ch.feats = b.feats.map(f => ({name: f.name, source: f.source}));
 
 		const spells = this._spells(b, level);
