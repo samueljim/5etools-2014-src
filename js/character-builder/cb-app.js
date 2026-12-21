@@ -169,6 +169,8 @@ export class CharacterBuilderApp {
 	/* -------------------------------------------- mounting */
 
 	async pMount () {
+		// Species/creature stat blocks have a "pronounce name" speaker button; its click handler is page-wide
+		Renderer.utils.bindPronounceButtons?.();
 		// Entity renderers build "excluded"/link rows for the current page; give the editor page a hash builder
 		const pg = UrlUtil.getCurrentPage?.();
 		if (pg && UrlUtil.URL_TO_HASH_BUILDER && !UrlUtil.URL_TO_HASH_BUILDER[pg]) {

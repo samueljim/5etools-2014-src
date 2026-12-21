@@ -12673,6 +12673,7 @@ Renderer.character = class {
 	}
 
 	static _initCompanionStatBlockLoader () {
+		Renderer.utils.bindPronounceButtons(); // creature stat blocks have a "pronounce name" button
 		if (Renderer.character._isCompanionLoaderInit) return;
 		Renderer.character._isCompanionLoaderInit = true;
 		document.addEventListener("toggle", async (evt) => {

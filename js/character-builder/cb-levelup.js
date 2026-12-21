@@ -132,6 +132,7 @@ export class CharacterLevelUpApp extends CharacterBuilderApp {
 	/* -------------------------------------------- resolution */
 
 	async pMount () {
+		Renderer.utils.bindPronounceButtons?.(); // "pronounce name" buttons in stat blocks
 		this._root.classList.remove("cb--json");
 		this._root.classList.add("cb");
 		this._root.innerHTML = "";
